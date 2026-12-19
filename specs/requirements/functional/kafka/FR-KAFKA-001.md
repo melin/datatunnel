@@ -6,7 +6,7 @@ title: 普通消息流停止
 domain: KAFKA
 revision: 1
 feature: FEAT-KAFKA
-approvalStatus: REVIEWING
+approvalStatus: APPROVED
 priority: P0
 targetVersion: 5.0.0
 origin: EXISTING

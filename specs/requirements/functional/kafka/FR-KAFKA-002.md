@@ -6,7 +6,7 @@ title: 微批重放边界
 domain: KAFKA
 revision: 1
 feature: FEAT-KAFKA
-approvalStatus: REVIEWING
+approvalStatus: APPROVED
 priority: P0
 targetVersion: 5.0.0
 origin: EXISTING

@@ -5,7 +5,7 @@ type: task
 title: 微批重放边界
 domain: KAFKA
 revision: 1
-status: TODO
+status: IN_PROGRESS
 size: M
 targetVersion: 5.0.0
 milestone: M0

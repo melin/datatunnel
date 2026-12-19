@@ -6,7 +6,7 @@ title: 执行报告
 domain: OBS
 revision: 1
 feature: FEAT-OBS
-approvalStatus: REVIEWING
+approvalStatus: APPROVED
 priority: P0
 targetVersion: 5.0.0
 origin: ENHANCED

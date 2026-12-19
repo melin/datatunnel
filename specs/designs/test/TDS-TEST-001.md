@@ -5,7 +5,7 @@ type: design
 title: 历史风险复现
 domain: TEST
 revision: 1
-status: REVIEWING
+status: APPROVED
 requirements:
 - FR-JDBC-001
 - FR-KAFKA-001

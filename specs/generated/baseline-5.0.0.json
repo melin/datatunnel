@@ -7,7 +7,7 @@
     },
     "FR-COMMIT-002": {
       "revision": 1,
-      "digest": "aebb58bb42978f59bafa7db562b03995184ddce6959a94285319c74a912d68b1"
+      "digest": "77a49db31a02365884e5ddba94d9bff867ce97253789f10d83bd4f6ea6a0ecf1"
     },
     "FR-CONN-001": {
       "revision": 1,
@@ -47,7 +47,7 @@
     },
     "FR-JDBC-001": {
       "revision": 1,
-      "digest": "395251d5291251642f85fb6d1162e9e51022e877dd4416d0a1e37a85a21ec839"
+      "digest": "aeac07a4df6e2e6901f99ce327921791f1be43aafcff727080ad904a29a86eb6"
     },
     "FR-JDBC-002": {
       "revision": 1,
@@ -79,11 +79,11 @@
     },
     "FR-KAFKA-001": {
       "revision": 1,
-      "digest": "7e5e430bcee2d1f9a7ba7b255399777efd5a8bd0c63ee983140eb6d6b64a5e7d"
+      "digest": "67a42c98b1e1b597c6d80266eee8021213d48d388e5f2e52ffc0d88df0bf75e9"
     },
     "FR-KAFKA-002": {
       "revision": 1,
-      "digest": "60715107c8ffd6eb0be5996438a137e4a41e3f9612b9391b1eb9d39615753f96"
+      "digest": "27ad54b54925896ca9578237a0237a0950555e3df77337b2a21747459e794742"
     },
     "FR-LAKE-001": {
       "revision": 1,
@@ -95,7 +95,7 @@
     },
     "FR-OBS-001": {
       "revision": 1,
-      "digest": "564021512ae9f7d3fc7db08a9ab29a459e0f4dcde9a9e3bcf2f383ff4dddd7f1"
+      "digest": "ceb8761e5e2e8efa53e3d2ee150ac95bd41231cc5c84286c7c7a7a5048f60dc0"
     },
     "FR-OLAP-001": {
       "revision": 1,
@@ -187,7 +187,7 @@
     },
     "TASK-COMMIT-002": {
       "revision": 1,
-      "digest": "db42eb7a190a1f162ac8c6f25e027e6080c9579e34c9c0870b80e4a5eea198f1"
+      "digest": "b04694fc696c10263155daeb80a6f95a786ba13d0ef27cba6bbf063ca4a177a0"
     },
     "TASK-COMPAT-001": {
       "revision": 1,
@@ -247,7 +247,7 @@
     },
     "TASK-JDBC-001": {
       "revision": 1,
-      "digest": "743be6de71d7e9d4eee51d879733fe613b82007b6f4b36ca9944b4c26e7454fe"
+      "digest": "5e19f8ed646033ad92bcf3d9ce7bed7914f2345727e1683190d3ed9dfcca5a28"
     },
     "TASK-JDBC-002": {
       "revision": 1,
@@ -283,11 +283,11 @@
     },
     "TASK-KAFKA-001": {
       "revision": 1,
-      "digest": "d55005ea6a1d934222f64dd290ab7ebaf357930199f1f145e647e92991c353aa"
+      "digest": "1f93149519d61e2dcd2273a785694f1f05d23920dfeb6b83589103761b0a49ef"
     },
     "TASK-KAFKA-002": {
       "revision": 1,
-      "digest": "e1245392e4e14088f68e27ee44ee89ab9f6aae1cdcc46495b0513a3a5afa5f17"
+      "digest": "0caa56c4df0fa947fb5bae19c627aef4b8412aba7e823e34795ba2e67d10fa43"
     },
     "TASK-LAKE-001": {
       "revision": 1,
@@ -311,7 +311,7 @@
     },
     "TASK-OBS-002": {
       "revision": 1,
-      "digest": "e4326a442047978123133ebc011d7e7cee438217ddfe2a31e8f69ae9c7f62d5e"
+      "digest": "e29831e85111e2e9a32f864d336fe08781acdc1b357a926feb7d50dd8f7b52b9"
     },
     "TASK-OLAP-001": {
       "revision": 1,
@@ -955,7 +955,7 @@
     },
     "TDS-TEST-001": {
       "revision": 1,
-      "digest": "0662a485b806b7fff6bfca4aa910be9e88bb45b540a32ca33b95e2bd16e71232"
+      "digest": "8092878bc96a652e44a46fedd2430bb923efdf457ff96fbd9f5ee7ee4cbffc50"
     },
     "TR-BUILD-001": {
       "revision": 1,
