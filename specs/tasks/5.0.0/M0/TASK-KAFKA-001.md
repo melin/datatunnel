@@ -5,7 +5,7 @@ type: task
 title: 普通消息流停止
 domain: KAFKA
 revision: 1
-status: IN_REVIEW
+status: DONE
 size: M
 targetVersion: 5.0.0
 milestone: M0
@@ -23,6 +23,11 @@ components:
 - connectors/kafka
 verification:
 - integration
+completion:
+  commit: 659ca84a5ffed61a9d7f730f6fc46e3e05431bb0
+  report: specs/reports/5.0.0/M0/TASK-KAFKA-001.md
+  expected: 主动停流正常返回，目标不可用时向调用方报告真实故障
+  actual: Kafka 3.9.2 两条同键 JSON 输入，两个 JDK 均观察到 initial 和 retry 正常停止。向不可达目标发送时根因为 Kafka TimeoutException，等待元数据 5000 ms
 ---
 
 # TASK-KAFKA-001 · 普通消息流停止

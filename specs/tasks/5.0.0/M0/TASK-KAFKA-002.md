@@ -5,7 +5,7 @@ type: task
 title: 微批重放边界
 domain: KAFKA
 revision: 1
-status: IN_REVIEW
+status: DONE
 size: M
 targetVersion: 5.0.0
 milestone: M0
@@ -23,6 +23,12 @@ components:
 - connectors/kafka
 verification:
 - fault-injection
+completion:
+  commit: 659ca84a5ffed61a9d7f730f6fc46e3e05431bb0
+  report: specs/reports/5.0.0/M0/TASK-KAFKA-002.md
+  expected: 重放符合声明，拒绝未认证保证且原 checkpoint 不变
+  actual: Kafka 3.9.2 输入同键 A、B，在写入后缺失提交标记的副本上重放，输出各两份。exactly-once 在启动前抛 IllegalArgumentException，逐文件比对原 checkpoint 一致。Iceberg
+    1.10.2 同批 7 追加产生 2 → 4 行，合并 1 → 1 行
 ---
 
 # TASK-KAFKA-002 · 微批重放边界

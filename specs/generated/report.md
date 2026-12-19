@@ -13,7 +13,7 @@
 | 1.0.0-dev | BLOCKED | 发行物 | 尚未冻结或规格已偏离基线 |
 | 1.0.0-dev | BLOCKED | 发行物 | 缺少候选构件 spark-3.5-jdk11,spark-3.5-jdk17,spark-4.1-jdk17,spark-4.1-jdk21 |
 | 5.0.0 | BLOCKED | [FR-CLI-001](../requirements/functional/cli/FR-CLI-001.md) | 任务未完成 TASK-CLI-001、任务未完成 TASK-CLI-002、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
-| 5.0.0 | BLOCKED | [FR-COMMIT-002](../requirements/functional/commit/FR-COMMIT-002.md) | 任务未完成 TASK-COMMIT-001、任务未完成 TASK-COMMIT-002、缺少匹配的通过证据、阻断缺陷 [BUG-COMMIT-001](../bugs/commit/BUG-COMMIT-001.md) |
+| 5.0.0 | BLOCKED | [FR-COMMIT-002](../requirements/functional/commit/FR-COMMIT-002.md) | 任务未完成 TASK-COMMIT-001、缺少匹配的通过证据、阻断缺陷 [BUG-COMMIT-001](../bugs/commit/BUG-COMMIT-001.md) |
 | 5.0.0 | BLOCKED | [FR-CONN-001](../requirements/functional/connector/FR-CONN-001.md) | 任务未完成 TASK-CONN-002、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
 | 5.0.0 | BLOCKED | [FR-CONN-002](../requirements/functional/connector/FR-CONN-002.md) | 任务未完成 TASK-CONN-003、前置条件未批准或阻断 FR-CONN-001、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
 | 5.0.0 | BLOCKED | [FR-CORE-001](../requirements/functional/core/FR-CORE-001.md) | 任务未完成 TASK-CORE-001、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
@@ -31,11 +31,11 @@
 | 5.0.0 | BLOCKED | [FR-JOB-001](../requirements/functional/job/FR-JOB-001.md) | 任务未完成 TASK-JOB-001、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
 | 5.0.0 | BLOCKED | [FR-JOB-002](../requirements/functional/job/FR-JOB-002.md) | 任务未完成 TASK-JOB-002、前置条件未批准或阻断 FR-JOB-001、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
 | 5.0.0 | BLOCKED | [FR-JOB-003](../requirements/functional/job/FR-JOB-003.md) | 任务未完成 TASK-JOB-003、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
-| 5.0.0 | BLOCKED | [FR-KAFKA-001](../requirements/functional/kafka/FR-KAFKA-001.md) | 任务未完成 TASK-KAFKA-001、缺少匹配的通过证据 |
-| 5.0.0 | BLOCKED | [FR-KAFKA-002](../requirements/functional/kafka/FR-KAFKA-002.md) | 任务未完成 TASK-KAFKA-002、缺少匹配的通过证据 |
+| 5.0.0 | BLOCKED | [FR-KAFKA-001](../requirements/functional/kafka/FR-KAFKA-001.md) | 缺少匹配的通过证据 |
+| 5.0.0 | BLOCKED | [FR-KAFKA-002](../requirements/functional/kafka/FR-KAFKA-002.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [FR-LAKE-001](../requirements/functional/lake/FR-LAKE-001.md) | 任务未完成 TASK-LAKE-001、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
 | 5.0.0 | BLOCKED | [FR-LAKE-002](../requirements/functional/lake/FR-LAKE-002.md) | 任务未完成 TASK-LAKE-002、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
-| 5.0.0 | BLOCKED | [FR-OBS-001](../requirements/functional/obs/FR-OBS-001.md) | 任务未完成 TASK-OBS-001、任务未完成 TASK-OBS-002、缺少匹配的通过证据 |
+| 5.0.0 | BLOCKED | [FR-OBS-001](../requirements/functional/obs/FR-OBS-001.md) | 任务未完成 TASK-OBS-001、缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [FR-OLAP-001](../requirements/functional/olap/FR-OLAP-001.md) | 任务未完成 TASK-OLAP-001、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
 | 5.0.0 | BLOCKED | [FR-PLAN-001](../requirements/functional/plan/FR-PLAN-001.md) | 任务未完成 TASK-PLAN-001、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
 | 5.0.0 | BLOCKED | [FR-SDK-001](../requirements/functional/sdk/FR-SDK-001.md) | 任务未完成 TASK-SDK-002、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
@@ -72,11 +72,7 @@
 | 5.0.0 | BLOCKED | 发行物 | 未满足发布条件 baseline |
 | 5.0.0 | BLOCKED | 发行物 | 尚未冻结或规格已偏离基线 |
 | 5.0.0 | BLOCKED | 发行物 | 缺少候选构件 spark-3.5-jdk11,spark-3.5-jdk17,spark-4.1-jdk17,spark-4.1-jdk21 |
-| 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-COMMIT-002](../tasks/5.0.0/M0/TASK-COMMIT-002.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-JDBC-001](../tasks/5.0.0/M0/TASK-JDBC-001.md) |
-| 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-KAFKA-001](../tasks/5.0.0/M0/TASK-KAFKA-001.md) |
-| 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-KAFKA-002](../tasks/5.0.0/M0/TASK-KAFKA-002.md) |
-| 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-OBS-002](../tasks/5.0.0/M0/TASK-OBS-002.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-PERF-001](../tasks/5.0.0/M0/TASK-PERF-001.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-TEST-002](../tasks/5.0.0/M0/TASK-TEST-002.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-BUILD-003](../tasks/5.0.0/M1/TASK-BUILD-003.md) |

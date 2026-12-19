@@ -203,7 +203,7 @@
     },
     "TASK-COMMIT-002": {
       "revision": 1,
-      "digest": "908762396b821fbe0d0372e998e962eb40ae5a8d24a253140a214be7606ab79c"
+      "digest": "04cecdc7ac153659a47ee9f02e4be02d858b59e02bafe81b63a8a43125362ce6"
     },
     "TASK-COMPAT-001": {
       "revision": 1,
@@ -299,11 +299,11 @@
     },
     "TASK-KAFKA-001": {
       "revision": 1,
-      "digest": "6fed404dac5a3a4a60ec5928f9bde1279a8dd6f68dd8b20c3f0344dc87acf0cc"
+      "digest": "ab006eb1cf2099a050556b92ef96e537d144fe102a90968cb409a7708a82ac05"
     },
     "TASK-KAFKA-002": {
       "revision": 1,
-      "digest": "3a8f88f20b02063d190104dfef7973994948b4052c51719f725a634200a67973"
+      "digest": "31259969f112038d0300d4e4859027847077c1537d6385d9f0d4747d0fdb3008"
     },
     "TASK-LAKE-001": {
       "revision": 1,
@@ -327,7 +327,7 @@
     },
     "TASK-OBS-002": {
       "revision": 1,
-      "digest": "8c9af2b9c1e42b08014988c9920908e3f9b952c7125ecd6abf23fe9f075f2d9f"
+      "digest": "c9b67ca3d8edbe29945c1b4bd09285f0bf8aae29b5098ced90cc7e84c47c36e5"
     },
     "TASK-OLAP-001": {
       "revision": 1,

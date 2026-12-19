@@ -5,7 +5,7 @@ type: task
 title: R01 覆盖风险复现
 domain: COMMIT
 revision: 1
-status: IN_REVIEW
+status: DONE
 size: S
 targetVersion: 5.0.0
 milestone: M0
@@ -22,6 +22,11 @@ components:
 - connectors/jdbc
 verification:
 - fault-injection
+completion:
+  commit: 1f30b54d45bcae19a48734941960087aecde7eb2
+  report: specs/reports/5.0.0/M0/TASK-COMMIT-002.md
+  expected: 复现 R01 并核对故障后的旧键集与对象依赖
+  actual: PostgreSQL 16 首分片写入 10001、10002，第二分片违反 target_id_check。原 10000 个键全部丢失，仅两条新键可见，视图、主键和约束定义未变
 ---
 
 # TASK-COMMIT-002 · R01 覆盖风险复现

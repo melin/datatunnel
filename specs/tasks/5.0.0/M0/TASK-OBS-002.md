@@ -5,7 +5,7 @@ type: task
 title: R04 空指标复现
 domain: OBS
 revision: 1
-status: IN_REVIEW
+status: DONE
 size: S
 targetVersion: 5.0.0
 milestone: M0
@@ -22,6 +22,11 @@ components:
 - core
 verification:
 - integration
+completion:
+  commit: 1f30b54d45bcae19a48734941960087aecde7eb2
+  report: specs/reports/5.0.0/M0/TASK-OBS-002.md
+  expected: 复现 R04 并比对 Listener 与命令输出
+  actual: 3、11 行视图串行作业关联 execution 4、8，并发作业关联 14、15，次序随线程变化。每次执行仅输出 execution metrics:[]，提交数未知
 ---
 
 # TASK-OBS-002 · R04 空指标复现
