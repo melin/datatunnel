@@ -5,7 +5,7 @@ type: task
 title: 命令与 Catalog 适配
 domain: SPARK
 revision: 1
-status: IN_REVIEW
+status: DONE
 size: M
 targetVersion: 5.0.0
 milestone: M1
@@ -24,6 +24,11 @@ components:
 - common
 verification:
 - integration
+completion:
+  commit: 95e3748d85b4ca596097a18866976c8d1f976ca7
+  report: specs/reports/5.0.0/M1/TASK-SPARK-002.md
+  expected: 两个独立 Catalog 和同名临时视图分别命中，未知限定名失败
+  actual: 四组合通过限定名和临时视图导出验证。alpha、beta、临时视图的 CSV 分别仅含 1、2、3，错误含 missing.PUBLIC.FIXTURE
 ---
 
 # TASK-SPARK-002 · 命令与 Catalog 适配

@@ -81,7 +81,7 @@
 | [TR-RELEASE-002](../requirements/technical/release/TR-RELEASE-002.md) | 版本交付清单 | 5.0.0 | NEW | REVIEWING | NOT_READY |
 | [TR-SDK-001](../requirements/technical/sdk/TR-SDK-001.md) | 外部插件认证 | 5.0.0 | NEW | REVIEWING | NOT_READY |
 | [TR-SPARK-001](../requirements/technical/spark/TR-SPARK-001.md) | ParserInterface 版本隔离 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
-| [TR-SPARK-002](../requirements/technical/spark/TR-SPARK-002.md) | 命令与 Catalog 适配 | 5.0.0 | NEW | APPROVED | IN_PROGRESS |
+| [TR-SPARK-002](../requirements/technical/spark/TR-SPARK-002.md) | 命令与 Catalog 适配 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [TR-SPARK-003](../requirements/technical/spark/TR-SPARK-003.md) | JDBC 异常签名适配 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [TR-SPARK-004](../requirements/technical/spark/TR-SPARK-004.md) | 监听器版本边界 | 5.0.0 | ENHANCED | APPROVED | IMPLEMENTED |
 | [TR-TEST-001](../requirements/technical/test/TR-TEST-001.md) | 历史语料冻结 | 5.0.0 | NEW | APPROVED | VERIFIED |

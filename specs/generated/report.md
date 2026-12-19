@@ -59,7 +59,7 @@
 | 5.0.0 | BLOCKED | [TR-RELEASE-002](../requirements/technical/release/TR-RELEASE-002.md) | 任务未完成 TASK-RELEASE-002、任务未完成 TASK-RELEASE-004、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
 | 5.0.0 | BLOCKED | [TR-SDK-001](../requirements/technical/sdk/TR-SDK-001.md) | 任务未完成 TASK-SDK-003、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
 | 5.0.0 | BLOCKED | [TR-SPARK-001](../requirements/technical/spark/TR-SPARK-001.md) | 缺少匹配的通过证据 |
-| 5.0.0 | BLOCKED | [TR-SPARK-002](../requirements/technical/spark/TR-SPARK-002.md) | 任务未完成 TASK-SPARK-002、缺少匹配的通过证据 |
+| 5.0.0 | BLOCKED | [TR-SPARK-002](../requirements/technical/spark/TR-SPARK-002.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [TR-SPARK-003](../requirements/technical/spark/TR-SPARK-003.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [TR-SPARK-004](../requirements/technical/spark/TR-SPARK-004.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [TR-TEST-002](../requirements/technical/test/TR-TEST-002.md) | 缺少匹配的通过证据 |
@@ -72,7 +72,6 @@
 | 5.0.0 | BLOCKED | 发行物 | 未满足发布条件 baseline |
 | 5.0.0 | BLOCKED | 发行物 | 尚未冻结或规格已偏离基线 |
 | 5.0.0 | BLOCKED | 发行物 | 缺少候选构件 spark-3.5-jdk11,spark-3.5-jdk17,spark-4.1-jdk17,spark-4.1-jdk21 |
-| 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-SPARK-002](../tasks/5.0.0/M1/TASK-SPARK-002.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-SPARK-005](../tasks/5.0.0/M1/TASK-SPARK-005.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-TEST-003](../tasks/5.0.0/M1/TASK-TEST-003.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-CORE-001](../tasks/5.0.0/M2/TASK-CORE-001.md) |
