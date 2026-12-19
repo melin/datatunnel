@@ -56,6 +56,14 @@ class Workflow(unittest.TestCase):
             "TC-BUILD-004",
         ]:
             self.copy(id)
+        # Keep the review fixture independent of actual M0 delivery progress.
+        for key in (REQ, "TR-BUILD-002"):
+            self.edit(key, approvalStatus="REVIEWING")
+        self.edit("TDS-BUILD-001", status="REVIEWING")
+        for key in (TASK, "TASK-BUILD-002"):
+            self.edit(
+                key, status="TODO", completion=None, blocked=None, blockReason=None
+            )
 
     def copy(self, key):
         p = self.root / self.repo.paths[key]
@@ -66,7 +74,11 @@ class Workflow(unittest.TestCase):
         p = self.root / self.repo.paths[key]
         _, info, body = p.read_text().split("---", 2)
         data = parse(info)
-        data.update(fields)
+        for name, value in fields.items():
+            if value is None:
+                data.pop(name, None)
+            else:
+                data[name] = value
         p.write_text("---\n" + yaml.safe_dump(data, allow_unicode=True) + "---" + body)
 
     def candidate(self):
