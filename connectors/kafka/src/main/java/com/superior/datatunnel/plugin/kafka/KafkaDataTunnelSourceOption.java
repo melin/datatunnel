@@ -10,6 +10,17 @@ public class KafkaDataTunnelSourceOption extends BaseSourceOption {
     @NotBlank(message = "kafka value 数据格式，仅支持: json, text。")
     private String format = "text";
 
+    @OptionDesc("普通消息重放语义，仅支持 at-least-once")
+    private String deliveryGuarantee = "at-least-once";
+
+    public String getDeliveryGuarantee() {
+        return deliveryGuarantee;
+    }
+
+    public void setDeliveryGuarantee(String deliveryGuarantee) {
+        this.deliveryGuarantee = deliveryGuarantee;
+    }
+
     private String assign;
 
     private String subscribe;

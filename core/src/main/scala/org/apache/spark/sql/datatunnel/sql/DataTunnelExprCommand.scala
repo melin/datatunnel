@@ -123,7 +123,11 @@ case class DataTunnelExprCommand(sqlText: String, ctx: DatatunnelExprContext) ex
         )
       }
     }
+    // Kafka runs the sink and awaits termination inside read. Failures propagate to the caller.
     var df = sourceConnector.read(context)
+    if (sourceType == KAFKA) {
+      return Seq.empty[Row]
+    }
 
     if (StringUtils.isBlank(transfromSql)) {
       val sql = CommonUtils.genOutputSql(
@@ -144,21 +148,17 @@ case class DataTunnelExprCommand(sqlText: String, ctx: DatatunnelExprContext) ex
         "transfrom 存在，source options 必须指定 sourceTempView"
       )
     } else if (StringUtils.isNotBlank(transfromSql)) {
-      if (KAFKA != sourceType) {
-        df.createTempView(sourceOption.getSourceTempView)
-        logInfo("transfrom sql: " + transfromSql)
-        df = sparkSession.sql(transfromSql)
-      }
+      df.createTempView(sourceOption.getSourceTempView)
+      logInfo("transfrom sql: " + transfromSql)
+      df = sparkSession.sql(transfromSql)
     }
 
     val schemaInfo = df.schema.treeString(Int.MaxValue)
     LogUtils.info("source schema: \n" + schemaInfo)
 
-    if (KAFKA != sourceType) {
-      sinkConnector.createTable(df, context)
-      sinkConnector.sink(df, context)
-      printMetrics(sparkSession);
-    }
+    sinkConnector.createTable(df, context)
+    sinkConnector.sink(df, context)
+    printMetrics(sparkSession)
     Seq.empty[Row]
   }
 

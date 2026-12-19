@@ -25,6 +25,9 @@ class KafkaDataTunnelSource extends DataTunnelSource with Logging {
     val tmpTable = "tdl_datatunnel_kafka_" + System.currentTimeMillis()
     val sourceOption =
       context.getSourceOption.asInstanceOf[KafkaDataTunnelSourceOption]
+    if (!"at-least-once".equalsIgnoreCase(sourceOption.getDeliveryGuarantee)) {
+      throw new IllegalArgumentException("Kafka deliveryGuarantee only supports at-least-once")
+    }
     KafkaSupport.createStreamTempTable(tmpTable, sourceOption)
 
     val format = StringUtils.lowerCase(sourceOption.getFormat)

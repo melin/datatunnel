@@ -5,9 +5,17 @@
       "revision": 1,
       "digest": "e335d5b9de7a2011a36b0eab9045525b1504171e459ccb4fcfbf20ebf9b9a1f0"
     },
+    "BUG-KAFKA-001": {
+      "revision": 1,
+      "digest": "a2e22f3e91c9f142a750d02d455bf19e15ff91dba273e376329d16bf6401ef9d"
+    },
     "BUG-OBS-001": {
       "revision": 1,
       "digest": "1f7ea1b92ef5fcf28c5055097f6fafa590eeeadc9c1dfe04ba8a25f9bbd51d3f"
+    },
+    "BUG-OBS-002": {
+      "revision": 1,
+      "digest": "7f5b28dd0cbc73557063d9bf386a4b7f63149a7fd1ed075a17fb62a089eccb45"
     },
     "FR-CLI-001": {
       "revision": 1,
@@ -291,11 +299,11 @@
     },
     "TASK-KAFKA-001": {
       "revision": 1,
-      "digest": "1f93149519d61e2dcd2273a785694f1f05d23920dfeb6b83589103761b0a49ef"
+      "digest": "6fed404dac5a3a4a60ec5928f9bde1279a8dd6f68dd8b20c3f0344dc87acf0cc"
     },
     "TASK-KAFKA-002": {
       "revision": 1,
-      "digest": "0caa56c4df0fa947fb5bae19c627aef4b8412aba7e823e34795ba2e67d10fa43"
+      "digest": "3a8f88f20b02063d190104dfef7973994948b4052c51719f725a634200a67973"
     },
     "TASK-LAKE-001": {
       "revision": 1,
