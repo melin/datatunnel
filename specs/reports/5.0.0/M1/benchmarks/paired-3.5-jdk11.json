@@ -1,0 +1,113 @@
+{
+  "config": {
+    "spark": "3.5.8",
+    "jdk": "11.0.23",
+    "seed": "20261219",
+    "input_sha256": {
+      "narrow": "867c9230dba16b4a75015e40f0cd6c7f82124990dfa73cd178fb287af3b4b721",
+      "skewed": "775b877e3dd181bb0c2b3f723ef6930214ea8e2a679cc73c95fcf4c59b5879d9"
+    },
+    "postgres": "16",
+    "cpu": 2,
+    "postgresMemory": "2g",
+    "master": "local[2]",
+    "heap": "2g",
+    "partitions": 4,
+    "guarantee": "static source, truncate overwrite",
+    "files_sha256": "54f3bf4d7c567c9b7dec418eb2771d0e9cfb5eb23f1d6fe3d4de3f1f7f258ea8",
+    "before": "10000/1/10000/c948633e6c00ea1782ddd64bfa2ac251",
+    "after": "20000/10001/30000/f381ca1535932521024d2d746a54ae4b"
+  },
+  "files_ns": 1912859542,
+  "overwrite_ns": 946253958,
+  "negative": "REJECTED",
+  "narrow": [
+    {
+      "cache": "first",
+      "planning_ns": 210946459,
+      "total_ns": 3390820000,
+      "task_p95_ms": 1277,
+      "rows_s": 294913.91,
+      "payload_bytes_s": 9437245.27,
+      "check": "[1000000,1000000,1,1000000,32000000,0]"
+    },
+    {
+      "cache": "warm",
+      "planning_ns": 73556750,
+      "total_ns": 2512631792,
+      "task_p95_ms": 1093,
+      "rows_s": 397989.07,
+      "payload_bytes_s": 12735650.37,
+      "check": "[1000000,1000000,1,1000000,32000000,0]"
+    },
+    {
+      "cache": "warm",
+      "planning_ns": 70379125,
+      "total_ns": 2370776666,
+      "task_p95_ms": 1054,
+      "rows_s": 421802.7,
+      "payload_bytes_s": 13497686.42,
+      "check": "[1000000,1000000,1,1000000,32000000,0]"
+    },
+    {
+      "cache": "warm",
+      "planning_ns": 65940958,
+      "total_ns": 2290210750,
+      "task_p95_ms": 982,
+      "rows_s": 436641.04,
+      "payload_bytes_s": 13972513.23,
+      "check": "[1000000,1000000,1,1000000,32000000,0]"
+    }
+  ],
+  "skewed": [
+    {
+      "cache": "first",
+      "planning_ns": 174478583,
+      "total_ns": 5957059708,
+      "task_p95_ms": 5275,
+      "rows_s": 167868.05,
+      "payload_bytes_s": 42974220.93,
+      "check": "[1000000,1000000,1,1000000,256000000,0]"
+    },
+    {
+      "cache": "warm",
+      "planning_ns": 103781083,
+      "total_ns": 5335887125,
+      "task_p95_ms": 4919,
+      "rows_s": 187410.26,
+      "payload_bytes_s": 47977026.88,
+      "check": "[1000000,1000000,1,1000000,256000000,0]"
+    },
+    {
+      "cache": "warm",
+      "planning_ns": 108200833,
+      "total_ns": 7237681042,
+      "task_p95_ms": 6689,
+      "rows_s": 138165.8,
+      "payload_bytes_s": 35370445.11,
+      "check": "[1000000,1000000,1,1000000,256000000,0]"
+    },
+    {
+      "cache": "warm",
+      "planning_ns": 109688042,
+      "total_ns": 8300376084,
+      "task_p95_ms": 7603,
+      "rows_s": 120476.47,
+      "payload_bytes_s": 30841976.0,
+      "check": "[1000000,1000000,1,1000000,256000000,0]"
+    }
+  ],
+  "peak_connections": 4,
+  "statistics_sql": [
+    "30.775 ms  execute <unnamed>: select count(1) as num , max(p) max_value, min(p) min_value from \"public\".\"narrow\"",
+    "30.224 ms  execute <unnamed>: select count(1) as num , max(p) max_value, min(p) min_value from \"public\".\"narrow\"",
+    "27.225 ms  execute <unnamed>: select count(1) as num , max(p) max_value, min(p) min_value from \"public\".\"narrow\"",
+    "31.637 ms  execute <unnamed>: select count(1) as num , max(p) max_value, min(p) min_value from \"public\".\"narrow\"",
+    "75.556 ms  execute <unnamed>: select count(1) as num , max(p) max_value, min(p) min_value from \"public\".\"skewed\"",
+    "61.139 ms  execute <unnamed>: select count(1) as num , max(p) max_value, min(p) min_value from \"public\".\"skewed\"",
+    "74.666 ms  execute <unnamed>: select count(1) as num , max(p) max_value, min(p) min_value from \"public\".\"skewed\"",
+    "62.211 ms  execute <unnamed>: select count(1) as num , max(p) max_value, min(p) min_value from \"public\".\"skewed\""
+  ],
+  "status": "INVESTIGATE",
+  "reason": "control-jdk11.json"
+}
