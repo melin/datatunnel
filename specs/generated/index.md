@@ -66,7 +66,7 @@
 | [NFR-SDK-001](../requirements/non-functional/sdk/NFR-SDK-001.md) | 纯 Java 模型 | 5.0.0 | NEW | REVIEWING | NOT_READY |
 | [NFR-SPARK-001](../requirements/non-functional/spark/NFR-SPARK-001.md) | 双版本运行矩阵 | 5.0.0 | NEW | REVIEWING | NOT_READY |
 | [TR-BUILD-001](../requirements/technical/build/TR-BUILD-001.md) | 父工程解析 | 5.0.0 | NEW | APPROVED | VERIFIED |
-| [TR-BUILD-002](../requirements/technical/build/TR-BUILD-002.md) | 构建插件基线 | 5.0.0 | NEW | APPROVED | READY |
+| [TR-BUILD-002](../requirements/technical/build/TR-BUILD-002.md) | 构建插件基线 | 5.0.0 | NEW | APPROVED | VERIFIED |
 | [TR-BUILD-003](../requirements/technical/build/TR-BUILD-003.md) | 统一 Wrapper 与 BOM | 5.0.0 | NEW | REVIEWING | NOT_READY |
 | [TR-CONN-001](../requirements/technical/connector/TR-CONN-001.md) | 发行能力盘点 | 5.0.0 | NEW | APPROVED | READY |
 | [TR-CONN-002](../requirements/technical/connector/TR-CONN-002.md) | 旧 SPI 过渡适配 | 5.0.0 | NEW | REVIEWING | NOT_READY |

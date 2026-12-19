@@ -5,7 +5,7 @@ type: task
 title: 构建插件基线
 domain: BUILD
 revision: 1
-status: IN_REVIEW
+status: DONE
 size: M
 targetVersion: 5.0.0
 milestone: M0
@@ -24,6 +24,11 @@ components:
 - assembly/pom.xml
 verification:
 - build
+completion:
+  commit: 2d0a466a678bf6d67a38d18023aaffae68020ac5
+  report: specs/reports/5.0.0/M0/TASK-BUILD-002.md
+  expected: 正常校验和构建不改写源码；不合规样本失败并保留原文件
+  actual: 两轮 verify 均通过，DistCp 共两项测试每轮全部通过，工作区干净；两轮临时 InvalidLayout.java 均被 Spotless 拒绝，日志定位文件且字节未变
 ---
 
 # TASK-BUILD-002 · 构建插件基线

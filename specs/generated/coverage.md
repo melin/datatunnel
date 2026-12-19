@@ -4,14 +4,14 @@
 
 | 指标 | 已满足 | 总数 | 百分比 |
 |---|---|---|---|
-| tasks | 6 | 69 | 8.7 |
-| criteria | 7 | 136 | 5.15 |
+| tasks | 7 | 69 | 10.14 |
+| criteria | 9 | 136 | 6.62 |
 | cases | 117 | 136 | 86.03 |
-| environments | 7 | 439 | 1.59 |
+| environments | 9 | 439 | 2.05 |
 | approved | 9 | 83 | 10.84 |
 | designDraft | 69 | 83 | 83.13 |
 | designApproved | 9 | 83 | 10.84 |
 | taskAssignment | 61 | 83 | 73.49 |
 | hasAC | 69 | 83 | 83.13 |
 | ready | 9 | 83 | 10.84 |
-| verified | 6 | 83 | 7.23 |
+| verified | 7 | 83 | 8.43 |
