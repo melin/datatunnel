@@ -5,7 +5,7 @@ type: task
 title: R04 空指标复现
 domain: OBS
 revision: 1
-status: IN_PROGRESS
+status: IN_REVIEW
 size: S
 targetVersion: 5.0.0
 milestone: M0

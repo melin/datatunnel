@@ -5,7 +5,7 @@ type: task
 title: R01 覆盖风险复现
 domain: COMMIT
 revision: 1
-status: IN_PROGRESS
+status: IN_REVIEW
 size: S
 targetVersion: 5.0.0
 milestone: M0

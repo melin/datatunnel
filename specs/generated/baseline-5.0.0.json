@@ -1,6 +1,14 @@
 {
   "version": "5.0.0",
   "objects": {
+    "BUG-COMMIT-001": {
+      "revision": 1,
+      "digest": "e335d5b9de7a2011a36b0eab9045525b1504171e459ccb4fcfbf20ebf9b9a1f0"
+    },
+    "BUG-OBS-001": {
+      "revision": 1,
+      "digest": "1f7ea1b92ef5fcf28c5055097f6fafa590eeeadc9c1dfe04ba8a25f9bbd51d3f"
+    },
     "FR-CLI-001": {
       "revision": 1,
       "digest": "b265e20c4c62e3627b9d2704b8859683794888c473a67ce0821e95ef93ae2274"
@@ -187,7 +195,7 @@
     },
     "TASK-COMMIT-002": {
       "revision": 1,
-      "digest": "b04694fc696c10263155daeb80a6f95a786ba13d0ef27cba6bbf063ca4a177a0"
+      "digest": "908762396b821fbe0d0372e998e962eb40ae5a8d24a253140a214be7606ab79c"
     },
     "TASK-COMPAT-001": {
       "revision": 1,
@@ -311,7 +319,7 @@
     },
     "TASK-OBS-002": {
       "revision": 1,
-      "digest": "e29831e85111e2e9a32f864d336fe08781acdc1b357a926feb7d50dd8f7b52b9"
+      "digest": "8c9af2b9c1e42b08014988c9920908e3f9b952c7125ecd6abf23fe9f075f2d9f"
     },
     "TASK-OLAP-001": {
       "revision": 1,

@@ -13,7 +13,7 @@
 | 1.0.0-dev | BLOCKED | 发行物 | 尚未冻结或规格已偏离基线 |
 | 1.0.0-dev | BLOCKED | 发行物 | 缺少候选构件 spark-3.5-jdk11,spark-3.5-jdk17,spark-4.1-jdk17,spark-4.1-jdk21 |
 | 5.0.0 | BLOCKED | [FR-CLI-001](../requirements/functional/cli/FR-CLI-001.md) | 任务未完成 TASK-CLI-001、任务未完成 TASK-CLI-002、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
-| 5.0.0 | BLOCKED | [FR-COMMIT-002](../requirements/functional/commit/FR-COMMIT-002.md) | 任务未完成 TASK-COMMIT-001、任务未完成 TASK-COMMIT-002、缺少匹配的通过证据 |
+| 5.0.0 | BLOCKED | [FR-COMMIT-002](../requirements/functional/commit/FR-COMMIT-002.md) | 任务未完成 TASK-COMMIT-001、任务未完成 TASK-COMMIT-002、缺少匹配的通过证据、阻断缺陷 [BUG-COMMIT-001](../bugs/commit/BUG-COMMIT-001.md) |
 | 5.0.0 | BLOCKED | [FR-CONN-001](../requirements/functional/connector/FR-CONN-001.md) | 任务未完成 TASK-CONN-002、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
 | 5.0.0 | BLOCKED | [FR-CONN-002](../requirements/functional/connector/FR-CONN-002.md) | 任务未完成 TASK-CONN-003、前置条件未批准或阻断 FR-CONN-001、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
 | 5.0.0 | BLOCKED | [FR-CORE-001](../requirements/functional/core/FR-CORE-001.md) | 任务未完成 TASK-CORE-001、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
@@ -132,6 +132,7 @@
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-RELEASE-002](../tasks/5.0.0/M6/TASK-RELEASE-002.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-RELEASE-003](../tasks/5.0.0/M6/TASK-RELEASE-003.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-RELEASE-004](../tasks/5.0.0/M6/TASK-RELEASE-004.md) |
+| 5.0.0 | BLOCKED | 发行物 | 未关闭阻断缺陷 [BUG-COMMIT-001](../bugs/commit/BUG-COMMIT-001.md) |
 | 5.1.0 | BLOCKED | [FR-COMMIT-001](../requirements/functional/commit/FR-COMMIT-001.md) | AC 未分派 AC-FR-COMMIT-001-01,AC-FR-COMMIT-001-02,AC-FR-COMMIT-001-03,AC-FR-COMMIT-001-04,AC-FR-COMMIT-001-05、前置条件未批准或阻断 FR-CONN-002、前置条件未批准或阻断 NFR-REC-002、用例或环境覆盖缺失、缺少匹配的通过证据、缺少已批准设计、缺少必要任务、需求未批准 |
 | 5.1.0 | BLOCKED | [FR-DQ-001](../requirements/functional/dq/FR-DQ-001.md) | AC 未分派 AC-FR-DQ-001-01,AC-FR-DQ-001-02、用例或环境覆盖缺失、缺少匹配的通过证据、缺少已批准设计、缺少必要任务、需求未批准 |
 | 5.1.0 | BLOCKED | [FR-INC-001](../requirements/functional/incremental/FR-INC-001.md) | AC 未分派 AC-FR-INC-001-01,AC-FR-INC-001-02、前置条件未批准或阻断 FR-STATE-001、用例或环境覆盖缺失、缺少匹配的通过证据、缺少已批准设计、缺少必要任务、需求未批准 |
