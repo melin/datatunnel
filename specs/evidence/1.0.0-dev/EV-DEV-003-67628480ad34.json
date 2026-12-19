@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "1.0",
+  "evidenceId": "EV-DEV-003-67628480ad34",
+  "testCaseId": "TC-DEV-003",
+  "testRevision": 1,
+  "requirements": {
+    "TR-DEV-003": 1
+  },
+  "criteria": [
+    "AC-TR-DEV-003-01"
+  ],
+  "environment": "host",
+  "environmentDetails": {
+    "platform": "macOS arm64",
+    "python": "3.11",
+    "runner": "local",
+    "remoteActions": "NOT_RUN"
+  },
+  "version": "1.0.0-dev",
+  "gitCommit": "67628480ad34340eae8f4bc3716d0fad131c6a11",
+  "artifactDigest": "git-tree:f655cc37bd5eb98ba734a2a0ce73163136b7c3e0",
+  "method": "review",
+  "result": "PASSED",
+  "executedAt": "2026-12-19T15:37:07.923631+00:00",
+  "expected": "工作流与已批准边界一致",
+  "actual": "逐项检查 AGENTS 和实施、评审、验证技能，均保留决策权限",
+  "reportPath": "specs/reports/governance/TASK-DEV-003.md"
+}
