@@ -5,7 +5,7 @@ type: task
 title: 统一 Wrapper 与 BOM
 domain: BUILD
 revision: 1
-status: TODO
+status: IN_REVIEW
 size: M
 targetVersion: 5.0.0
 milestone: M1

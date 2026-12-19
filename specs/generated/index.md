@@ -67,7 +67,7 @@
 | [NFR-SPARK-001](../requirements/non-functional/spark/NFR-SPARK-001.md) | 双版本运行矩阵 | 5.0.0 | NEW | APPROVED | READY |
 | [TR-BUILD-001](../requirements/technical/build/TR-BUILD-001.md) | 父工程解析 | 5.0.0 | NEW | APPROVED | VERIFIED |
 | [TR-BUILD-002](../requirements/technical/build/TR-BUILD-002.md) | 构建插件基线 | 5.0.0 | NEW | APPROVED | VERIFIED |
-| [TR-BUILD-003](../requirements/technical/build/TR-BUILD-003.md) | 统一 Wrapper 与 BOM | 5.0.0 | NEW | APPROVED | READY |
+| [TR-BUILD-003](../requirements/technical/build/TR-BUILD-003.md) | 统一 Wrapper 与 BOM | 5.0.0 | NEW | APPROVED | IN_PROGRESS |
 | [TR-CONN-001](../requirements/technical/connector/TR-CONN-001.md) | 发行能力盘点 | 5.0.0 | NEW | APPROVED | VERIFIED |
 | [TR-CONN-002](../requirements/technical/connector/TR-CONN-002.md) | 旧 SPI 过渡适配 | 5.0.0 | NEW | REVIEWING | NOT_READY |
 | [TR-DEV-001](../requirements/technical/dev/TR-DEV-001.md) | FRS 任务流转与追溯 | 1.0.0-dev | NEW | APPROVED | VERIFIED |

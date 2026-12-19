@@ -170,7 +170,7 @@ def run(output, sha, settings, jobs, plugins_only=False, repository=None):
             and all(suite.get(k) == "0" for k in ("errors", "failures", "skipped")),
             name,
         )
-    artifact = checkout / "assembly/target" / f"datatunnel-{VERSION}.tar.gz"
+    artifact = checkout / "assembly/target" / f"datatunnel-{VERSION}-spark-3.5_2.12.tar.gz"
     with artifact.open("rb") as f:
         digest = hashlib.file_digest(f, "sha256").hexdigest()
     verify_plugins(checkout, maven)
