@@ -191,7 +191,7 @@
     },
     "TASK-BUILD-004": {
       "revision": 1,
-      "digest": "66684953aeba13d5ba95ed719c8f8da575fec00885fee12afd43e0a0e043697b"
+      "digest": "ca64eb5af0e288763dc5b67c260b39b1efa7409d4da80e1af84abca56d289fc5"
     },
     "TASK-CLI-001": {
       "revision": 1,
@@ -211,7 +211,7 @@
     },
     "TASK-COMPAT-001": {
       "revision": 1,
-      "digest": "20b38d8338b86cbdc30eb5ade4161cad37158fbd6f47e9d3034a16c3ecc051da"
+      "digest": "cab0f812319c1903f709d6703993f8480acf4f785d089a7f22b7f48e035160bf"
     },
     "TASK-COMPAT-002": {
       "revision": 1,

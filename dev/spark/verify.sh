@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+set -euo pipefail
+line=$1
+here=$(cd "$(dirname "$0")" && pwd)
+cp=$(python3.11 "$here/pack.py" "$2")
+dir=$(mktemp -d)
+trap 'rm -rf -- "$dir"' EXIT
+export SPARK_LOCAL_IP=127.0.0.1
+cd "$dir"
+java=("$JAVA_HOME/bin/java" --add-opens=java.base/sun.nio.ch=ALL-UNNAMED --add-opens=java.base/java.nio=ALL-UNNAMED --add-opens=java.base/java.lang.invoke=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED -cp ".:$cp")
+"$JAVA_HOME/bin/javac" -cp "$cp" -d . "$here/BridgeChecks.java" "$here/ExecutionChecks.java" "$here/../compat/Replay.java"
+"${java[@]}" BridgeChecks "$line"
+"${java[@]}" Replay "$here/../compat/cases.tsv"
+"${java[@]}" ExecutionChecks 2>&1 | tee events.log
+read -r prefix retry clean < <(grep '^EXECUTIONS ' events.log)
+[[ $prefix == EXECUTIONS && $retry != "$clean" ]]
+grep -E "execution=$retry attempts=([0-9]+) successfulPartitions=" events.log
+python3.11 - "$retry" "$clean" <<'PY'
+import re
+import sys
+from pathlib import Path
+events = re.findall(r"execution=(\d+) attempts=(\d+) successfulPartitions=(\d+) .*committed=UNKNOWN",Path("events.log").read_text())
+for execution, failed in zip(sys.argv[1:],(1,0)):
+    [(attempts, successful)] = [(int(a), int(s)) for k,a,s in events if k==execution]
+    if successful == 0 or attempts != successful + failed:
+        raise SystemExit(f"unexpected execution {execution}: {events}")
+PY

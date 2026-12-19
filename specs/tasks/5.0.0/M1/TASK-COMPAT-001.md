@@ -5,7 +5,7 @@ type: task
 title: 字节码与依赖兼容
 domain: COMPAT
 revision: 1
-status: IN_PROGRESS
+status: IN_REVIEW
 size: M
 targetVersion: 5.0.0
 milestone: M1
