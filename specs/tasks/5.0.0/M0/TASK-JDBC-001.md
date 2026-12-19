@@ -5,7 +5,7 @@ type: task
 title: Oracle 分片边界
 domain: JDBC
 revision: 1
-status: IN_REVIEW
+status: DONE
 size: M
 targetVersion: 5.0.0
 milestone: M0
@@ -24,6 +24,11 @@ components:
 - common
 verification:
 - integration
+completion:
+  commit: b8acf15c3ec839392f3527a367d0d6d19544f5f2
+  report: specs/reports/5.0.0/M0/TASK-JDBC-001.md
+  expected: 按单连接实测上下界生成四个分区，逐键无遗漏或重复，空表与单行表边界正确
+  actual: Oracle Free 23 双 JDK 实测 40000 行为 4 分区，空表和单行表各 1 分区。三个样本复用配置对象，全部通过单连接键集逐行删除比对和剩余集合检查
 ---
 
 # TASK-JDBC-001 · Oracle 分片边界

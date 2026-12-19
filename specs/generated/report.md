@@ -23,7 +23,7 @@
 | 5.0.0 | BLOCKED | [FR-EXPORT-001](../requirements/functional/export/FR-EXPORT-001.md) | 任务未完成 TASK-EXPORT-001、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
 | 5.0.0 | BLOCKED | [FR-FILE-001](../requirements/functional/file/FR-FILE-001.md) | 任务未完成 TASK-FILE-001、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
 | 5.0.0 | BLOCKED | [FR-FILE-002](../requirements/functional/file/FR-FILE-002.md) | 任务未完成 TASK-FILE-002、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
-| 5.0.0 | BLOCKED | [FR-JDBC-001](../requirements/functional/jdbc/FR-JDBC-001.md) | 任务未完成 TASK-JDBC-001、缺少匹配的通过证据 |
+| 5.0.0 | BLOCKED | [FR-JDBC-001](../requirements/functional/jdbc/FR-JDBC-001.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [FR-JDBC-002](../requirements/functional/jdbc/FR-JDBC-002.md) | 任务未完成 TASK-JDBC-002、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
 | 5.0.0 | BLOCKED | [FR-JDBC-003](../requirements/functional/jdbc/FR-JDBC-003.md) | 任务未完成 TASK-JDBC-004、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
 | 5.0.0 | BLOCKED | [FR-JDBC-004](../requirements/functional/jdbc/FR-JDBC-004.md) | 任务未完成 TASK-JDBC-005、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
@@ -72,7 +72,6 @@
 | 5.0.0 | BLOCKED | 发行物 | 未满足发布条件 baseline |
 | 5.0.0 | BLOCKED | 发行物 | 尚未冻结或规格已偏离基线 |
 | 5.0.0 | BLOCKED | 发行物 | 缺少候选构件 spark-3.5-jdk11,spark-3.5-jdk17,spark-4.1-jdk17,spark-4.1-jdk21 |
-| 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-JDBC-001](../tasks/5.0.0/M0/TASK-JDBC-001.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-PERF-001](../tasks/5.0.0/M0/TASK-PERF-001.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-TEST-002](../tasks/5.0.0/M0/TASK-TEST-002.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-BUILD-003](../tasks/5.0.0/M1/TASK-BUILD-003.md) |
