@@ -339,7 +339,7 @@
     },
     "TASK-PERF-001": {
       "revision": 1,
-      "digest": "968589516e5d1ae0572f6e3de9678094cb27defc1bfc1bc973823ea3e1607155"
+      "digest": "3129a5d32d433586f8ccb07f066176f7ddd1dd9ae8116ca6c60c73bdff18c529"
     },
     "TASK-PERF-002": {
       "revision": 1,
@@ -427,7 +427,7 @@
     },
     "TASK-TEST-002": {
       "revision": 1,
-      "digest": "a0b0ba3346c0e723464519f9d65280990ccb8a090c9181b822dc0f76e936e1e2"
+      "digest": "298b9b188d9cec29be972825a810e7fc5461eab70547a0f095d3371a91d29ffb"
     },
     "TASK-TEST-003": {
       "revision": 1,

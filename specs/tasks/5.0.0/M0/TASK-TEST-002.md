@@ -5,7 +5,7 @@ type: task
 title: 文件与覆盖基准
 domain: TEST
 revision: 1
-status: IN_REVIEW
+status: DONE
 size: M
 targetVersion: 5.0.0
 milestone: M0
@@ -23,6 +23,11 @@ components:
 - core
 verification:
 - benchmark
+completion:
+  commit: e72497c931fe353a72b9e984214bcda020961e23
+  report: specs/reports/5.0.0/M0/TASK-TEST-002.md
+  expected: 输出文件与源清单一致，缺文件拒绝，覆盖后仅保留新键
+  actual: 两次 DistCp 的 32 个相对路径和 SHA-256 一致，删除一份后均拒绝。隔离目标主键由 1～10000 换为 10001～30000，排序摘要一致
 ---
 
 # TASK-TEST-002 · 文件与覆盖基准

@@ -5,7 +5,7 @@ type: task
 title: 规划与传输基准
 domain: PERF
 revision: 1
-status: IN_REVIEW
+status: DONE
 size: M
 targetVersion: 5.0.0
 milestone: M0
@@ -24,6 +24,12 @@ components:
 - core
 verification:
 - benchmark
+completion:
+  commit: e72497c931fe353a72b9e984214bcda020961e23
+  report: specs/reports/5.0.0/M0/TASK-PERF-001.md
+  expected: 行集精确一致，记录资源与冷热轮次，持续超过 10% 回退要求调查
+  actual: 两个 JDK 各 8 轮，百万行窄表、倾斜宽表每轮错误行数为 0。每次运行记录 8 条聚合执行，数据库峰值均为 4 个连接。四项单测通过。用 JDK 17 窄表实测行速除以 0.89 模拟历史值，触发 INVESTIGATE，退出码
+    2
 ---
 
 # TASK-PERF-001 · 规划与传输基准
