@@ -5,7 +5,7 @@ type: task
 title: 监听器版本边界
 domain: SPARK
 revision: 1
-status: IN_REVIEW
+status: DONE
 size: M
 targetVersion: 5.0.0
 milestone: M1
@@ -24,6 +24,11 @@ components:
 - common
 verification:
 - integration
+completion:
+  commit: 401c29405b2484ac37375519ffc7da23e5af7802
+  report: specs/reports/5.0.0/M1/TASK-SPARK-004.md
+  expected: 并发执行和重试隔离
+  actual: 两执行分别读取 3 和 11 行，重试两次尝试一次成功，提交量 UNKNOWN，旧指标 R04 留待 M2.3
 ---
 
 # TASK-SPARK-004 · 监听器版本边界

@@ -5,7 +5,7 @@ type: task
 title: ParserInterface 版本隔离
 domain: SPARK
 revision: 1
-status: IN_REVIEW
+status: DONE
 size: M
 targetVersion: 5.0.0
 milestone: M1
@@ -24,6 +24,11 @@ components:
 - common
 verification:
 - build
+completion:
+  commit: 401c29405b2484ac37375519ffc7da23e5af7802
+  report: specs/reports/5.0.0/M1/TASK-SPARK-001.md
+  expected: 双线按版本装配解析器并拒绝错配
+  actual: 历史四例均通过，4.1 独立装载旧版 ANTLR，反向版本被拒绝
 ---
 
 # TASK-SPARK-001 · ParserInterface 版本隔离

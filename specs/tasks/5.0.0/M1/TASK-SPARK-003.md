@@ -5,7 +5,7 @@ type: task
 title: JDBC 异常签名适配
 domain: SPARK
 revision: 1
-status: IN_REVIEW
+status: DONE
 size: M
 targetVersion: 5.0.0
 milestone: M1
@@ -24,6 +24,11 @@ components:
 - common
 verification:
 - integration
+completion:
+  commit: 401c29405b2484ac37375519ffc7da23e5af7802
+  report: specs/reports/5.0.0/M1/TASK-SPARK-003.md
+  expected: 保留异常分类和底层状态
+  actual: 两种方言签名均保留 23505 约束及 08006 连接分类，未连接真实 Kingbase
 ---
 
 # TASK-SPARK-003 · JDBC 异常签名适配

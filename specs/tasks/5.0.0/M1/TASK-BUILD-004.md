@@ -5,7 +5,7 @@ type: task
 title: 双线产物交叉污染检查
 domain: BUILD
 revision: 1
-status: IN_REVIEW
+status: DONE
 size: S
 targetVersion: 5.0.0
 milestone: M1
@@ -24,6 +24,11 @@ components:
 - assembly/pom.xml
 verification:
 - build
+completion:
+  commit: f1fc4139febeeb614317b6ab63e5424b25c63dcc
+  report: specs/reports/5.0.0/M1/TASK-BUILD-004.md
+  expected: 构建顺序不影响版本标识
+  actual: 双向顺序分别生成对应 Scala 和 Spark 标签，错标被拒绝
 ---
 
 # TASK-BUILD-004 · 双线产物交叉污染检查

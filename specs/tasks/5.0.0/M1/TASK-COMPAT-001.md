@@ -5,7 +5,7 @@ type: task
 title: 字节码与依赖兼容
 domain: COMPAT
 revision: 1
-status: IN_REVIEW
+status: DONE
 size: M
 targetVersion: 5.0.0
 milestone: M1
@@ -23,6 +23,11 @@ components:
 - core
 verification:
 - build
+completion:
+  commit: f1fc4139febeeb614317b6ab63e5424b25c63dcc
+  report: specs/reports/5.0.0/M1/TASK-COMPAT-001.md
+  expected: 识别混合 Scala 和过高字节码
+  actual: 两线开发包扫描通过，错标签、错 Scala、major 61 负例被拦截
 ---
 
 # TASK-COMPAT-001 · 字节码与依赖兼容
