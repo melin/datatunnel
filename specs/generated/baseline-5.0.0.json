@@ -203,7 +203,7 @@
     },
     "TASK-CONN-001": {
       "revision": 1,
-      "digest": "676e054e4b0966ec73b2983161ab7cf1ff5ec7bb498f66383fb9b1a7d4b80b7e"
+      "digest": "7753ea8efa90cb42ec0f3b22e78a18627b1e73609b242a05aabe9026bce2e06b"
     },
     "TASK-CONN-002": {
       "revision": 1,
@@ -403,7 +403,7 @@
     },
     "TASK-TEST-001": {
       "revision": 1,
-      "digest": "aaa074ec89d980bcc09ffc0c8785fe752f784c05935d207381f5f42192e7c0dd"
+      "digest": "7f9fffda65a292aaac8a61369dbc59ce78d85e11fc3c854ef24c721b7c454e78"
     },
     "TASK-TEST-002": {
       "revision": 1,

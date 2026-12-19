@@ -5,7 +5,7 @@ type: task
 title: 发行能力盘点
 domain: CONN
 revision: 1
-status: IN_REVIEW
+status: DONE
 size: M
 targetVersion: 5.0.0
 milestone: M0
@@ -23,6 +23,11 @@ components:
 - common
 verification:
 - review
+completion:
+  commit: 83037e8efeafff1df7586351fb1604ee79181d75
+  report: specs/reports/5.0.0/M0/TASK-CONN-001.md
+  expected: 按方向区分声明、注册和执行，仅有读包时提示缺写
+  actual: 源码 69、包内 50，Hive 读、Spark 读、Log 写实测通过，reader-only.tar.gz 样例写方向显示声明缺包且 NOT_RUN
 ---
 
 # TASK-CONN-001 · 发行能力盘点

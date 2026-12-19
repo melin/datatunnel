@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "1.0",
+  "evidenceId": "EV-CONN-001-4bd4330b8aee",
+  "testCaseId": "TC-CONN-001",
+  "testRevision": 1,
+  "requirements": {
+    "TR-CONN-001": 1
+  },
+  "criteria": [
+    "AC-TR-CONN-001-01"
+  ],
+  "environment": "host",
+  "environmentDetails": {
+    "platform": "macOS arm64",
+    "spark": "3.5.8",
+    "java": "17",
+    "runner": "local[2]"
+  },
+  "version": "5.0.0",
+  "gitCommit": "4bd4330b8aeed3fe6a608744591740130a52f11c",
+  "artifactDigest": "sha256:cff8f7da5b8a69098b174c9b2bb7c54362037f96c0b2a7b05c81c07d4813a65c",
+  "method": "review",
+  "result": "PASSED",
+  "executedAt": "2026-12-19T16:05:06.198213+00:00",
+  "expected": "按方向区分声明、注册和执行",
+  "actual": "源码 69、包内 50，Hive 读、Spark 读、Log 写实测通过",
+  "reportPath": "specs/reports/5.0.0/M0/TASK-CONN-001.md"
+}

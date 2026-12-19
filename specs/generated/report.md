@@ -52,7 +52,6 @@
 | 5.0.0 | BLOCKED | [NFR-SDK-001](../requirements/non-functional/sdk/NFR-SDK-001.md) | 任务未完成 TASK-SDK-001、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
 | 5.0.0 | BLOCKED | [NFR-SPARK-001](../requirements/non-functional/spark/NFR-SPARK-001.md) | 任务未完成 TASK-SPARK-005、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
 | 5.0.0 | BLOCKED | [TR-BUILD-003](../requirements/technical/build/TR-BUILD-003.md) | 任务未完成 TASK-BUILD-003、任务未完成 TASK-BUILD-004、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
-| 5.0.0 | BLOCKED | [TR-CONN-001](../requirements/technical/connector/TR-CONN-001.md) | 任务未完成 TASK-CONN-001、缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [TR-CONN-002](../requirements/technical/connector/TR-CONN-002.md) | 任务未完成 TASK-CONN-004、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
 | 5.0.0 | BLOCKED | [TR-JDBC-001](../requirements/technical/jdbc/TR-JDBC-001.md) | 任务未完成 TASK-JDBC-003、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
 | 5.0.0 | BLOCKED | [TR-MIGRATION-001](../requirements/technical/migration/TR-MIGRATION-001.md) | 任务未完成 TASK-MIGRATION-001、任务未完成 TASK-MIGRATION-002、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
@@ -63,7 +62,6 @@
 | 5.0.0 | BLOCKED | [TR-SPARK-002](../requirements/technical/spark/TR-SPARK-002.md) | 任务未完成 TASK-SPARK-002、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
 | 5.0.0 | BLOCKED | [TR-SPARK-003](../requirements/technical/spark/TR-SPARK-003.md) | 任务未完成 TASK-SPARK-003、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
 | 5.0.0 | BLOCKED | [TR-SPARK-004](../requirements/technical/spark/TR-SPARK-004.md) | 任务未完成 TASK-SPARK-004、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
-| 5.0.0 | BLOCKED | [TR-TEST-001](../requirements/technical/test/TR-TEST-001.md) | 任务未完成 TASK-TEST-001、缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [TR-TEST-002](../requirements/technical/test/TR-TEST-002.md) | 任务未完成 TASK-TEST-002、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
 | 5.0.0 | BLOCKED | [TR-TEST-003](../requirements/technical/test/TR-TEST-003.md) | 任务未完成 TASK-TEST-003、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
 | 5.0.0 | BLOCKED | 发行物 | 未满足发布条件 documentation |
@@ -75,13 +73,11 @@
 | 5.0.0 | BLOCKED | 发行物 | 尚未冻结或规格已偏离基线 |
 | 5.0.0 | BLOCKED | 发行物 | 缺少候选构件 spark-3.5-jdk11,spark-3.5-jdk17,spark-4.1-jdk17,spark-4.1-jdk21 |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-COMMIT-002](../tasks/5.0.0/M0/TASK-COMMIT-002.md) |
-| 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-CONN-001](../tasks/5.0.0/M0/TASK-CONN-001.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-JDBC-001](../tasks/5.0.0/M0/TASK-JDBC-001.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-KAFKA-001](../tasks/5.0.0/M0/TASK-KAFKA-001.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-KAFKA-002](../tasks/5.0.0/M0/TASK-KAFKA-002.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-OBS-002](../tasks/5.0.0/M0/TASK-OBS-002.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-PERF-001](../tasks/5.0.0/M0/TASK-PERF-001.md) |
-| 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-TEST-001](../tasks/5.0.0/M0/TASK-TEST-001.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-TEST-002](../tasks/5.0.0/M0/TASK-TEST-002.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-BUILD-003](../tasks/5.0.0/M1/TASK-BUILD-003.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-BUILD-004](../tasks/5.0.0/M1/TASK-BUILD-004.md) |

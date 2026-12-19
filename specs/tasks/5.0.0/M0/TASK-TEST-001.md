@@ -5,7 +5,7 @@ type: task
 title: 历史语料冻结
 domain: TEST
 revision: 1
-status: IN_REVIEW
+status: DONE
 size: M
 targetVersion: 5.0.0
 milestone: M0
@@ -22,6 +22,11 @@ components:
 - core
 verification:
 - review
+completion:
+  commit: 83037e8efeafff1df7586351fb1604ee79181d75
+  report: specs/reports/5.0.0/M0/TASK-TEST-001.md
+  expected: 历史语法与输出一致，仅保留可替换的引用
+  actual: cte-star、alias、escape、nested 的表头与行集均匹配 cases.tsv，随机值替换后解析为 DataTunnelExprCommand，明文负例被拒绝
 ---
 
 # TASK-TEST-001 · 历史语料冻结
