@@ -5,7 +5,7 @@ type: task
 title: 历史语料冻结
 domain: TEST
 revision: 1
-status: TODO
+status: IN_REVIEW
 size: M
 targetVersion: 5.0.0
 milestone: M0

@@ -1,0 +1,6 @@
+case	origin	mode	expected	sql
+cte-star	examples/src/main/java/com/superior/datatunnel/examples/DataTunnelHive2LogDemo.java	run	id,name;1,A	WITH tmp_demo_test2 AS (SELECT * FROM fixture WHERE name IS NOT NULL) DATATUNNEL SOURCE('hive') OPTIONS(tableName='tmp_demo_test2',columns=['*']) SINK('log') OPTIONS(numRows=10)
+alias	doc/hive.md	run	key_id,caption;1,A	WITH picked AS (SELECT * FROM fixture WHERE id=1) DATATUNNEL SOURCE("spark") OPTIONS(tableName="picked",columns=["id","name"]) SINK("log") OPTIONS(columns=["key_id","caption"])
+escape	README.md	run	id,caption;1,O'Reilly	WITH quoted AS (SELECT 1 AS id, concat('O',char(39),'Reilly') AS `select`) DATATUNNEL SOURCE('hive') OPTIONS(tableName='quoted',columns=['*'],sourceTempView='input_quoted') TRANSFORM = "SELECT id, `select` AS caption FROM input_quoted" SINK('log') OPTIONS(numRows=10)
+nested	README.md	run	id;7	WITH t AS (WITH t2 AS (SELECT 7 AS id) SELECT * FROM t2) DATATUNNEL SOURCE('hive') OPTIONS(tableName='t',columns=['*']) SINK('log') OPTIONS(numRows=10)
+credentials	README.md	parse	DataTunnelExprCommand	DATATUNNEL SOURCE("mysql") OPTIONS(host='127.0.0.1',port=3306,username='${DT_USER}',password='${DT_PASSWORD}',schemaName='fixture',tableName='orders',columns=["*"]) SINK("log") OPTIONS(numRows=10)

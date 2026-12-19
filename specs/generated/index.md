@@ -68,7 +68,7 @@
 | [TR-BUILD-001](../requirements/technical/build/TR-BUILD-001.md) | 父工程解析 | 5.0.0 | NEW | APPROVED | VERIFIED |
 | [TR-BUILD-002](../requirements/technical/build/TR-BUILD-002.md) | 构建插件基线 | 5.0.0 | NEW | APPROVED | VERIFIED |
 | [TR-BUILD-003](../requirements/technical/build/TR-BUILD-003.md) | 统一 Wrapper 与 BOM | 5.0.0 | NEW | REVIEWING | NOT_READY |
-| [TR-CONN-001](../requirements/technical/connector/TR-CONN-001.md) | 发行能力盘点 | 5.0.0 | NEW | APPROVED | READY |
+| [TR-CONN-001](../requirements/technical/connector/TR-CONN-001.md) | 发行能力盘点 | 5.0.0 | NEW | APPROVED | IN_PROGRESS |
 | [TR-CONN-002](../requirements/technical/connector/TR-CONN-002.md) | 旧 SPI 过渡适配 | 5.0.0 | NEW | REVIEWING | NOT_READY |
 | [TR-DEV-001](../requirements/technical/dev/TR-DEV-001.md) | FRS 任务流转与追溯 | 1.0.0-dev | NEW | APPROVED | VERIFIED |
 | [TR-DEV-002](../requirements/technical/dev/TR-DEV-002.md) | Git 提交关联需求 | 1.0.0-dev | NEW | APPROVED | VERIFIED |
@@ -84,6 +84,6 @@
 | [TR-SPARK-002](../requirements/technical/spark/TR-SPARK-002.md) | 命令与 Catalog 适配 | 5.0.0 | NEW | REVIEWING | NOT_READY |
 | [TR-SPARK-003](../requirements/technical/spark/TR-SPARK-003.md) | JDBC 异常签名适配 | 5.0.0 | NEW | REVIEWING | NOT_READY |
 | [TR-SPARK-004](../requirements/technical/spark/TR-SPARK-004.md) | 监听器版本边界 | 5.0.0 | ENHANCED | REVIEWING | NOT_READY |
-| [TR-TEST-001](../requirements/technical/test/TR-TEST-001.md) | 历史语料冻结 | 5.0.0 | NEW | APPROVED | READY |
+| [TR-TEST-001](../requirements/technical/test/TR-TEST-001.md) | 历史语料冻结 | 5.0.0 | NEW | APPROVED | IN_PROGRESS |
 | [TR-TEST-002](../requirements/technical/test/TR-TEST-002.md) | 文件与覆盖基准 | 5.0.0 | NEW | REVIEWING | NOT_READY |
 | [TR-TEST-003](../requirements/technical/test/TR-TEST-003.md) | CI 隔离运行 | 5.0.0 | NEW | REVIEWING | NOT_READY |
