@@ -56,7 +56,7 @@
 | [FR-STATE-001](../requirements/functional/state/FR-STATE-001.md) | 持久化位点互斥 | 5.1.0 | NEW | REVIEWING | NOT_READY |
 | [FR-SYNC-001](../requirements/functional/sync/FR-SYNC-001.md) | 全量同步与历史分表合并 | 5.0.0 | EXISTING | REVIEWING | NOT_READY |
 | [FR-SYNC-002](../requirements/functional/sync/FR-SYNC-002.md) | 条件分流和目标恢复 | 5.4.0 | NEW | DRAFT | NOT_READY |
-| [NFR-COMPAT-001](../requirements/non-functional/compat/NFR-COMPAT-001.md) | 字节码与依赖兼容 | 5.0.0 | NEW | APPROVED | READY |
+| [NFR-COMPAT-001](../requirements/non-functional/compat/NFR-COMPAT-001.md) | 字节码与依赖兼容 | 5.0.0 | NEW | APPROVED | IN_PROGRESS |
 | [NFR-COMPAT-002](../requirements/non-functional/compat/NFR-COMPAT-002.md) | 原生 SQL 委托 | 5.0.0 | NEW | REVIEWING | NOT_READY |
 | [NFR-PERF-001](../requirements/non-functional/perf/NFR-PERF-001.md) | 规划与传输基准 | 5.0.0 | ENHANCED | APPROVED | IMPLEMENTED |
 | [NFR-PERF-002](../requirements/non-functional/perf/NFR-PERF-002.md) | 数据库资源上限 | 5.0.0 | NEW | REVIEWING | NOT_READY |
@@ -80,10 +80,10 @@
 | [TR-RELEASE-001](../requirements/technical/release/TR-RELEASE-001.md) | 三类发行物 | 5.0.0 | NEW | REVIEWING | NOT_READY |
 | [TR-RELEASE-002](../requirements/technical/release/TR-RELEASE-002.md) | 版本交付清单 | 5.0.0 | NEW | REVIEWING | NOT_READY |
 | [TR-SDK-001](../requirements/technical/sdk/TR-SDK-001.md) | 外部插件认证 | 5.0.0 | NEW | REVIEWING | NOT_READY |
-| [TR-SPARK-001](../requirements/technical/spark/TR-SPARK-001.md) | ParserInterface 版本隔离 | 5.0.0 | NEW | APPROVED | READY |
+| [TR-SPARK-001](../requirements/technical/spark/TR-SPARK-001.md) | ParserInterface 版本隔离 | 5.0.0 | NEW | APPROVED | IN_PROGRESS |
 | [TR-SPARK-002](../requirements/technical/spark/TR-SPARK-002.md) | 命令与 Catalog 适配 | 5.0.0 | NEW | APPROVED | READY |
-| [TR-SPARK-003](../requirements/technical/spark/TR-SPARK-003.md) | JDBC 异常签名适配 | 5.0.0 | NEW | APPROVED | READY |
-| [TR-SPARK-004](../requirements/technical/spark/TR-SPARK-004.md) | 监听器版本边界 | 5.0.0 | ENHANCED | APPROVED | READY |
+| [TR-SPARK-003](../requirements/technical/spark/TR-SPARK-003.md) | JDBC 异常签名适配 | 5.0.0 | NEW | APPROVED | IN_PROGRESS |
+| [TR-SPARK-004](../requirements/technical/spark/TR-SPARK-004.md) | 监听器版本边界 | 5.0.0 | ENHANCED | APPROVED | IN_PROGRESS |
 | [TR-TEST-001](../requirements/technical/test/TR-TEST-001.md) | 历史语料冻结 | 5.0.0 | NEW | APPROVED | VERIFIED |
 | [TR-TEST-002](../requirements/technical/test/TR-TEST-002.md) | 文件与覆盖基准 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [TR-TEST-003](../requirements/technical/test/TR-TEST-003.md) | CI 隔离运行 | 5.0.0 | NEW | APPROVED | READY |

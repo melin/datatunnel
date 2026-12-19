@@ -191,7 +191,7 @@
     },
     "TASK-BUILD-004": {
       "revision": 1,
-      "digest": "7f72746ec46a25f94a589d0826cd24e412cc67e5b2fce2d32c4bd39a8944e495"
+      "digest": "66684953aeba13d5ba95ed719c8f8da575fec00885fee12afd43e0a0e043697b"
     },
     "TASK-CLI-001": {
       "revision": 1,
@@ -211,7 +211,7 @@
     },
     "TASK-COMPAT-001": {
       "revision": 1,
-      "digest": "6d4241ce78044c253a80703be95e4c4e2ecfe0411c77559bc505c7aab7a6050c"
+      "digest": "20b38d8338b86cbdc30eb5ade4161cad37158fbd6f47e9d3034a16c3ecc051da"
     },
     "TASK-COMPAT-002": {
       "revision": 1,
@@ -383,7 +383,7 @@
     },
     "TASK-SPARK-001": {
       "revision": 1,
-      "digest": "c9f8e799a24c8270ddd4841aaf9f661eef3eafce94d1c92fb547f66c2194b188"
+      "digest": "fd652527eac7c77ddf88a976ce93cb378c9e56ebc32b3aad9ec434d6386f389b"
     },
     "TASK-SPARK-002": {
       "revision": 1,
@@ -391,11 +391,11 @@
     },
     "TASK-SPARK-003": {
       "revision": 1,
-      "digest": "081b48b84c2a98ed91bbaec09adf922b85f5f5c182a418218522dafe2e7d4b56"
+      "digest": "05c6a6ecd8e7398d94201406c3821b46890846c77fda30070e51a4741b361a46"
     },
     "TASK-SPARK-004": {
       "revision": 1,
-      "digest": "99d5b98b5e3c565b2c09857a573856b7a52a76f090bc9121a99e481433c0f18b"
+      "digest": "7126314102832107c94ea67c2119b74a07dbbc2ff9ca6e8c146e610867ffd8ce"
     },
     "TASK-SPARK-005": {
       "revision": 1,

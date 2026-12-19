@@ -314,7 +314,7 @@ public class JdbcDataTunnelSource implements DataTunnelSource {
         return new JDBCOptions(url, dbtable, javaMapToScala(params));
     }
 
-    private static scala.collection.immutable.Map<String, String> javaMapToScala(Map<String, String> params) {
+    static scala.collection.immutable.Map<String, String> javaMapToScala(Map<String, String> params) {
         scala.collection.mutable.Map scalaMap = JavaConverters.mapAsScalaMap(params);
         Object obj = Map$.MODULE$.<String, String>newBuilder().$plus$plus$eq(scalaMap.toSeq());
         Object result = ((scala.collection.mutable.Builder<?, ?>) obj).result();

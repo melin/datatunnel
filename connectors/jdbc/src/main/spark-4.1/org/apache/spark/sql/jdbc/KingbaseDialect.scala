@@ -40,10 +40,10 @@ import java.util.Locale
 import scala.util.Using
 import scala.util.control.NonFatal
 
-case class KingbaseDialect() extends JdbcDialect with SQLConfHelper with NoLegacyJDBCError {
+object KingbaseDialect extends JdbcDialect with SQLConfHelper with NoLegacyJDBCError {
 
   override def canHandle(url: String): Boolean =
-    url.toLowerCase(Locale.ROOT).startsWith("jdbc:postgresql")
+    url.toLowerCase(Locale.ROOT).startsWith("jdbc:kingbase8")
 
   // See https://www.postgresql.org/docs/8.4/functions-aggregate.html
   private val supportedAggregateFunctions = Set(
@@ -203,26 +203,8 @@ case class KingbaseDialect() extends JdbcDialect with SQLConfHelper with NoLegac
     }
   }
 
-  // PostgreSQL JDBC driver fetches all rows into memory by default (fetchSize=0),
-  // which can cause executor OOM. Override to use 1000 as a sensible default when
-  // the user does not explicitly set the fetchSize option.
-  private val POSTGRES_DEFAULT_FETCH_SIZE = 1000
-
-  override def getFetchSize(options: JDBCOptions): Int = {
-    options.parameters.get(JDBCOptions.JDBC_BATCH_FETCH_SIZE) match {
-      case Some(v) => v.toInt
-      case None =>
-        logInfo(
-          s"No fetchSize option set for PostgreSQL JDBC read. " +
-            s"Defaulting to $POSTGRES_DEFAULT_FETCH_SIZE to avoid loading all rows into memory. " +
-            s"Set the 'fetchsize' option explicitly to override this behavior."
-        )
-        POSTGRES_DEFAULT_FETCH_SIZE
-    }
-  }
-
-  override def beforeFetch(connection: Connection, options: JDBCOptions): Unit = {
-    super.beforeFetch(connection, options)
+  override def beforeFetch(connection: Connection, properties: Map[String, String]): Unit = {
+    super.beforeFetch(connection, properties)
 
     // According to the postgres jdbc documentation we need to be in autocommit=false if we actually
     // want to have fetchsize be non 0 (all the rows).  This allows us to not have to cache all the
@@ -230,7 +212,7 @@ case class KingbaseDialect() extends JdbcDialect with SQLConfHelper with NoLegac
     //
     // See: https://jdbc.postgresql.org/documentation/head/query.html#query-with-cursor
     //
-    if (getFetchSize(options) > 0) {
+    if (properties.getOrElse(JDBCOptions.JDBC_BATCH_FETCH_SIZE, "0").toInt > 0) {
       connection.setAutoCommit(false)
     }
   }

@@ -13,10 +13,9 @@ import org.apache.spark.internal.Logging
 import org.apache.spark.sql.{AnalysisException, SparkSession}
 import org.apache.spark.sql.catalyst.expressions.Expression
 import org.apache.spark.sql.catalyst.{FunctionIdentifier, TableIdentifier}
-import org.apache.spark.sql.catalyst.parser.{ParseErrorListener, ParseException, ParserInterface}
-import org.apache.spark.sql.catalyst.parser.ParserUtils.withOrigin
+import org.apache.spark.sql.catalyst.parser.{ParseException, ParserInterface}
+import com.superior.datatunnel.core.ParserSupport.withOrigin
 import org.apache.spark.sql.catalyst.plans.logical.LogicalPlan
-import org.apache.spark.sql.catalyst.trees.Origin
 import org.apache.spark.sql.datatunnel.sql.{
   DataTunnelExprCommand,
   DataTunnelHelpCommand,
@@ -29,7 +28,7 @@ import scala.collection.JavaConverters._
 
 /** huaixin 2021/12/27 2:48 PM
   */
-class DataTunnelSqlParser(spark: SparkSession, val delegate: ParserInterface) extends ParserInterface with Logging {
+class DataTunnelSqlParser(spark: SparkSession, val delegate: ParserInterface) extends ParserBridge with Logging {
 
   override def parsePlan(sqlText: String): LogicalPlan = parse(sqlText) { parser =>
     val sql = StringUtils.trim(SqlUtils.cleanSqlComment(sqlText))
@@ -45,13 +44,13 @@ class DataTunnelSqlParser(spark: SparkSession, val delegate: ParserInterface) ex
       new UpperCaseCharStream(CharStreams.fromString(command))
     )
     lexer.removeErrorListeners()
-    lexer.addErrorListener(ParseErrorListener)
+    lexer.addErrorListener(ParserSupport.listener)
 
     val tokenStream = new CommonTokenStream(lexer)
     val parser = new SparkSqlParser(tokenStream)
     parser.addParseListener(new SparkSqlPostProcessor())
     parser.removeErrorListeners()
-    parser.addErrorListener(ParseErrorListener)
+    parser.addErrorListener(ParserSupport.listener)
 
     try {
       try {
@@ -74,15 +73,7 @@ class DataTunnelSqlParser(spark: SparkSession, val delegate: ParserInterface) ex
       case e: ParseException =>
         throw e.withCommand(command)
       case e: AnalysisException =>
-        val position = Origin(e.line, e.startPosition)
-        throw new ParseException(
-          Option(command),
-          e.message,
-          position,
-          position,
-          e.errorClass,
-          e.messageParameters
-        )
+        throw analysisError(command, e)
     }
   }
 
@@ -179,7 +170,7 @@ class DtunnelAstBuilder(val sqlText: String) extends SparkSqlParserBaseVisitor[A
     // Check for duplicate names.
     val duplicates = ctes.groupBy(_._1).filter(_._2.size > 1).keys
     if (duplicates.nonEmpty) {
-      throw new ParseException(
+      throw ParserSupport.syntax(
         s"CTE definition can't have duplicate names: ${duplicates.mkString("'", "', '", "'")}.",
         ctx
       )
