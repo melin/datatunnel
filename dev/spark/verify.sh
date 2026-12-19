@@ -8,8 +8,9 @@ trap 'rm -rf -- "$dir"' EXIT
 export SPARK_LOCAL_IP=127.0.0.1
 cd "$dir"
 java=("$JAVA_HOME/bin/java" --add-opens=java.base/sun.nio.ch=ALL-UNNAMED --add-opens=java.base/java.nio=ALL-UNNAMED --add-opens=java.base/java.lang.invoke=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED -cp ".:$cp")
-"$JAVA_HOME/bin/javac" -cp "$cp" -d . "$here/BridgeChecks.java" "$here/ExecutionChecks.java" "$here/../compat/Replay.java"
+"$JAVA_HOME/bin/javac" -cp "$cp" -d . "$here/CatalogChecks.java" "$here/BridgeChecks.java" "$here/ExecutionChecks.java" "$here/../compat/Replay.java"
 "${java[@]}" BridgeChecks "$line"
+"${java[@]}" CatalogChecks
 "${java[@]}" Replay "$here/../compat/cases.tsv"
 "${java[@]}" ExecutionChecks 2>&1 | tee events.log
 read -r prefix retry clean < <(grep '^EXECUTIONS ' events.log)

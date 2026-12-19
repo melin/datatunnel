@@ -5,7 +5,7 @@ type: task
 title: 命令与 Catalog 适配
 domain: SPARK
 revision: 1
-status: TODO
+status: IN_REVIEW
 size: M
 targetVersion: 5.0.0
 milestone: M1
