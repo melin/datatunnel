@@ -112,4 +112,9 @@
 | [F05](../../docs/planning/13-testing-and-release.md#L28) | 场景 | 多表与多目标 | [FR-DBS-001](../requirements/functional/dbs/FR-DBS-001.md) [FR-SYNC-002](../requirements/functional/sync/FR-SYNC-002.md) |
 | [F06](../../docs/planning/13-testing-and-release.md#L29) | 场景 | 并发与补数 | [FR-STATE-001](../requirements/functional/state/FR-STATE-001.md) |
 | [F07](../../docs/planning/13-testing-and-release.md#L30) | 场景 | 兼容路径 | [FR-KAFKA-002](../requirements/functional/kafka/FR-KAFKA-002.md) |
+| [DEV1](../../docs/planning/dev-decisions.md#L7) | 管理决策 | FRS 任务流转与追溯 | [TR-DEV-001](../requirements/technical/dev/TR-DEV-001.md) |
+| [DEV2](../../docs/planning/dev-decisions.md#L8) | 管理决策 | Git 提交关联需求 | [TR-DEV-002](../requirements/technical/dev/TR-DEV-002.md) |
+| [DEV3](../../docs/planning/dev-decisions.md#L9) | 管理决策 | Codex 需求驱动研发 | [TR-DEV-003](../requirements/technical/dev/TR-DEV-003.md) |
+| [DEV4](../../docs/planning/dev-decisions.md#L10) | 管理决策 | 研发质量门禁 | [TR-DEV-004](../requirements/technical/dev/TR-DEV-004.md) |
+| [DEV5](../../docs/planning/dev-decisions.md#L11) | 管理决策 | 规格与研发报告一致性 | [TR-DEV-005](../requirements/technical/dev/TR-DEV-005.md) |
 | [PROPOSAL](../../specs/README.md) | 提案 | 未归入既有决策的新提案 | 保留原约束或决策 |

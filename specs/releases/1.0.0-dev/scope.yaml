@@ -1,0 +1,10 @@
+version: 1.0.0-dev
+status: DEVELOPING
+artifacts: {}
+gates:
+  documentation: false
+  compatibility: false
+  performance: false
+  installation: false
+  migration: false
+  baseline: false

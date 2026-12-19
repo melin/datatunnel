@@ -91,3 +91,6 @@ COMPAT:
 MIGRATION:
   name: 迁移
   path: migration
+DEV:
+  name: 研发治理
+  path: dev

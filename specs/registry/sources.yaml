@@ -436,3 +436,23 @@ F07:
   kind: 场景
   reference: docs/planning/13-testing-and-release.md#L30
   title: 兼容路径
+DEV1:
+  kind: 管理决策
+  reference: docs/planning/dev-decisions.md#L7
+  title: FRS 任务流转与追溯
+DEV2:
+  kind: 管理决策
+  reference: docs/planning/dev-decisions.md#L8
+  title: Git 提交关联需求
+DEV3:
+  kind: 管理决策
+  reference: docs/planning/dev-decisions.md#L9
+  title: Codex 需求驱动研发
+DEV4:
+  kind: 管理决策
+  reference: docs/planning/dev-decisions.md#L10
+  title: 研发质量门禁
+DEV5:
+  kind: 管理决策
+  reference: docs/planning/dev-decisions.md#L11
+  title: 规格与研发报告一致性

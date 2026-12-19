@@ -4,6 +4,24 @@
 
 | 版本 | 状态 | 需求或发行项 | 阻断项 |
 |---|---|---|---|
+| 1.0.0-dev | BLOCKED | [TR-DEV-001](../requirements/technical/dev/TR-DEV-001.md) | 任务未完成 TASK-DEV-001、缺少匹配的通过证据 |
+| 1.0.0-dev | BLOCKED | [TR-DEV-002](../requirements/technical/dev/TR-DEV-002.md) | 任务未完成 TASK-DEV-002、缺少匹配的通过证据 |
+| 1.0.0-dev | BLOCKED | [TR-DEV-003](../requirements/technical/dev/TR-DEV-003.md) | 任务未完成 TASK-DEV-003、缺少匹配的通过证据 |
+| 1.0.0-dev | BLOCKED | [TR-DEV-004](../requirements/technical/dev/TR-DEV-004.md) | 任务未完成 TASK-DEV-004、缺少匹配的通过证据 |
+| 1.0.0-dev | BLOCKED | [TR-DEV-005](../requirements/technical/dev/TR-DEV-005.md) | 任务未完成 TASK-DEV-005、缺少匹配的通过证据 |
+| 1.0.0-dev | BLOCKED | 发行物 | 未满足发布条件 documentation |
+| 1.0.0-dev | BLOCKED | 发行物 | 未满足发布条件 compatibility |
+| 1.0.0-dev | BLOCKED | 发行物 | 未满足发布条件 performance |
+| 1.0.0-dev | BLOCKED | 发行物 | 未满足发布条件 installation |
+| 1.0.0-dev | BLOCKED | 发行物 | 未满足发布条件 migration |
+| 1.0.0-dev | BLOCKED | 发行物 | 未满足发布条件 baseline |
+| 1.0.0-dev | BLOCKED | 发行物 | 尚未冻结或规格已偏离基线 |
+| 1.0.0-dev | BLOCKED | 发行物 | 缺少候选构件 host,spark-3.5-jdk11,spark-3.5-jdk17,spark-4.1-jdk17,spark-4.1-jdk21 |
+| 1.0.0-dev | BLOCKED | 发行物 | 任务未交付 [TASK-DEV-001](../tasks/1.0.0-dev/DEV/TASK-DEV-001.md) |
+| 1.0.0-dev | BLOCKED | 发行物 | 任务未交付 [TASK-DEV-002](../tasks/1.0.0-dev/DEV/TASK-DEV-002.md) |
+| 1.0.0-dev | BLOCKED | 发行物 | 任务未交付 [TASK-DEV-003](../tasks/1.0.0-dev/DEV/TASK-DEV-003.md) |
+| 1.0.0-dev | BLOCKED | 发行物 | 任务未交付 [TASK-DEV-004](../tasks/1.0.0-dev/DEV/TASK-DEV-004.md) |
+| 1.0.0-dev | BLOCKED | 发行物 | 任务未交付 [TASK-DEV-005](../tasks/1.0.0-dev/DEV/TASK-DEV-005.md) |
 | 5.0.0 | BLOCKED | [FR-CLI-001](../requirements/functional/cli/FR-CLI-001.md) | 任务未完成 TASK-CLI-001、任务未完成 TASK-CLI-002、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
 | 5.0.0 | BLOCKED | [FR-COMMIT-002](../requirements/functional/commit/FR-COMMIT-002.md) | 任务未完成 TASK-COMMIT-001、任务未完成 TASK-COMMIT-002、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
 | 5.0.0 | BLOCKED | [FR-CONN-001](../requirements/functional/connector/FR-CONN-001.md) | 任务未完成 TASK-CONN-002、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
