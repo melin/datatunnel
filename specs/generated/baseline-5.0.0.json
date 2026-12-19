@@ -5,6 +5,10 @@
       "revision": 1,
       "digest": "e335d5b9de7a2011a36b0eab9045525b1504171e459ccb4fcfbf20ebf9b9a1f0"
     },
+    "BUG-JDBC-001": {
+      "revision": 1,
+      "digest": "b0feeb2ab8f93f730a73edbec999c654a514593a44a7dc669fcea3ab2cbf53c0"
+    },
     "BUG-KAFKA-001": {
       "revision": 1,
       "digest": "a2e22f3e91c9f142a750d02d455bf19e15ff91dba273e376329d16bf6401ef9d"
@@ -263,7 +267,7 @@
     },
     "TASK-JDBC-001": {
       "revision": 1,
-      "digest": "5e19f8ed646033ad92bcf3d9ce7bed7914f2345727e1683190d3ed9dfcca5a28"
+      "digest": "5ed91fa4e47b3d2f787bc6b6366e06e1261c38a5369a881171eb3cc5275367e6"
     },
     "TASK-JDBC-002": {
       "revision": 1,

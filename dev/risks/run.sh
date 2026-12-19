@@ -34,7 +34,8 @@ case "$1" in
     ;;
   OracleBounds)
     export ORACLE_PASSWORD="Dt$(openssl rand -hex 12)"
-    container=$(docker run --rm -d -p 127.0.0.1::1521 -e ORACLE_PASSWORD gvenzl/oracle-free:23-slim-faststart)
+    export APP_USER_PASSWORD="Dt$(openssl rand -hex 12)"
+    container=$(docker run --rm -d -p 127.0.0.1::1521 -e ORACLE_PASSWORD -e APP_USER=DT_READER -e APP_USER_PASSWORD gvenzl/oracle-free:23-slim-faststart)
     port=$(docker port "$container" 1521/tcp | cut -d: -f2)
     for i in {1..120}; do
       if docker logs "$container" 2>&1 | grep 'DATABASE IS READY TO USE' >/dev/null; then break; fi
