@@ -56,10 +56,53 @@ def inspect_model(path):
     return versions
 
 
-def run(output, sha, settings, jobs):
+def verify_plugins(checkout, maven):
+    maven("validate", "-pl", "core", "validate")
+    samples = [
+        (
+            "java",
+            "InvalidLayout.java",
+            "class InvalidLayout{int value=1;}\n",
+            "spotless-maven-plugin",
+        ),
+        (
+            "scala",
+            "InvalidLayout.scala",
+            "object InvalidLayout{val value=1}\n",
+            "spotless-maven-plugin",
+        ),
+        (
+            "java",
+            "InvalidStyle.java",
+            "// TODO(owner) remove sample\nclass InvalidStyle {}\n",
+            "maven-checkstyle-plugin",
+        ),
+    ]
+    for language, filename, content, plugin in samples:
+        sample = checkout / "core/src/main" / language / filename
+        sample.parent.mkdir(exist_ok=True, parents=True)
+        with sample.open("x") as f:
+            f.write(content)
+        maven(
+            "negative-" + filename,
+            "-pl",
+            "core",
+            "validate",
+            negative=(plugin, filename),
+        )
+        require(sample.read_text() == content, "format check rewrote " + filename)
+        sample.unlink()
+    require(
+        not subprocess.check_output(["git", "status", "--porcelain"], cwd=checkout),
+        "validation left changes",
+    )
+
+
+def run(output, sha, settings, jobs, plugins_only=False, repository=None):
     checkout = output / "checkout"
-    repo = output / "repository"
-    repo.mkdir()
+    repo = repository or output / "repository"
+    if not repository:
+        repo.mkdir()
     subprocess.run(
         ["git", "clone", "-q", "--no-hardlinks", "--no-checkout", ROOT, checkout],
         check=True,
@@ -70,7 +113,7 @@ def run(output, sha, settings, jobs):
         cmd.extend(["-s", str(settings)])
     env = dict(os.environ, SPARK_LOCAL_IP="127.0.0.1")
 
-    def maven(name, *args, negative=False):
+    def maven(name, *args, negative=None):
         log = output / (name + ".log")
         with log.open("wb") as f:
             result = subprocess.run(
@@ -85,8 +128,11 @@ def run(output, sha, settings, jobs):
             text = log.read_text(errors="replace")
             require(
                 result.returncode
-                and "spotless" in text
-                and "InvalidLayout.java" in text,
+                and all(token in text for token in negative)
+                and any(
+                    "[ERROR]" in line and negative[0] in line
+                    for line in text.splitlines()
+                ),
                 log,
             )
         else:
@@ -95,6 +141,9 @@ def run(output, sha, settings, jobs):
             ["git", "diff", "--exit-code", "HEAD", "--"], cwd=checkout, check=True
         )
 
+    if plugins_only:
+        verify_plugins(checkout, maven)
+        return None
     model = output / "effective.xml"
     maven(
         "model",
@@ -124,14 +173,7 @@ def run(output, sha, settings, jobs):
     artifact = checkout / "assembly/target" / f"datatunnel-{VERSION}.tar.gz"
     with artifact.open("rb") as f:
         digest = hashlib.file_digest(f, "sha256").hexdigest()
-    sample = checkout / "core/src/main/java/InvalidLayout.java"
-    sample.parent.mkdir(exist_ok=True, parents=True)
-    content = "class InvalidLayout{int value=1;}\n"
-    with sample.open("x") as f:
-        f.write(content)
-    maven("negative", "-pl", "core", "validate", negative=True)
-    require(sample.read_text() == content, "format check rewrote source")
-    sample.unlink()
+    verify_plugins(checkout, maven)
     print(output, sha, digest, flush=True)
     return versions
 
@@ -140,12 +182,35 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--settings", type=Path)
     parser.add_argument("--jobs", type=int, default=1)
+    parser.add_argument(
+        "--plugins-only",
+        action="store_true",
+        help="validate a clean clone and three invalid samples",
+    )
+    parser.add_argument(
+        "--repository",
+        type=Path,
+        help="optional existing Maven cache for --plugins-only",
+    )
     args = parser.parse_args()
+    if args.repository and not args.plugins_only:
+        parser.error("full rebuilds always need two empty repositories")
     commit = subprocess.check_output(
         ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True
     ).strip()
     root = Path(tempfile.mkdtemp(prefix="dt-build-")).resolve()
     print("Local reports and isolated workspaces:", root, flush=True)
+    if args.plugins_only:
+        run(
+            root,
+            commit,
+            args.settings.resolve() if args.settings else None,
+            args.jobs,
+            True,
+            args.repository.resolve() if args.repository else None,
+        )
+        print("Plugin checks passed")
+        raise SystemExit(0)
     results = []
     for label in ("first", "second"):
         folder = root / label
