@@ -5,7 +5,7 @@
     <parent>
         <groupId>com.superior.datatunnel</groupId>
         <artifactId>datatunnel</artifactId>
-        <version>4.2.0</version>
+        <version>5.0.0-SNAPSHOT</version>
     </parent>
     <artifactId>datatunnel-assembly</artifactId>
     <packaging>pom</packaging>
@@ -66,7 +66,7 @@
         </dependency>
         <dependency>
             <groupId>org.apache.kyuubi</groupId>
-            <artifactId>kyuubi-extension-spark-4-1_2.13</artifactId>
+            <artifactId>kyuubi-extension-spark-3-5_${scala.bin.version}</artifactId>
             <version>${kyuubi.version}</version>
             <exclusions>
                 <exclusion>

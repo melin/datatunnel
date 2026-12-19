@@ -5,7 +5,7 @@
     <parent>
         <groupId>com.superior.datatunnel</groupId>
         <artifactId>datatunnel-connectors</artifactId>
-        <version>4.2.0</version>
+        <version>5.0.0-SNAPSHOT</version>
     </parent>
 
     <artifactId>datatunnel-connector-starrocks</artifactId>
@@ -19,7 +19,7 @@
 
         <dependency>
             <groupId>com.starrocks</groupId>
-            <artifactId>starrocks-spark-connector-4.0_2.13</artifactId>
+            <artifactId>starrocks-spark-connector-3.5_${scala.bin.version}</artifactId>
             <version>1.1.4</version>
             <exclusions>
                 <exclusion>

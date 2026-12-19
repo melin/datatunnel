@@ -53,8 +53,7 @@ public class LogDataTunnelSink implements DataTunnelSink {
         }
         // 支持 superior 平台显示log 结果 end
 
-        org.apache.spark.sql.classic.Dataset cDataSet = (org.apache.spark.sql.classic.Dataset) dataset;
-        String data = cDataSet.showString(numRows, truncate, vertical);
+        String data = dataset.showString(numRows, truncate, vertical);
         LogUtils.stdout(data);
         LOG.info("log sink result:\n" + data);
     }

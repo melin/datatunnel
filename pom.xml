@@ -5,7 +5,7 @@
 
     <groupId>com.superior.datatunnel</groupId>
     <artifactId>datatunnel</artifactId>
-    <version>3.5.0</version>
+    <version>5.0.0-SNAPSHOT</version>
     <packaging>pom</packaging>
 
     <name>Datatunnel : Parent</name>
@@ -66,6 +66,32 @@
 
     <dependencyManagement>
         <dependencies>
+            <!-- Resolve connector version ranges consistently on the Spark 3.5 line. -->
+            <dependency>
+                <groupId>org.mongodb</groupId>
+                <artifactId>mongodb-driver-sync</artifactId>
+                <version>5.1.4</version>
+            </dependency>
+            <dependency>
+                <groupId>com.aliyun</groupId>
+                <artifactId>tea</artifactId>
+                <version>1.4.1</version>
+            </dependency>
+            <dependency>
+                <groupId>com.fasterxml.jackson.core</groupId>
+                <artifactId>jackson-annotations</artifactId>
+                <version>${jackson.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.fasterxml.jackson.core</groupId>
+                <artifactId>jackson-core</artifactId>
+                <version>${jackson.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.fasterxml.jackson.core</groupId>
+                <artifactId>jackson-databind</artifactId>
+                <version>${jackson.version}</version>
+            </dependency>
             <dependency>
                 <groupId>com.gitee.melin</groupId>
                 <artifactId>bee</artifactId>
@@ -233,7 +259,7 @@
 
         <dependency>
             <groupId>org.apache.logging.log4j</groupId>
-            <artifactId>log4j-slf4j-impl</artifactId>
+            <artifactId>log4j-slf4j2-impl</artifactId>
             <version>${log4j2.version}</version>
             <scope>${libScope}</scope>
         </dependency>
@@ -264,7 +290,7 @@
                         <scalafmt>
                             <version>3.8.3</version>
                             <scalaMajorVersion>2.12</scalaMajorVersion>
-                            <file>dev/scalafmt.conf</file>
+                            <file>${maven.multiModuleProjectDirectory}/dev/scalafmt.conf</file>
                         </scalafmt>
                     </scala>
                     <pom>
@@ -304,7 +330,7 @@
                 <version>3.6.0</version>
                 <configuration>
                     <includeTestSourceDirectory>true</includeTestSourceDirectory>
-                    <configLocation>/dev/checkstyle.xml</configLocation>
+                    <configLocation>${maven.multiModuleProjectDirectory}/dev/checkstyle.xml</configLocation>
                     <logViolationsToConsole>true</logViolationsToConsole>
                     <failOnViolation>true</failOnViolation>
                 </configuration>
@@ -333,8 +359,8 @@
                 <version>3.15.0</version>
                 <configuration>
                     <!-- 不用 release：maxcompute 等模块依赖 sun.misc，release 会屏蔽该包 -->
-                    <source>1.8</source>
-                    <target>1.8</target>
+                    <source>${java.version}</source>
+                    <target>${java.version}</target>
                     <encoding>UTF-8</encoding>
                 </configuration>
             </plugin>
@@ -353,7 +379,7 @@
                         <arg>-deprecation</arg>
                         <arg>-feature</arg>
                         <arg>-explaintypes</arg>
-                        <arg>-target:jvm-1.8</arg>
+                        <arg>-release:11</arg>
                     </args>
                 </configuration>
                 <executions>
@@ -365,12 +391,29 @@
                         </goals>
                         <phase>process-resources</phase>
                     </execution>
+                    <execution>
+                        <id>scala-test-compile</id>
+                        <goals>
+                            <goal>testCompile</goal>
+                        </goals>
+                        <phase>process-test-resources</phase>
+                    </execution>
                 </executions>
+            </plugin>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.5.4</version>
+                <configuration>
+                    <argLine>--add-opens=java.base/sun.nio.ch=ALL-UNNAMED</argLine>
+                </configuration>
             </plugin>
 
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>
                 <artifactId>build-helper-maven-plugin</artifactId>
+                <version>3.6.2</version>
                 <executions>
                     <execution>
                         <id>add-sources</id>

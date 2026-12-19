@@ -77,8 +77,10 @@ class DataTunnelSqlParser(spark: SparkSession, val delegate: ParserInterface) ex
         val position = Origin(e.line, e.startPosition)
         throw new ParseException(
           Option(command),
-          e.origin,
-          e.errorClass.getOrElse(null),
+          e.message,
+          position,
+          position,
+          e.errorClass,
           e.messageParameters
         )
     }
@@ -118,10 +120,6 @@ class DataTunnelSqlParser(spark: SparkSession, val delegate: ParserInterface) ex
 
   override def parseQuery(sqlText: String): LogicalPlan = {
     delegate.parseQuery(sqlText)
-  }
-
-  override def parseRoutineParam(sqlText: String): StructType = parse(sqlText) { parser =>
-    delegate.parseRoutineParam(sqlText)
   }
 }
 

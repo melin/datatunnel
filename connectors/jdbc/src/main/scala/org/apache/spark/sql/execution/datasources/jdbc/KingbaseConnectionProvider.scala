@@ -28,7 +28,7 @@ private[jdbc] class KingbaseConnectionProvider extends SecureConnectionProvider 
 
   override val name: String = "kingbase"
 
-  JdbcDialects.registerDialect(KingbaseDialect())
+  JdbcDialects.registerDialect(KingbaseDialect)
 
   override def appEntry(driver: Driver, options: JDBCOptions): String = {
     val parseURL = driver.getClass.getMethod("parseURL", classOf[String], classOf[Properties])

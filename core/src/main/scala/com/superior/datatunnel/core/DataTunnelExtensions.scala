@@ -8,7 +8,7 @@ import org.apache.spark.sql.SparkSessionExtensions
 
 import java.nio.charset.StandardCharsets
 import java.util.concurrent.ConcurrentMap
-import scala.jdk.CollectionConverters._
+import scala.collection.JavaConverters._
 
 class DataTunnelExtensions extends (SparkSessionExtensions => Unit) with Logging {
   override def apply(extensions: SparkSessionExtensions): Unit = {

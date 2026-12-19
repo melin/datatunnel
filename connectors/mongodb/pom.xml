@@ -5,7 +5,7 @@
     <parent>
         <groupId>com.superior.datatunnel</groupId>
         <artifactId>datatunnel-connectors</artifactId>
-        <version>4.2.0</version>
+        <version>5.0.0-SNAPSHOT</version>
     </parent>
 
     <artifactId>datatunnel-connector-mongodb</artifactId>
@@ -25,7 +25,7 @@
 
         <dependency>
             <groupId>org.mongodb.spark</groupId>
-            <artifactId>mongo-spark-connector_2.13</artifactId>
+            <artifactId>mongo-spark-connector_${scala.bin.version}</artifactId>
             <version>${mongo-connector.version}</version>
         </dependency>
     </dependencies>
