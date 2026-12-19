@@ -143,7 +143,18 @@ def check_completion(c, task, parent):
     record = task["completion"]
     sha = record["commit"]
     require(re.fullmatch(r"[a-f0-9]{40}", sha), "完成记录需要完整提交哈希")
-    subprocess.run(["git", "merge-base", "--is-ancestor", sha, parent], check=True)
+    # A completion introduced by a merge can live on a non-first parent.
+    parents = [parent] if isinstance(parent, str) else parent
+    require(
+        any(
+            subprocess.run(
+                ["git", "merge-base", "--is-ancestor", sha, p], check=False
+            ).returncode
+            == 0
+            for p in parents
+        ),
+        "实现提交不是当前历史的祖先",
+    )
     _, links = fields(git("show", "-s", "--format=%B", sha))
     require(
         task["id"] in links.get("Task", set())
@@ -161,7 +172,7 @@ def check_completion(c, task, parent):
     require(sha in text and task["id"] in text, "完成报告缺少任务或提交")
 
 
-def check_tree(tree, parent, message=None):
+def check_tree(tree, parent, message=None, other_parents=()):
     paths = set(git("diff", "--no-renames", "--name-only", parent, tree).splitlines())
     stats = git(
         "diff", "--numstat", parent, tree, "--", ".", ":(exclude)specs/generated"
@@ -177,7 +188,7 @@ def check_tree(tree, parent, message=None):
     with snapshot(tree) as c:
         for task in c.objects.values():
             if task["type"] == "task" and task["status"] == "DONE":
-                check_completion(c, task, parent)
+                check_completion(c, task, [parent, *other_parents])
         if message is not None:
             validate_message(c, message, paths, parent)
         return len(paths)
@@ -194,13 +205,21 @@ def run(args):
         ).splitlines()
         for sha in history:
             try:
+                parents = git("show", "-s", "--format=%P", sha).split()
+                require(parents, "没有可追溯的父提交")
                 check_tree(
-                    sha, resolve(sha + "^"), git("show", "-s", "--format=%B", sha)
+                    sha, parents[0], git("show", "-s", "--format=%B", sha), parents[1:]
                 )
             except ValueError as e:
                 raise ValueError(f"{sha} {e}") from e
         return {"checked": len(history)}
     tree = git("write-tree")
     message = args.message_file.read_text() if args.message_file else None
-    count = check_tree(tree, resolve("HEAD"), message)
+    merge = Path(git("rev-parse", "--git-path", "MERGE_HEAD"))
+    heads = (
+        [resolve(ref) for ref in merge.read_text().splitlines()]
+        if merge.is_file()
+        else []
+    )
+    count = check_tree(tree, resolve("HEAD"), message, heads)
     return {"staged": count}

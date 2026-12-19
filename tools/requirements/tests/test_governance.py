@@ -3,6 +3,7 @@
 import contextlib
 import os
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -166,3 +167,23 @@ class Governance(unittest.TestCase):
                 command(Catalog(root), args)
             report.write_text(KEY + " " + sha)
             self.assertEqual(command(Catalog(root), args)[1]["to"], "DONE")
+
+            completed = Catalog(root)
+            with self.assertRaises(ValueError):
+                commits.check_completion(completed, completed.objects[KEY], base)
+            commits.check_completion(completed, completed.objects[KEY], [base, sha])
+
+    def test_install_preserves_existing_hooks(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+            with contextlib.chdir(tmp), patch.dict(os.environ, env, clear=True):
+                commits.git("init", "-q")
+                commits.git("config", "--local", "core.hooksPath", "custom-hooks")
+                result = subprocess.run(
+                    [BASE / "install-hooks.sh"], capture_output=True, check=False
+                )
+                self.assertNotEqual(result.returncode, 0)
+                self.assertEqual(
+                    commits.git("config", "--local", "--get", "core.hooksPath"),
+                    "custom-hooks",
+                )
