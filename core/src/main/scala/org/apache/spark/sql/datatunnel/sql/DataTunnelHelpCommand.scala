@@ -6,6 +6,7 @@ import com.superior.datatunnel.common.util.{CommonUtils, DatatunnelUtils}
 import com.superior.datatunnel.core.DataTunnelUtils
 import io.github.melin.superior.parser.spark.antlr4.SparkSqlParser.DatatunnelHelpContext
 import org.apache.spark.internal.Logging
+import org.apache.spark.sql.catalyst.expressions.{Attribute, AttributeReference}
 import org.apache.spark.sql.execution.command.LeafRunnableCommand
 import org.apache.spark.sql.types.{DataTypes, Metadata, StructField, StructType}
 import org.apache.spark.sql.{Row, SparkSession}
@@ -46,6 +47,10 @@ case class DataTunnelHelpCommand(sqlText: String, ctx: DatatunnelHelpContext) ex
       )
     )
   )
+
+  override lazy val output: Seq[Attribute] = OUTPUT_TYPE.fields.toList.map { field =>
+    AttributeReference(field.name, field.dataType, field.nullable, field.metadata)()
+  }
 
   override def run(sparkSession: SparkSession): Seq[Row] = {
     val datasourceType = DataSourceType.valueOf(

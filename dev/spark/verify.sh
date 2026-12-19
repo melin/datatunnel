@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 line=$1
+bundle=$(cd "$2" && pwd)
+results=$(mkdir -p "${3:-results}" && cd "${3:-results}" && pwd)
 here=$(cd "$(dirname "$0")" && pwd)
 cp=$(python3.11 "$here/pack.py" "$2")
 dir=$(mktemp -d)
@@ -8,7 +10,7 @@ trap 'rm -rf -- "$dir"' EXIT
 export SPARK_LOCAL_IP=127.0.0.1
 cd "$dir"
 java=("$JAVA_HOME/bin/java" --add-opens=java.base/sun.nio.ch=ALL-UNNAMED --add-opens=java.base/java.nio=ALL-UNNAMED --add-opens=java.base/java.lang.invoke=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED -cp ".:$cp")
-"$JAVA_HOME/bin/javac" -cp "$cp" -d . "$here/CatalogChecks.java" "$here/BridgeChecks.java" "$here/ExecutionChecks.java" "$here/../compat/Replay.java"
+"$JAVA_HOME/bin/javac" -cp "$cp" -d . "$here/Smoke.java" "$here/CatalogChecks.java" "$here/BridgeChecks.java" "$here/ExecutionChecks.java" "$here/../compat/Replay.java"
 "${java[@]}" BridgeChecks "$line"
 "${java[@]}" CatalogChecks
 "${java[@]}" Replay "$here/../compat/cases.tsv"
@@ -20,9 +22,11 @@ python3.11 - "$retry" "$clean" <<'PY'
 import re
 import sys
 from pathlib import Path
-events = re.findall(r"execution=(\d+) attempts=(\d+) successfulPartitions=(\d+) .*committed=UNKNOWN",Path("events.log").read_text())
+events = re.findall(r"execution=(\d+) attempts=(\d+) successfulPartitions=(\d+) read=(\d+) .*committed=UNKNOWN",Path("events.log").read_text())
 for execution, failed in zip(sys.argv[1:],(1,0)):
-    [(attempts, successful)] = [(int(a), int(s)) for k,a,s in events if k==execution]
-    if successful == 0 or attempts != successful + failed:
+    [(attempts, successful, rows)] = [(int(a), int(s), int(r)) for k,a,s,r in events if k==execution]
+    if rows != (3 if failed else 11) or successful == 0 or attempts != successful + failed:
         raise SystemExit(f"unexpected execution {execution}: {events}")
 PY
+"${java[@]}" Smoke "$line" 2>&1 | tee smoke.log
+python3.11 "$here/matrix.py" "$results" "$line" "$bundle/manifest.json" smoke.log

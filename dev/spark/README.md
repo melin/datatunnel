@@ -1,0 +1,22 @@
+# Spark 核心矩阵
+
+使用同一 Git 提交的两个独立工作目录。每条线分别指定独立的 Maven 仓库、空的输出目录和 JDK 17，使用 Python 3.11。以 3.5 为例，另一份检出将 line 设为 4.1。
+
+```bash
+line=3.5
+./mvnw -B "-Dmaven.repo.local=$PWD/.m2-$line" "-Pspark-$line" -pl assembly -am clean verify
+python3.11 dev/spark/pack.py "bundle-$line" --freeze "$line"
+cp=$(python3.11 dev/spark/pack.py "bundle-$line")
+"$JAVA_HOME/bin/java" dev/spark/CheckClasspath.java "$line" "$cp"
+```
+
+每条线构建一次。保留 bundle 中的 SHA-256 清单、程序集 JAR 和 DistCp 测试使用的 Spark 依赖，后者包含用于 Catalog 隔离的 H2。测试包仅供回放，不作为部署包。4.1 选择 Hive、Log、JDBC 和 DistCp，其余插件及 examples 未纳入。3.5 保持原程序集范围。
+
+| Spark | Scala | 启动 JDK |
+|---|---|---|
+| 3.5.8 | 2.12.18 | 11、17 |
+| 4.1.2 | 2.13.17 | 17、21 |
+
+每次设置 JAVA_HOME 指向对应的运行 JDK，执行 `bash dev/spark/verify.sh "$line" "bundle-$line" "$RESULTS"`。同一轮四个进程共享新建的空结果目录，或将四个 JSON 汇集到同一空目录。全部返回成功后运行 `python3.11 dev/spark/matrix.py "$RESULTS"`。缺少组合、版本不符或同线清单不同均失败。用 `python3.11 -B -m unittest discover dev/spark` 重放负例。
+
+测试加载真实扩展，检查历史 SQL 的输出行、HELP 字段、跨 Catalog 导出、异常分类、并发和重试统计，以及临时目录 DistCp 键集。ExecutionChecks 主动触发一次失败，日志中的 first attempt 属于预期。driver 和 executor 在 local 模式加载同一 JAR，此检查不覆盖跨主机分发、生产 Hadoop 环境、外部数据库写入或所有连接器的认证。
