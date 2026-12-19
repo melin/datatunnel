@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0"
+    },
+    "evidenceId": {
+      "type": "string",
+      "pattern": "^(EV-[A-Za-z0-9.-]+)$"
+    },
+    "testCaseId": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "testRevision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "requirements": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 1
+      }
+    },
+    "criteria": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "environment": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "environmentDetails": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      }
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(\\d+\\.\\d+\\.\\d+(-[0-9A-Za-z.-]+)?)$"
+    },
+    "gitCommit": {
+      "type": "string",
+      "pattern": "^([0-9a-f]{7,40})$"
+    },
+    "artifactDigest": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "method": {
+      "type": "string",
+      "enum": [
+        "review",
+        "build",
+        "unit",
+        "integration",
+        "end-to-end",
+        "fault-injection",
+        "benchmark"
+      ]
+    },
+    "result": {
+      "type": "string",
+      "enum": [
+        "NOT_RUN",
+        "PASSED",
+        "FAILED",
+        "BLOCKED",
+        "SKIPPED"
+      ]
+    },
+    "executedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expected": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "actual": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "reportPath": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "evidenceId",
+    "testCaseId",
+    "testRevision",
+    "requirements",
+    "criteria",
+    "environment",
+    "environmentDetails",
+    "version",
+    "gitCommit",
+    "artifactDigest",
+    "method",
+    "result",
+    "executedAt",
+    "expected",
+    "actual",
+    "reportPath"
+  ]
+}

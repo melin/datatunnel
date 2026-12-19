@@ -1,0 +1,438 @@
+Q1:
+  kind: 范围约束
+  reference: docs/planning/16-decision-records.md#L13
+  title: 引擎嵌入上层平台
+Q2:
+  kind: 架构约束
+  reference: docs/planning/16-decision-records.md#L14
+  title: 单一 Spark 引擎
+Q3:
+  kind: 范围约束
+  reference: docs/planning/16-decision-records.md#L15
+  title: 数据库与湖仓优先
+Q4:
+  kind: 管理决策
+  reference: docs/planning/16-decision-records.md#L16
+  title: 先保障生产正确性
+Q5:
+  kind: 范围约束
+  reference: docs/planning/16-decision-records.md#L17
+  title: 首要用户为数据开发与平台研发
+Q6:
+  kind: 需求依据
+  reference: docs/planning/16-decision-records.md#L23
+  title: Spark 3.5 与 4.1 两条正式线
+Q7:
+  kind: 架构约束
+  reference: docs/planning/16-decision-records.md#L24
+  title: 单主干和独立 Adapter
+Q8:
+  kind: 架构约束
+  reference: docs/planning/16-decision-records.md#L25
+  title: Java 优先，Scala 处理 Spark 扩展
+Q9:
+  kind: 管理决策
+  reference: docs/planning/16-decision-records.md#L26
+  title: 连接器分别维护兼容矩阵
+Q10:
+  kind: 需求依据
+  reference: docs/planning/16-decision-records.md#L27
+  title: 产品与 Spark 版本解耦
+Q11:
+  kind: 需求依据
+  reference: docs/planning/16-decision-records.md#L33
+  title: 嵌入式引擎并保留 CLI
+Q12:
+  kind: 架构约束
+  reference: docs/planning/16-decision-records.md#L34
+  title: 坚持 Spark 单引擎
+Q13:
+  kind: 范围约束
+  reference: docs/planning/16-decision-records.md#L35
+  title: 数据开发和平台研发优先
+Q14:
+  kind: 需求依据
+  reference: docs/planning/16-decision-records.md#L36
+  title: 数据库与湖仓双向同步
+Q15:
+  kind: 需求依据
+  reference: docs/planning/16-decision-records.md#L37
+  title: 生产可靠性优先
+Q16:
+  kind: 需求依据
+  reference: docs/planning/16-decision-records.md#L38
+  title: SQL、JSON、Java SDK 三入口
+Q17:
+  kind: 需求依据
+  reference: docs/planning/16-decision-records.md#L39
+  title: 单源单目标为基础，扩展分流
+Q18:
+  kind: 需求依据
+  reference: docs/planning/16-decision-records.md#L40
+  title: DataSourceProvider SPI
+Q19:
+  kind: 需求依据
+  reference: docs/planning/16-decision-records.md#L46
+  title: FULL、INCREMENTAL、SNAPSHOT
+Q20:
+  kind: 需求依据
+  reference: docs/planning/16-decision-records.md#L47
+  title: 托管增量或外部窗口
+Q21:
+  kind: 需求依据
+  reference: docs/planning/16-decision-records.md#L48
+  title: 整库逐表映射和独立进度
+Q22:
+  kind: 需求依据
+  reference: docs/planning/16-decision-records.md#L49
+  title: 统一 Schema 与安全演进
+Q23:
+  kind: 范围约束
+  reference: docs/planning/16-decision-records.md#L50
+  title: 明确不支持 CDC
+Q24:
+  kind: 需求依据
+  reference: docs/planning/16-decision-records.md#L51
+  title: 四级保障与能力验证
+Q25:
+  kind: 需求依据
+  reference: docs/planning/16-decision-records.md#L52
+  title: SAFE_OVERWRITE
+Q26:
+  kind: 需求依据
+  reference: docs/planning/16-decision-records.md#L53
+  title: 作业级源端保护
+Q27:
+  kind: 需求依据
+  reference: docs/planning/16-decision-records.md#L54
+  title: VALIDATE 和 EXPLAIN
+Q28:
+  kind: 需求依据
+  reference: docs/planning/16-decision-records.md#L55
+  title: 保留普通 Kafka 消息同步
+Q29:
+  kind: 需求依据
+  reference: docs/planning/16-decision-records.md#L56
+  title: 逻辑删除、安全覆盖与可选对账
+Q30:
+  kind: 需求依据
+  reference: docs/planning/16-decision-records.md#L62
+  title: StateStore SPI，内置文件和 JDBC
+Q31:
+  kind: 需求依据
+  reference: docs/planning/16-decision-records.md#L63
+  title: Job、Run、Task、Attempt
+Q32:
+  kind: 需求依据
+  reference: docs/planning/16-decision-records.md#L64
+  title: 默认单 Application，平台可分组
+Q33:
+  kind: 需求依据
+  reference: docs/planning/16-decision-records.md#L65
+  title: 表级并发与独立重试
+Q34:
+  kind: 需求依据
+  reference: docs/planning/16-decision-records.md#L66
+  title: 同单元托管增量默认 REJECT 并发
+Q35:
+  kind: 需求依据
+  reference: docs/planning/16-decision-records.md#L67
+  title: 先表级后分区级恢复
+Q36:
+  kind: 需求依据
+  reference: docs/planning/16-decision-records.md#L68
+  title: 补数使用独立窗口
+Q37:
+  kind: 需求依据
+  reference: docs/planning/16-decision-records.md#L69
+  title: 过程校验与结果核对
+Q38:
+  kind: 需求依据
+  reference: docs/planning/16-decision-records.md#L70
+  title: 脏数据默认 FAIL，可 SKIP 或 REDIRECT
+Q39:
+  kind: 需求依据
+  reference: docs/planning/16-decision-records.md#L71
+  title: Metrics、Event、Listener SPI
+Q40:
+  kind: 需求依据
+  reference: docs/planning/16-decision-records.md#L72
+  title: 表级和直接字段血缘先行
+Q41:
+  kind: 需求依据
+  reference: docs/planning/16-decision-records.md#L78
+  title: 字符串标识与 Registry
+Q42:
+  kind: 需求依据
+  reference: docs/planning/16-decision-records.md#L79
+  title: Capability 静态声明与动态校验
+Q43:
+  kind: 需求依据
+  reference: docs/planning/16-decision-records.md#L80
+  title: JDBC Core 加 Dialect SPI
+Q44:
+  kind: 需求依据
+  reference: docs/planning/16-decision-records.md#L81
+  title: 文件存储与格式拆分
+Q45:
+  kind: 需求依据
+  reference: docs/planning/16-decision-records.md#L82
+  title: Paimon、Iceberg 独立插件
+Q46:
+  kind: 需求依据
+  reference: docs/planning/16-decision-records.md#L83
+  title: 插件离线安装、启动时按需加载
+Q47:
+  kind: 需求依据
+  reference: docs/planning/16-decision-records.md#L84
+  title: 依赖治理、局部 Shade 和驱动隔离
+Q48:
+  kind: 需求依据
+  reference: docs/planning/16-decision-records.md#L85
+  title: 参数元数据统一生成文档和校验
+Q49:
+  kind: 需求依据
+  reference: docs/planning/16-decision-records.md#L86
+  title: 小接口组合与旧版适配器
+Q50:
+  kind: 需求依据
+  reference: docs/planning/16-decision-records.md#L87
+  title: 三级维护策略
+Q51:
+  kind: 需求依据
+  reference: docs/planning/16-decision-records.md#L88
+  title: Connector TCK
+Q52:
+  kind: 需求依据
+  reference: docs/planning/16-decision-records.md#L94
+  title: 兼容已有 DSL
+Q53:
+  kind: 需求依据
+  reference: docs/planning/16-decision-records.md#L95
+  title: 可选 Job Options
+Q54:
+  kind: 范围约束
+  reference: docs/planning/16-decision-records.md#L96
+  title: 暂不建设持久化任务 DDL
+Q55:
+  kind: 需求依据
+  reference: docs/planning/16-decision-records.md#L97
+  title: 版本化 JobSpec 及 JSON 协议
+Q56:
+  kind: 需求依据
+  reference: docs/planning/16-decision-records.md#L98
+  title: MAPPING 显式字段投影
+Q57:
+  kind: 需求依据
+  reference: docs/planning/16-decision-records.md#L99
+  title: 保留字符串并增加 TRANSFORM 子查询
+Q58:
+  kind: 需求依据
+  reference: docs/planning/16-decision-records.md#L100
+  title: 连续 SINK 加独立 WHERE
+Q59:
+  kind: 需求依据
+  reference: docs/planning/16-decision-records.md#L101
+  title: ParameterResolver SPI
+Q60:
+  kind: 需求依据
+  reference: docs/planning/16-decision-records.md#L102
+  title: 连接测试、预览、Schema Diff
+Q61:
+  kind: 需求依据
+  reference: docs/planning/16-decision-records.md#L103
+  title: 轻量 CLI 复用 SDK 和 spark-submit
+Q62:
+  kind: 需求依据
+  reference: docs/planning/16-decision-records.md#L104
+  title: 独立 ANTLR4 DSL 语法
+Q63:
+  kind: 需求依据
+  reference: docs/planning/16-decision-records.md#L110
+  title: 规则驱动 ExecutionPlanner
+Q64:
+  kind: 需求依据
+  reference: docs/planning/16-decision-records.md#L111
+  title: JdbcSplitPlanner SPI
+Q65:
+  kind: 需求依据
+  reference: docs/planning/16-decision-records.md#L112
+  title: 大表默认避免精确 COUNT
+Q66:
+  kind: 需求依据
+  reference: docs/planning/16-decision-records.md#L113
+  title: 默认 BEST_EFFORT，严格快照按能力开放
+Q67:
+  kind: 需求依据
+  reference: docs/planning/16-decision-records.md#L114
+  title: BulkLoadProvider SPI
+Q68:
+  kind: 需求依据
+  reference: docs/planning/16-decision-records.md#L115
+  title: 读、计算、写独立规划
+Q69:
+  kind: 需求依据
+  reference: docs/planning/16-decision-records.md#L116
+  title: FIXED 和 AUTO 先行，后续 ADAPTIVE
+Q70:
+  kind: 需求依据
+  reference: docs/planning/16-decision-records.md#L117
+  title: 按表规模分类调度
+Q71:
+  kind: 需求依据
+  reference: docs/planning/16-decision-records.md#L118
+  title: 独立 FileDiscoveryProvider
+Q72:
+  kind: 需求依据
+  reference: docs/planning/16-decision-records.md#L119
+  title: targetFileSize 与 fileCount 兼容
+Q73:
+  kind: 需求依据
+  reference: docs/planning/16-decision-records.md#L120
+  title: 缓存和可靠暂存分级选择
+Q74:
+  kind: 需求依据
+  reference: docs/planning/16-decision-records.md#L121
+  title: 独立 Benchmark 和回归调查
+Q75:
+  kind: 需求依据
+  reference: docs/planning/16-decision-records.md#L127
+  title: 原仓库新内核与渐进迁移
+Q76:
+  kind: 架构约束
+  reference: docs/planning/16-decision-records.md#L128
+  title: 分层模块、单向依赖
+Q77:
+  kind: 架构约束
+  reference: docs/planning/16-decision-records.md#L129
+  title: 公共模型与平台协议纯 Java
+Q78:
+  kind: 需求依据
+  reference: docs/planning/16-decision-records.md#L130
+  title: JDK 17 构建，保留存量 JDK 11
+Q79:
+  kind: 需求依据
+  reference: docs/planning/16-decision-records.md#L131
+  title: Maven Wrapper、BOM 和双 Profile
+Q80:
+  kind: 需求依据
+  reference: docs/planning/16-decision-records.md#L132
+  title: 采用独立产品版本 5.0.0
+Q81:
+  kind: 需求依据
+  reference: docs/planning/16-decision-records.md#L133
+  title: SQL、参数和语义优先兼容
+Q82:
+  kind: 架构约束
+  reference: docs/planning/16-decision-records.md#L134
+  title: 保留 GroupId 和 Extension 类名
+Q83:
+  kind: 需求依据
+  reference: docs/planning/16-decision-records.md#L135
+  title: 分三批迁移 Connector
+Q84:
+  kind: 需求依据
+  reference: docs/planning/16-decision-records.md#L136
+  title: 六层自动化测试
+Q85:
+  kind: 需求依据
+  reference: docs/planning/16-decision-records.md#L137
+  title: Runtime、独立 Connector、Maven SDK
+Q86:
+  kind: 需求依据
+  reference: docs/planning/16-decision-records.md#L138
+  title: 中文文档随版本发布
+Q87:
+  kind: 管理决策
+  reference: docs/planning/16-decision-records.md#L144
+  title: 5.0 聚焦新内核与兼容迁移
+Q88:
+  kind: 需求依据
+  reference: docs/planning/16-decision-records.md#L145
+  title: 首版认证候选聚焦核心源和目标
+Q89:
+  kind: 需求依据
+  reference: docs/planning/16-decision-records.md#L146
+  title: 核心双版本同发，插件可分批
+Q90:
+  kind: 管理决策
+  reference: docs/planning/16-decision-records.md#L147
+  title: M0 至 M6 七个里程碑
+Q91:
+  kind: 需求依据
+  reference: docs/planning/16-decision-records.md#L148
+  title: 正确性、兼容性和发行物为 GA 门槛
+Q92:
+  kind: 需求依据
+  reference: docs/planning/16-decision-records.md#L149
+  title: 历史版本维护与迁移窗口
+Q93:
+  kind: 管理决策
+  reference: docs/planning/16-decision-records.md#L150
+  title: 5.1 至 5.5 分主题交付
+Q94:
+  kind: 管理决策
+  reference: docs/planning/16-decision-records.md#L151
+  title: 里程碑驱动，暂不承诺日期
+Q95:
+  kind: 管理决策
+  reference: docs/planning/16-decision-records.md#L152
+  title: 中文 Markdown 规划和设计交付
+R01:
+  kind: 风险
+  reference: docs/planning/02-current-state.md#L22
+  title: '[JDBC 覆盖](../../connectors/jdbc/src/main/scala/com/superior/datatunnel/plugin/jdbc/support/DataTunnelJdbcRelationProvider.scala#L81)
+    先截断或删表重建，再写入'
+R02:
+  kind: 风险
+  reference: docs/planning/02-current-state.md#L23
+  title: '[Iceberg 微批](../../connectors/kafka/src/main/scala/com/superior/datatunnel/plugin/kafka/util/IcebergForeachBatchFn.scala#L13)
+    未消费 batchId，追加直接 insertInto，按键去重未定义事件先后'
+R03:
+  kind: 风险
+  reference: docs/planning/02-current-state.md#L24
+  title: '[Kafka 返回 null](../../connectors/kafka/src/main/scala/com/superior/datatunnel/plugin/kafka/reader/KafkaDataTunnelSource.scala#L54)
+    后 [命令访问 schema](../../core/src/main/scala/org/apache/spark/sql/datatunnel/sql/DataTunnelExprCommand.scala#L154)'
+R04:
+  kind: 风险
+  reference: docs/planning/02-current-state.md#L25
+  title: '[printMetrics](../../core/src/main/scala/org/apache/spark/sql/datatunnel/sql/DataTunnelExprCommand.scala#L165)
+    构造 map 未加入列表。另有 Spark Listener'
+R05:
+  kind: 风险
+  reference: docs/planning/02-current-state.md#L26
+  title: '[Oracle 分片](../../connectors/jdbc/src/main/java/com/superior/datatunnel/plugin/jdbc/JdbcDataTunnelSource.java#L498)
+    上界也读取 min_value'
+R06:
+  kind: 风险
+  reference: docs/planning/02-current-state.md#L27
+  title: '[JDBC 分片前统计](../../connectors/jdbc/src/main/java/com/superior/datatunnel/plugin/jdbc/JdbcDataTunnelSource.java#L345)
+    参数不齐时可能执行 COUNT、MIN、MAX'
+F01:
+  kind: 场景
+  reference: docs/planning/13-testing-and-release.md#L24
+  title: 源端断连
+F02:
+  kind: 场景
+  reference: docs/planning/13-testing-and-release.md#L25
+  title: Executor 失败
+F03:
+  kind: 场景
+  reference: docs/planning/13-testing-and-release.md#L26
+  title: Driver 退出
+F04:
+  kind: 场景
+  reference: docs/planning/13-testing-and-release.md#L27
+  title: 安全覆盖中断
+F05:
+  kind: 场景
+  reference: docs/planning/13-testing-and-release.md#L28
+  title: 多表与多目标
+F06:
+  kind: 场景
+  reference: docs/planning/13-testing-and-release.md#L29
+  title: 并发与补数
+F07:
+  kind: 场景
+  reference: docs/planning/13-testing-and-release.md#L30
+  title: 兼容路径

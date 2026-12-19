@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "domain": {
+      "type": "string",
+      "pattern": "^([A-Z][A-Z0-9]*)$"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "targetVersion": {
+      "type": "string",
+      "pattern": "^(\\d+\\.\\d+\\.\\d+(-[0-9A-Za-z.-]+)?)$"
+    },
+    "components": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "blocked": {
+      "type": "boolean"
+    },
+    "blockReason": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^((TDS)-[A-Z][A-Z0-9]*-[0-9]{3,})$"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "design"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "DRAFT",
+        "REVIEWING",
+        "APPROVED",
+        "SUPERSEDED"
+      ]
+    },
+    "requirements": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "references": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "id",
+    "type",
+    "title",
+    "domain",
+    "revision",
+    "status",
+    "requirements"
+  ]
+}

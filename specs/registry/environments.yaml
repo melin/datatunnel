@@ -1,0 +1,7 @@
+platform:
+- host
+spark:
+- spark-3.5-jdk11
+- spark-3.5-jdk17
+- spark-4.1-jdk17
+- spark-4.1-jdk21

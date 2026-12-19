@@ -1,0 +1,93 @@
+CORE:
+  name: 核心执行
+  path: core
+SQL:
+  name: SQL语法
+  path: sql
+JOB:
+  name: 作业模型
+  path: job
+SPARK:
+  name: 版本适配
+  path: spark
+CLI:
+  name: 命令行
+  path: cli
+SDK:
+  name: 开发接口
+  path: sdk
+PLAN:
+  name: 执行计划
+  path: plan
+CONN:
+  name: 连接器体系
+  path: connector
+JDBC:
+  name: 数据库
+  path: jdbc
+FILE:
+  name: 文件集成
+  path: file
+LAKE:
+  name: 湖仓
+  path: lake
+OLAP:
+  name: 分析数据库
+  path: olap
+DISTCP:
+  name: 文件复制
+  path: distcp
+EXPORT:
+  name: 数据导出
+  path: export
+KAFKA:
+  name: 消息同步
+  path: kafka
+SYNC:
+  name: 同步模式
+  path: sync
+INC:
+  name: 增量同步
+  path: incremental
+DBS:
+  name: 整库同步
+  path: dbs
+SCHEMA:
+  name: 结构管理
+  path: schema
+STATE:
+  name: 状态管理
+  path: state
+COMMIT:
+  name: 提交管理
+  path: commit
+REC:
+  name: 失败恢复
+  path: recovery
+DQ:
+  name: 数据质量
+  path: dq
+OBS:
+  name: 可观测性
+  path: obs
+LINEAGE:
+  name: 血缘
+  path: lineage
+PERF:
+  name: 性能
+  path: perf
+BUILD:
+  name: 工程构建
+  path: build
+TEST:
+  name: 测试体系
+  path: test
+RELEASE:
+  name: 版本发布
+  path: release
+COMPAT:
+  name: 兼容性
+  path: compat
+MIGRATION:
+  name: 迁移
+  path: migration
