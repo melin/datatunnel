@@ -5,7 +5,7 @@ type: task
 title: CI 隔离运行
 domain: TEST
 revision: 1
-status: IN_REVIEW
+status: DONE
 size: M
 targetVersion: 5.0.0
 milestone: M1
@@ -24,6 +24,11 @@ components:
 - core
 verification:
 - build
+completion:
+  commit: 2902ba07951c7f7927b4bee2d63bf40993fbd528
+  report: specs/reports/5.0.0/M1/TASK-TEST-003.md
+  expected: 独立工作目录和依赖缓存，串行及并行通过，单线失败保留日志并阻断
+  actual: 两种顺序共四次构建成功，每次 DistCp 两项测试通过，类扫描分别为 162911 和 156677。互斥 Profile 退出 1 并保留 build-3.5.log
 ---
 
 # TASK-TEST-003 · CI 隔离运行

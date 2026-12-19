@@ -63,7 +63,7 @@
 | 5.0.0 | BLOCKED | [TR-SPARK-003](../requirements/technical/spark/TR-SPARK-003.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [TR-SPARK-004](../requirements/technical/spark/TR-SPARK-004.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [TR-TEST-002](../requirements/technical/test/TR-TEST-002.md) | 缺少匹配的通过证据 |
-| 5.0.0 | BLOCKED | [TR-TEST-003](../requirements/technical/test/TR-TEST-003.md) | 任务未完成 TASK-TEST-003、缺少匹配的通过证据 |
+| 5.0.0 | BLOCKED | [TR-TEST-003](../requirements/technical/test/TR-TEST-003.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | 发行物 | 未满足发布条件 documentation |
 | 5.0.0 | BLOCKED | 发行物 | 未满足发布条件 compatibility |
 | 5.0.0 | BLOCKED | 发行物 | 未满足发布条件 performance |
@@ -72,7 +72,6 @@
 | 5.0.0 | BLOCKED | 发行物 | 未满足发布条件 baseline |
 | 5.0.0 | BLOCKED | 发行物 | 尚未冻结或规格已偏离基线 |
 | 5.0.0 | BLOCKED | 发行物 | 缺少候选构件 spark-3.5-jdk11,spark-3.5-jdk17,spark-4.1-jdk17,spark-4.1-jdk21 |
-| 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-TEST-003](../tasks/5.0.0/M1/TASK-TEST-003.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-CORE-001](../tasks/5.0.0/M2/TASK-CORE-001.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-JOB-001](../tasks/5.0.0/M2/TASK-JOB-001.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-JOB-002](../tasks/5.0.0/M2/TASK-JOB-002.md) |
