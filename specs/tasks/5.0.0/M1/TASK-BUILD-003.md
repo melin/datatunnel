@@ -5,7 +5,7 @@ type: task
 title: 统一 Wrapper 与 BOM
 domain: BUILD
 revision: 1
-status: IN_REVIEW
+status: DONE
 size: M
 targetVersion: 5.0.0
 milestone: M1
@@ -23,6 +23,12 @@ components:
 - assembly/pom.xml
 verification:
 - build
+completion:
+  commit: 1aec48dc18d6819252bdcf7e30de621f7191fd98
+  report: specs/reports/5.0.0/M1/TASK-BUILD-003.md
+  expected: Wrapper 按根 POM 选择互斥版本及目标名称
+  actual: JDK 17 下 Maven 3.9.16 两个 Profile 均生成带 spark-3.5_2.12 或 spark-4.1_2.13 的 API JAR，同时选择两者在 validate 抛出 Conflicting
+    profiles
 ---
 
 # TASK-BUILD-003 · 统一 Wrapper 与 BOM
