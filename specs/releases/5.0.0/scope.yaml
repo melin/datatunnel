@@ -1,6 +1,9 @@
 version: 5.0.0
 status: DEVELOPING
-artifacts: {}
+artifacts:
+  host:
+    gitCommit: 4bd4330b8aeed3fe6a608744591740130a52f11c
+    digest: sha256:cff8f7da5b8a69098b174c9b2bb7c54362037f96c0b2a7b05c81c07d4813a65c
 gates:
   documentation: false
   compatibility: false

@@ -51,7 +51,6 @@
 | 5.0.0 | BLOCKED | [NFR-REC-001](../requirements/non-functional/recovery/NFR-REC-001.md) | 任务未完成 TASK-REC-001、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
 | 5.0.0 | BLOCKED | [NFR-SDK-001](../requirements/non-functional/sdk/NFR-SDK-001.md) | 任务未完成 TASK-SDK-001、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
 | 5.0.0 | BLOCKED | [NFR-SPARK-001](../requirements/non-functional/spark/NFR-SPARK-001.md) | 任务未完成 TASK-SPARK-005、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
-| 5.0.0 | BLOCKED | [TR-BUILD-001](../requirements/technical/build/TR-BUILD-001.md) | 任务未完成 TASK-BUILD-001、缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [TR-BUILD-002](../requirements/technical/build/TR-BUILD-002.md) | 任务未完成 TASK-BUILD-002、缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [TR-BUILD-003](../requirements/technical/build/TR-BUILD-003.md) | 任务未完成 TASK-BUILD-003、任务未完成 TASK-BUILD-004、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
 | 5.0.0 | BLOCKED | [TR-CONN-001](../requirements/technical/connector/TR-CONN-001.md) | 任务未完成 TASK-CONN-001、缺少匹配的通过证据 |
@@ -75,8 +74,7 @@
 | 5.0.0 | BLOCKED | 发行物 | 未满足发布条件 migration |
 | 5.0.0 | BLOCKED | 发行物 | 未满足发布条件 baseline |
 | 5.0.0 | BLOCKED | 发行物 | 尚未冻结或规格已偏离基线 |
-| 5.0.0 | BLOCKED | 发行物 | 缺少候选构件 host,spark-3.5-jdk11,spark-3.5-jdk17,spark-4.1-jdk17,spark-4.1-jdk21 |
-| 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-BUILD-001](../tasks/5.0.0/M0/TASK-BUILD-001.md) |
+| 5.0.0 | BLOCKED | 发行物 | 缺少候选构件 spark-3.5-jdk11,spark-3.5-jdk17,spark-4.1-jdk17,spark-4.1-jdk21 |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-BUILD-002](../tasks/5.0.0/M0/TASK-BUILD-002.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-COMMIT-002](../tasks/5.0.0/M0/TASK-COMMIT-002.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-CONN-001](../tasks/5.0.0/M0/TASK-CONN-001.md) |

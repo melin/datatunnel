@@ -5,7 +5,7 @@ type: task
 title: 父工程解析
 domain: BUILD
 revision: 1
-status: IN_PROGRESS
+status: DONE
 size: M
 targetVersion: 5.0.0
 milestone: M0
@@ -23,6 +23,12 @@ components:
 - assembly/pom.xml
 verification:
 - build
+completion:
+  commit: 4bd4330b8aeed3fe6a608744591740130a52f11c
+  report: specs/reports/5.0.0/M0/TASK-BUILD-001.md
+  expected: 根与子模块版本、来源一致并记录插件；第二个空仓库重新构建
+  actual: 25 个活动模块的有效模型均为 5.0.0-SNAPSHOT，根及连接器父坐标匹配，插件清单一致；两次独立 checkout 和空 Maven 本地仓库 verify 成功，均无工作区差异，未解析外部 DataTunnel
+    父包
 ---
 
 # TASK-BUILD-001 · 父工程解析
