@@ -5,7 +5,7 @@ type: task
 title: 双版本运行矩阵
 domain: SPARK
 revision: 1
-status: IN_REVIEW
+status: DONE
 size: M
 targetVersion: 5.0.0
 milestone: M1
@@ -27,6 +27,11 @@ components:
 - common
 verification:
 - integration
+completion:
+  commit: 8d499b0c51312a541ce85f575d27dcad9b18d009
+  report: specs/reports/5.0.0/M1/TASK-SPARK-005.md
+  expected: 两条线分别构建一次，四个运行组合结果一致，缺项失败
+  actual: 双线四个运行组合均通过核心冒烟与缺项检查。SQL 回放、HELP 五列、三个导出值、错误限定名、重试读取 3 和并发读取 11、DistCp 键 1/2/3 全部符合预期
 ---
 
 # TASK-SPARK-005 · 双版本运行矩阵
