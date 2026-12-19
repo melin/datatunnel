@@ -5,7 +5,7 @@ type: design
 title: 四环境冒烟
 domain: SPARK
 revision: 1
-status: REVIEWING
+status: APPROVED
 requirements:
 - NFR-SPARK-001
 - TR-TEST-003

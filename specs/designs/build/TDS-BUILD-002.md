@@ -5,7 +5,7 @@ type: design
 title: 双构建线
 domain: BUILD
 revision: 1
-status: REVIEWING
+status: APPROVED
 requirements:
 - TR-BUILD-003
 - NFR-COMPAT-001

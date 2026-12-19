@@ -6,7 +6,7 @@ title: ParserInterface 版本隔离
 domain: SPARK
 revision: 1
 feature: FEAT-SPARK
-approvalStatus: REVIEWING
+approvalStatus: APPROVED
 priority: P0
 targetVersion: 5.0.0
 origin: NEW

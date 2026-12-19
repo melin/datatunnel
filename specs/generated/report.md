@@ -44,26 +44,26 @@
 | 5.0.0 | BLOCKED | [FR-SQL-003](../requirements/functional/sql/FR-SQL-003.md) | 任务未完成 TASK-SQL-003、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
 | 5.0.0 | BLOCKED | [FR-SQL-004](../requirements/functional/sql/FR-SQL-004.md) | 任务未完成 TASK-SQL-004、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
 | 5.0.0 | BLOCKED | [FR-SYNC-001](../requirements/functional/sync/FR-SYNC-001.md) | 任务未完成 TASK-SYNC-001、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
-| 5.0.0 | BLOCKED | [NFR-COMPAT-001](../requirements/non-functional/compat/NFR-COMPAT-001.md) | 任务未完成 TASK-COMPAT-001、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
+| 5.0.0 | BLOCKED | [NFR-COMPAT-001](../requirements/non-functional/compat/NFR-COMPAT-001.md) | 任务未完成 TASK-COMPAT-001、缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [NFR-COMPAT-002](../requirements/non-functional/compat/NFR-COMPAT-002.md) | 任务未完成 TASK-COMPAT-002、任务未完成 TASK-COMPAT-003、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
-| 5.0.0 | BLOCKED | [NFR-PERF-001](../requirements/non-functional/perf/NFR-PERF-001.md) | 任务未完成 TASK-PERF-001、缺少匹配的通过证据、需求未批准 |
+| 5.0.0 | BLOCKED | [NFR-PERF-001](../requirements/non-functional/perf/NFR-PERF-001.md) | 任务未完成 TASK-PERF-001、缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [NFR-PERF-002](../requirements/non-functional/perf/NFR-PERF-002.md) | 任务未完成 TASK-PERF-002、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
 | 5.0.0 | BLOCKED | [NFR-REC-001](../requirements/non-functional/recovery/NFR-REC-001.md) | 任务未完成 TASK-REC-001、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
 | 5.0.0 | BLOCKED | [NFR-SDK-001](../requirements/non-functional/sdk/NFR-SDK-001.md) | 任务未完成 TASK-SDK-001、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
-| 5.0.0 | BLOCKED | [NFR-SPARK-001](../requirements/non-functional/spark/NFR-SPARK-001.md) | 任务未完成 TASK-SPARK-005、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
-| 5.0.0 | BLOCKED | [TR-BUILD-003](../requirements/technical/build/TR-BUILD-003.md) | 任务未完成 TASK-BUILD-003、任务未完成 TASK-BUILD-004、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
+| 5.0.0 | BLOCKED | [NFR-SPARK-001](../requirements/non-functional/spark/NFR-SPARK-001.md) | 任务未完成 TASK-SPARK-005、缺少匹配的通过证据 |
+| 5.0.0 | BLOCKED | [TR-BUILD-003](../requirements/technical/build/TR-BUILD-003.md) | 任务未完成 TASK-BUILD-003、任务未完成 TASK-BUILD-004、缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [TR-CONN-002](../requirements/technical/connector/TR-CONN-002.md) | 任务未完成 TASK-CONN-004、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
 | 5.0.0 | BLOCKED | [TR-JDBC-001](../requirements/technical/jdbc/TR-JDBC-001.md) | 任务未完成 TASK-JDBC-003、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
 | 5.0.0 | BLOCKED | [TR-MIGRATION-001](../requirements/technical/migration/TR-MIGRATION-001.md) | 任务未完成 TASK-MIGRATION-001、任务未完成 TASK-MIGRATION-002、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
 | 5.0.0 | BLOCKED | [TR-RELEASE-001](../requirements/technical/release/TR-RELEASE-001.md) | 任务未完成 TASK-RELEASE-001、任务未完成 TASK-RELEASE-003、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
 | 5.0.0 | BLOCKED | [TR-RELEASE-002](../requirements/technical/release/TR-RELEASE-002.md) | 任务未完成 TASK-RELEASE-002、任务未完成 TASK-RELEASE-004、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
 | 5.0.0 | BLOCKED | [TR-SDK-001](../requirements/technical/sdk/TR-SDK-001.md) | 任务未完成 TASK-SDK-003、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
-| 5.0.0 | BLOCKED | [TR-SPARK-001](../requirements/technical/spark/TR-SPARK-001.md) | 任务未完成 TASK-SPARK-001、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
-| 5.0.0 | BLOCKED | [TR-SPARK-002](../requirements/technical/spark/TR-SPARK-002.md) | 任务未完成 TASK-SPARK-002、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
-| 5.0.0 | BLOCKED | [TR-SPARK-003](../requirements/technical/spark/TR-SPARK-003.md) | 任务未完成 TASK-SPARK-003、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
-| 5.0.0 | BLOCKED | [TR-SPARK-004](../requirements/technical/spark/TR-SPARK-004.md) | 任务未完成 TASK-SPARK-004、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
-| 5.0.0 | BLOCKED | [TR-TEST-002](../requirements/technical/test/TR-TEST-002.md) | 任务未完成 TASK-TEST-002、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
-| 5.0.0 | BLOCKED | [TR-TEST-003](../requirements/technical/test/TR-TEST-003.md) | 任务未完成 TASK-TEST-003、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
+| 5.0.0 | BLOCKED | [TR-SPARK-001](../requirements/technical/spark/TR-SPARK-001.md) | 任务未完成 TASK-SPARK-001、缺少匹配的通过证据 |
+| 5.0.0 | BLOCKED | [TR-SPARK-002](../requirements/technical/spark/TR-SPARK-002.md) | 任务未完成 TASK-SPARK-002、缺少匹配的通过证据 |
+| 5.0.0 | BLOCKED | [TR-SPARK-003](../requirements/technical/spark/TR-SPARK-003.md) | 任务未完成 TASK-SPARK-003、缺少匹配的通过证据 |
+| 5.0.0 | BLOCKED | [TR-SPARK-004](../requirements/technical/spark/TR-SPARK-004.md) | 任务未完成 TASK-SPARK-004、缺少匹配的通过证据 |
+| 5.0.0 | BLOCKED | [TR-TEST-002](../requirements/technical/test/TR-TEST-002.md) | 任务未完成 TASK-TEST-002、缺少匹配的通过证据 |
+| 5.0.0 | BLOCKED | [TR-TEST-003](../requirements/technical/test/TR-TEST-003.md) | 任务未完成 TASK-TEST-003、缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | 发行物 | 未满足发布条件 documentation |
 | 5.0.0 | BLOCKED | 发行物 | 未满足发布条件 compatibility |
 | 5.0.0 | BLOCKED | 发行物 | 未满足发布条件 performance |

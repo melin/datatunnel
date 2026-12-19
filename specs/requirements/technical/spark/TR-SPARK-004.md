@@ -6,7 +6,7 @@ title: 监听器版本边界
 domain: SPARK
 revision: 1
 feature: FEAT-SPARK
-approvalStatus: REVIEWING
+approvalStatus: APPROVED
 priority: P0
 targetVersion: 5.0.0
 origin: ENHANCED

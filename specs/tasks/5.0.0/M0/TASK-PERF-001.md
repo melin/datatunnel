@@ -5,7 +5,7 @@ type: task
 title: 规划与传输基准
 domain: PERF
 revision: 1
-status: TODO
+status: IN_PROGRESS
 size: M
 targetVersion: 5.0.0
 milestone: M0

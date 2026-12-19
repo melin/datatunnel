@@ -5,7 +5,7 @@ type: design
 title: 基准数据集
 domain: PERF
 revision: 1
-status: REVIEWING
+status: APPROVED
 requirements:
 - NFR-PERF-001
 - TR-TEST-002

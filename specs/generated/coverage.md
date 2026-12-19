@@ -8,10 +8,10 @@
 | criteria | 13 | 136 | 9.56 |
 | cases | 117 | 136 | 86.03 |
 | environments | 13 | 439 | 2.96 |
-| approved | 14 | 83 | 16.87 |
+| approved | 24 | 83 | 28.92 |
 | designDraft | 69 | 83 | 83.13 |
-| designApproved | 15 | 83 | 18.07 |
+| designApproved | 24 | 83 | 28.92 |
 | taskAssignment | 61 | 83 | 73.49 |
 | hasAC | 69 | 83 | 83.13 |
-| ready | 14 | 83 | 16.87 |
+| ready | 24 | 83 | 28.92 |
 | verified | 9 | 83 | 10.84 |

@@ -5,7 +5,7 @@ type: design
 title: 内部接口隔离
 domain: SPARK
 revision: 1
-status: REVIEWING
+status: APPROVED
 requirements:
 - TR-SPARK-001
 - TR-SPARK-002
