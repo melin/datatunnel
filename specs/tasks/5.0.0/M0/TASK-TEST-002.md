@@ -5,7 +5,7 @@ type: task
 title: 文件与覆盖基准
 domain: TEST
 revision: 1
-status: IN_PROGRESS
+status: IN_REVIEW
 size: M
 targetVersion: 5.0.0
 milestone: M0
