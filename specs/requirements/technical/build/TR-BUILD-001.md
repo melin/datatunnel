@@ -6,7 +6,7 @@ title: 父工程解析
 domain: BUILD
 revision: 1
 feature: FEAT-BUILD
-approvalStatus: REVIEWING
+approvalStatus: APPROVED
 priority: P0
 targetVersion: 5.0.0
 origin: NEW

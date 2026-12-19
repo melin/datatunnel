@@ -6,7 +6,7 @@ title: 发行能力盘点
 domain: CONN
 revision: 1
 feature: FEAT-CONN
-approvalStatus: REVIEWING
+approvalStatus: APPROVED
 priority: P0
 targetVersion: 5.0.0
 origin: NEW

@@ -5,7 +5,7 @@ type: design
 title: 存量行为快照
 domain: COMPAT
 revision: 1
-status: REVIEWING
+status: APPROVED
 requirements:
 - TR-TEST-001
 - TR-CONN-001

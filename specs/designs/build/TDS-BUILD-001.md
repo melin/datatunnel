@@ -5,7 +5,7 @@ type: design
 title: 清洁构建基线
 domain: BUILD
 revision: 1
-status: REVIEWING
+status: APPROVED
 requirements:
 - TR-BUILD-001
 - TR-BUILD-002
