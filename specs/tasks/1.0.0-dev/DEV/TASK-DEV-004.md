@@ -6,7 +6,7 @@ title: 研发质量门禁
 domain: DEV
 revision: 1
 targetVersion: 1.0.0-dev
-status: TODO
+status: IN_PROGRESS
 size: S
 milestone: DEV
 workPackage: DEV.1

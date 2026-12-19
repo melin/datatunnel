@@ -1,0 +1,168 @@
+"""Exercise real indexes without modifying the developer's Git history."""
+
+import contextlib
+import os
+import shutil
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+BASE = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(BASE))
+from dt_req import commits
+from dt_req.catalog import Catalog
+from dt_req.cli import command, parser
+
+ROOT = BASE.parents[1]
+KEY = "TASK-DEV-002"
+MSG = """feat(frs): [TR-DEV-002] 增加提交检查
+
+Refs: TR-DEV-002
+Design: TDS-DEV-001
+Task: TASK-DEV-002
+AC: AC-TR-DEV-002-01"""
+
+
+class Governance(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.catalog = Catalog(ROOT)
+
+    def test_invalid_messages(self):
+        for text in [
+            "update",
+            MSG.splitlines()[0],
+            MSG.replace("TR-DEV-002", "TR-DEV-999"),
+            MSG.replace(KEY, "TASK-DEV-001"),
+            MSG.replace("AC-TR-DEV-002", "AC-TR-DEV-003"),
+            MSG.replace("TDS-DEV-001", "TDS-BUILD-001"),
+            MSG.split("Design:")[0],
+        ]:
+            with self.subTest(text=text), self.assertRaises(ValueError):
+                commits.validate_message(self.catalog, text, {"pom.xml"})
+
+    def test_bootstrap(self):
+        commits.validate_message(
+            self.catalog,
+            "docs(frs): [TR-DEV-002] 新增规格\n\nRefs: TR-DEV-002",
+            {"specs/a.md"},
+        )
+        commits.validate_message(self.catalog, MSG, {"tool.py"})
+
+    def fixture(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        root = Path(tmp.name)
+        for p in (
+            "specs/registry",
+            "specs/releases",
+            "specs/requirements/technical/dev",
+            "specs/designs/dev",
+            "specs/tasks/1.0.0-dev",
+            "docs/planning",
+        ):
+            shutil.copytree(ROOT / p, root / p)
+        for path in (root / "specs/tasks").rglob("*.md"):
+            import yaml
+
+            _, meta, body = path.read_text().split("---", 2)
+            data = yaml.safe_load(meta)
+            data["status"] = "TODO"
+            for field in ("completion", "blocked", "blockReason"):
+                data.pop(field, None)
+            path.write_text(
+                "---\n" + yaml.safe_dump(data, allow_unicode=True) + "---" + body
+            )
+        return root
+
+    def test_transition_failure_is_atomic(self):
+        root = self.fixture()
+
+        def step(action, *args):
+            return command(
+                Catalog(root), parser().parse_args(["task", action, KEY, *args])
+            )[1]
+
+        path = root / self.catalog.paths[KEY]
+        step("ready")
+        step("block", "--reason", "资源不足")
+        before = path.read_bytes()
+        with self.assertRaises(ValueError):
+            step("start")
+        self.assertEqual(path.read_bytes(), before)
+        step("unblock")
+        step("start")
+        step("review")
+        with self.assertRaises(ValueError):
+            step("complete")
+        self.assertEqual(step("rework")["to"], "IN_PROGRESS")
+
+    def test_index_history_and_completion(self):
+        root = self.fixture()
+        env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+        with contextlib.chdir(root), patch.dict(os.environ, env, clear=True):
+
+            def git(*args):
+                return commits.git(
+                    "-c",
+                    "user.name=Test",
+                    "-c",
+                    "user.email=test@example.org",
+                    "-c",
+                    "commit.gpgsign=false",
+                    "-c",
+                    "core.hooksPath=/dev/null",
+                    *args,
+                )
+
+            git("init", "-q")
+            git("commit", "--allow-empty", "-qm", "base")
+            base = git("rev-parse", "HEAD")
+            for action in ("start", "review"):
+                command(Catalog(root), parser().parse_args(["task", action, KEY]))
+            Path("tool.py").write_text("pass\n")
+            git("add", ".")
+            path = root / self.catalog.paths[KEY]
+            original = path.read_bytes()
+            path.write_text("broken")
+            Path("msg").write_text(MSG)
+            commits.run(parser().parse_args(["commit-check", "--message-file", "msg"]))
+            git("commit", "-qm", MSG)
+            sha = git("rev-parse", "HEAD")
+            with patch.object(commits, "BASE", base):
+                self.assertEqual(
+                    commits.run(
+                        parser().parse_args(
+                            ["commit-check", "--range", base + "..HEAD"]
+                        )
+                    )["checked"],
+                    1,
+                )
+            git("add", str(path))
+            with self.assertRaises(ValueError):
+                commits.run(parser().parse_args(["commit-check", "--staged"]))
+            path.write_bytes(original)
+            report = Path("specs/reports/test.md")
+            report.parent.mkdir(exist_ok=True)
+            args = parser().parse_args(
+                [
+                    "task",
+                    "complete",
+                    KEY,
+                    "--report",
+                    str(report),
+                    "--commit",
+                    sha,
+                    "--expected",
+                    "成功",
+                    "--actual",
+                    "成功",
+                ]
+            )
+            report.write_text(KEY)
+            with self.assertRaises(ValueError):
+                command(Catalog(root), args)
+            report.write_text(KEY + " " + sha)
+            self.assertEqual(command(Catalog(root), args)[1]["to"], "DONE")

@@ -7,6 +7,7 @@ from pathlib import Path
 
 import yaml
 
+from . import commits, tasks
 from .catalog import FOLDERS, REQ, TYPES, Catalog, require
 from .reports import changed, generate, trace
 from .status import Assessment
@@ -16,6 +17,9 @@ def parser():
     p = argparse.ArgumentParser(prog="dt-req")
     sub = p.add_subparsers(dest="cmd", required=True)
     for cmd in [
+        "commit-check",
+        "progress",
+        "task",
         "validate",
         "list",
         "show",
@@ -68,6 +72,18 @@ def parser():
             )
         if cmd == "validate":
             arg.add_argument("--quality", action="store_true")
+        if cmd == "commit-check":
+            group = arg.add_mutually_exclusive_group(required=True)
+            group.add_argument("--staged", action="store_true")
+            group.add_argument("--message-file", type=Path)
+            group.add_argument("--range")
+        if cmd == "progress":
+            arg.add_argument("--milestone", required=True)
+        if cmd == "task":
+            arg.add_argument("action", choices=[*tasks.TRANSITIONS, "block", "unblock"])
+            arg.add_argument("id")
+            for key in ("reason", "commit", "report", "expected", "actual"):
+                arg.add_argument("--" + key)
         if cmd == "new":
             arg.add_argument(
                 "kind",
@@ -191,6 +207,10 @@ def command(c, args):
         return 2, {"errors": c.errors}
     if getattr(args, "version", None):
         require(args.version in c.releases, "未知版本")
+    if cmd == "progress":
+        return 0, tasks.progress(c, args.milestone)
+    if cmd == "task":
+        return 0, tasks.update(c, args)
     if cmd == "new":
         return 0, create(c, args)
     if cmd == "validate":
@@ -302,7 +322,11 @@ def command(c, args):
 def main():
     args = parser().parse_args()
     try:
-        code, result = command(Catalog(Path.cwd()), args)
+        code, result = (
+            (0, commits.run(args))
+            if args.cmd == "commit-check"
+            else command(Catalog(Path.cwd()), args)
+        )
     except (
         OSError,
         ValueError,
