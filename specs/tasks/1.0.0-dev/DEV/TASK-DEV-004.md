@@ -6,7 +6,7 @@ title: 研发质量门禁
 domain: DEV
 revision: 1
 targetVersion: 1.0.0-dev
-status: IN_PROGRESS
+status: DONE
 size: S
 milestone: DEV
 workPackage: DEV.1
@@ -21,6 +21,11 @@ components:
 - .githooks
 verification:
 - integration
+completion:
+  commit: 028de7e907d0addd03402e328e530b5872d04140
+  report: specs/reports/governance/TASK-DEV-004.md
+  expected: 本地钩子拒绝错误提交并接入 CI
+  actual: 实际钩子对无 ID 消息返回非零，有效提交通过
 ---
 
 # TASK-DEV-004 · 研发质量门禁

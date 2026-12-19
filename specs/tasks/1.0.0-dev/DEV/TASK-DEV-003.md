@@ -6,7 +6,7 @@ title: Codex 需求驱动研发
 domain: DEV
 revision: 1
 targetVersion: 1.0.0-dev
-status: IN_PROGRESS
+status: DONE
 size: S
 milestone: DEV
 workPackage: DEV.1
@@ -21,6 +21,11 @@ components:
 - AGENTS.md
 verification:
 - review
+completion:
+  commit: bad4ec7b8d9593fda0b2597d72e0f299c0e9305d
+  report: specs/reports/governance/TASK-DEV-003.md
+  expected: 授权与评审边界一致
+  actual: 对照研发 Q38～55 复核 AGENTS.md 和三个开发技能通过
 ---
 
 # TASK-DEV-003 · Codex 需求驱动研发

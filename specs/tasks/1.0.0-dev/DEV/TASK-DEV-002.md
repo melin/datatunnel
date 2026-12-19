@@ -6,7 +6,7 @@ title: Git 提交关联需求
 domain: DEV
 revision: 1
 targetVersion: 1.0.0-dev
-status: IN_PROGRESS
+status: DONE
 size: S
 milestone: DEV
 workPackage: DEV.1
@@ -21,6 +21,11 @@ components:
 - tools/requirements
 verification:
 - unit
+completion:
+  commit: 4757e3724d9ef5d9ce498b722916532c38da1d59
+  report: specs/reports/governance/TASK-DEV-002.md
+  expected: 校验实际提交快照
+  actual: 暂存区与历史树测试通过，伪造和越界 ID 被拒绝
 ---
 
 # TASK-DEV-002 · Git 提交关联需求

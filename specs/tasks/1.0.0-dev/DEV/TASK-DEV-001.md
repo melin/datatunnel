@@ -6,7 +6,7 @@ title: FRS 任务流转与追溯
 domain: DEV
 revision: 1
 targetVersion: 1.0.0-dev
-status: IN_PROGRESS
+status: DONE
 size: S
 milestone: DEV
 workPackage: DEV.1
@@ -21,6 +21,11 @@ components:
 - tools/requirements
 verification:
 - unit
+completion:
+  commit: 4757e3724d9ef5d9ce498b722916532c38da1d59
+  report: specs/reports/governance/TASK-DEV-001.md
+  expected: 拒绝无效流转和无效报告
+  actual: 26 项工具测试通过，覆盖阻断、返工、完整提交和报告检查
 ---
 
 # TASK-DEV-001 · FRS 任务流转与追溯
