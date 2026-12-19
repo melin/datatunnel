@@ -20,3 +20,16 @@ cp=$(python3.11 dev/spark/pack.py "bundle-$line")
 每次设置 JAVA_HOME 指向对应的运行 JDK，执行 `bash dev/spark/verify.sh "$line" "bundle-$line" "$RESULTS"`。同一轮四个进程共享新建的空结果目录，或将四个 JSON 汇集到同一空目录。全部返回成功后运行 `python3.11 dev/spark/matrix.py "$RESULTS"`。缺少组合、版本不符或同线清单不同均失败。用 `python3.11 -B -m unittest discover dev/spark` 重放负例。
 
 测试加载真实扩展，检查历史 SQL 的输出行、HELP 字段、跨 Catalog 导出、异常分类、并发和重试统计，以及临时目录 DistCp 键集。ExecutionChecks 主动触发一次失败，日志中的 first attempt 属于预期。driver 和 executor 在 local 模式加载同一 JAR，此检查不覆盖跨主机分发、生产 Hadoop 环境、外部数据库写入或所有连接器的认证。
+
+## GitHub Actions
+
+[工作流](../../.github/workflows/spark.yml) 在 PR、master 推送及手动触发时启动。两个构建任务各自下载依赖，构建日志和测试 XML 保留 7 天，运行包保留 1 天。四个运行任务分别下载匹配的包。汇总任务 `matrix-check` 同时检查上游状态和四份结果。分支保护由仓库管理员配置。
+
+本地可在独立检出中用 `bash dev/spark/build.sh 3.5 "$OUT" "$REPO"` 执行同一构建，OUT 和 REPO 分别指向新的输出目录和本线 Maven 仓库。换到另一份检出运行 4.1。先串行再并行，各次使用新输出目录。检查两份 build 日志、manifest 和 Surefire XML。重放构建失败可在独立检出运行以下命令。
+
+```bash
+if bash dev/spark/build.sh 3.5 "$OUT/conflict" "$REPO" -Pspark-4.1; then
+  exit 1
+fi
+grep -F "Conflicting profiles" "$OUT/conflict/build-3.5.log"
+```
