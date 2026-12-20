@@ -6,7 +6,7 @@ title: 统一错误码与排障指南
 domain: OBS
 revision: 1
 targetVersion: 5.0.0
-status: TODO
+status: IN_PROGRESS
 size: M
 requirements:
 - FR-OBS-002

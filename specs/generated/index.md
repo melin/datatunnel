@@ -44,7 +44,7 @@
 | [FR-LAKE-003](../requirements/functional/lake/FR-LAKE-003.md) | 湖表快照与版本增量 | 5.2.0 | NEW | DRAFT | NOT_READY |
 | [FR-LINEAGE-001](../requirements/functional/lineage/FR-LINEAGE-001.md) | 表级及字段血缘 | 5.4.0 | NEW | DRAFT | NOT_READY |
 | [FR-OBS-001](../requirements/functional/obs/FR-OBS-001.md) | 执行报告 | 5.0.0 | ENHANCED | APPROVED | IMPLEMENTED |
-| [FR-OBS-002](../requirements/functional/obs/FR-OBS-002.md) | 统一错误码与排障指南 | 5.0.0 | NEW | APPROVED | READY |
+| [FR-OBS-002](../requirements/functional/obs/FR-OBS-002.md) | 统一错误码与排障指南 | 5.0.0 | NEW | APPROVED | IN_PROGRESS |
 | [FR-OLAP-001](../requirements/functional/olap/FR-OLAP-001.md) | 分析库专用读写 | 5.0.0 | EXISTING | APPROVED | IN_PROGRESS |
 | [FR-PLAN-001](../requirements/functional/plan/FR-PLAN-001.md) | 基础执行计划 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [FR-PLAN-002](../requirements/functional/plan/FR-PLAN-002.md) | 多策略分片及一致快照 | 5.3.0 | NEW | DRAFT | NOT_READY |
