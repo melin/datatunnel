@@ -243,7 +243,7 @@
     },
     "TASK-CORE-002": {
       "revision": 1,
-      "digest": "325e651705e5df57a853979381e0738b3ea353d2e23115346b74c65cd03098f6"
+      "digest": "e9cb5cc6e2be89fd9875d773fad73fca469f058d29545a09d571e181093998db"
     },
     "TASK-CORE-003": {
       "revision": 1,
@@ -403,7 +403,7 @@
     },
     "TASK-SQL-001": {
       "revision": 1,
-      "digest": "00d9ada5d1da4e60c5ad8c3d2d14d88ad3af5fd23ae3e1b01ddafdc31798df30"
+      "digest": "3c2b62e5ac674bd576b7b99d17573a1ad054b414eb50220b71cc69f003e23196"
     },
     "TASK-SQL-002": {
       "revision": 1,

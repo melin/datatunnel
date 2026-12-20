@@ -23,7 +23,20 @@ public final class JobSql {
     }
 
     private void advance() {
-        while (offset < input.length() && Character.isWhitespace(input.charAt(offset))) offset++;
+        while (offset < input.length()) {
+            if (Character.isWhitespace(input.charAt(offset))) {
+                offset++;
+            } else if (input.startsWith("--", offset)) {
+                while (offset < input.length() && input.charAt(offset) != '\n') offset++;
+            } else if (input.startsWith("/*", offset)) {
+                start = offset;
+                int end = input.indexOf("*/", offset + 2);
+                if (end < 0) throw error("expected */");
+                offset = end + 2;
+            } else {
+                break;
+            }
+        }
         start = offset;
         if (offset == input.length()) {
             token = "";

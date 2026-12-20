@@ -1,6 +1,6 @@
 package com.superior.datatunnel.core
 
-import com.gitee.melin.bee.util.{PasswordUtils, SqlUtils}
+import com.gitee.melin.bee.util.PasswordUtils
 import io.github.melin.superior.common.relational.io.ExportTable
 import io.github.melin.superior.parser.spark.{SparkSqlHelper, SparkSqlPostProcessor}
 import io.github.melin.superior.parser.spark.antlr4.SparkSqlParser._
@@ -8,7 +8,6 @@ import io.github.melin.superior.parser.spark.antlr4.{SparkSqlLexer, SparkSqlPars
 import org.antlr.v4.runtime.{CharStream, CharStreams, CodePointCharStream, CommonTokenStream, IntStream, misc}
 import org.antlr.v4.runtime.atn.PredictionMode
 import org.antlr.v4.runtime.misc.{Interval, ParseCancellationException}
-import org.apache.commons.lang3.StringUtils
 import org.apache.spark.internal.Logging
 import org.apache.spark.sql.{AnalysisException, SparkSession}
 import org.apache.spark.sql.catalyst.expressions.Expression
@@ -30,18 +29,45 @@ import scala.collection.JavaConverters._
   */
 class DataTunnelSqlParser(spark: SparkSession, val delegate: ParserInterface) extends ParserBridge with Logging {
 
-  private val versionedJob = java.util.regex.Pattern.compile("(?is)^\\s*DATATUNNEL\\s+OPTIONS\\s*\\(")
-
-  override def parsePlan(sqlText: String): LogicalPlan =
-    if (versionedJob.matcher(sqlText).find()) JobSpecCommand(com.superior.datatunnel.sdk.JobSql.parse(sqlText))
-    else legacyPlan(sqlText)
+  // Look only at command boundaries. In particular, a WITH name may itself be "datatunnel".
+  override def parsePlan(sqlText: String): LogicalPlan = {
+    val lexer = new SparkSqlLexer(new UpperCaseCharStream(CharStreams.fromString(sqlText)))
+    lexer.removeErrorListeners()
+    val tokens = new CommonTokenStream(lexer)
+    def word = tokens.LT(1).getText.toUpperCase(java.util.Locale.ROOT)
+    def advance(): Unit = if (tokens.LA(1) != IntStream.EOF) tokens.consume()
+    val cte = word == "WITH"
+    if (cte) {
+      var depth = 0
+      var scanning = true
+      while (scanning && tokens.LA(1) != IntStream.EOF) {
+        word match {
+          case "(" => depth += 1
+          case ")" if depth > 0 =>
+            depth -= 1
+            advance()
+            if (depth == 0 && word != "," && word != "AS") scanning = false
+          case _ =>
+        }
+        if (scanning) advance()
+      }
+    }
+    val command = word
+    advance()
+    command match {
+      case "DATATUNNEL" if !cte && word == "OPTIONS" =>
+        JobSpecCommand(com.superior.datatunnel.sdk.JobSql.parse(sqlText))
+      case "DATATUNNEL" | "DISTCP"     => legacyPlan(sqlText)
+      case "EXPORT" if word == "TABLE" => legacyPlan(sqlText)
+      case _                           => delegate.parsePlan(sqlText)
+    }
+  }
 
   private def legacyPlan(sqlText: String): LogicalPlan = parse(sqlText) { parser =>
-    val sql = StringUtils.trim(SqlUtils.cleanSqlComment(sqlText))
-    val builder = new DtunnelAstBuilder(sql)
+    val builder = new DtunnelAstBuilder(sqlText)
     builder.visit(parser.singleStatement()) match {
       case plan: LogicalPlan => plan
-      case _                 => delegate.parsePlan(sqlText)
+      case _                 => throw new IllegalArgumentException("Unsupported DataTunnel statement")
     }
   }
 

@@ -55,6 +55,16 @@ public class Replay {
                 System.out.println(c[0]+" "+c[2]+" "+actual);
                 if (!actual.equals(c[3])) failed++;
             }
+            String broken = "/* comment */\nDATATUNNEL SOURCE('hive') OPTIONS(tableName='fixture')\nSINK('log') OPTIONS(numRows=10";
+            try {
+                spark.sessionState().sqlParser().parsePlan(broken);
+                throw new AssertionError("missing extension error");
+            } catch (org.apache.spark.sql.catalyst.parser.ParseException e) {
+                int column = broken.length() - broken.lastIndexOf('\n') - 1;
+                if (!e.start().line().get().equals(3) || !e.start().startPosition().get().equals(column))
+                    throw e;
+                System.out.println("extension-error " + 3 + ":" + column);
+            }
             if (failed > 0) throw new AssertionError(failed + " mismatches");
         } finally {
             spark.stop();

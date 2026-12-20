@@ -57,10 +57,9 @@ case class DataTunnelExprCommand(sqlText: String, ctx: DatatunnelExprContext) ex
 
     sourceOption.setDataSourceType(sourceType)
     if (ctx.ctes() != null) {
-      val cteSql = StringUtils.substring(
-        sqlText,
-        ctx.ctes().start.getStartIndex,
-        ctx.ctes().stop.getStopIndex + 1
+      val cte = ctx.ctes()
+      val cteSql = cte.start.getInputStream.getText(
+        new org.antlr.v4.runtime.misc.Interval(cte.start.getStartIndex, cte.stop.getStopIndex)
       )
       sourceOption.setCteSql(cteSql)
     }
