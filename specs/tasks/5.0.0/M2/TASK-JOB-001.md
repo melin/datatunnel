@@ -5,7 +5,7 @@ type: task
 title: 任务协议版本
 domain: JOB
 revision: 1
-status: IN_REVIEW
+status: DONE
 size: M
 targetVersion: 5.0.0
 milestone: M2
@@ -24,6 +24,11 @@ components:
 - common
 verification:
 - unit
+completion:
+  commit: 602cd83fb8a0a2d5f9b1eaf4d4b102c4d8575ef9
+  report: specs/reports/5.0.0/M2/TASK-JOB-001.md
+  expected: 按协议序列化再加载，核对数组有序且布尔和数值不变，没有运行句柄。输入未知协议主版本，核对报告实际版本和支持范围
+  actual: 有序字段、布尔值、十进制数及逻辑引用保真，拒绝 2.3 并报告支持 1.x
 ---
 
 # TASK-JOB-001 · 任务协议版本

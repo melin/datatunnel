@@ -30,7 +30,7 @@
 | [FR-JDBC-004](../requirements/functional/jdbc/FR-JDBC-004.md) | PostgreSQL 批量写入 | 5.0.0 | EXISTING | REVIEWING | NOT_READY |
 | [FR-JDBC-005](../requirements/functional/jdbc/FR-JDBC-005.md) | Oracle 与 SQL Server 认证 | 5.0.0 | EXISTING | REVIEWING | NOT_READY |
 | [FR-JDBC-006](../requirements/functional/jdbc/FR-JDBC-006.md) | 批量写入语义与并行策略 | 5.3.0 | NEW | DRAFT | NOT_READY |
-| [FR-JOB-001](../requirements/functional/job/FR-JOB-001.md) | 任务协议版本 | 5.0.0 | NEW | APPROVED | IN_PROGRESS |
+| [FR-JOB-001](../requirements/functional/job/FR-JOB-001.md) | 任务协议版本 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [FR-JOB-002](../requirements/functional/job/FR-JOB-002.md) | 三入口等价 | 5.0.0 | NEW | APPROVED | READY |
 | [FR-JOB-003](../requirements/functional/job/FR-JOB-003.md) | 作业参数作用域 | 5.0.0 | NEW | APPROVED | READY |
 | [FR-KAFKA-001](../requirements/functional/kafka/FR-KAFKA-001.md) | 普通消息流停止 | 5.0.0 | EXISTING | APPROVED | IMPLEMENTED |
