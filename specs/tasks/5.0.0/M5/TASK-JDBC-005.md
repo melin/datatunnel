@@ -5,7 +5,7 @@ type: task
 title: PostgreSQL 批量写入
 domain: JDBC
 revision: 1
-status: IN_REVIEW
+status: DONE
 size: M
 targetVersion: 5.0.0
 milestone: M5
@@ -23,6 +23,11 @@ components:
 - common
 verification:
 - integration
+completion:
+  commit: 6635d3d101c2f64fab9fedb67ab4084cabf34c3d
+  report: specs/reports/5.0.0/M5/TASK-JDBC-005.md
+  expected: 用 COPY 导入隔离表并回读，核对行值与源一致且空串区别于 NULL。某批字段超出目标精度，核对报告失败范围，不把部分结果标成功
+  actual: MySQL 主键冲突追加失败且保留旧行，更新与显式 REPLACE 各自核对 6 行。PostgreSQL COPY 6 行回读一致，第二次溢出返回分区 0 和 22003，表仍为 6 行。两张 MySQL 分表各 2 行，来源列可追踪，空匹配拒绝覆盖
 ---
 
 # TASK-JDBC-005 · PostgreSQL 批量写入

@@ -26,8 +26,8 @@
 | [FR-INC-003](../requirements/functional/incremental/FR-INC-003.md) | 回溯与历史补数 | 5.1.0 | NEW | REVIEWING | NOT_READY |
 | [FR-JDBC-001](../requirements/functional/jdbc/FR-JDBC-001.md) | Oracle 分片边界 | 5.0.0 | EXISTING | APPROVED | IMPLEMENTED |
 | [FR-JDBC-002](../requirements/functional/jdbc/FR-JDBC-002.md) | JDBC 查询与范围分片 | 5.0.0 | EXISTING | APPROVED | IMPLEMENTED |
-| [FR-JDBC-003](../requirements/functional/jdbc/FR-JDBC-003.md) | MySQL 批量写入 | 5.0.0 | EXISTING | APPROVED | IN_PROGRESS |
-| [FR-JDBC-004](../requirements/functional/jdbc/FR-JDBC-004.md) | PostgreSQL 批量写入 | 5.0.0 | EXISTING | APPROVED | IN_PROGRESS |
+| [FR-JDBC-003](../requirements/functional/jdbc/FR-JDBC-003.md) | MySQL 批量写入 | 5.0.0 | EXISTING | APPROVED | IMPLEMENTED |
+| [FR-JDBC-004](../requirements/functional/jdbc/FR-JDBC-004.md) | PostgreSQL 批量写入 | 5.0.0 | EXISTING | APPROVED | IMPLEMENTED |
 | [FR-JDBC-005](../requirements/functional/jdbc/FR-JDBC-005.md) | Oracle 与 SQL Server 认证 | 5.0.0 | EXISTING | APPROVED | IN_PROGRESS |
 | [FR-JDBC-006](../requirements/functional/jdbc/FR-JDBC-006.md) | 批量写入语义与并行策略 | 5.3.0 | NEW | DRAFT | NOT_READY |
 | [FR-JOB-001](../requirements/functional/job/FR-JOB-001.md) | 任务协议版本 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
@@ -54,7 +54,7 @@
 | [FR-SQL-004](../requirements/functional/sql/FR-SQL-004.md) | 历史字段映射 | 5.0.0 | EXISTING | APPROVED | IMPLEMENTED |
 | [FR-SQL-005](../requirements/functional/sql/FR-SQL-005.md) | 显式映射与查询变换 | 5.4.0 | NEW | DRAFT | NOT_READY |
 | [FR-STATE-001](../requirements/functional/state/FR-STATE-001.md) | 持久化位点互斥 | 5.1.0 | NEW | REVIEWING | NOT_READY |
-| [FR-SYNC-001](../requirements/functional/sync/FR-SYNC-001.md) | 全量同步与历史分表合并 | 5.0.0 | EXISTING | APPROVED | IN_PROGRESS |
+| [FR-SYNC-001](../requirements/functional/sync/FR-SYNC-001.md) | 全量同步与历史分表合并 | 5.0.0 | EXISTING | APPROVED | IMPLEMENTED |
 | [FR-SYNC-002](../requirements/functional/sync/FR-SYNC-002.md) | 条件分流和目标恢复 | 5.4.0 | NEW | DRAFT | NOT_READY |
 | [NFR-COMPAT-001](../requirements/non-functional/compat/NFR-COMPAT-001.md) | 字节码与依赖兼容 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [NFR-COMPAT-002](../requirements/non-functional/compat/NFR-COMPAT-002.md) | 原生 SQL 委托 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |

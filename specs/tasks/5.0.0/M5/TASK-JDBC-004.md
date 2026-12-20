@@ -5,7 +5,7 @@ type: task
 title: MySQL 批量写入
 domain: JDBC
 revision: 1
-status: IN_REVIEW
+status: DONE
 size: M
 targetVersion: 5.0.0
 milestone: M5
@@ -23,6 +23,11 @@ components:
 - common
 verification:
 - integration
+completion:
+  commit: 6635d3d101c2f64fab9fedb67ab4084cabf34c3d
+  report: specs/reports/5.0.0/M5/TASK-JDBC-004.md
+  expected: 分别按明确约定的批量与更新语义写入，核对核对值和键，LOAD DATA 行为符合声明。要求纯 APPEND 但实现只支持 REPLACE，核对禁止自动替换原行
+  actual: MySQL 主键冲突追加失败且保留旧行，更新与显式 REPLACE 各自核对 6 行。PostgreSQL COPY 6 行回读一致，第二次溢出返回分区 0 和 22003，表仍为 6 行。两张 MySQL 分表各 2 行，来源列可追踪，空匹配拒绝覆盖
 ---
 
 # TASK-JDBC-004 · MySQL 批量写入

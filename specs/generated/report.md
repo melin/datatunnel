@@ -25,8 +25,8 @@
 | 5.0.0 | BLOCKED | [FR-FILE-002](../requirements/functional/file/FR-FILE-002.md) | 任务未完成 TASK-FILE-002、缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [FR-JDBC-001](../requirements/functional/jdbc/FR-JDBC-001.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [FR-JDBC-002](../requirements/functional/jdbc/FR-JDBC-002.md) | 缺少匹配的通过证据 |
-| 5.0.0 | BLOCKED | [FR-JDBC-003](../requirements/functional/jdbc/FR-JDBC-003.md) | 任务未完成 TASK-JDBC-004、缺少匹配的通过证据 |
-| 5.0.0 | BLOCKED | [FR-JDBC-004](../requirements/functional/jdbc/FR-JDBC-004.md) | 任务未完成 TASK-JDBC-005、缺少匹配的通过证据 |
+| 5.0.0 | BLOCKED | [FR-JDBC-003](../requirements/functional/jdbc/FR-JDBC-003.md) | 缺少匹配的通过证据 |
+| 5.0.0 | BLOCKED | [FR-JDBC-004](../requirements/functional/jdbc/FR-JDBC-004.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [FR-JDBC-005](../requirements/functional/jdbc/FR-JDBC-005.md) | 任务未完成 TASK-JDBC-006、缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [FR-JOB-001](../requirements/functional/job/FR-JOB-001.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [FR-JOB-002](../requirements/functional/job/FR-JOB-002.md) | 缺少匹配的通过证据 |
@@ -43,7 +43,7 @@
 | 5.0.0 | BLOCKED | [FR-SQL-002](../requirements/functional/sql/FR-SQL-002.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [FR-SQL-003](../requirements/functional/sql/FR-SQL-003.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [FR-SQL-004](../requirements/functional/sql/FR-SQL-004.md) | 缺少匹配的通过证据 |
-| 5.0.0 | BLOCKED | [FR-SYNC-001](../requirements/functional/sync/FR-SYNC-001.md) | 任务未完成 TASK-SYNC-001、缺少匹配的通过证据 |
+| 5.0.0 | BLOCKED | [FR-SYNC-001](../requirements/functional/sync/FR-SYNC-001.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [NFR-COMPAT-001](../requirements/non-functional/compat/NFR-COMPAT-001.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [NFR-COMPAT-002](../requirements/non-functional/compat/NFR-COMPAT-002.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [NFR-PERF-001](../requirements/non-functional/perf/NFR-PERF-001.md) | 缺少匹配的通过证据 |
@@ -77,15 +77,12 @@
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-EXPORT-001](../tasks/5.0.0/M5/TASK-EXPORT-001.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-FILE-001](../tasks/5.0.0/M5/TASK-FILE-001.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-FILE-002](../tasks/5.0.0/M5/TASK-FILE-002.md) |
-| 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-JDBC-004](../tasks/5.0.0/M5/TASK-JDBC-004.md) |
-| 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-JDBC-005](../tasks/5.0.0/M5/TASK-JDBC-005.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-JDBC-006](../tasks/5.0.0/M5/TASK-JDBC-006.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-LAKE-001](../tasks/5.0.0/M5/TASK-LAKE-001.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-LAKE-002](../tasks/5.0.0/M5/TASK-LAKE-002.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-OLAP-001](../tasks/5.0.0/M5/TASK-OLAP-001.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-PERF-002](../tasks/5.0.0/M5/TASK-PERF-002.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-REC-001](../tasks/5.0.0/M5/TASK-REC-001.md) |
-| 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-SYNC-001](../tasks/5.0.0/M5/TASK-SYNC-001.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-CLI-001](../tasks/5.0.0/M6/TASK-CLI-001.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-CLI-002](../tasks/5.0.0/M6/TASK-CLI-002.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-MIGRATION-001](../tasks/5.0.0/M6/TASK-MIGRATION-001.md) |

@@ -5,7 +5,7 @@ type: task
 title: 全量同步与历史分表合并
 domain: SYNC
 revision: 1
-status: IN_REVIEW
+status: DONE
 size: M
 targetVersion: 5.0.0
 milestone: M5
@@ -22,6 +22,11 @@ components:
 - core
 verification:
 - integration
+completion:
+  commit: 6635d3d101c2f64fab9fedb67ab4084cabf34c3d
+  report: specs/reports/5.0.0/M5/TASK-SYNC-001.md
+  expected: 全量读取并按旧语义合并到单一目标，核对两表所有预期行出现且来源列可追溯。没有匹配表，核对报空匹配，禁止把目标误清空
+  actual: MySQL 主键冲突追加失败且保留旧行，更新与显式 REPLACE 各自核对 6 行。PostgreSQL COPY 6 行回读一致，第二次溢出返回分区 0 和 22003，表仍为 6 行。两张 MySQL 分表各 2 行，来源列可追踪，空匹配拒绝覆盖
 ---
 
 # TASK-SYNC-001 · 全量同步与历史分表合并
