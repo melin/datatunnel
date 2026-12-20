@@ -1,6 +1,9 @@
 version: 1.1.0-dev
 status: DEVELOPING
-artifacts: {}
+artifacts:
+  host:
+    gitCommit: a2ac5d4fc5e478fef1a3380c33c9562e512c3759
+    digest: git-tree:a45f6a1b529d9ef886fcd9c40bccc8e260773a09
 gates:
   documentation: false
   compatibility: false

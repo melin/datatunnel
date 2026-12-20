@@ -6,7 +6,7 @@ title: Codex 研发授权
 domain: DEV
 revision: 1
 targetVersion: 1.1.0-dev
-status: IN_PROGRESS
+status: DONE
 size: M
 requirements:
 - TR-DEV-010
@@ -22,6 +22,11 @@ components:
 - .agents/skills/dt-branch
 verification:
 - unit
+completion:
+  commit: a2ac5d4fc5e478fef1a3380c33c9562e512c3759
+  report: specs/reports/governance/TASK-DEV-011.md
+  expected: 允许推送需求分支和创建草稿 PR，合并、保护设置和正式发行按专项授权
+  actual: AGENTS 与 dt-branch 的权限边界文本回归及人工核对通过。未赋予后续常规合并权限。
 ---
 
 # TASK-DEV-011 · Codex 研发授权

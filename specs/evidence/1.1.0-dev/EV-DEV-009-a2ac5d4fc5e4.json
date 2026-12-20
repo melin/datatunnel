@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1.0",
+  "evidenceId": "EV-DEV-009-a2ac5d4fc5e4",
+  "testCaseId": "TC-DEV-009",
+  "testRevision": 1,
+  "requirements": {
+    "TR-DEV-009": 1
+  },
+  "criteria": [
+    "AC-TR-DEV-009-01"
+  ],
+  "environment": "host",
+  "environmentDetails": {
+    "platform": "Darwin",
+    "python": "3.11.11",
+    "runner": "local"
+  },
+  "version": "1.1.0-dev",
+  "gitCommit": "a2ac5d4fc5e478fef1a3380c33c9562e512c3759",
+  "artifactDigest": "git-tree:a45f6a1b529d9ef886fcd9c40bccc8e260773a09",
+  "method": "unit",
+  "result": "PASSED",
+  "executedAt": "2026-12-20T06:29:30.610046+00:00",
+  "expected": "回移使用 cherry-pick -x 并保留 FRS 和原提交，紧急补丁从受影响版本单独建 PR 并向主干同步",
+  "actual": "模拟来源检查通过，遗漏需求、无来源、合并提交回移被拒绝。Hotfix 路径按规范复核。",
+  "reportPath": "specs/reports/governance/TASK-DEV-010.md"
+}

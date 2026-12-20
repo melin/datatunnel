@@ -6,7 +6,7 @@ title: 统一合并门禁
 domain: DEV
 revision: 1
 targetVersion: 1.1.0-dev
-status: IN_PROGRESS
+status: DONE
 size: M
 requirements:
 - TR-DEV-008
@@ -22,6 +22,11 @@ components:
 - .github/workflows
 verification:
 - unit
+completion:
+  commit: fc44d5fc13b6eb12890fb13a968445a53c5b3239
+  report: specs/reports/governance/TASK-DEV-009.md
+  expected: FRS 必跑，只有明确文档范围允许跳过 Spark，完整路径执行双 Spark 四环境及候选汇总
+  actual: 文档和完整计划的状态组合测试通过，取消、意外跳过及缺失证明被拒绝，actionlint 静态检查通过。
 ---
 
 # TASK-DEV-009 · 统一合并门禁

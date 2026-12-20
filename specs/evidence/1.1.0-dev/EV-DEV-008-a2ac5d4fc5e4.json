@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1.0",
+  "evidenceId": "EV-DEV-008-a2ac5d4fc5e4",
+  "testCaseId": "TC-DEV-008",
+  "testRevision": 1,
+  "requirements": {
+    "TR-DEV-008": 1
+  },
+  "criteria": [
+    "AC-TR-DEV-008-01"
+  ],
+  "environment": "host",
+  "environmentDetails": {
+    "platform": "Darwin",
+    "python": "3.11.11",
+    "runner": "local"
+  },
+  "version": "1.1.0-dev",
+  "gitCommit": "a2ac5d4fc5e478fef1a3380c33c9562e512c3759",
+  "artifactDigest": "git-tree:a45f6a1b529d9ef886fcd9c40bccc8e260773a09",
+  "method": "unit",
+  "result": "PASSED",
+  "executedAt": "2026-12-20T06:29:30.035761+00:00",
+  "expected": "FRS 必跑，只有明确文档范围允许跳过 Spark，完整路径执行双 Spark 四环境及候选汇总",
+  "actual": "文档和完整计划的状态组合测试通过，取消、意外跳过及缺失证明被拒绝，actionlint 静态检查通过。",
+  "reportPath": "specs/reports/governance/TASK-DEV-009.md"
+}

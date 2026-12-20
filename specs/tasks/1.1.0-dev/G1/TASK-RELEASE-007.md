@@ -6,7 +6,7 @@ title: 版本支持与构件推广
 domain: RELEASE
 revision: 1
 targetVersion: 1.1.0-dev
-status: IN_PROGRESS
+status: DONE
 size: M
 requirements:
 - TR-RELEASE-005
@@ -21,6 +21,11 @@ components:
 - tools/requirements
 verification:
 - unit
+completion:
+  commit: a2ac5d4fc5e478fef1a3380c33c9562e512c3759
+  report: specs/reports/governance/TASK-RELEASE-007.md
+  expected: 按大版本区分活跃、维护、安全和停止支持，GA 与候选绑定同一提交和双线构件摘要
+  actual: 支持周期与双线锁测试通过，缺线、错误摘要、提交变化及 SNAPSHOT 被拒绝。
 ---
 
 # TASK-RELEASE-007 · 版本支持与构件推广

@@ -6,7 +6,7 @@ title: 产品版本和标签
 domain: RELEASE
 revision: 1
 targetVersion: 1.1.0-dev
-status: IN_PROGRESS
+status: DONE
 size: M
 requirements:
 - TR-RELEASE-004
@@ -21,6 +21,11 @@ components:
 - tools/requirements
 verification:
 - unit
+completion:
+  commit: a2ac5d4fc5e478fef1a3380c33c9562e512c3759
+  report: specs/reports/governance/TASK-RELEASE-006.md
+  expected: 按产品 SemVer 使用 SNAPSHOT 和带注释的 tag- 前缀，候选序号从 1 开始
+  actual: 候选与 GA 标签测试通过，错误版本、轻量、重复及零编号被拒绝。
 ---
 
 # TASK-RELEASE-006 · 产品版本和标签

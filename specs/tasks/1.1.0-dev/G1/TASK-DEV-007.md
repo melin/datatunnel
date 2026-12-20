@@ -6,7 +6,7 @@ title: 分支生命周期
 domain: DEV
 revision: 1
 targetVersion: 1.1.0-dev
-status: IN_PROGRESS
+status: DONE
 size: M
 requirements:
 - TR-DEV-006
@@ -21,6 +21,11 @@ components:
 - tools/requirements
 verification:
 - unit
+completion:
+  commit: a2ac5d4fc5e478fef1a3380c33c9562e512c3759
+  report: specs/reports/governance/TASK-DEV-007.md
+  expected: 保留旧主干，仅允许删除已合入且无依赖的指定短分支
+  actual: 模拟清理检查通过，目标校验失败、脏树、依赖、非临时分支和非祖先被拒绝。
 ---
 
 # TASK-DEV-007 · 分支生命周期

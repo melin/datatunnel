@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1.0",
+  "evidenceId": "EV-DEV-010-a2ac5d4fc5e4",
+  "testCaseId": "TC-DEV-010",
+  "testRevision": 1,
+  "requirements": {
+    "TR-DEV-010": 1
+  },
+  "criteria": [
+    "AC-TR-DEV-010-01"
+  ],
+  "environment": "host",
+  "environmentDetails": {
+    "platform": "Darwin",
+    "python": "3.11.11",
+    "runner": "local"
+  },
+  "version": "1.1.0-dev",
+  "gitCommit": "a2ac5d4fc5e478fef1a3380c33c9562e512c3759",
+  "artifactDigest": "git-tree:a45f6a1b529d9ef886fcd9c40bccc8e260773a09",
+  "method": "unit",
+  "result": "PASSED",
+  "executedAt": "2026-12-20T06:29:31.210243+00:00",
+  "expected": "允许推送需求分支和创建草稿 PR，合并、保护设置和正式发行按专项授权",
+  "actual": "AGENTS 与 dt-branch 的权限边界文本回归及人工核对通过。未赋予后续常规合并权限。",
+  "reportPath": "specs/reports/governance/TASK-DEV-011.md"
+}

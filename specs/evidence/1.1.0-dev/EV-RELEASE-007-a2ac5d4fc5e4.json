@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1.0",
+  "evidenceId": "EV-RELEASE-007-a2ac5d4fc5e4",
+  "testCaseId": "TC-RELEASE-007",
+  "testRevision": 1,
+  "requirements": {
+    "TR-RELEASE-005": 1
+  },
+  "criteria": [
+    "AC-TR-RELEASE-005-01"
+  ],
+  "environment": "host",
+  "environmentDetails": {
+    "platform": "Darwin",
+    "python": "3.11.11",
+    "runner": "local"
+  },
+  "version": "1.1.0-dev",
+  "gitCommit": "a2ac5d4fc5e478fef1a3380c33c9562e512c3759",
+  "artifactDigest": "git-tree:a45f6a1b529d9ef886fcd9c40bccc8e260773a09",
+  "method": "unit",
+  "result": "PASSED",
+  "executedAt": "2026-12-20T06:29:32.420659+00:00",
+  "expected": "按大版本区分活跃、维护、安全和停止支持，GA 与候选绑定同一提交和双线构件摘要",
+  "actual": "支持周期与双线锁测试通过，缺线、错误摘要、提交变化及 SNAPSHOT 被拒绝。",
+  "reportPath": "specs/reports/governance/TASK-RELEASE-007.md"
+}

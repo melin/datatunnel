@@ -6,7 +6,7 @@ title: 纯合并提交追溯
 domain: DEV
 revision: 1
 targetVersion: 1.1.0-dev
-status: IN_PROGRESS
+status: DONE
 size: M
 requirements:
 - TR-DEV-007
@@ -21,6 +21,11 @@ components:
 - tools/requirements
 verification:
 - unit
+completion:
+  commit: 2200cc0729892d7a0a9488ffc3fc48011301345e
+  report: specs/reports/governance/TASK-DEV-008.md
+  expected: 双亲、首亲在次亲历史中且树等于次亲时，保留中文标题和 Refs 校验，沿历史检查原始提交
+  actual: 真实临时仓库的索引与历史均通过。额外文件改动、无效引用及缺失 Refs 被拒绝。
 ---
 
 # TASK-DEV-008 · 纯合并提交追溯
