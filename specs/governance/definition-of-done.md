@@ -12,3 +12,7 @@
 - 每个版本的 scope.yaml 默认未通过所有人工检查。documentation、compatibility、performance、installation、migration 和 baseline 分别对应文档、兼容、性能、安装、迁移与基线审核。只有具备真实记录时才能确认。证据文档和例外说明随版本评审归档。
 - 发布范围以目标版本下的有效需求为准。上游插件缺口需经过明确范围调整，不允许为了清除阻断而手改通过状态。核心双版本不能按插件延期规则豁免。
 - `release-check` 的 READY 代表当前记录满足机器检查，不能授予发布权限。仓库内工具不自动推送代码、发包或通知外部系统。
+
+## 用户文档同步
+
+用户可见的命令、SQL、连接器、参数、依赖、构建和部署变更须同步当前分支的 README、docs 与 examples。每个 SPI 服务保留独立页面，核对读写方向、默认值、示例、风险和运行线差异。修改权威源码或示例后运行 `python3.11 -B dev/docs/generate.py`、`python3.11 -B dev/docs/check.py` 和 `python3.11 -B -m unittest discover dev/docs`，评审生成差异与手写说明。执行语义变更需按适用运行线回放示例。记录实际验证层级和未验证组合，不能仅更新时间或把语法通过当成集成通过。无用户影响时在评审中说明原因。
