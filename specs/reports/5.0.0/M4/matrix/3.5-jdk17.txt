@@ -1,0 +1,13 @@
+TCK source=sample rows=41,42 WRITE=rejected
+OPTIONS metadata=consistent redacted
+UPSERT updated=1 missingKey=rejected stale=rejected version=rejected legacy=WRITE
+PLUGIN names=2 rows=41,42 collision=rejected
+DRIVERS nodes=2 tasks=8 versions=[2.3.232 (2024-08-11)]
+PREFLIGHT unknown permission, absent target, watermark=81, missing driver rejected
+BOUND [4,9) rows=1 redacted
+native SQL cases=7 differences=0
+RANGE partitions=1/4/1 rows=8 nulls=1 duplicates=0
+EQUIVALENT h2 -> h2 plans=3 runs=3 keys=2,4,9 committed=UNKNOWN
+extension-error 3:30
+SMOKE 3.5.8 17 3.3.4 2.12.18
+SUCCESS
