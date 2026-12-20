@@ -5,7 +5,7 @@ type: task
 title: 纯 Java 模型
 domain: SDK
 revision: 1
-status: TODO
+status: IN_REVIEW
 size: M
 targetVersion: 5.0.0
 milestone: M2

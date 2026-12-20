@@ -11,6 +11,7 @@
     <name>Datatunnel : Parent</name>
 
     <modules>
+        <module>sdk</module>
         <module>api</module>
         <module>common</module>
         <module>core</module>
