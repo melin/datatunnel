@@ -48,3 +48,11 @@ SINK('h2') OPTIONS(datasource='crm', tableName='orders_stage', columns=['id','am
 将 VALIDATE 改成 EXPLAIN 可查看相同的只读 JSON。两者均先检查单目标 FULL / APPEND 计划和 JDBC 驱动，再通过 JDBC 元数据比较声明列。缺失或不可见的列会标记为 missing or unknown。权限始终为 UNKNOWN。只读检查不保证实际写入一定成功。移除命令前缀会真实执行追加。
 
 窗口是左闭右开区间，两个边界需同类型，支持 Integer、Long、BigDecimal、LocalDate、Instant。resolver 接收命名空间与键名，调用方显式提供 param、conf、env 的允许值。连接 Properties 可使用完整的 secret 或 env 引用。不要把明文凭据放进 SQL、URL 或作业定义。每次预检或执行只解析一次同名引用，无跨域回退。运行 ID 仅在执行阶段生成，不能用作离线窗口边界。
+
+## M4 JDBC 读取
+
+默认 Endpoint 保持单分区并禁用自定义查询。调用方通过 `new SparkJobs.Endpoint(type, url, properties, readLimit, allowQuery)` 指定单次读取的分区上限，并仅对可信 SQL 和只读连接启用查询。SQL 文本由数据库执行，起始关键字检查不能代替数据库权限控制。
+
+- 表读取可同时设置 `partitionColumn`、`lowerBound`、`upperBound` 和 `parallelism`。上下界用作 Spark 步长计算，业务范围另由 windowColumn 与左右边界指定。写入保留单分区。参阅 [RangeChecks](RangeChecks.java)。
+- `query` 与 tableName 互斥，只接受单条 SELECT，不组合范围分片。预检不执行用户查询，无法由表元数据确定的字段报告未知。
+- 独立的 `DriverBundle.distribute` 和 `withConnection` 用于按任务分发私有 JDBC 驱动。方言通过 `JdbcDialectProvider` 发现。参阅 [DriverChecks](DriverChecks.java) 和 [双进程脚本](drivers.sh)。已有 Spark 内置 JDBC 读写继续使用共享驱动。

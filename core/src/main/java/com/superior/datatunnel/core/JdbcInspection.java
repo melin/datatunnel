@@ -54,7 +54,7 @@ final class JdbcInspection {
             String target,
             Properties writer,
             String dest) {
-        var input = columns(source, reader, table);
+        Map<String, String> input = table == null ? Map.of() : columns(source, reader, table);
         var output = columns(target, writer, dest);
         var differences = new ArrayList<String>();
         for (Object column : (List<?>) plan.job.source.options.get("columns")) {

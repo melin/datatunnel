@@ -40,7 +40,20 @@ public final class SparkJobs {
 
         private final Properties properties = new Properties();
 
+        private final int readLimit;
+
+        private final boolean allowQuery;
+
         public Endpoint(String type, String url, Properties properties) {
+            this(type, url, properties, 1, false);
+        }
+
+        public Endpoint(String type, String url, Properties properties, int readLimit, boolean allowQuery) {
+            if (readLimit < 1) {
+                throw new IllegalArgumentException("Positive JDBC read limit required");
+            }
+            this.readLimit = readLimit;
+            this.allowQuery = allowQuery;
             if (!url.startsWith("jdbc:" + type + ":")) {
                 throw new IllegalArgumentException("JDBC type and URL mismatch");
             }
@@ -109,6 +122,10 @@ public final class SparkJobs {
                         "columns",
                         "syncMode",
                         "parallelism",
+                        "query",
+                        "partitionColumn",
+                        "lowerBound",
+                        "upperBound",
                         "windowColumn",
                         "windowStart",
                         "windowEnd"));
@@ -126,12 +143,13 @@ public final class SparkJobs {
                 throw new IllegalArgumentException("columns requires simple identifiers");
             }
         }
+        int partitions = new JdbcRead(job.source.options).partitions;
         return new ExecutionPlan(
                 job,
                 Set.of("FULL"),
-                1,
-                1,
-                List.of(new ExecutionPlan.Target(Set.of("APPEND"), ExecutionPlan.Guarantee.AT_LEAST_ONCE, 1)));
+                partitions,
+                partitions,
+                List.of(new ExecutionPlan.Target(Set.of("APPEND"), ExecutionPlan.Guarantee.AT_LEAST_ONCE, partitions)));
     }
 
     public static RunReport submitJson(SparkSession session, String json) {
@@ -147,6 +165,8 @@ public final class SparkJobs {
     }
 
     private static final class Prepared {
+        private final JdbcRead read;
+
         private final SparkRun run;
 
         private final ExecutionPlan plan;
@@ -169,6 +189,7 @@ public final class SparkJobs {
 
         private Prepared(SparkSession session, DataTunnelJobSpec job, boolean execute) {
             plan = plan(job);
+            read = new JdbcRead(job.source.options);
             var bound = SESSIONS.get(session);
             if (bound == null) {
                 throw new IllegalStateException("No JDBC bindings for session");
@@ -177,11 +198,14 @@ public final class SparkJobs {
             var sink = job.sinks.get(0);
             run = execute
                     ? new SparkRun(
-                            session, job.jobId, source.get("datasource") + "." + source.get("tableName"), bound.permits)
+                            session,
+                            job.jobId,
+                            source.get("datasource") + "." + source.getOrDefault("tableName", "query"),
+                            bound.permits)
                     : null;
             parameters = new JobBindings(bound.resolver, execute ? run.runId : null);
             window = parameters.window(source);
-            table = parameters.identifier(source, "tableName", "source.options");
+            table = source.containsKey("query") ? null : parameters.identifier(source, "tableName", "source.options");
             dest = parameters.identifier(sink.options, "tableName", "sinks[0].options");
             in = bound.resolve(
                     job.source.type, parameters.identifier(source, "datasource", "source.options"), "source.options");
@@ -189,7 +213,13 @@ public final class SparkJobs {
                     sink.type,
                     parameters.identifier(sink.options, "datasource", "sinks[0].options"),
                     "sinks[0].options");
-            if (in.url.equals(out.url) && dest.equalsIgnoreCase(table)) {
+            if (read.partitions > in.readLimit) {
+                throw new IllegalArgumentException("source.options.parallelism exceeds JDBC read limit");
+            }
+            if (table == null && !in.allowQuery) {
+                throw new IllegalArgumentException("Custom query not enabled on source connection");
+            }
+            if (in.url.equals(out.url) && (table == null || dest.equalsIgnoreCase(table))) {
                 throw new IllegalArgumentException("Cannot append into source table");
             }
             JdbcInspection.requireDriver(in.url, "source");
@@ -209,8 +239,8 @@ public final class SparkJobs {
             var columns = ((List<?>) plan.job.source.options.get("columns"))
                     .stream().map(v -> functions.col(v.toString())).toArray(org.apache.spark.sql.Column[]::new);
             var report = run.transfer(
-                    s -> window.apply(s.read().jdbc(in.url, table, reader)).select(columns),
-                    rows -> rows.coalesce(plan.parallelism)
+                    s -> window.apply(read.read(s, in.url, table, reader)).select(columns),
+                    rows -> (plan.parallelism > 1 ? rows.repartition(1) : rows.coalesce(1))
                             .write()
                             .mode(SaveMode.Append)
                             .jdbc(out.url, dest, writer));

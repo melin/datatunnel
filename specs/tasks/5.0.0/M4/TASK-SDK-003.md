@@ -5,7 +5,7 @@ type: task
 title: 外部插件认证
 domain: SDK
 revision: 1
-status: TODO
+status: IN_PROGRESS
 size: M
 targetVersion: 5.0.0
 milestone: M4
