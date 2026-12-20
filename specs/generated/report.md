@@ -48,7 +48,7 @@
 | 5.0.0 | BLOCKED | [NFR-COMPAT-002](../requirements/non-functional/compat/NFR-COMPAT-002.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [NFR-PERF-001](../requirements/non-functional/perf/NFR-PERF-001.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [NFR-PERF-002](../requirements/non-functional/perf/NFR-PERF-002.md) | 任务未完成 TASK-PERF-002、缺少匹配的通过证据 |
-| 5.0.0 | BLOCKED | [NFR-REC-001](../requirements/non-functional/recovery/NFR-REC-001.md) | 任务未完成 TASK-REC-001、缺少匹配的通过证据 |
+| 5.0.0 | BLOCKED | [NFR-REC-001](../requirements/non-functional/recovery/NFR-REC-001.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [NFR-SDK-001](../requirements/non-functional/sdk/NFR-SDK-001.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [NFR-SPARK-001](../requirements/non-functional/spark/NFR-SPARK-001.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [TR-BUILD-003](../requirements/technical/build/TR-BUILD-003.md) | 缺少匹配的通过证据 |
@@ -81,7 +81,6 @@
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-LAKE-002](../tasks/5.0.0/M5/TASK-LAKE-002.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-OLAP-001](../tasks/5.0.0/M5/TASK-OLAP-001.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-PERF-002](../tasks/5.0.0/M5/TASK-PERF-002.md) |
-| 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-REC-001](../tasks/5.0.0/M5/TASK-REC-001.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-CLI-001](../tasks/5.0.0/M6/TASK-CLI-001.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-CLI-002](../tasks/5.0.0/M6/TASK-CLI-002.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-MIGRATION-001](../tasks/5.0.0/M6/TASK-MIGRATION-001.md) |

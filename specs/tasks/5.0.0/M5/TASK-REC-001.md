@@ -5,7 +5,7 @@ type: task
 title: 未知提交禁止盲重试
 domain: REC
 revision: 1
-status: IN_REVIEW
+status: DONE
 size: M
 targetVersion: 5.0.0
 milestone: M5
@@ -23,6 +23,11 @@ components:
 - core
 verification:
 - fault-injection
+completion:
+  commit: b1b4372276f95013aa61ea046638bbe22faa1b52
+  report: specs/reports/5.0.0/M5/TASK-REC-001.md
+  expected: 触发任务级重试判定，核对停止重复追加并标出待核实范围。读取中断或 Executor 重试，核对缺失输入不能当空表，尝试行数不重复累计为提交
+  actual: 在 H2 实际追加 3 行后注入回执丢失，nextAttempt 拒绝，报告保留核实单元和 runId，提交计数 UNKNOWN。读取中断没有调用 sink，允许新的读取尝试
 ---
 
 # TASK-REC-001 · 未知提交禁止盲重试
