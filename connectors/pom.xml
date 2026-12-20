@@ -16,6 +16,7 @@
         <module>log</module>
         <module>hive</module>
         <module>jdbc</module>
+        <module>lake</module>
     </modules>
 
     <dependencies>
