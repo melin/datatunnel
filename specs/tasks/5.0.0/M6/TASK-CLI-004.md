@@ -6,7 +6,7 @@ title: 插件能力清单
 domain: CLI
 revision: 1
 targetVersion: 5.0.0
-status: IN_REVIEW
+status: DONE
 size: M
 requirements:
 - FR-CLI-003
@@ -23,6 +23,11 @@ components:
 - assembly
 verification:
 - end-to-end
+completion:
+  commit: 165edfec5a5a763c677d162c8ef6142bffc7feb6
+  report: specs/reports/5.0.0/M6/TASK-CLI-004.md
+  expected: 按规范名排序输出别名、版本、来源、读写方向及认证状态。另需安装别名冲突插件或移除可选驱动，确认冲突退出非零，缺依赖的方向明确不可用，不借其他版本的认证
+  actual: 四组各验证单向 sample、log 和 MySQL 方向，缺少驱动显示 MISSING_DRIVER，别名冲突非零退出
 ---
 
 # TASK-CLI-004 · 插件能力清单
