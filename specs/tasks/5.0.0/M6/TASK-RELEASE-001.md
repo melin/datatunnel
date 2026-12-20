@@ -5,7 +5,7 @@ type: task
 title: 三类发行物
 domain: RELEASE
 revision: 1
-status: IN_PROGRESS
+status: IN_REVIEW
 size: M
 targetVersion: 5.0.0
 milestone: M6
