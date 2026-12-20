@@ -40,6 +40,7 @@
 | 5.0.0 | BLOCKED | [FR-LAKE-001](../requirements/functional/lake/FR-LAKE-001.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [FR-LAKE-002](../requirements/functional/lake/FR-LAKE-002.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [FR-OBS-001](../requirements/functional/obs/FR-OBS-001.md) | 缺少匹配的通过证据 |
+| 5.0.0 | BLOCKED | [FR-OBS-002](../requirements/functional/obs/FR-OBS-002.md) | 任务未完成 TASK-OBS-003、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
 | 5.0.0 | BLOCKED | [FR-OLAP-001](../requirements/functional/olap/FR-OLAP-001.md) | 任务未完成 TASK-OLAP-001、缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [FR-PLAN-001](../requirements/functional/plan/FR-PLAN-001.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [FR-SDK-001](../requirements/functional/sdk/FR-SDK-001.md) | 缺少匹配的通过证据 |
@@ -61,6 +62,7 @@
 | 5.0.0 | BLOCKED | [TR-MIGRATION-001](../requirements/technical/migration/TR-MIGRATION-001.md) | 任务未完成 TASK-MIGRATION-001、任务未完成 TASK-MIGRATION-002、缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [TR-RELEASE-001](../requirements/technical/release/TR-RELEASE-001.md) | 任务未完成 TASK-RELEASE-001、任务未完成 TASK-RELEASE-003、缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [TR-RELEASE-002](../requirements/technical/release/TR-RELEASE-002.md) | 任务未完成 TASK-RELEASE-002、任务未完成 TASK-RELEASE-004、缺少匹配的通过证据 |
+| 5.0.0 | BLOCKED | [TR-RELEASE-003](../requirements/technical/release/TR-RELEASE-003.md) | 任务未完成 TASK-RELEASE-005、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
 | 5.0.0 | BLOCKED | [TR-SDK-001](../requirements/technical/sdk/TR-SDK-001.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [TR-SPARK-001](../requirements/technical/spark/TR-SPARK-001.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [TR-SPARK-002](../requirements/technical/spark/TR-SPARK-002.md) | 缺少匹配的通过证据 |
@@ -86,10 +88,12 @@
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-CLI-006](../tasks/5.0.0/M6/TASK-CLI-006.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-MIGRATION-001](../tasks/5.0.0/M6/TASK-MIGRATION-001.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-MIGRATION-002](../tasks/5.0.0/M6/TASK-MIGRATION-002.md) |
+| 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-OBS-003](../tasks/5.0.0/M6/TASK-OBS-003.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-RELEASE-001](../tasks/5.0.0/M6/TASK-RELEASE-001.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-RELEASE-002](../tasks/5.0.0/M6/TASK-RELEASE-002.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-RELEASE-003](../tasks/5.0.0/M6/TASK-RELEASE-003.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-RELEASE-004](../tasks/5.0.0/M6/TASK-RELEASE-004.md) |
+| 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-RELEASE-005](../tasks/5.0.0/M6/TASK-RELEASE-005.md) |
 | 5.0.0 | BLOCKED | 发行物 | 未关闭阻断缺陷 [BUG-COMMIT-001](../bugs/commit/BUG-COMMIT-001.md) |
 | 5.1.0 | BLOCKED | [FR-COMMIT-001](../requirements/functional/commit/FR-COMMIT-001.md) | AC 未分派 AC-FR-COMMIT-001-01,AC-FR-COMMIT-001-02,AC-FR-COMMIT-001-03,AC-FR-COMMIT-001-04,AC-FR-COMMIT-001-05、前置条件未批准或阻断 NFR-REC-002、用例或环境覆盖缺失、缺少匹配的通过证据、缺少已批准设计、缺少必要任务、需求未批准 |
 | 5.1.0 | BLOCKED | [FR-DQ-001](../requirements/functional/dq/FR-DQ-001.md) | AC 未分派 AC-FR-DQ-001-01,AC-FR-DQ-001-02、用例或环境覆盖缺失、缺少匹配的通过证据、缺少已批准设计、缺少必要任务、需求未批准 |

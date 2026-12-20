@@ -154,3 +154,5 @@
 | Q97 | 插件能力清单 | plugins list | [M6 交付](15-development-plan.md) |
 | Q98 | 发行版本识别 | version | [M6 交付](15-development-plan.md) |
 | Q99 | 分环境配置 | run / validate / explain --profile | [M6 交付](15-development-plan.md) |
+| Q100 | 统一错误码与排障指南 | CLI 失败报告 | [M6 交付](15-development-plan.md) |
+| Q101 | GitHub Actions 候选发行物构建 | 手动触发候选构建 | [M6 交付](15-development-plan.md) |

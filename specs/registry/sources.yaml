@@ -472,3 +472,11 @@ Q99:
   kind: 管理决策
   reference: docs/planning/16-decision-records.md#L156
   title: 分环境配置
+Q100:
+  kind: 管理决策
+  reference: docs/planning/16-decision-records.md#L157
+  title: 统一错误码与排障指南
+Q101:
+  kind: 管理决策
+  reference: docs/planning/16-decision-records.md#L158
+  title: GitHub Actions 候选发行物构建

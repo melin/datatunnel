@@ -121,4 +121,6 @@
 | [Q97](../../docs/planning/16-decision-records.md#L154) | 管理决策 | 插件能力清单 | [FR-CLI-003](../requirements/functional/cli/FR-CLI-003.md) |
 | [Q98](../../docs/planning/16-decision-records.md#L155) | 管理决策 | 发行版本识别 | [FR-CLI-004](../requirements/functional/cli/FR-CLI-004.md) |
 | [Q99](../../docs/planning/16-decision-records.md#L156) | 管理决策 | 分环境配置 | [FR-CLI-005](../requirements/functional/cli/FR-CLI-005.md) |
+| [Q100](../../docs/planning/16-decision-records.md#L157) | 管理决策 | 统一错误码与排障指南 | [FR-OBS-002](../requirements/functional/obs/FR-OBS-002.md) |
+| [Q101](../../docs/planning/16-decision-records.md#L158) | 管理决策 | GitHub Actions 候选发行物构建 | [TR-RELEASE-003](../requirements/technical/release/TR-RELEASE-003.md) |
 | [PROPOSAL](../../specs/README.md) | 提案 | 未归入既有决策的新提案 | 保留原约束或决策 |
