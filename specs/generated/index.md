@@ -59,7 +59,7 @@
 | [NFR-COMPAT-001](../requirements/non-functional/compat/NFR-COMPAT-001.md) | 字节码与依赖兼容 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [NFR-COMPAT-002](../requirements/non-functional/compat/NFR-COMPAT-002.md) | 原生 SQL 委托 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [NFR-PERF-001](../requirements/non-functional/perf/NFR-PERF-001.md) | 规划与传输基准 | 5.0.0 | ENHANCED | APPROVED | IMPLEMENTED |
-| [NFR-PERF-002](../requirements/non-functional/perf/NFR-PERF-002.md) | 数据库资源上限 | 5.0.0 | NEW | APPROVED | IN_PROGRESS |
+| [NFR-PERF-002](../requirements/non-functional/perf/NFR-PERF-002.md) | 数据库资源上限 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [NFR-PERF-003](../requirements/non-functional/perf/NFR-PERF-003.md) | 自适应限流及可靠物化 | 5.3.0 | NEW | DRAFT | NOT_READY |
 | [NFR-REC-001](../requirements/non-functional/recovery/NFR-REC-001.md) | 未知提交禁止盲重试 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [NFR-REC-002](../requirements/non-functional/recovery/NFR-REC-002.md) | 保障等级与删除边界 | 5.1.0 | NEW | REVIEWING | NOT_READY |

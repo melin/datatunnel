@@ -5,7 +5,7 @@ type: task
 title: 数据库资源上限
 domain: PERF
 revision: 1
-status: IN_REVIEW
+status: DONE
 size: M
 targetVersion: 5.0.0
 milestone: M5
@@ -24,6 +24,11 @@ components:
 - core
 verification:
 - integration
+completion:
+  commit: bbfd77886f7d5f55e863658d791d450d4c377601
+  report: specs/reports/5.0.0/M5/TASK-PERF-002.md
+  expected: 监测实际活跃连接及读写并发，核对包括统计和重试在内总连接数不超过八。取消任务并重开，核对旧许可释放，单一 Executor 不独占全局限额
+  actual: 两表并行、超限拒绝、元数据检查、取消和重开实测四组峰值均 6，源端峰值 4，目标端峰值 3 或 4，结束许可全部归还 8
 ---
 
 # TASK-PERF-002 · 数据库资源上限
