@@ -480,3 +480,31 @@ Q101:
   kind: 管理决策
   reference: docs/planning/16-decision-records.md#L158
   title: GitHub Actions 候选发行物构建
+GOV1:
+  kind: 管理决策
+  reference: docs/planning/branch-decisions.md#L7
+  title: 分支生命周期
+GOV2:
+  kind: 管理决策
+  reference: docs/planning/branch-decisions.md#L8
+  title: 纯合并提交追溯
+GOV3:
+  kind: 管理决策
+  reference: docs/planning/branch-decisions.md#L9
+  title: 统一合并门禁
+GOV4:
+  kind: 管理决策
+  reference: docs/planning/branch-decisions.md#L10
+  title: 补丁回移与紧急修复
+GOV5:
+  kind: 管理决策
+  reference: docs/planning/branch-decisions.md#L11
+  title: Codex 研发授权
+GOV6:
+  kind: 管理决策
+  reference: docs/planning/branch-decisions.md#L12
+  title: 产品版本和标签
+GOV7:
+  kind: 管理决策
+  reference: docs/planning/branch-decisions.md#L13
+  title: 版本支持与构件推广

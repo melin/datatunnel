@@ -12,6 +12,28 @@
 | 1.0.0-dev | BLOCKED | 发行物 | 未满足发布条件 baseline |
 | 1.0.0-dev | BLOCKED | 发行物 | 尚未冻结或规格已偏离基线 |
 | 1.0.0-dev | BLOCKED | 发行物 | 缺少候选构件 spark-3.5-jdk11,spark-3.5-jdk17,spark-4.1-jdk17,spark-4.1-jdk21 |
+| 1.1.0-dev | BLOCKED | [TR-DEV-006](../requirements/technical/dev/TR-DEV-006.md) | 任务未完成 TASK-DEV-007、缺少匹配的通过证据 |
+| 1.1.0-dev | BLOCKED | [TR-DEV-007](../requirements/technical/dev/TR-DEV-007.md) | 任务未完成 TASK-DEV-008、缺少匹配的通过证据 |
+| 1.1.0-dev | BLOCKED | [TR-DEV-008](../requirements/technical/dev/TR-DEV-008.md) | 任务未完成 TASK-DEV-009、缺少匹配的通过证据 |
+| 1.1.0-dev | BLOCKED | [TR-DEV-009](../requirements/technical/dev/TR-DEV-009.md) | 任务未完成 TASK-DEV-010、缺少匹配的通过证据 |
+| 1.1.0-dev | BLOCKED | [TR-DEV-010](../requirements/technical/dev/TR-DEV-010.md) | 任务未完成 TASK-DEV-011、缺少匹配的通过证据 |
+| 1.1.0-dev | BLOCKED | [TR-RELEASE-004](../requirements/technical/release/TR-RELEASE-004.md) | 任务未完成 TASK-RELEASE-006、缺少匹配的通过证据 |
+| 1.1.0-dev | BLOCKED | [TR-RELEASE-005](../requirements/technical/release/TR-RELEASE-005.md) | 任务未完成 TASK-RELEASE-007、缺少匹配的通过证据 |
+| 1.1.0-dev | BLOCKED | 发行物 | 未满足发布条件 documentation |
+| 1.1.0-dev | BLOCKED | 发行物 | 未满足发布条件 compatibility |
+| 1.1.0-dev | BLOCKED | 发行物 | 未满足发布条件 performance |
+| 1.1.0-dev | BLOCKED | 发行物 | 未满足发布条件 installation |
+| 1.1.0-dev | BLOCKED | 发行物 | 未满足发布条件 migration |
+| 1.1.0-dev | BLOCKED | 发行物 | 未满足发布条件 baseline |
+| 1.1.0-dev | BLOCKED | 发行物 | 尚未冻结或规格已偏离基线 |
+| 1.1.0-dev | BLOCKED | 发行物 | 缺少候选构件 host,spark-3.5-jdk11,spark-3.5-jdk17,spark-4.1-jdk17,spark-4.1-jdk21 |
+| 1.1.0-dev | BLOCKED | 发行物 | 任务未交付 [TASK-DEV-007](../tasks/1.1.0-dev/G1/TASK-DEV-007.md) |
+| 1.1.0-dev | BLOCKED | 发行物 | 任务未交付 [TASK-DEV-008](../tasks/1.1.0-dev/G1/TASK-DEV-008.md) |
+| 1.1.0-dev | BLOCKED | 发行物 | 任务未交付 [TASK-DEV-009](../tasks/1.1.0-dev/G1/TASK-DEV-009.md) |
+| 1.1.0-dev | BLOCKED | 发行物 | 任务未交付 [TASK-DEV-010](../tasks/1.1.0-dev/G1/TASK-DEV-010.md) |
+| 1.1.0-dev | BLOCKED | 发行物 | 任务未交付 [TASK-DEV-011](../tasks/1.1.0-dev/G1/TASK-DEV-011.md) |
+| 1.1.0-dev | BLOCKED | 发行物 | 任务未交付 [TASK-RELEASE-006](../tasks/1.1.0-dev/G1/TASK-RELEASE-006.md) |
+| 1.1.0-dev | BLOCKED | 发行物 | 任务未交付 [TASK-RELEASE-007](../tasks/1.1.0-dev/G1/TASK-RELEASE-007.md) |
 | 5.0.0 | BLOCKED | [FR-CLI-001](../requirements/functional/cli/FR-CLI-001.md) | 前置里程碑未完成 M5 |
 | 5.0.0 | BLOCKED | [FR-CLI-002](../requirements/functional/cli/FR-CLI-002.md) | 前置里程碑未完成 M5 |
 | 5.0.0 | BLOCKED | [FR-CLI-003](../requirements/functional/cli/FR-CLI-003.md) | 前置里程碑未完成 M5 |

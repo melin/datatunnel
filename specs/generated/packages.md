@@ -4,6 +4,7 @@
 
 | 工作包 | 描述 | 任务 |
 |---|---|---|
+| G1.1 | 分支治理增强与合并门禁 | [TASK-DEV-007](../tasks/1.1.0-dev/G1/TASK-DEV-007.md) [TASK-DEV-008](../tasks/1.1.0-dev/G1/TASK-DEV-008.md) [TASK-DEV-009](../tasks/1.1.0-dev/G1/TASK-DEV-009.md) [TASK-DEV-010](../tasks/1.1.0-dev/G1/TASK-DEV-010.md) [TASK-DEV-011](../tasks/1.1.0-dev/G1/TASK-DEV-011.md) [TASK-RELEASE-006](../tasks/1.1.0-dev/G1/TASK-RELEASE-006.md) [TASK-RELEASE-007](../tasks/1.1.0-dev/G1/TASK-RELEASE-007.md) |
 | M0.1 | 从清洁检出复现父 POM、Spotless 和本地缓存差异，确认主干目标，修正父子引用，记录构建环境和依赖来源。 | [TASK-BUILD-001](../tasks/5.0.0/M0/TASK-BUILD-001.md) [TASK-BUILD-002](../tasks/5.0.0/M0/TASK-BUILD-002.md) |
 | M0.2 | 从 README、doc、examples 和可用历史任务提取脱敏语料，覆盖正常、错误与兼容例外。盘点实际包内 SPI、读写方向和别名。 | [TASK-CONN-001](../tasks/5.0.0/M0/TASK-CONN-001.md) [TASK-TEST-001](../tasks/5.0.0/M0/TASK-TEST-001.md) |
 | M0.3 | 为风险 R01～R06逐项建立复现用例，优先修复分片边界与统计、阻断危险发布路径，标明暂未验证项。 | [TASK-COMMIT-002](../tasks/5.0.0/M0/TASK-COMMIT-002.md) [TASK-JDBC-001](../tasks/5.0.0/M0/TASK-JDBC-001.md) [TASK-KAFKA-001](../tasks/5.0.0/M0/TASK-KAFKA-001.md) [TASK-KAFKA-002](../tasks/5.0.0/M0/TASK-KAFKA-002.md) [TASK-OBS-002](../tasks/5.0.0/M0/TASK-OBS-002.md) |

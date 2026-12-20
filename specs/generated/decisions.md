@@ -123,4 +123,11 @@
 | [Q99](../../docs/planning/16-decision-records.md#L156) | 管理决策 | 分环境配置 | [FR-CLI-005](../requirements/functional/cli/FR-CLI-005.md) |
 | [Q100](../../docs/planning/16-decision-records.md#L157) | 管理决策 | 统一错误码与排障指南 | [FR-OBS-002](../requirements/functional/obs/FR-OBS-002.md) |
 | [Q101](../../docs/planning/16-decision-records.md#L158) | 管理决策 | GitHub Actions 候选发行物构建 | [TR-RELEASE-003](../requirements/technical/release/TR-RELEASE-003.md) |
+| [GOV1](../../docs/planning/branch-decisions.md#L7) | 管理决策 | 分支生命周期 | [TR-DEV-006](../requirements/technical/dev/TR-DEV-006.md) |
+| [GOV2](../../docs/planning/branch-decisions.md#L8) | 管理决策 | 纯合并提交追溯 | [TR-DEV-007](../requirements/technical/dev/TR-DEV-007.md) |
+| [GOV3](../../docs/planning/branch-decisions.md#L9) | 管理决策 | 统一合并门禁 | [TR-DEV-008](../requirements/technical/dev/TR-DEV-008.md) |
+| [GOV4](../../docs/planning/branch-decisions.md#L10) | 管理决策 | 补丁回移与紧急修复 | [TR-DEV-009](../requirements/technical/dev/TR-DEV-009.md) |
+| [GOV5](../../docs/planning/branch-decisions.md#L11) | 管理决策 | Codex 研发授权 | [TR-DEV-010](../requirements/technical/dev/TR-DEV-010.md) |
+| [GOV6](../../docs/planning/branch-decisions.md#L12) | 管理决策 | 产品版本和标签 | [TR-RELEASE-004](../requirements/technical/release/TR-RELEASE-004.md) |
+| [GOV7](../../docs/planning/branch-decisions.md#L13) | 管理决策 | 版本支持与构件推广 | [TR-RELEASE-005](../requirements/technical/release/TR-RELEASE-005.md) |
 | [PROPOSAL](../../specs/README.md) | 提案 | 未归入既有决策的新提案 | 保留原约束或决策 |

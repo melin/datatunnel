@@ -80,11 +80,18 @@
 | [TR-DEV-003](../requirements/technical/dev/TR-DEV-003.md) | Codex 需求驱动研发 | 1.0.0-dev | NEW | APPROVED | VERIFIED |
 | [TR-DEV-004](../requirements/technical/dev/TR-DEV-004.md) | 研发质量门禁 | 1.0.0-dev | NEW | APPROVED | VERIFIED |
 | [TR-DEV-005](../requirements/technical/dev/TR-DEV-005.md) | 规格与研发报告一致性 | 1.0.0-dev | NEW | APPROVED | VERIFIED |
+| [TR-DEV-006](../requirements/technical/dev/TR-DEV-006.md) | 分支生命周期 | 1.1.0-dev | NEW | APPROVED | IN_PROGRESS |
+| [TR-DEV-007](../requirements/technical/dev/TR-DEV-007.md) | 纯合并提交追溯 | 1.1.0-dev | NEW | APPROVED | IN_PROGRESS |
+| [TR-DEV-008](../requirements/technical/dev/TR-DEV-008.md) | 统一合并门禁 | 1.1.0-dev | NEW | APPROVED | IN_PROGRESS |
+| [TR-DEV-009](../requirements/technical/dev/TR-DEV-009.md) | 补丁回移与紧急修复 | 1.1.0-dev | NEW | APPROVED | IN_PROGRESS |
+| [TR-DEV-010](../requirements/technical/dev/TR-DEV-010.md) | Codex 研发授权 | 1.1.0-dev | NEW | APPROVED | IN_PROGRESS |
 | [TR-JDBC-001](../requirements/technical/jdbc/TR-JDBC-001.md) | 方言注册与驱动分发 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [TR-MIGRATION-001](../requirements/technical/migration/TR-MIGRATION-001.md) | 存量任务回退演练 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [TR-RELEASE-001](../requirements/technical/release/TR-RELEASE-001.md) | 三类发行物 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [TR-RELEASE-002](../requirements/technical/release/TR-RELEASE-002.md) | 版本交付清单 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [TR-RELEASE-003](../requirements/technical/release/TR-RELEASE-003.md) | GitHub Actions 候选发行物构建 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
+| [TR-RELEASE-004](../requirements/technical/release/TR-RELEASE-004.md) | 产品版本和标签 | 1.1.0-dev | NEW | APPROVED | IN_PROGRESS |
+| [TR-RELEASE-005](../requirements/technical/release/TR-RELEASE-005.md) | 版本支持与构件推广 | 1.1.0-dev | NEW | APPROVED | IN_PROGRESS |
 | [TR-SDK-001](../requirements/technical/sdk/TR-SDK-001.md) | 外部插件认证 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [TR-SPARK-001](../requirements/technical/spark/TR-SPARK-001.md) | ParserInterface 版本隔离 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [TR-SPARK-002](../requirements/technical/spark/TR-SPARK-002.md) | 命令与 Catalog 适配 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
