@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1.0",
+  "evidenceId": "EV-DOC-008-d0671d8b2c7e",
+  "testCaseId": "TC-DOC-008",
+  "testRevision": 1,
+  "requirements": {
+    "TR-DOC-008": 1
+  },
+  "criteria": [
+    "AC-TR-DOC-008-01"
+  ],
+  "environment": "host",
+  "environmentDetails": {
+    "platform": "Darwin",
+    "python": "3.11.11",
+    "runner": "local"
+  },
+  "version": "5.0.0",
+  "gitCommit": "d0671d8b2c7e0480e84baabec5e5eca072e3612c",
+  "artifactDigest": "git-tree:90619d18fe8340bc8c97a151cc5ea3c69dc48c72",
+  "method": "unit",
+  "result": "PASSED",
+  "executedAt": "2026-12-20T13:10:39.192429+00:00",
+  "expected": "研发约定和完成定义要求同步文档与验证",
+  "actual": "检查 AGENTS、完成定义、实施及评审技能的同步条款和禁止只更新时间的约束。单元测试通过。",
+  "reportPath": "specs/reports/5.0.0/D1/TASK-DOC-008.md"
+}

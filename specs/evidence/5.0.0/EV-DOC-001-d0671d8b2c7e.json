@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1.0",
+  "evidenceId": "EV-DOC-001-d0671d8b2c7e",
+  "testCaseId": "TC-DOC-001",
+  "testRevision": 1,
+  "requirements": {
+    "TR-DOC-001": 1
+  },
+  "criteria": [
+    "AC-TR-DOC-001-01"
+  ],
+  "environment": "host",
+  "environmentDetails": {
+    "platform": "Darwin",
+    "python": "3.11.11",
+    "runner": "local"
+  },
+  "version": "5.0.0",
+  "gitCommit": "d0671d8b2c7e0480e84baabec5e5eca072e3612c",
+  "artifactDigest": "git-tree:90619d18fe8340bc8c97a151cc5ea3c69dc48c72",
+  "method": "unit",
+  "result": "PASSED",
+  "executedAt": "2026-12-20T13:10:30.838775+00:00",
+  "expected": "首页导航到当前版本，历史声明和回放不变",
+  "actual": "兼容声明前后均为 66 对，10 条 SQL 与预期逐项不变。兼容测试 5 项通过，旧入口已移除。",
+  "reportPath": "specs/reports/5.0.0/D1/TASK-DOC-001.md"
+}

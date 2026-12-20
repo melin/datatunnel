@@ -6,7 +6,7 @@ title: 连接器元数据
 domain: DOC
 revision: 1
 targetVersion: 5.0.0
-status: IN_PROGRESS
+status: DONE
 size: M
 requirements:
 - TR-DOC-005
@@ -21,6 +21,11 @@ components:
 - dev/docs
 verification:
 - unit
+completion:
+  commit: cad9f38ed917f54f653cf085261a18a7b5092bc4
+  report: specs/reports/5.0.0/D1/TASK-DOC-005.md
+  expected: 按源码生成参数与双线快照矩阵，保留手写内容
+  actual: 71 组服务方向与实现覆盖，生成器复跑无差异。重复标记和漂移负例通过。
 ---
 
 # TASK-DOC-005 · 连接器元数据

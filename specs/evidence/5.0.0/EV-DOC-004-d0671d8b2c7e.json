@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1.0",
+  "evidenceId": "EV-DOC-004-d0671d8b2c7e",
+  "testCaseId": "TC-DOC-004",
+  "testRevision": 1,
+  "requirements": {
+    "TR-DOC-004": 1
+  },
+  "criteria": [
+    "AC-TR-DOC-004-01"
+  ],
+  "environment": "host",
+  "environmentDetails": {
+    "platform": "Darwin",
+    "python": "3.11.11",
+    "runner": "local"
+  },
+  "version": "5.0.0",
+  "gitCommit": "d0671d8b2c7e0480e84baabec5e5eca072e3612c",
+  "artifactDigest": "git-tree:90619d18fe8340bc8c97a151cc5ea3c69dc48c72",
+  "method": "unit",
+  "result": "PASSED",
+  "executedAt": "2026-12-20T13:10:34.294736+00:00",
+  "expected": "每个服务独立说明方向、选项、依赖、示例和风险",
+  "actual": "38 个注册名称各有一页，按方向链接示例。飞书注册异常不提供执行示例。两线发现结果与固定快照一致。",
+  "reportPath": "specs/reports/5.0.0/D1/TASK-DOC-004.md"
+}

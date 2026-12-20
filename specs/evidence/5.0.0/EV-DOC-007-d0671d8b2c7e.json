@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1.0",
+  "evidenceId": "EV-DOC-007-d0671d8b2c7e",
+  "testCaseId": "TC-DOC-007",
+  "testRevision": 1,
+  "requirements": {
+    "TR-DOC-007": 1
+  },
+  "criteria": [
+    "AC-TR-DOC-007-01"
+  ],
+  "environment": "host",
+  "environmentDetails": {
+    "platform": "Darwin",
+    "python": "3.11.11",
+    "runner": "local"
+  },
+  "version": "5.0.0",
+  "gitCommit": "d0671d8b2c7e0480e84baabec5e5eca072e3612c",
+  "artifactDigest": "git-tree:90619d18fe8340bc8c97a151cc5ea3c69dc48c72",
+  "method": "unit",
+  "result": "PASSED",
+  "executedAt": "2026-12-20T13:10:36.980924+00:00",
+  "expected": "检查链接、样例和生成一致性，执行相关矩阵",
+  "actual": "102 页、1036 条本地链接检查通过。断链、缺图、锚点、敏感值、重复键、漂移负例通过。工作流静态检查及计划测试通过。",
+  "reportPath": "specs/reports/5.0.0/D1/TASK-DOC-007.md"
+}
