@@ -55,6 +55,15 @@ public class Replay {
                 System.out.println(c[0]+" "+c[2]+" "+actual);
                 if (!actual.equals(c[3])) failed++;
             }
+            if (spark.catalog().tableExists("filter_input") || spark.catalog().tableExists("input_quoted"))
+                throw new AssertionError("transform view leaked");
+            try {
+                spark.sql("WITH q AS (SELECT * FROM fixture) DATATUNNEL SOURCE('hive') "
+                        + "OPTIONS(tableName='q',columns=['*']) TRANSFORM = 'SELECT 1' SINK('log') OPTIONS(numRows=10)").collect();
+                throw new AssertionError("missing sourceTempView accepted");
+            } catch (IllegalArgumentException e) {
+                if (!e.getMessage().contains("sourceTempView") || !output.isEmpty()) throw e;
+            }
             String broken = "/* comment */\nDATATUNNEL SOURCE('hive') OPTIONS(tableName='fixture')\nSINK('log') OPTIONS(numRows=10";
             try {
                 spark.sessionState().sqlParser().parsePlan(broken);

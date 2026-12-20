@@ -5,7 +5,7 @@ type: task
 title: 只读预检与计划
 domain: SQL
 revision: 1
-status: TODO
+status: IN_PROGRESS
 size: M
 targetVersion: 5.0.0
 milestone: M3

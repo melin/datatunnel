@@ -99,6 +99,12 @@ case class DataTunnelExprCommand(sqlText: String, ctx: DatatunnelExprContext) ex
       sinkOption
     )
 
+    val transform = StringUtils.isNotBlank(transfromSql)
+    val view = sourceOption.getSourceTempView
+    if (transform && StringUtils.isBlank(view)) {
+      throw new IllegalArgumentException("TRANSFORM requires source.options.sourceTempView")
+    }
+
     val context = new DataTunnelContext
     context.setSql(sqlText)
     context.setSourceOption(sourceOption)
@@ -107,14 +113,16 @@ case class DataTunnelExprCommand(sqlText: String, ctx: DatatunnelExprContext) ex
     context.setSourceType(sourceType)
     context.setSinkType(sinkType)
 
+    var cteView: Option[String] = None
     if (sourceOption.getCteSql != null) {
       if (sourceConnector.supportCte()) {
         val tableName = FieldUtils
           .readField(sourceOption, "tableName", true)
           .asInstanceOf[String]
         val sql = sourceOption.getCteSql + " select * from " + tableName;
-        val tdlName = "tdl_datatunnel_cte_" + System.currentTimeMillis
+        val tdlName = "tdl_datatunnel_cte_" + java.util.UUID.randomUUID().toString.replace("-", "")
         sparkSession.sql(sql).createTempView(tdlName)
+        cteView = Some(tdlName)
         FieldUtils.writeField(sourceOption, "tableName", tdlName, true)
       } else {
         throw new DataTunnelException(
@@ -123,12 +131,20 @@ case class DataTunnelExprCommand(sqlText: String, ctx: DatatunnelExprContext) ex
       }
     }
     // Kafka runs the sink and awaits termination inside read. Failures propagate to the caller.
-    var df = sourceConnector.read(context)
+    var df =
+      try sourceConnector.read(context)
+      finally cteView.foreach(name => sparkSession.catalog.dropTempView(name))
     if (sourceType == KAFKA) {
       return Seq.empty[Row]
     }
 
-    if (StringUtils.isBlank(transfromSql)) {
+    if (transform) {
+      df.createTempView(view)
+      try {
+        df = sparkSession.sql(transfromSql)
+        df.schema // Resolve the input before removing the temporary view.
+      } finally sparkSession.catalog.dropTempView(view)
+    } else {
       val sql = CommonUtils.genOutputSql(
         df,
         sourceOption.getColumns,
@@ -137,19 +153,6 @@ case class DataTunnelExprCommand(sqlText: String, ctx: DatatunnelExprContext) ex
       )
       logInfo("temp output sql: " + sql)
       df = context.getSparkSession.sql(sql)
-    }
-
-    if (
-      StringUtils.isBlank(sourceOption.getSourceTempView)
-      && StringUtils.isNotBlank(transfromSql)
-    ) {
-      throw new IllegalArgumentException(
-        "transfrom 存在，source options 必须指定 sourceTempView"
-      )
-    } else if (StringUtils.isNotBlank(transfromSql)) {
-      df.createTempView(sourceOption.getSourceTempView)
-      logInfo("transfrom sql: " + transfromSql)
-      df = sparkSession.sql(transfromSql)
     }
 
     val schemaInfo = df.schema.treeString(Int.MaxValue)
