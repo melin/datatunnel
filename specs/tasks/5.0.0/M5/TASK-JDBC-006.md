@@ -23,6 +23,8 @@ components:
 - common
 verification:
 - integration
+blocked: true
+blockReason: Oracle 已通过。SQL Server 2022 Developer 在当前 ARM64 Docker 的 amd64 模拟层启动失败，需可运行的独立 SQL Server 实例后恢复。
 ---
 
 # TASK-JDBC-006 · Oracle 与 SQL Server 认证
