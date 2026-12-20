@@ -6,7 +6,7 @@ title: Spark 表与调试输出
 domain: CORE
 revision: 1
 feature: FEAT-CORE
-approvalStatus: REVIEWING
+approvalStatus: APPROVED
 priority: P0
 targetVersion: 5.0.0
 origin: EXISTING

@@ -5,7 +5,7 @@ type: design
 title: 发布故障保护
 domain: COMMIT
 revision: 1
-status: REVIEWING
+status: APPROVED
 requirements:
 - FR-COMMIT-002
 - NFR-REC-001

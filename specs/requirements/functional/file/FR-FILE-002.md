@@ -6,7 +6,7 @@ title: 对象存储别名
 domain: FILE
 revision: 1
 feature: FEAT-FILE
-approvalStatus: REVIEWING
+approvalStatus: APPROVED
 priority: P0
 targetVersion: 5.0.0
 origin: EXISTING

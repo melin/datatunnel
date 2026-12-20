@@ -6,7 +6,7 @@ title: 文件复制兼容
 domain: DISTCP
 revision: 1
 feature: FEAT-DISTCP
-approvalStatus: REVIEWING
+approvalStatus: APPROVED
 priority: P0
 targetVersion: 5.0.0
 origin: EXISTING

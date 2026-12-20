@@ -5,7 +5,7 @@ type: design
 title: 基础源目标回归
 domain: JDBC
 revision: 1
-status: REVIEWING
+status: APPROVED
 requirements:
 - FR-JDBC-003
 - FR-JDBC-004

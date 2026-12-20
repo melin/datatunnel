@@ -47,23 +47,23 @@
     },
     "FR-CORE-003": {
       "revision": 1,
-      "digest": "edfeefff676062597e24d98dcec7af3a924d9c01aa9905e5e551e5ea773e5390"
+      "digest": "c52821e43cde139ebdb56b5e860ce3055acc6aa79dd27b24dd1644c16770cf96"
     },
     "FR-DISTCP-001": {
       "revision": 1,
-      "digest": "096e8ace52d362b4e1833967f168f57ce15d8ae3a2e886d91d62c5cd641fb634"
+      "digest": "a916fb0fdb1fba5a9e27a2b70b9c56d009d16d51712f204be113f11aea98bb5b"
     },
     "FR-EXPORT-001": {
       "revision": 1,
-      "digest": "ce3bc5bff82737ff06fd55668c2fd0af4459bd89ddf9a7a1fa72b62faee20a2a"
+      "digest": "7c4920ce86e82910ec82ff14705452d7fef01876236800cece83fd5c45862abc"
     },
     "FR-FILE-001": {
       "revision": 1,
-      "digest": "780158e47dbfcaef83703872cc813690ad312db492d6517e3bfd10f001dac477"
+      "digest": "46838f22d851bbff6dbf5682b1ac08991bf9eaa093a39bb4383161b15b7478a7"
     },
     "FR-FILE-002": {
       "revision": 1,
-      "digest": "347faddf6f601cb015f90e4c534a3394c9c03c316476dc6348b06436e90015b2"
+      "digest": "6a930c843d3fc0d8304ac079f06fef01dc5d57495db30016280013cad24c6e8f"
     },
     "FR-JDBC-001": {
       "revision": 1,
@@ -75,15 +75,15 @@
     },
     "FR-JDBC-003": {
       "revision": 1,
-      "digest": "a90d937be93aac862457c8c3e4ae1d829f4f8cb7356022125990585ea54090d0"
+      "digest": "56ef899f1c0f23cdc9dce8546d3f25a824987f67b6182f5bbe16e2a9cc5a2ea0"
     },
     "FR-JDBC-004": {
       "revision": 1,
-      "digest": "03692ddfb74213938da8be7a05576aaf8853978f31d5285102bccf46d394220c"
+      "digest": "bd9ea65f6270a350fe3d52aa02c880aece4a9f37c1943facf4f5fbaf13ddcd65"
     },
     "FR-JDBC-005": {
       "revision": 1,
-      "digest": "65410984b78f7d0835325ab2e8c315f14c0df84d60ad3295a9372d84b66b8bbd"
+      "digest": "fd3463044e6f9705f81916161f94aa1eb99fb28b3d551b4a57f0977e7726323e"
     },
     "FR-JOB-001": {
       "revision": 1,
@@ -107,11 +107,11 @@
     },
     "FR-LAKE-001": {
       "revision": 1,
-      "digest": "54adc6cd91926312672e7014181cfa33354255c6285965e3641a43555a3427be"
+      "digest": "936ce3893f519ba8b3026e819524ef2d7d55b92eeb7755eea1002aa7774eec83"
     },
     "FR-LAKE-002": {
       "revision": 1,
-      "digest": "6d38d854baf88e107077f4848766ac1d9f51f973579fd4c3bd576f0c9437196b"
+      "digest": "6264caa68a162a15aabedaccf757841619850c4e58edf570020353440da52cb0"
     },
     "FR-OBS-001": {
       "revision": 1,
@@ -119,7 +119,7 @@
     },
     "FR-OLAP-001": {
       "revision": 1,
-      "digest": "5661b7189f75cac091b6ad64601a4653efc205ab959668d8edb801cb2dabc9d5"
+      "digest": "43d6c229b27147dab92f86bce993c2557c49eebd51a3c28c13d8e8c2738850d6"
     },
     "FR-PLAN-001": {
       "revision": 1,
@@ -147,7 +147,7 @@
     },
     "FR-SYNC-001": {
       "revision": 1,
-      "digest": "3a9e63075be6b38222508620f5e48b07a41c57d753a047c531849a74a611edb8"
+      "digest": "3af3daaace2223e4d3ab6e2f089e18be7f46af339c39df5d95b29e29ce63dd42"
     },
     "NFR-COMPAT-001": {
       "revision": 1,
@@ -163,11 +163,11 @@
     },
     "NFR-PERF-002": {
       "revision": 1,
-      "digest": "63e64887de25d37b1f002e01e4c502d00291609cd99c504a3ebc4ac7dea6bbcd"
+      "digest": "5b740acaa276fdb630689b68daa65f06aa31bcac44b3e7afb5e7786d34ad5082"
     },
     "NFR-REC-001": {
       "revision": 1,
-      "digest": "43245e05c9ea71a187e955a5fa57d489c5c13bfd6a5388149609af9f02ad563f"
+      "digest": "04b47256aa66791ebcfbe9a69b0c8a4f1265aaa0d0e4048d9ad1037559446709"
     },
     "NFR-SDK-001": {
       "revision": 1,
@@ -895,7 +895,7 @@
     },
     "TDS-COMMIT-001": {
       "revision": 1,
-      "digest": "6af82f83cef45d737f82751c853920c491aa16a72887203e8f42315302cbdb84"
+      "digest": "6655d015cc9417ab80ceb7901516cb2b33b2bcd7a713ae54e03d02f267437df9"
     },
     "TDS-COMPAT-001": {
       "revision": 1,
@@ -907,7 +907,7 @@
     },
     "TDS-CONN-002": {
       "revision": 1,
-      "digest": "53cfa1c05b419979ffc6c7d5e077321ffbd8c011da2687eb8c8f44937ec720e9"
+      "digest": "356af2db65d6103dbfde8cdd8414dbab814e18f7fc94acf9dedade74ccb69287"
     },
     "TDS-CORE-001": {
       "revision": 1,
@@ -919,7 +919,7 @@
     },
     "TDS-JDBC-002": {
       "revision": 1,
-      "digest": "25751dd8aa76d18eb76ce2bc1e102e1933550a6be4ad976ef4cc6ab682c81e31"
+      "digest": "23681a5bd37306390a550ddf3d2a3ad98b7917d785b51f7b64fe17acf17394fb"
     },
     "TDS-JOB-001": {
       "revision": 1,
@@ -931,7 +931,7 @@
     },
     "TDS-LAKE-001": {
       "revision": 1,
-      "digest": "0e5297b55062b05da9db931ae8b7523a31a887f9e5e344626d1e5051199ea54b"
+      "digest": "f7877dec4adb6ffce20750323053138fefcded643a09f6fd29dfabe63b0e62dc"
     },
     "TDS-MIGRATION-001": {
       "revision": 1,

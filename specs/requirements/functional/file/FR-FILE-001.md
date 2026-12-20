@@ -6,7 +6,7 @@ title: 文件格式与路径
 domain: FILE
 revision: 1
 feature: FEAT-FILE
-approvalStatus: REVIEWING
+approvalStatus: APPROVED
 priority: P0
 targetVersion: 5.0.0
 origin: EXISTING

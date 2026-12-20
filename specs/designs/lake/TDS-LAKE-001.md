@@ -5,7 +5,7 @@ type: design
 title: 独立湖表读写
 domain: LAKE
 revision: 1
-status: REVIEWING
+status: APPROVED
 requirements:
 - FR-LAKE-001
 - FR-LAKE-002

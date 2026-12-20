@@ -6,7 +6,7 @@ title: 全量同步与历史分表合并
 domain: SYNC
 revision: 1
 feature: FEAT-SYNC
-approvalStatus: REVIEWING
+approvalStatus: APPROVED
 priority: P0
 targetVersion: 5.0.0
 origin: EXISTING

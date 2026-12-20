@@ -6,7 +6,7 @@ title: 未知提交禁止盲重试
 domain: REC
 revision: 1
 feature: FEAT-REC
-approvalStatus: REVIEWING
+approvalStatus: APPROVED
 priority: P0
 targetVersion: 5.0.0
 origin: NEW

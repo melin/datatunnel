@@ -5,7 +5,7 @@ type: design
 title: 专用通道兼容
 domain: CONN
 revision: 1
-status: REVIEWING
+status: APPROVED
 requirements:
 - FR-JDBC-005
 - FR-FILE-002

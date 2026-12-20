@@ -6,7 +6,7 @@ title: 导出格式兼容
 domain: EXPORT
 revision: 1
 feature: FEAT-EXPORT
-approvalStatus: REVIEWING
+approvalStatus: APPROVED
 priority: P0
 targetVersion: 5.0.0
 origin: EXISTING

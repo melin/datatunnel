@@ -6,7 +6,7 @@ title: 分析库专用读写
 domain: OLAP
 revision: 1
 feature: FEAT-OLAP
-approvalStatus: REVIEWING
+approvalStatus: APPROVED
 priority: P0
 targetVersion: 5.0.0
 origin: EXISTING
