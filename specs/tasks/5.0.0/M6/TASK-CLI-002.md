@@ -5,7 +5,7 @@ type: task
 title: 调度器消费 CLI 结果
 domain: CLI
 revision: 1
-status: IN_REVIEW
+status: DONE
 size: S
 targetVersion: 5.0.0
 milestone: M6
@@ -23,6 +23,11 @@ components:
 - assembly
 verification:
 - end-to-end
+completion:
+  commit: 90f553f5efc0e0b2c0c6dddd5efb80aec1bd8c89
+  report: specs/reports/5.0.0/M6/TASK-CLI-002.md
+  expected: 混入普通日志或部分成功时不能判断为执行成功。提交可重放脚本和结果差异。复用前置任务的构件，不扩大已批准范围
+  actual: 四组各 8 次子进程调用与前置实测一致，日志混入、字段重复、报告缺失及退出码冲突均拒绝，部分提交不判成功
 ---
 
 # TASK-CLI-002 · 调度器消费 CLI 结果

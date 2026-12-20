@@ -4,7 +4,7 @@
 
 | 需求 | 标题 | 版本 | 来源类型 | 审批状态 | 交付状态 |
 |---|---|---|---|---|---|
-| [FR-CLI-001](../requirements/functional/cli/FR-CLI-001.md) | CLI 运行与退出状态 | 5.0.0 | NEW | APPROVED | IN_PROGRESS |
+| [FR-CLI-001](../requirements/functional/cli/FR-CLI-001.md) | CLI 运行与退出状态 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [FR-CLI-002](../requirements/functional/cli/FR-CLI-002.md) | 运行环境诊断 | 5.0.0 | NEW | APPROVED | READY |
 | [FR-CLI-003](../requirements/functional/cli/FR-CLI-003.md) | 插件能力清单 | 5.0.0 | NEW | APPROVED | IN_PROGRESS |
 | [FR-CLI-004](../requirements/functional/cli/FR-CLI-004.md) | 发行版本识别 | 5.0.0 | NEW | APPROVED | READY |
