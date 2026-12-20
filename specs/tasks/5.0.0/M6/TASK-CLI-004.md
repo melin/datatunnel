@@ -6,7 +6,7 @@ title: 插件能力清单
 domain: CLI
 revision: 1
 targetVersion: 5.0.0
-status: TODO
+status: IN_PROGRESS
 size: M
 requirements:
 - FR-CLI-003

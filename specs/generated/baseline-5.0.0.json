@@ -219,7 +219,7 @@
     },
     "TASK-CLI-002": {
       "revision": 1,
-      "digest": "8d8a6189b4f2ceb869ab5f3346fc60954974ac7f85052f3dd32515cc069d2ffa"
+      "digest": "8033f529ddf65b1578bb29b0a65aa6ca416292188c54103b2f665f0ce247a7ae"
     },
     "TASK-CLI-003": {
       "revision": 1,
@@ -227,7 +227,7 @@
     },
     "TASK-CLI-004": {
       "revision": 1,
-      "digest": "884a98f01465d5fb5acbdb1cb7d960a5cdb7dd73133ad1e196b0c63eda4859e3"
+      "digest": "1145abac0a6fc1aec9399f89dd27b115b6cdec966448bb82024db8d73800ad40"
     },
     "TASK-CLI-005": {
       "revision": 1,
@@ -235,7 +235,7 @@
     },
     "TASK-CLI-006": {
       "revision": 1,
-      "digest": "d3a3ae54771e0911c16d512e3d0018fa0bd4a5238ea5bed2aa9a48532ceb86d0"
+      "digest": "280881dd96e8c1f68ddeb1b9b93d6606741f4559fcd4a1b633ebca9c5a8672f3"
     },
     "TASK-COMMIT-001": {
       "revision": 1,
@@ -395,7 +395,7 @@
     },
     "TASK-RELEASE-001": {
       "revision": 1,
-      "digest": "eb7238e29d73c0f363da0c68bff721ee23ae6381042e575acdb8cb8acaad407c"
+      "digest": "5acd91e1d1f77b8ac8ece8b6290828eb3273d8ffe87ae3279b55c07c710e906f"
     },
     "TASK-RELEASE-002": {
       "revision": 1,
