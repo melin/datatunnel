@@ -26,14 +26,23 @@ public final class SparkRun {
     }
 
     public final String jobId;
+
     public final String unitId;
+
     public final String runId = UUID.randomUUID().toString();
+
     public final int attempt;
+
     private final Semaphore permits;
+
     private final SparkSession parent;
+
     private final List<State> events = new CopyOnWriteArrayList<>();
+
     private volatile State state = State.PLANNED;
+
     private boolean cancelled;
+
     private boolean retried;
 
     public SparkRun(SparkSession session, String jobId, String unitId, Semaphore permits) {
@@ -41,8 +50,9 @@ public final class SparkRun {
     }
 
     private SparkRun(SparkSession session, String jobId, String unitId, Semaphore permits, int attempt) {
-        if (jobId == null || jobId.isBlank() || unitId == null || unitId.isBlank())
+        if (jobId == null || jobId.isBlank() || unitId == null || unitId.isBlank()) {
             throw new IllegalArgumentException("Missing job or unit");
+        }
         this.parent = Objects.requireNonNull(session);
         this.jobId = jobId;
         this.unitId = unitId;
@@ -52,8 +62,9 @@ public final class SparkRun {
     }
 
     public synchronized SparkRun nextAttempt() {
-        if (retried || state == State.PLANNED || state == State.RUNNING || state == State.SUCCEEDED)
+        if (retried || state == State.PLANNED || state == State.RUNNING || state == State.SUCCEEDED) {
             throw new IllegalStateException("No retry available");
+        }
         retried = true;
         return new SparkRun(parent, jobId, unitId, permits, Math.incrementExact(attempt));
     }
@@ -82,15 +93,18 @@ public final class SparkRun {
     }
 
     public synchronized void checkActive() {
-        if (cancelled) throw new CancellationException(runId);
+        if (cancelled) {
+            throw new CancellationException(runId);
+        }
     }
 
     private volatile Long readRows;
 
     public RunReport report() {
         State current = state;
-        if (current == State.PLANNED || current == State.RUNNING)
+        if (current == State.PLANNED || current == State.RUNNING) {
             throw new IllegalStateException("Run has no terminal report");
+        }
         return new RunReport(jobId, runId, unitId, attempt, RunReport.State.valueOf(current.name()), readRows, null);
     }
 
@@ -122,8 +136,12 @@ public final class SparkRun {
         var previous = context.getLocalProperties();
         synchronized (this) {
             checkActive();
-            if (state != State.PLANNED) throw new IllegalStateException("Attempt already used");
-            if (!permits.tryAcquire()) throw new IllegalStateException("No run permit");
+            if (state != State.PLANNED) {
+                throw new IllegalStateException("Attempt already used");
+            }
+            if (!permits.tryAcquire()) {
+                throw new IllegalStateException("No run permit");
+            }
             transition(State.RUNNING);
         }
         boolean success = false;
@@ -141,7 +159,9 @@ public final class SparkRun {
             return result;
         } finally {
             synchronized (this) {
-                if (!success) transition(cancelled ? State.CANCELLED : State.FAILED);
+                if (!success) {
+                    transition(cancelled ? State.CANCELLED : State.FAILED);
+                }
             }
             try {
                 context.setLocalProperties(previous);
