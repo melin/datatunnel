@@ -1,13 +1,19 @@
 package com.superior.datatunnel.core;
 
+import com.superior.datatunnel.sdk.RunReport;
 import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
 import java.util.concurrent.CancellationException;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.Semaphore;
+import java.util.function.Consumer;
 import java.util.function.Function;
+import org.apache.spark.sql.Dataset;
+import org.apache.spark.sql.Observation;
+import org.apache.spark.sql.Row;
 import org.apache.spark.sql.SparkSession;
+import org.apache.spark.sql.functions;
 
 /** One explicit attempt. No automatic replay of writes. */
 public final class SparkRun {
@@ -77,6 +83,38 @@ public final class SparkRun {
 
     public synchronized void checkActive() {
         if (cancelled) throw new CancellationException(runId);
+    }
+
+    private volatile Long readRows;
+
+    public RunReport report() {
+        State current = state;
+        if (current == State.PLANNED || current == State.RUNNING)
+            throw new IllegalStateException("Run has no terminal report");
+        return new RunReport(jobId, runId, unitId, attempt, RunReport.State.valueOf(current.name()), readRows, null);
+    }
+
+    /** The sink must synchronously consume the frame. No extra source scan for counters. */
+    public RunReport transfer(Function<SparkSession, Dataset<Row>> read, Consumer<Dataset<Row>> sink) {
+        execute(session -> {
+            var observation = new Observation(runId);
+            var data = read.apply(session)
+                    .observe(observation, functions.count(functions.lit(1)).as("readRows"));
+            checkActive();
+            sink.accept(data);
+            try {
+                var metrics = scala.concurrent.Await.result(
+                        observation.future(), scala.concurrent.duration.Duration.create(10, "seconds"));
+                readRows = metrics.getLong(0);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            } catch (Exception missing) {
+                // A missing observation cannot establish the number of committed rows.
+                readRows = null;
+            }
+            return null;
+        });
+        return report();
     }
 
     public <T> T execute(Function<SparkSession, T> work) {

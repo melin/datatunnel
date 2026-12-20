@@ -38,6 +38,8 @@ def freeze(line, output):
                 with dst.open("xb") as f:
                     shutil.copyfileobj(tar.extractfile(member), f)
                 jars.append(dst)
+    if len(list((output / "lib").glob("datatunnel-sdk-*.jar"))) != 1:
+        raise ValueError("expected one portable SDK")
     for name in ["core", "distcp", "connector-log", "connector-hive", "connector-jdbc"]:
         if (
             len(

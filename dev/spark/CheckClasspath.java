@@ -20,7 +20,8 @@ public class CheckClasspath {
             var suffix = SCALA.matcher(name);
             if (suffix.find() && !scala.equals(suffix.group(1)) && !scala.equals(suffix.group(2)))
                 problems.add(name + " expected Scala " + scala);
-            if (name.startsWith("datatunnel-") && !name.endsWith("-spark-"+args[0]+"_"+scala+".jar"))
+            boolean portable = name.matches("datatunnel-sdk-[0-9]+\\.[0-9]+\\.[0-9]+(-SNAPSHOT)?\\.jar");
+            if (!portable && name.startsWith("datatunnel-") && !name.endsWith("-spark-"+args[0]+"_"+scala+".jar"))
                 problems.add(name + " wrong DataTunnel profile");
             if (name.matches("spark-.*_2\\.\\d+-[34]\\..*") && !name.contains("_"+scala+"-"+args[0]+"."))
                 problems.add(name + " wrong Spark version");
