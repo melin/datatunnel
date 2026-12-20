@@ -35,8 +35,13 @@ public class Smoke {
                 if (files.length != 1 || !keys.equals(Files.readString(files[0])))
                     throw new AssertionError("DistCp keys");
             }
-            System.out.println("SMOKE " + spark.version() + " " + Runtime.version().feature()
-                    + " " + org.apache.hadoop.util.VersionInfo.getVersion() + " " + scala.util.Properties.versionNumberString());
+            String record = "SMOKE " + spark.version() + " " + Runtime.version().feature()
+                    + " " + org.apache.hadoop.util.VersionInfo.getVersion() + " " + scala.util.Properties.versionNumberString();
+            // Spark can interleave executor diagnostics with stdout before the newline.
+            if (args.length == 2) {
+                Files.writeString(Path.of(args[1]), record + "\n", java.nio.file.StandardOpenOption.CREATE_NEW);
+            }
+            System.out.println(record);
         }
     }
 }

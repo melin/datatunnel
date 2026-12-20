@@ -48,5 +48,5 @@ for execution, failed in zip(sys.argv[1:],(1,0)):
     if rows != (3 if failed else 11) or successful == 0 or attempts != successful + failed:
         raise SystemExit(f"unexpected execution {execution}: {events}")
 PY
-"${java[@]}" Smoke "$line" 2>&1 | tee smoke.log
-python3.11 "$here/matrix.py" "$results" "$line" "$bundle/manifest.json" smoke.log
+"${java[@]}" Smoke "$line" smoke.record
+python3.11 "$here/matrix.py" "$results" "$line" "$bundle/manifest.json" smoke.record
