@@ -27,19 +27,19 @@
     },
     "FR-CLI-002": {
       "revision": 1,
-      "digest": "b28f1c3c6df8fd6af5bf39e4c61fac839d0615175d91dad486fb792b910540f3"
+      "digest": "46e45ce8bc23511db9ade6d37a31ded832ff9de148a43174c80ed93f6924d58d"
     },
     "FR-CLI-003": {
       "revision": 1,
-      "digest": "4fd9ef648f815faf4b6418eb4abc11925992406d6370825e0db08efd72c585fe"
+      "digest": "49a9b2e49a5b482a350ee9dcacb73d3a51672adf1a1421216610d1fb26c4e5e3"
     },
     "FR-CLI-004": {
       "revision": 1,
-      "digest": "768b0ddf552667b4c349c7ad56d5c9b7d214eac59ab764427d11279d0ec1c99f"
+      "digest": "b588e3c2c969d4eff8acd693675f69062f3a7b66783111804281b597dc909028"
     },
     "FR-CLI-005": {
       "revision": 1,
-      "digest": "238701748e0408043e91f17d23309134962b9b2c713347c304bb80d532bec70a"
+      "digest": "58a63adbbfaaf17bab09c07bc2e03b4cac803879e3e8883f70b7b242b6c6b4b0"
     },
     "FR-COMMIT-002": {
       "revision": 1,
@@ -135,7 +135,7 @@
     },
     "FR-OBS-002": {
       "revision": 1,
-      "digest": "de628d2f2e15ad218d0a44d0df882dd4386d2bed5fe1049eebcba77afa7f8248"
+      "digest": "63fe375046484c9c449e2615506f8cbb118befa1b8a65a87e305ac80ef8aa635"
     },
     "FR-OLAP-001": {
       "revision": 1,
@@ -963,19 +963,19 @@
     },
     "TDS-CLI-002": {
       "revision": 1,
-      "digest": "6638478466190c595b0e005b201173b720cc27160bba5f317468febb9078ad76"
+      "digest": "4c0df9471264dac4e1e745b772cbc26c8dcf1d05b5470459035a0bbbafa321f8"
     },
     "TDS-CLI-003": {
       "revision": 1,
-      "digest": "7692b64c8679c73873486fdd5c86d1b10b173a7e82738dd278d6d2222b360aab"
+      "digest": "632308a9f2af40ce4b4ce1e1e41d15b939dd44eec8d6c73248bf138e8b117eac"
     },
     "TDS-CLI-004": {
       "revision": 1,
-      "digest": "c0545ffe5ea8143ee4acc42e9a05077302b3805b631ea9c267ef8c85ffc4f909"
+      "digest": "d8aa9997bba830a9a4dbf7fa3d8b29a519b867d5f0c76cd10df66535cfe01a1b"
     },
     "TDS-CLI-005": {
       "revision": 1,
-      "digest": "9ef707afe2e12833ff2c828de108f805acc1a077cfdfb69b6c35e58b35cf2596"
+      "digest": "3b0bd52f240343ab632e5d76765f2fe296c950d63d199bd93be683144214f793"
     },
     "TDS-COMMIT-001": {
       "revision": 1,
@@ -1023,7 +1023,7 @@
     },
     "TDS-OBS-001": {
       "revision": 1,
-      "digest": "9dadad0e9b979787584896392257b83d645345ea2c51ca52bb6f1d82c55c0037"
+      "digest": "a9b7b70a9cc9cd4afcc2876d041860f37cc30d76071a78352c5cd33f88ed5652"
     },
     "TDS-PERF-001": {
       "revision": 1,
@@ -1039,7 +1039,7 @@
     },
     "TDS-RELEASE-003": {
       "revision": 1,
-      "digest": "85f6c8b8e7b58a0fb352cb92ff322d770d6dbd3bb0a981858bf0850b42ecd0e4"
+      "digest": "633268d33419ca24806c0ed7bfa7eed1bf9760e6685d8bb46912021569ca2072"
     },
     "TDS-SDK-001": {
       "revision": 1,
@@ -1107,7 +1107,7 @@
     },
     "TR-RELEASE-003": {
       "revision": 1,
-      "digest": "50cc5ddc7235557ec86026b314ffdf11bb933c51b54f5c2887eb772b35c6e27c"
+      "digest": "fa1bf02646241f476e36f8103b3187de79ee5f23674342113b7ef85b54cb5c2d"
     },
     "TR-SDK-001": {
       "revision": 1,

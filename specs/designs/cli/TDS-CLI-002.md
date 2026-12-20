@@ -6,7 +6,7 @@ title: 运行环境诊断
 domain: CLI
 revision: 1
 targetVersion: 5.0.0
-status: REVIEWING
+status: APPROVED
 requirements:
 - FR-CLI-002
 references:

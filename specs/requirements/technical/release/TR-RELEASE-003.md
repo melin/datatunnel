@@ -7,7 +7,7 @@ domain: RELEASE
 revision: 1
 targetVersion: 5.0.0
 feature: FEAT-RELEASE
-approvalStatus: REVIEWING
+approvalStatus: APPROVED
 priority: P1
 origin: NEW
 sources:
