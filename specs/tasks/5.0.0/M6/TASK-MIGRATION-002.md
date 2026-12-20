@@ -5,7 +5,7 @@ type: task
 title: 提交边界回退预演
 domain: MIGRATION
 revision: 1
-status: TODO
+status: IN_REVIEW
 size: S
 targetVersion: 5.0.0
 milestone: M6
