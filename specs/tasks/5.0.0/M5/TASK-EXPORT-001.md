@@ -5,7 +5,7 @@ type: task
 title: 导出格式兼容
 domain: EXPORT
 revision: 1
-status: IN_REVIEW
+status: DONE
 size: M
 targetVersion: 5.0.0
 milestone: M5
@@ -23,6 +23,11 @@ components:
 - core
 verification:
 - integration
+completion:
+  commit: 81ba95152305a4eb2ef9d6f2ad7e881d2013f4d8
+  report: specs/reports/5.0.0/M5/TASK-EXPORT-001.md
+  expected: 分别执行 CSV、JSON、TXT、XLSX 导出并独立解析，核对各格式行数、字段值和表头符合配置。提供不支持的后缀，核对给出格式错误并保留既有文件
+  actual: 独立解析 CSV、JSON、TXT 和 XLSX 核对逗号、中文和 XML 特殊字符，CSV 与工作簿带表头，文本和 JSON 两条记录，未知后缀保留已有文件
 ---
 
 # TASK-EXPORT-001 · 导出格式兼容
