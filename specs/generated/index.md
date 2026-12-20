@@ -10,7 +10,7 @@
 | [FR-CONN-001](../requirements/functional/connector/FR-CONN-001.md) | 动态标识注册 | 5.0.0 | NEW | REVIEWING | NOT_READY |
 | [FR-CONN-002](../requirements/functional/connector/FR-CONN-002.md) | 条件能力校验 | 5.0.0 | NEW | REVIEWING | NOT_READY |
 | [FR-CONN-003](../requirements/functional/connector/FR-CONN-003.md) | 长尾连接器扩展认证 | 5.5.0 | NEW | DRAFT | NOT_READY |
-| [FR-CORE-001](../requirements/functional/core/FR-CORE-001.md) | 运行身份隔离 | 5.0.0 | NEW | REVIEWING | NOT_READY |
+| [FR-CORE-001](../requirements/functional/core/FR-CORE-001.md) | 运行身份隔离 | 5.0.0 | NEW | APPROVED | READY |
 | [FR-CORE-002](../requirements/functional/core/FR-CORE-002.md) | 参数与逻辑数据源 | 5.0.0 | NEW | REVIEWING | NOT_READY |
 | [FR-CORE-003](../requirements/functional/core/FR-CORE-003.md) | Spark 表与调试输出 | 5.0.0 | EXISTING | REVIEWING | NOT_READY |
 | [FR-DBS-001](../requirements/functional/dbs/FR-DBS-001.md) | 整库发现与表级隔离 | 5.2.0 | NEW | DRAFT | NOT_READY |
@@ -30,9 +30,9 @@
 | [FR-JDBC-004](../requirements/functional/jdbc/FR-JDBC-004.md) | PostgreSQL 批量写入 | 5.0.0 | EXISTING | REVIEWING | NOT_READY |
 | [FR-JDBC-005](../requirements/functional/jdbc/FR-JDBC-005.md) | Oracle 与 SQL Server 认证 | 5.0.0 | EXISTING | REVIEWING | NOT_READY |
 | [FR-JDBC-006](../requirements/functional/jdbc/FR-JDBC-006.md) | 批量写入语义与并行策略 | 5.3.0 | NEW | DRAFT | NOT_READY |
-| [FR-JOB-001](../requirements/functional/job/FR-JOB-001.md) | 任务协议版本 | 5.0.0 | NEW | REVIEWING | NOT_READY |
-| [FR-JOB-002](../requirements/functional/job/FR-JOB-002.md) | 三入口等价 | 5.0.0 | NEW | REVIEWING | NOT_READY |
-| [FR-JOB-003](../requirements/functional/job/FR-JOB-003.md) | 作业参数作用域 | 5.0.0 | NEW | REVIEWING | NOT_READY |
+| [FR-JOB-001](../requirements/functional/job/FR-JOB-001.md) | 任务协议版本 | 5.0.0 | NEW | APPROVED | READY |
+| [FR-JOB-002](../requirements/functional/job/FR-JOB-002.md) | 三入口等价 | 5.0.0 | NEW | APPROVED | READY |
+| [FR-JOB-003](../requirements/functional/job/FR-JOB-003.md) | 作业参数作用域 | 5.0.0 | NEW | APPROVED | READY |
 | [FR-KAFKA-001](../requirements/functional/kafka/FR-KAFKA-001.md) | 普通消息流停止 | 5.0.0 | EXISTING | APPROVED | IMPLEMENTED |
 | [FR-KAFKA-002](../requirements/functional/kafka/FR-KAFKA-002.md) | 微批重放边界 | 5.0.0 | EXISTING | APPROVED | IMPLEMENTED |
 | [FR-LAKE-001](../requirements/functional/lake/FR-LAKE-001.md) | Paimon 批量通路 | 5.0.0 | NEW | REVIEWING | NOT_READY |
@@ -41,7 +41,7 @@
 | [FR-LINEAGE-001](../requirements/functional/lineage/FR-LINEAGE-001.md) | 表级及字段血缘 | 5.4.0 | NEW | DRAFT | NOT_READY |
 | [FR-OBS-001](../requirements/functional/obs/FR-OBS-001.md) | 执行报告 | 5.0.0 | ENHANCED | APPROVED | IN_PROGRESS |
 | [FR-OLAP-001](../requirements/functional/olap/FR-OLAP-001.md) | 分析库专用读写 | 5.0.0 | EXISTING | REVIEWING | NOT_READY |
-| [FR-PLAN-001](../requirements/functional/plan/FR-PLAN-001.md) | 基础执行计划 | 5.0.0 | NEW | REVIEWING | NOT_READY |
+| [FR-PLAN-001](../requirements/functional/plan/FR-PLAN-001.md) | 基础执行计划 | 5.0.0 | NEW | APPROVED | READY |
 | [FR-PLAN-002](../requirements/functional/plan/FR-PLAN-002.md) | 多策略分片及一致快照 | 5.3.0 | NEW | DRAFT | NOT_READY |
 | [FR-REC-001](../requirements/functional/recovery/FR-REC-001.md) | 已发布结果恢复 | 5.1.0 | NEW | REVIEWING | NOT_READY |
 | [FR-REC-002](../requirements/functional/recovery/FR-REC-002.md) | 分区恢复 | 5.2.0 | NEW | DRAFT | NOT_READY |
@@ -63,7 +63,7 @@
 | [NFR-PERF-003](../requirements/non-functional/perf/NFR-PERF-003.md) | 自适应限流及可靠物化 | 5.3.0 | NEW | DRAFT | NOT_READY |
 | [NFR-REC-001](../requirements/non-functional/recovery/NFR-REC-001.md) | 未知提交禁止盲重试 | 5.0.0 | NEW | REVIEWING | NOT_READY |
 | [NFR-REC-002](../requirements/non-functional/recovery/NFR-REC-002.md) | 保障等级与删除边界 | 5.1.0 | NEW | REVIEWING | NOT_READY |
-| [NFR-SDK-001](../requirements/non-functional/sdk/NFR-SDK-001.md) | 纯 Java 模型 | 5.0.0 | NEW | REVIEWING | NOT_READY |
+| [NFR-SDK-001](../requirements/non-functional/sdk/NFR-SDK-001.md) | 纯 Java 模型 | 5.0.0 | NEW | APPROVED | READY |
 | [NFR-SPARK-001](../requirements/non-functional/spark/NFR-SPARK-001.md) | 双版本运行矩阵 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [TR-BUILD-001](../requirements/technical/build/TR-BUILD-001.md) | 父工程解析 | 5.0.0 | NEW | APPROVED | VERIFIED |
 | [TR-BUILD-002](../requirements/technical/build/TR-BUILD-002.md) | 构建插件基线 | 5.0.0 | NEW | APPROVED | VERIFIED |

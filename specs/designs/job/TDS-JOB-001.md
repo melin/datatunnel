@@ -5,7 +5,7 @@ type: design
 title: 无 Spark 模型
 domain: JOB
 revision: 1
-status: REVIEWING
+status: APPROVED
 requirements:
 - NFR-SDK-001
 - FR-JOB-001

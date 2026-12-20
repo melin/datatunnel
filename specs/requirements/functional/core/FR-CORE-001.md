@@ -6,7 +6,7 @@ title: 运行身份隔离
 domain: CORE
 revision: 1
 feature: FEAT-CORE
-approvalStatus: REVIEWING
+approvalStatus: APPROVED
 priority: P0
 targetVersion: 5.0.0
 origin: NEW

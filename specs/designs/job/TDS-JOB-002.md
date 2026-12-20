@@ -5,7 +5,7 @@ type: design
 title: 三入口规范化
 domain: JOB
 revision: 1
-status: REVIEWING
+status: APPROVED
 requirements:
 - FR-JOB-002
 - FR-JOB-003

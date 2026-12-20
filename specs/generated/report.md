@@ -16,7 +16,7 @@
 | 5.0.0 | BLOCKED | [FR-COMMIT-002](../requirements/functional/commit/FR-COMMIT-002.md) | 任务未完成 TASK-COMMIT-001、缺少匹配的通过证据、阻断缺陷 [BUG-COMMIT-001](../bugs/commit/BUG-COMMIT-001.md) |
 | 5.0.0 | BLOCKED | [FR-CONN-001](../requirements/functional/connector/FR-CONN-001.md) | 任务未完成 TASK-CONN-002、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
 | 5.0.0 | BLOCKED | [FR-CONN-002](../requirements/functional/connector/FR-CONN-002.md) | 任务未完成 TASK-CONN-003、前置条件未批准或阻断 FR-CONN-001、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
-| 5.0.0 | BLOCKED | [FR-CORE-001](../requirements/functional/core/FR-CORE-001.md) | 任务未完成 TASK-CORE-001、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
+| 5.0.0 | BLOCKED | [FR-CORE-001](../requirements/functional/core/FR-CORE-001.md) | 任务未完成 TASK-CORE-001、缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [FR-CORE-002](../requirements/functional/core/FR-CORE-002.md) | 任务未完成 TASK-CORE-002、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
 | 5.0.0 | BLOCKED | [FR-CORE-003](../requirements/functional/core/FR-CORE-003.md) | 任务未完成 TASK-CORE-003、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
 | 5.0.0 | BLOCKED | [FR-DISTCP-001](../requirements/functional/distcp/FR-DISTCP-001.md) | 任务未完成 TASK-DISTCP-001、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
@@ -28,16 +28,16 @@
 | 5.0.0 | BLOCKED | [FR-JDBC-003](../requirements/functional/jdbc/FR-JDBC-003.md) | 任务未完成 TASK-JDBC-004、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
 | 5.0.0 | BLOCKED | [FR-JDBC-004](../requirements/functional/jdbc/FR-JDBC-004.md) | 任务未完成 TASK-JDBC-005、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
 | 5.0.0 | BLOCKED | [FR-JDBC-005](../requirements/functional/jdbc/FR-JDBC-005.md) | 任务未完成 TASK-JDBC-006、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
-| 5.0.0 | BLOCKED | [FR-JOB-001](../requirements/functional/job/FR-JOB-001.md) | 任务未完成 TASK-JOB-001、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
-| 5.0.0 | BLOCKED | [FR-JOB-002](../requirements/functional/job/FR-JOB-002.md) | 任务未完成 TASK-JOB-002、前置条件未批准或阻断 FR-JOB-001、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
-| 5.0.0 | BLOCKED | [FR-JOB-003](../requirements/functional/job/FR-JOB-003.md) | 任务未完成 TASK-JOB-003、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
+| 5.0.0 | BLOCKED | [FR-JOB-001](../requirements/functional/job/FR-JOB-001.md) | 任务未完成 TASK-JOB-001、缺少匹配的通过证据 |
+| 5.0.0 | BLOCKED | [FR-JOB-002](../requirements/functional/job/FR-JOB-002.md) | 任务未完成 TASK-JOB-002、缺少匹配的通过证据 |
+| 5.0.0 | BLOCKED | [FR-JOB-003](../requirements/functional/job/FR-JOB-003.md) | 任务未完成 TASK-JOB-003、缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [FR-KAFKA-001](../requirements/functional/kafka/FR-KAFKA-001.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [FR-KAFKA-002](../requirements/functional/kafka/FR-KAFKA-002.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [FR-LAKE-001](../requirements/functional/lake/FR-LAKE-001.md) | 任务未完成 TASK-LAKE-001、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
 | 5.0.0 | BLOCKED | [FR-LAKE-002](../requirements/functional/lake/FR-LAKE-002.md) | 任务未完成 TASK-LAKE-002、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
 | 5.0.0 | BLOCKED | [FR-OBS-001](../requirements/functional/obs/FR-OBS-001.md) | 任务未完成 TASK-OBS-001、缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [FR-OLAP-001](../requirements/functional/olap/FR-OLAP-001.md) | 任务未完成 TASK-OLAP-001、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
-| 5.0.0 | BLOCKED | [FR-PLAN-001](../requirements/functional/plan/FR-PLAN-001.md) | 任务未完成 TASK-PLAN-001、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
+| 5.0.0 | BLOCKED | [FR-PLAN-001](../requirements/functional/plan/FR-PLAN-001.md) | 任务未完成 TASK-PLAN-001、缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [FR-SDK-001](../requirements/functional/sdk/FR-SDK-001.md) | 任务未完成 TASK-SDK-002、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
 | 5.0.0 | BLOCKED | [FR-SQL-001](../requirements/functional/sql/FR-SQL-001.md) | 任务未完成 TASK-SQL-001、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
 | 5.0.0 | BLOCKED | [FR-SQL-002](../requirements/functional/sql/FR-SQL-002.md) | 任务未完成 TASK-SQL-002、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
@@ -49,7 +49,7 @@
 | 5.0.0 | BLOCKED | [NFR-PERF-001](../requirements/non-functional/perf/NFR-PERF-001.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [NFR-PERF-002](../requirements/non-functional/perf/NFR-PERF-002.md) | 任务未完成 TASK-PERF-002、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
 | 5.0.0 | BLOCKED | [NFR-REC-001](../requirements/non-functional/recovery/NFR-REC-001.md) | 任务未完成 TASK-REC-001、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
-| 5.0.0 | BLOCKED | [NFR-SDK-001](../requirements/non-functional/sdk/NFR-SDK-001.md) | 任务未完成 TASK-SDK-001、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
+| 5.0.0 | BLOCKED | [NFR-SDK-001](../requirements/non-functional/sdk/NFR-SDK-001.md) | 任务未完成 TASK-SDK-001、缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [NFR-SPARK-001](../requirements/non-functional/spark/NFR-SPARK-001.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [TR-BUILD-003](../requirements/technical/build/TR-BUILD-003.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [TR-CONN-002](../requirements/technical/connector/TR-CONN-002.md) | 任务未完成 TASK-CONN-004、缺少匹配的通过证据、缺少已批准设计、需求未批准 |

@@ -39,7 +39,7 @@
     },
     "FR-CORE-001": {
       "revision": 1,
-      "digest": "faeced47c02cad6d6f3488365b4241c7fe94e94f7e506b4aaf074895b4d14ae4"
+      "digest": "0652da63510253e9b17df6527c1ea6bc601a7ab166194b083685451614ca462f"
     },
     "FR-CORE-002": {
       "revision": 1,
@@ -87,15 +87,15 @@
     },
     "FR-JOB-001": {
       "revision": 1,
-      "digest": "e964580e9f5e9c14f193819bddecdc6e7e96315e82c80f7e17024e44dbbbc1e0"
+      "digest": "3c148d03b5a34a842763a02eff437b5c7f75536751e05e727268ec5df6e0cd8f"
     },
     "FR-JOB-002": {
       "revision": 1,
-      "digest": "2d33d7a005d6a8303178fcf431c54e645761c0bdb4d9352e59d167f2b4801fb1"
+      "digest": "a27edd0924dfdaadd92ac551a7be708c5210a694c73a3f87af0798bf8730ae68"
     },
     "FR-JOB-003": {
       "revision": 1,
-      "digest": "9b74bb0fdc29a63b580a48e45b721945ec0e0ade0336be0f17ca20f0a52b0e79"
+      "digest": "956e202bb861c84f249740b5d71e62bf5ff3c400da648805c0c3a350e97390bb"
     },
     "FR-KAFKA-001": {
       "revision": 1,
@@ -123,7 +123,7 @@
     },
     "FR-PLAN-001": {
       "revision": 1,
-      "digest": "1e3b1d98b358e01320abb1c51345c95ecec10b91d8190c86ca6a8d245ea740e6"
+      "digest": "833001dd101db0425a4085729e72cb540e6fe079b98a6eaa2db7eb7618a5344e"
     },
     "FR-SDK-001": {
       "revision": 1,
@@ -171,7 +171,7 @@
     },
     "NFR-SDK-001": {
       "revision": 1,
-      "digest": "b59360012af2e2cd3057c2e59b04457294dc9a549ed8f4db91eca92f87d26383"
+      "digest": "4858e6f621af054301c0e4eb6a9255b7d3bf5ae634e1ded1ea1ceb0c1b778c89"
     },
     "NFR-SPARK-001": {
       "revision": 1,
@@ -911,7 +911,7 @@
     },
     "TDS-CORE-001": {
       "revision": 1,
-      "digest": "891c038434df2e9c39f431933fc4bf7a4458a2c063326c5685282edc3410a2fc"
+      "digest": "56b854412c7af6a63f77b930eb0c5ad28210d35612416dce6cdb04516e894e5f"
     },
     "TDS-JDBC-001": {
       "revision": 1,
@@ -923,11 +923,11 @@
     },
     "TDS-JOB-001": {
       "revision": 1,
-      "digest": "7b99160470cc66fe29d6348ae8b3ff6a24409fe3308947d3a285fc4f799e947a"
+      "digest": "fd52efcc47bb9eb9dc7aa84ff6458edd7e7586390dcb913e16b9cf732b6d0aae"
     },
     "TDS-JOB-002": {
       "revision": 1,
-      "digest": "cfb5fb740d3e5a80999ee29f698600cdb0316224102631fc4923da8d0b3a2bc4"
+      "digest": "6369982daae5a89179e12f4fac297e7983ccb156f4554f77d018b6967058814c"
     },
     "TDS-LAKE-001": {
       "revision": 1,

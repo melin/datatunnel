@@ -5,7 +5,7 @@ type: design
 title: 执行上下文与事件
 domain: CORE
 revision: 1
-status: REVIEWING
+status: APPROVED
 requirements:
 - FR-CORE-001
 - FR-PLAN-001

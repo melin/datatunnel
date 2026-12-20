@@ -6,7 +6,7 @@ title: 任务协议版本
 domain: JOB
 revision: 1
 feature: FEAT-JOB
-approvalStatus: REVIEWING
+approvalStatus: APPROVED
 priority: P0
 targetVersion: 5.0.0
 origin: NEW
