@@ -63,7 +63,7 @@
 | [NFR-PERF-003](../requirements/non-functional/perf/NFR-PERF-003.md) | 自适应限流及可靠物化 | 5.3.0 | NEW | DRAFT | NOT_READY |
 | [NFR-REC-001](../requirements/non-functional/recovery/NFR-REC-001.md) | 未知提交禁止盲重试 | 5.0.0 | NEW | REVIEWING | NOT_READY |
 | [NFR-REC-002](../requirements/non-functional/recovery/NFR-REC-002.md) | 保障等级与删除边界 | 5.1.0 | NEW | REVIEWING | NOT_READY |
-| [NFR-SDK-001](../requirements/non-functional/sdk/NFR-SDK-001.md) | 纯 Java 模型 | 5.0.0 | NEW | APPROVED | IN_PROGRESS |
+| [NFR-SDK-001](../requirements/non-functional/sdk/NFR-SDK-001.md) | 纯 Java 模型 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [NFR-SPARK-001](../requirements/non-functional/spark/NFR-SPARK-001.md) | 双版本运行矩阵 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [TR-BUILD-001](../requirements/technical/build/TR-BUILD-001.md) | 父工程解析 | 5.0.0 | NEW | APPROVED | VERIFIED |
 | [TR-BUILD-002](../requirements/technical/build/TR-BUILD-002.md) | 构建插件基线 | 5.0.0 | NEW | APPROVED | VERIFIED |

@@ -49,7 +49,7 @@
 | 5.0.0 | BLOCKED | [NFR-PERF-001](../requirements/non-functional/perf/NFR-PERF-001.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [NFR-PERF-002](../requirements/non-functional/perf/NFR-PERF-002.md) | 任务未完成 TASK-PERF-002、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
 | 5.0.0 | BLOCKED | [NFR-REC-001](../requirements/non-functional/recovery/NFR-REC-001.md) | 任务未完成 TASK-REC-001、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
-| 5.0.0 | BLOCKED | [NFR-SDK-001](../requirements/non-functional/sdk/NFR-SDK-001.md) | 任务未完成 TASK-SDK-001、缺少匹配的通过证据 |
+| 5.0.0 | BLOCKED | [NFR-SDK-001](../requirements/non-functional/sdk/NFR-SDK-001.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [NFR-SPARK-001](../requirements/non-functional/spark/NFR-SPARK-001.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [TR-BUILD-003](../requirements/technical/build/TR-BUILD-003.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [TR-CONN-002](../requirements/technical/connector/TR-CONN-002.md) | 任务未完成 TASK-CONN-004、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
@@ -78,7 +78,6 @@
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-JOB-003](../tasks/5.0.0/M2/TASK-JOB-003.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-OBS-001](../tasks/5.0.0/M2/TASK-OBS-001.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-PLAN-001](../tasks/5.0.0/M2/TASK-PLAN-001.md) |
-| 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-SDK-001](../tasks/5.0.0/M2/TASK-SDK-001.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-COMPAT-002](../tasks/5.0.0/M3/TASK-COMPAT-002.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-COMPAT-003](../tasks/5.0.0/M3/TASK-COMPAT-003.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-CORE-002](../tasks/5.0.0/M3/TASK-CORE-002.md) |

@@ -5,7 +5,7 @@ type: task
 title: 纯 Java 模型
 domain: SDK
 revision: 1
-status: IN_REVIEW
+status: DONE
 size: M
 targetVersion: 5.0.0
 milestone: M2
@@ -22,6 +22,11 @@ components:
 - api
 verification:
 - build
+completion:
+  commit: 50c4595788547f5f9a8cd744b75295aed291540f
+  report: specs/reports/5.0.0/M2/TASK-SDK-001.md
+  expected: 创建任务并反序列化报告，核对类路径没有 Spark、Scala、Hadoop。移除集群环境变量后再次运行，核对仍能离线读取任务和报告
+  actual: 独立模块只依赖 Jackson，清空环境后在 JDK 11 创建不可变任务并读取报告，拒绝运行句柄和明文口令
 ---
 
 # TASK-SDK-001 · 纯 Java 模型
