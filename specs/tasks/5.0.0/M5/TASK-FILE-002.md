@@ -24,6 +24,8 @@ components:
 - common
 verification:
 - integration
+blocked: true
+blockReason: 缺少独立 OSS 测试桶和端点，待 OSS 与 MinIO 使用相同键名交叉读写核对。
 ---
 
 # TASK-FILE-002 · 对象存储别名
