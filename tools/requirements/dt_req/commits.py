@@ -172,6 +172,18 @@ def check_completion(c, task, parent):
     require(sha in text and task["id"] in text, "完成报告缺少任务或提交")
 
 
+def pure_merge(tree, parent, others):
+    """Only a two-parent integration with no additional changes qualifies."""
+    return (
+        len(others) == 1
+        and parent != others[0]
+        and git("rev-parse", tree + "^{tree}") == git("rev-parse", others[0] + "^{tree}")
+        and subprocess.run(
+            ["git", "merge-base", "--is-ancestor", parent, others[0]], check=False
+        ).returncode == 0
+    )
+
+
 def check_tree(tree, parent, message=None, other_parents=()):
     paths = set(git("diff", "--no-renames", "--name-only", parent, tree).splitlines())
     stats = git(
@@ -190,7 +202,13 @@ def check_tree(tree, parent, message=None, other_parents=()):
             if task["type"] == "task" and task["status"] == "DONE":
                 check_completion(c, task, [parent, *other_parents])
         if message is not None:
-            validate_message(c, message, paths, parent)
+            # Keep validating IDs, ancestors and completion records. Implementation
+            # trailers already belong to the original commits checked by --range.
+            if fields(message)[0] == "merge" and pure_merge(tree, parent, other_parents):
+                paths_for_message = set()
+            else:
+                paths_for_message = paths
+            validate_message(c, message, paths_for_message, parent)
         return len(paths)
 
 

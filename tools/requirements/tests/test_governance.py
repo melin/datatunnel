@@ -210,6 +210,45 @@ class Governance(unittest.TestCase):
                 commits.check_completion(completed, completed.objects[KEY], base)
             commits.check_completion(completed, completed.objects[KEY], [base, sha])
 
+    def test_pure_merge_index_and_history(self):
+        root = self.fixture()
+        env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+        env.update(GIT_AUTHOR_NAME="Test", GIT_COMMITTER_NAME="Test",
+                   GIT_AUTHOR_EMAIL="test@example.org", GIT_COMMITTER_EMAIL="test@example.org")
+        with contextlib.chdir(root), patch.dict(os.environ, env, clear=True):
+            git = commits.git
+            git("init", "-q")
+            git("commit", "--allow-empty", "-qm", "base")
+            base = commits.resolve("HEAD")
+            Path("tool.py").write_text("pass")
+            git("add", ".")
+            git("commit", "-qm", MSG)
+            tip = commits.resolve("HEAD")
+            msg = "merge(dev): [TR-DEV-002] 汇总开发成果\n\nRefs: TR-DEV-002"
+            git("switch", "-q", "--detach", base)
+            git("merge", "--no-ff", "--no-commit", tip)
+            Path("msg").write_text(msg)
+            args = parser().parse_args(["commit-check", "--message-file", "msg"])
+            commits.run(args)
+            self.assertFalse(commits.pure_merge(tip, base, []))
+            self.assertFalse(commits.pure_merge(tip, base, [tip, base]))
+            other = git("commit-tree", "HEAD^{tree}", "-p", base, "-m", "other")
+            self.assertFalse(commits.pure_merge(tip, other, [tip]))
+            for bad in (msg.splitlines()[0], msg.replace("002", "999")):
+                Path("msg").write_text(bad)
+                with self.assertRaises(ValueError):
+                    commits.run(args)
+            Path("msg").write_text(msg)
+            Path("tool.py").write_text("extra")
+            git("add", "tool.py")
+            with self.assertRaises(ValueError):
+                commits.run(args)
+            git("restore", "--source", tip, "--staged", "--worktree", "tool.py")
+            git("commit", "-qm", msg)
+            with patch.object(commits, "BASE", base):
+                args = parser().parse_args(["commit-check", "--range", base + "..HEAD"])
+                self.assertEqual(commits.run(args)["checked"], 2)
+
     def test_install_preserves_existing_hooks(self):
         with tempfile.TemporaryDirectory() as tmp:
             env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
