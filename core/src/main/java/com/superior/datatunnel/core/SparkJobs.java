@@ -202,6 +202,19 @@ public final class SparkJobs {
         return new Prepared(session, job, true).execute();
     }
 
+    // Preserve the existing exception contract of submit() for SDK callers.
+    static RunReport submitForCli(SparkSession session, DataTunnelJobSpec job) throws Exception {
+        var prepared = new Prepared(session, job, true);
+        try {
+            return prepared.execute();
+        } catch (Exception failure) {
+            if (prepared.run.state() == SparkRun.State.FAILED || prepared.run.state() == SparkRun.State.CANCELLED) {
+                return prepared.run.report();
+            }
+            throw failure;
+        }
+    }
+
     public static Map<String, Object> inspect(SparkSession session, DataTunnelJobSpec job) {
         return new Prepared(session, job, false).inspect();
     }

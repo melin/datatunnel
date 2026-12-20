@@ -60,7 +60,11 @@ def check(bundle, work):
         return result
 
     (work / "bad.json").write_text('{"DO_NOT_PRINT":true}')
-    invoke("run", "--config", "bad.json", 2)
+    assert invoke("run", "--config", "bad.json", 2)["errorCode"] == "DT-ARG"
+    dep = subprocess.run([bundle / "bin/datatunnel", "validate", "--config", "orders.json",
+                          "--bindings", "bindings"], cwd=work, env={**os.environ, "SPARK_HOME": str(work)},
+                         text=True, capture_output=True)
+    assert dep.returncode == 3 and json.loads(dep.stdout)["errorCode"] == "DT-DEP"
     plans = []
     for flag, path in [("--sql-file", "orders.sql"), ("--config", "orders.json")]:
         sql("truncate table orders_stage")
@@ -71,8 +75,13 @@ def check(bundle, work):
         report = invoke("run", flag, path)["report"]
         assert report["readRows"] == 3 and rows() == expected, report
     assert all(plan == plans[0] for plan in plans)
+    # Duplicate primary keys fail inside the JDBC sink after writing could have started.
+    unknown = invoke("run", "--config", "orders.json", 3)
+    assert unknown["errorCode"] == "DT-COMMIT-UNKNOWN" and unknown["retryable"] is False, unknown
+    assert unknown["guide"].endswith("#dt-commit-unknown") and rows() == expected
     sql("drop table orders")
-    invoke("run", "--config", "orders.json", 3)
+    failed = invoke("run", "--config", "orders.json", 3)
+    assert failed["errorCode"] == "DT-RUN" and failed["stage"] == "execution", failed
     assert rows() == expected
 
 

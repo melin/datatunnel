@@ -69,7 +69,14 @@ public final class BatchCli {
                     1);
             try {
                 if (command.equals("run")) {
-                    var report = SparkJobs.submit(session, spec);
+                    var report = SparkJobs.submitForCli(session, spec);
+                    if ("UNKNOWN".equals(report.origins.get("commit"))) {
+                        return Map.of(
+                                "state", report.state.name(), "errorCode", "DT-COMMIT-UNKNOWN", "runId", report.runId);
+                    }
+                    if (!report.state.name().equals("SUCCEEDED")) {
+                        return Map.of("state", report.state.name(), "errorCode", "DT-RUN", "runId", report.runId);
+                    }
                     return Map.of("state", report.state.name(), "report", report);
                 }
                 if (!command.equals("validate") && !command.equals("explain")) {
@@ -89,8 +96,10 @@ public final class BatchCli {
             result = execute();
         } catch (IllegalArgumentException invalid) {
             result = Map.of("state", "INVALID");
+        } catch (LinkageError missing) {
+            result = Map.of("state", "FAILED", "errorCode", "DT-DEP");
         } catch (Exception failure) {
-            result = Map.of("state", "FAILED");
+            result = Map.of("state", "FAILED", "errorCode", "DT-UNKNOWN");
         }
         JSON.writeValue(Path.of(args[0]).toFile(), result);
     }

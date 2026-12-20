@@ -14,6 +14,13 @@
             <outputDirectory>bin</outputDirectory>
             <fileMode>0755</fileMode>
         </fileSet>
+        <fileSet>
+            <directory>../dev/cli</directory>
+            <outputDirectory>/</outputDirectory>
+            <includes>
+                <include>troubleshooting.md</include>
+            </includes>
+        </fileSet>
     </fileSets>
 
     <dependencySets>

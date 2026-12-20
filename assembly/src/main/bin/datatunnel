@@ -117,10 +117,13 @@ def inventory(result, lib):
 
 def submit(data):
     lib = ROOT / "lib" if (ROOT / "lib").is_dir() else ROOT
-    core, = lib.glob("datatunnel-core-*.jar")
+    cores = list(lib.glob("datatunnel-core-*.jar"))
+    if len(cores) != 1:
+        raise FileNotFoundError("expected one core")
+    core = cores[0]
     spark = Path(os.environ["SPARK_HOME"]) / "jars" if "SPARK_HOME" in os.environ else ROOT / "spark"
     if not list(spark.glob("spark-core_*.jar")):
-        raise OSError("missing spark")
+        raise FileNotFoundError("missing spark")
     java = str(Path(os.environ["JAVA_HOME"]) / "bin/java") if "JAVA_HOME" in os.environ else "java"
     opens = ["--add-opens=java.base/" + name + "=ALL-UNNAMED"
              for name in ("sun.nio.ch", "java.nio", "java.lang.invoke", "java.util")]
@@ -133,10 +136,27 @@ def submit(data):
         # Raw driver output can include connection details. Only emit classified failures.
         subprocess.run(cmd, cwd=work, input=json.dumps(data).encode(), check=True,
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        if not report.is_file():
+            raise ValueError("missing result")
         result = read(report)
         if data["command"] == "plugins" and result.get("state") == "SUCCEEDED":
             return inventory(result, lib)
         return result
+
+
+STAGES = {"DT-ARG": "input", "DT-DEP": "dependencies", "DT-RUN": "execution",
+          "DT-COMMIT-UNKNOWN": "commit", "DT-UNKNOWN": "unknown"}
+
+
+def classify_error(result):
+    state = result["state"]
+    default = {"INVALID": "DT-ARG", "PARTIAL": "DT-COMMIT-UNKNOWN"}.get(state, "DT-UNKNOWN")
+    code = result.get("errorCode", default)
+    if code not in STAGES:
+        code = "DT-UNKNOWN"
+    safe = {k: result[k] for k in ("state", "command", "runId", "inputDigest") if k in result}
+    return dict(safe, errorCode=code, stage=STAGES[code], retryable=False,
+                guide="troubleshooting.md#" + code.lower())
 
 
 def main(argv):
@@ -157,11 +177,16 @@ def main(argv):
                 read_rows, committed = report.get("readRows"), report.get("committedRows")
                 if read_rows is not None and committed is not None and committed != read_rows:
                     result["state"] = "PARTIAL"
+        except FileNotFoundError:
+            result = {"state": "FAILED", "errorCode": "DT-DEP"}
         except (OSError, ValueError, zipfile.BadZipFile, subprocess.SubprocessError):
-            result = {"state": "FAILED"}
+            result = {"state": "FAILED", "errorCode":
+                      "DT-COMMIT-UNKNOWN" if data["command"] == "run" else "DT-UNKNOWN"}
         result.update(command=data["command"], inputDigest=digest)
         if data["profile"]:
             result.update(profile=data["profile"], configOrigins=data["origins"])
+    if result["state"] != "SUCCEEDED":
+        result = classify_error(result)
     print(json.dumps(result, ensure_ascii=True))
     return EXIT[result["state"]]
 
