@@ -5,7 +5,7 @@ type: design
 title: 发布裁决
 domain: RELEASE
 revision: 1
-status: REVIEWING
+status: APPROVED
 requirements:
 - TR-RELEASE-002
 targetVersion: 5.0.0

@@ -5,7 +5,7 @@ type: design
 title: 构件清单
 domain: RELEASE
 revision: 1
-status: REVIEWING
+status: APPROVED
 requirements:
 - TR-RELEASE-001
 targetVersion: 5.0.0

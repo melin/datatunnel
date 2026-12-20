@@ -23,7 +23,7 @@
     },
     "FR-CLI-001": {
       "revision": 1,
-      "digest": "b265e20c4c62e3627b9d2704b8859683794888c473a67ce0821e95ef93ae2274"
+      "digest": "f847718d0437ff354511d0d4939fdfe5f13659b6f48f79a805c5d542ed01abbd"
     },
     "FR-COMMIT-002": {
       "revision": 1,
@@ -891,7 +891,7 @@
     },
     "TDS-CLI-001": {
       "revision": 1,
-      "digest": "54ef40cfd9f5f615cf045164c75978326b8277f2dfe4590edeed8d3b7ccebdaf"
+      "digest": "f8f8354e216c4f946c49c18c7dc2fe3deb7a67c870180ea325dfbeffa81b835a"
     },
     "TDS-COMMIT-001": {
       "revision": 1,
@@ -935,7 +935,7 @@
     },
     "TDS-MIGRATION-001": {
       "revision": 1,
-      "digest": "62864b9799d399b105ed4098484ef8e96f142f8b93f8cc23957b76c56381c428"
+      "digest": "16ae0cba090968caa618be787c9294ad359beac96b22d73b470a50d7a351dc4e"
     },
     "TDS-PERF-001": {
       "revision": 1,
@@ -943,11 +943,11 @@
     },
     "TDS-RELEASE-001": {
       "revision": 1,
-      "digest": "0336164366ae17cd24ff0e66ead5f4c0dce3b1fd74cc4a7c359a0b02a57a6771"
+      "digest": "d56df90bb5b86448f98b7bb05ac1e1c2cd21b55dd136b4cf65847403f82531d6"
     },
     "TDS-RELEASE-002": {
       "revision": 1,
-      "digest": "178c2bc851eed278ed43fc4dd82a6b3b5e8c109dbd36bca13719a6562b4bb398"
+      "digest": "bb78f1353e080ab53a26ad995c48dea72f8ebb6c602a861253296c0e80005c5b"
     },
     "TDS-SDK-001": {
       "revision": 1,
@@ -1003,15 +1003,15 @@
     },
     "TR-MIGRATION-001": {
       "revision": 1,
-      "digest": "487b3234830db5ae6bb5bc7f613a7deee9d517a176d2990bd2fe4b9ea922b06f"
+      "digest": "99df71bd3889cd36e1fa9c518db8c05229bd94b0a42400399553dd9ae3b8b9c2"
     },
     "TR-RELEASE-001": {
       "revision": 1,
-      "digest": "26153c0ec512a8a6982b610678210f2f0054adba18e44fcadf6a2ba673deb00a"
+      "digest": "87b37f543957fd9418eb48a0db65128323d2c07c833ac2c5e59f16ddfdc09417"
     },
     "TR-RELEASE-002": {
       "revision": 1,
-      "digest": "368b15bac397e73cf34b5241cfc6fa015151277673d4ceb106c672013512d9d2"
+      "digest": "144a8163cd6ee4183fa686834e265f2e6537f255905af7a804507842e34072d7"
     },
     "TR-SDK-001": {
       "revision": 1,

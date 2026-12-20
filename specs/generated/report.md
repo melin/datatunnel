@@ -12,7 +12,7 @@
 | 1.0.0-dev | BLOCKED | 发行物 | 未满足发布条件 baseline |
 | 1.0.0-dev | BLOCKED | 发行物 | 尚未冻结或规格已偏离基线 |
 | 1.0.0-dev | BLOCKED | 发行物 | 缺少候选构件 spark-3.5-jdk11,spark-3.5-jdk17,spark-4.1-jdk17,spark-4.1-jdk21 |
-| 5.0.0 | BLOCKED | [FR-CLI-001](../requirements/functional/cli/FR-CLI-001.md) | 任务未完成 TASK-CLI-001、任务未完成 TASK-CLI-002、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
+| 5.0.0 | BLOCKED | [FR-CLI-001](../requirements/functional/cli/FR-CLI-001.md) | 任务未完成 TASK-CLI-001、任务未完成 TASK-CLI-002、缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [FR-COMMIT-002](../requirements/functional/commit/FR-COMMIT-002.md) | 缺少匹配的通过证据、阻断缺陷 [BUG-COMMIT-001](../bugs/commit/BUG-COMMIT-001.md) |
 | 5.0.0 | BLOCKED | [FR-CONN-001](../requirements/functional/connector/FR-CONN-001.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [FR-CONN-002](../requirements/functional/connector/FR-CONN-002.md) | 缺少匹配的通过证据 |
@@ -54,9 +54,9 @@
 | 5.0.0 | BLOCKED | [TR-BUILD-003](../requirements/technical/build/TR-BUILD-003.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [TR-CONN-002](../requirements/technical/connector/TR-CONN-002.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [TR-JDBC-001](../requirements/technical/jdbc/TR-JDBC-001.md) | 缺少匹配的通过证据 |
-| 5.0.0 | BLOCKED | [TR-MIGRATION-001](../requirements/technical/migration/TR-MIGRATION-001.md) | 任务未完成 TASK-MIGRATION-001、任务未完成 TASK-MIGRATION-002、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
-| 5.0.0 | BLOCKED | [TR-RELEASE-001](../requirements/technical/release/TR-RELEASE-001.md) | 任务未完成 TASK-RELEASE-001、任务未完成 TASK-RELEASE-003、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
-| 5.0.0 | BLOCKED | [TR-RELEASE-002](../requirements/technical/release/TR-RELEASE-002.md) | 任务未完成 TASK-RELEASE-002、任务未完成 TASK-RELEASE-004、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
+| 5.0.0 | BLOCKED | [TR-MIGRATION-001](../requirements/technical/migration/TR-MIGRATION-001.md) | 任务未完成 TASK-MIGRATION-001、任务未完成 TASK-MIGRATION-002、缺少匹配的通过证据 |
+| 5.0.0 | BLOCKED | [TR-RELEASE-001](../requirements/technical/release/TR-RELEASE-001.md) | 任务未完成 TASK-RELEASE-001、任务未完成 TASK-RELEASE-003、缺少匹配的通过证据 |
+| 5.0.0 | BLOCKED | [TR-RELEASE-002](../requirements/technical/release/TR-RELEASE-002.md) | 任务未完成 TASK-RELEASE-002、任务未完成 TASK-RELEASE-004、缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [TR-SDK-001](../requirements/technical/sdk/TR-SDK-001.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [TR-SPARK-001](../requirements/technical/spark/TR-SPARK-001.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [TR-SPARK-002](../requirements/technical/spark/TR-SPARK-002.md) | 缺少匹配的通过证据 |

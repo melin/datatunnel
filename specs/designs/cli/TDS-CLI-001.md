@@ -5,7 +5,7 @@ type: design
 title: 统一提交接口
 domain: CLI
 revision: 1
-status: REVIEWING
+status: APPROVED
 requirements:
 - FR-CLI-001
 targetVersion: 5.0.0

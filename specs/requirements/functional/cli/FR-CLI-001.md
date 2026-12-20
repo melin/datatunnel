@@ -6,7 +6,7 @@ title: CLI 运行与退出状态
 domain: CLI
 revision: 1
 feature: FEAT-CLI
-approvalStatus: REVIEWING
+approvalStatus: APPROVED
 priority: P0
 targetVersion: 5.0.0
 origin: NEW

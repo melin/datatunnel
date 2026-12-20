@@ -6,7 +6,7 @@ title: 存量任务回退演练
 domain: MIGRATION
 revision: 1
 feature: FEAT-MIGRATION
-approvalStatus: REVIEWING
+approvalStatus: APPROVED
 priority: P0
 targetVersion: 5.0.0
 origin: NEW

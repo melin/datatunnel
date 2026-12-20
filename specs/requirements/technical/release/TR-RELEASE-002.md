@@ -6,7 +6,7 @@ title: 版本交付清单
 domain: RELEASE
 revision: 1
 feature: FEAT-RELEASE
-approvalStatus: REVIEWING
+approvalStatus: APPROVED
 priority: P0
 targetVersion: 5.0.0
 origin: NEW

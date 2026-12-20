@@ -5,7 +5,7 @@ type: design
 title: 单写切换与回退
 domain: MIGRATION
 revision: 1
-status: REVIEWING
+status: APPROVED
 requirements:
 - TR-MIGRATION-001
 targetVersion: 5.0.0
