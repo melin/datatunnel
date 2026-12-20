@@ -5,7 +5,7 @@ type: task
 title: PostgreSQL 批量写入
 domain: JDBC
 revision: 1
-status: TODO
+status: IN_PROGRESS
 size: M
 targetVersion: 5.0.0
 milestone: M5

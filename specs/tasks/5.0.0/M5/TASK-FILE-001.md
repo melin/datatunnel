@@ -5,7 +5,7 @@ type: task
 title: 文件格式与路径
 domain: FILE
 revision: 1
-status: TODO
+status: IN_PROGRESS
 size: M
 targetVersion: 5.0.0
 milestone: M5

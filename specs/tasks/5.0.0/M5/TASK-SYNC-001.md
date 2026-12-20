@@ -5,7 +5,7 @@ type: task
 title: 全量同步与历史分表合并
 domain: SYNC
 revision: 1
-status: TODO
+status: IN_PROGRESS
 size: M
 targetVersion: 5.0.0
 milestone: M5

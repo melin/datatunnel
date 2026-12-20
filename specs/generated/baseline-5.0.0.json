@@ -247,7 +247,7 @@
     },
     "TASK-CORE-003": {
       "revision": 1,
-      "digest": "79a87a7c04417fde46b86a32c4b20a79474f66df3b279e030eab3c16d8915119"
+      "digest": "519befc021968553b025a1e90b9a2a6edc98d517f3d76fa192672a8d2dd7894d"
     },
     "TASK-DISTCP-001": {
       "revision": 1,
@@ -259,7 +259,7 @@
     },
     "TASK-FILE-001": {
       "revision": 1,
-      "digest": "0c053037aef63c6a7a18a1f45d0c530f905519171a1ebb8e08738b48af12a0c1"
+      "digest": "6cc51b1a891fe8e411fa3e9a6e28928d69ec3250ac2bac7fae8b566c5b11fed0"
     },
     "TASK-FILE-002": {
       "revision": 1,
@@ -279,15 +279,15 @@
     },
     "TASK-JDBC-004": {
       "revision": 1,
-      "digest": "fe811a275369831a922a22a19e56cd7d3350d3982eb9a6bb4f5c97614bc382e4"
+      "digest": "c129f40e7419a3ae896c0a5cce7c0914332549f26bc67608dc3ec86712bab33c"
     },
     "TASK-JDBC-005": {
       "revision": 1,
-      "digest": "6f2b38c04a1233ce67dedb1a507eee7e915e08fa6907eadab1ca9d21c94018d5"
+      "digest": "3b50d8dd51a6db41515a9220b3dc4679498bc78613072add78dfd52729060ca3"
     },
     "TASK-JDBC-006": {
       "revision": 1,
-      "digest": "0923c4b0e86f0bbcdb9b06463b9d565955aacfa1fd13a1d46a0fad824673f4ee"
+      "digest": "becba0f01269b5ded749ee9b06cef93bbf1686f15e099921db2022d515762dfb"
     },
     "TASK-JOB-001": {
       "revision": 1,
@@ -335,7 +335,7 @@
     },
     "TASK-OLAP-001": {
       "revision": 1,
-      "digest": "1d0760c510198957ae8fd10e40f993f378c3744659d891c23394b959ff4ea1e5"
+      "digest": "5a62d94e35090299c41219fb1c433fe3308f50968f9d5494ac931bfd955607b0"
     },
     "TASK-PERF-001": {
       "revision": 1,
@@ -419,7 +419,7 @@
     },
     "TASK-SYNC-001": {
       "revision": 1,
-      "digest": "1a57f5c5e9b113354c394d5e2e5822af7ac0efb33321d8f9ea133101b1bd473c"
+      "digest": "6016585161ab47a2db606f57901583d1e02aeb18a7e0c3fc026067cd8eecbddd"
     },
     "TASK-TEST-001": {
       "revision": 1,
