@@ -39,6 +39,37 @@ public class BindingChecks {
                 if (!e.getMessage().contains("source.options.windowStart unresolved param.absent")) throw e;
             }
             calls.clear();
+            stmt.execute("CREATE TABLE watermark(id INT)");
+            stmt.execute("INSERT INTO watermark VALUES(81)");
+            for (String verb : List.of("VALIDATE", "EXPLAIN")) {
+                String text = spark.sql(verb+" "+sql.replace("orders_stage","absent_target")).first().getString(0);
+                var report = new com.fasterxml.jackson.databind.ObjectMapper().readTree(text);
+                if (text.contains(secret) || !report.path("permissions").asText().equals("UNKNOWN")
+                        || !report.path("plan").path("read").asText().equals("FULL")
+                        || !report.path("capabilities").get(0).asText().equals("AT_LEAST_ONCE")
+                        || report.path("columnDifferences").size()!=2)
+                    throw new AssertionError("missing preflight details");
+                calls.clear();
+                if (!JobChecks.rows(db).isEmpty()) throw new AssertionError("unexpected writes");
+                try (var tables = db.getMetaData().getTables(null,null,"absent_target",null);
+                     var marks = stmt.executeQuery("SELECT id FROM watermark")) {
+                    if (tables.next() || !marks.next() || marks.getInt(1)!=81 || marks.next())
+                        throw new AssertionError("preflight changed state");
+                }
+            }
+            SparkJobs.bind(spark, Map.of("crm",new SparkJobs.Endpoint("missing","jdbc:missing:test",new Properties())),1);
+            try {
+                spark.sql("VALIDATE "+sql.replace("'h2'","'missing'").replace("${env.table}","orders")
+                        .replace("'${param.start}'","4").replace("'${conf.stop}'","9")).collect();
+                throw new AssertionError("missing driver accepted");
+            } catch (IllegalArgumentException expected) {
+                if (!expected.getMessage().contains("JDBC driver unavailable")) throw expected;
+            }
+            SparkJobs.bind(spark, name -> endpoint, (domain,key) -> {
+                if (!calls.add(domain+"."+key)) throw new AssertionError("duplicate resolution");
+                return values.get(domain+"."+key);
+            },1);
+            System.out.println("PREFLIGHT unknown permission, absent target, watermark=81, missing driver rejected");
             String json = spark.sql(sql).first().getString(0);
             var result = RunReport.fromJson(json);
             if (json.contains(secret) || json.contains("param.never") || !calls.equals(values.keySet())

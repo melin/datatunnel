@@ -139,47 +139,90 @@ public final class SparkJobs {
     }
 
     public static RunReport submit(SparkSession session, DataTunnelJobSpec job) {
-        var plan = plan(job);
-        var bound = SESSIONS.get(session);
-        if (bound == null) {
-            throw new IllegalStateException("No JDBC bindings for session");
+        return new Prepared(session, job, true).execute();
+    }
+
+    public static Map<String, Object> inspect(SparkSession session, DataTunnelJobSpec job) {
+        return new Prepared(session, job, false).inspect();
+    }
+
+    private static final class Prepared {
+        private final SparkRun run;
+
+        private final ExecutionPlan plan;
+
+        private final JobBindings parameters;
+
+        private final Endpoint in;
+
+        private final Endpoint out;
+
+        private final Properties reader;
+
+        private final Properties writer;
+
+        private final String table;
+
+        private final String dest;
+
+        private final java.util.function.UnaryOperator<org.apache.spark.sql.Dataset<org.apache.spark.sql.Row>> window;
+
+        private Prepared(SparkSession session, DataTunnelJobSpec job, boolean execute) {
+            plan = plan(job);
+            var bound = SESSIONS.get(session);
+            if (bound == null) {
+                throw new IllegalStateException("No JDBC bindings for session");
+            }
+            var source = job.source.options;
+            var sink = job.sinks.get(0);
+            run = execute
+                    ? new SparkRun(
+                            session, job.jobId, source.get("datasource") + "." + source.get("tableName"), bound.permits)
+                    : null;
+            parameters = new JobBindings(bound.resolver, execute ? run.runId : null);
+            window = parameters.window(source);
+            table = parameters.identifier(source, "tableName", "source.options");
+            dest = parameters.identifier(sink.options, "tableName", "sinks[0].options");
+            in = bound.resolve(
+                    job.source.type, parameters.identifier(source, "datasource", "source.options"), "source.options");
+            out = bound.resolve(
+                    sink.type,
+                    parameters.identifier(sink.options, "datasource", "sinks[0].options"),
+                    "sinks[0].options");
+            if (in.url.equals(out.url) && dest.equalsIgnoreCase(table)) {
+                throw new IllegalArgumentException("Cannot append into source table");
+            }
+            JdbcInspection.requireDriver(in.url, "source");
+            JdbcInspection.requireDriver(out.url, "sinks[0]");
+            reader = parameters.properties(in.properties, "source.connection");
+            writer = parameters.properties(out.properties, "sinks[0].connection");
+            if (sink.options.containsKey("batchSize")) {
+                writer.setProperty("batchsize", sink.options.get("batchSize").toString());
+            }
         }
-        var source = job.source.options;
-        var sink = job.sinks.get(0);
-        var run = new SparkRun(
-                session, job.jobId, source.get("datasource") + "." + source.get("tableName"), bound.permits);
-        var parameters = new JobBindings(bound.resolver, run.runId);
-        var window = parameters.window(source);
-        String table = parameters.identifier(source, "tableName", "source.options");
-        String dest = parameters.identifier(sink.options, "tableName", "sinks[0].options");
-        var in = bound.resolve(
-                job.source.type, parameters.identifier(source, "datasource", "source.options"), "source.options");
-        var out = bound.resolve(
-                sink.type, parameters.identifier(sink.options, "datasource", "sinks[0].options"), "sinks[0].options");
-        if (in.url.equals(out.url) && dest.equalsIgnoreCase(table)) {
-            throw new IllegalArgumentException("Cannot append into source table");
+
+        private Map<String, Object> inspect() {
+            return JdbcInspection.describe(plan, parameters.origins, in.url, reader, table, out.url, writer, dest);
         }
-        var columns = ((List<?>) source.get("columns"))
-                .stream().map(v -> functions.col(v.toString())).toArray(org.apache.spark.sql.Column[]::new);
-        var reader = parameters.properties(in.properties, "source.connection");
-        var writer = parameters.properties(out.properties, "sinks[0].connection");
-        if (sink.options.containsKey("batchSize")) {
-            writer.setProperty("batchsize", sink.options.get("batchSize").toString());
+
+        private RunReport execute() {
+            var columns = ((List<?>) plan.job.source.options.get("columns"))
+                    .stream().map(v -> functions.col(v.toString())).toArray(org.apache.spark.sql.Column[]::new);
+            var report = run.transfer(
+                    s -> window.apply(s.read().jdbc(in.url, table, reader)).select(columns),
+                    rows -> rows.coalesce(plan.parallelism)
+                            .write()
+                            .mode(SaveMode.Append)
+                            .jdbc(out.url, dest, writer));
+            return new RunReport(
+                    report.jobId,
+                    report.runId,
+                    report.unitId,
+                    report.attempt,
+                    report.state,
+                    report.readRows,
+                    report.committedRows,
+                    parameters.origins);
         }
-        var report = run.transfer(
-                s -> window.apply(s.read().jdbc(in.url, table, reader)).select(columns),
-                rows -> rows.coalesce(plan.parallelism)
-                        .write()
-                        .mode(SaveMode.Append)
-                        .jdbc(out.url, dest, writer));
-        return new RunReport(
-                report.jobId,
-                report.runId,
-                report.unitId,
-                report.attempt,
-                report.state,
-                report.readRows,
-                report.committedRows,
-                parameters.origins);
     }
 }

@@ -33,3 +33,18 @@ if bash dev/spark/build.sh 3.5 "$OUT/conflict" "$REPO" -Pspark-4.1; then
 fi
 grep -F "Conflicting profiles" "$OUT/conflict/build-3.5.log"
 ```
+
+## M3 JDBC 预检与参数
+
+在同一 SparkSession 注册 `DataTunnelExtensions`，用 `SparkJobs.bind(session, provider, resolver, limit)` 配置受信连接和允许访问的参数。以下示例要求 provider 提供 H2 逻辑连接 crm，resolver 为 param.start 与 conf.stop 分别提供整数 4 和 9。完整示例见 [BindingChecks.java](BindingChecks.java)。
+
+```sql
+VALIDATE DATATUNNEL OPTIONS(jobId='orders')
+SOURCE('h2') OPTIONS(datasource='crm', tableName='orders', columns=['id','amount'],
+  windowColumn='id', windowStart='${param.start}', windowEnd='${conf.stop}')
+SINK('h2') OPTIONS(datasource='crm', tableName='orders_stage', columns=['id','amount']);
+```
+
+将 VALIDATE 改成 EXPLAIN 可查看相同的只读 JSON。两者均先检查单目标 FULL / APPEND 计划和 JDBC 驱动，再通过 JDBC 元数据比较声明列。缺失或不可见的列会标记为 missing or unknown。权限始终为 UNKNOWN。只读检查不保证实际写入一定成功。移除命令前缀会真实执行追加。
+
+窗口是左闭右开区间，两个边界需同类型，支持 Integer、Long、BigDecimal、LocalDate、Instant。resolver 接收命名空间与键名，调用方显式提供 param、conf、env 的允许值。连接 Properties 可使用完整的 secret 或 env 引用。不要把明文凭据放进 SQL、URL 或作业定义。每次预检或执行只解析一次同名引用，无跨域回退。运行 ID 仅在执行阶段生成，不能用作离线窗口边界。

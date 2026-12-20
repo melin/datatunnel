@@ -55,6 +55,10 @@ class DataTunnelSqlParser(spark: SparkSession, val delegate: ParserInterface) ex
     val command = word
     advance()
     command match {
+      case "VALIDATE" | "EXPLAIN" if !cte && word == "DATATUNNEL" =>
+        val start = tokens.LT(1).getStartIndex
+        val sql = lexer.getInputStream.getText(new Interval(start, lexer.getInputStream.size() - 1))
+        JobSpecCommand(com.superior.datatunnel.sdk.JobSql.parse(sql), readOnly = true)
       case "DATATUNNEL" if !cte && word == "OPTIONS" =>
         JobSpecCommand(com.superior.datatunnel.sdk.JobSql.parse(sqlText))
       case "DATATUNNEL" | "DISTCP"     => legacyPlan(sqlText)
@@ -234,14 +238,14 @@ class UpperCaseCharStream(wrapped: CodePointCharStream) extends CharStream {
   }
 }
 
-case class JobSpecCommand(spec: com.superior.datatunnel.sdk.DataTunnelJobSpec)
+case class JobSpecCommand(spec: com.superior.datatunnel.sdk.DataTunnelJobSpec, readOnly: Boolean = false)
     extends org.apache.spark.sql.execution.command.LeafRunnableCommand {
   override lazy val output = Seq(
     org.apache.spark.sql.catalyst.expressions.AttributeReference("report", org.apache.spark.sql.types.StringType)()
   )
 
   override def run(session: SparkSession): Seq[org.apache.spark.sql.Row] = {
-    val report = SparkJobs.submit(session, spec)
+    val report = if (readOnly) SparkJobs.inspect(session, spec) else SparkJobs.submit(session, spec)
     Seq(org.apache.spark.sql.Row(new com.fasterxml.jackson.databind.ObjectMapper().writeValueAsString(report)))
   }
 }
