@@ -95,6 +95,15 @@ public class PluginChecks {
             if (!(registry.source("sample") instanceof demo.Sample)
                     || registry.source("sample") != registry.source("DEMO-read")
                     || registry.sink("sample") != null) throw new AssertionError("direction");
+            for (String extra : List.of("mode='bogus'", "mode='from'")) {
+                try {
+                    spark.sql("DATATUNNEL SOURCE('sample') OPTIONS(columns=['*'],"+extra+") "
+                            + "SINK('log') OPTIONS(numRows=10)").collect();
+                    throw new AssertionError("invalid options accepted");
+                } catch (IllegalArgumentException e) {
+                    if (!e.getMessage().contains(extra.contains("bogus") ? "mode" : "start")) throw e;
+                }
+            }
             keyed(spark);
             if (registry.source("hive") != registry.source("spark") || registry.source("hive")==null
                     || registry.source("log")!=null || registry.sink("LOG")==null
@@ -112,7 +121,15 @@ public class PluginChecks {
             });
             for (String name : List.of("sample","demo-read")) {
                 var help = spark.sql("DATATUNNEL HELP SOURCE('"+name+"')").collectAsList();
-                if (help.stream().noneMatch(row -> row.getString(1).equals("columns"))) throw new AssertionError(help);
+                var fields = sample.options("Source").fields;
+                if (help.size()!=fields.size()) throw new AssertionError(help);
+                for (var field : fields) {
+                    if (help.stream().noneMatch(row -> row.getString(0).equals("Source")
+                            && row.getString(1).equals(field.name) && row.getBoolean(2)==field.required
+                            && row.getString(3).equals(field.displayDefault())
+                            && row.getString(4).equals(field.label+" "+field.constraint())))
+                        throw new AssertionError(help);
+                }
                 spark.sql("DATATUNNEL SOURCE('"+name+"') OPTIONS(columns=['*']) SINK('log') OPTIONS(numRows=10)").collect();
                 var table = output.poll(10, TimeUnit.SECONDS);
                 if (table == null || !table.replace(" ","").contains("|41|\n|42|")) throw new AssertionError(table);

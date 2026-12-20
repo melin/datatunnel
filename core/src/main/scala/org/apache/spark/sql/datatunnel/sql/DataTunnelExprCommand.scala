@@ -78,6 +78,9 @@ case class DataTunnelExprCommand(sqlText: String, ctx: DatatunnelExprContext, @t
       logInfo(s"sink: $sinkName, properties: " + maskSql)
     }
 
+    DataTunnelUtils.validateFields(sourceConnector, "Source", sourceOpts, sourceOption)
+    DataTunnelUtils.validateFields(sinkConnector, "Sink", sinkOpts, sinkOption)
+
     // 校验 Option
     val sourceViolations = CommonUtils.VALIDATOR.validate(sourceOption)
     if (!sourceViolations.isEmpty) {

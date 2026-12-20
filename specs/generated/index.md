@@ -25,7 +25,7 @@
 | [FR-INC-002](../requirements/functional/incremental/FR-INC-002.md) | 自增与复合位点 | 5.1.0 | NEW | REVIEWING | NOT_READY |
 | [FR-INC-003](../requirements/functional/incremental/FR-INC-003.md) | 回溯与历史补数 | 5.1.0 | NEW | REVIEWING | NOT_READY |
 | [FR-JDBC-001](../requirements/functional/jdbc/FR-JDBC-001.md) | Oracle 分片边界 | 5.0.0 | EXISTING | APPROVED | IMPLEMENTED |
-| [FR-JDBC-002](../requirements/functional/jdbc/FR-JDBC-002.md) | JDBC 查询与范围分片 | 5.0.0 | EXISTING | APPROVED | READY |
+| [FR-JDBC-002](../requirements/functional/jdbc/FR-JDBC-002.md) | JDBC 查询与范围分片 | 5.0.0 | EXISTING | APPROVED | IN_PROGRESS |
 | [FR-JDBC-003](../requirements/functional/jdbc/FR-JDBC-003.md) | MySQL 批量写入 | 5.0.0 | EXISTING | REVIEWING | NOT_READY |
 | [FR-JDBC-004](../requirements/functional/jdbc/FR-JDBC-004.md) | PostgreSQL 批量写入 | 5.0.0 | EXISTING | REVIEWING | NOT_READY |
 | [FR-JDBC-005](../requirements/functional/jdbc/FR-JDBC-005.md) | Oracle 与 SQL Server 认证 | 5.0.0 | EXISTING | REVIEWING | NOT_READY |

@@ -56,40 +56,17 @@ case class DataTunnelHelpCommand(sqlText: String, ctx: DatatunnelHelpContext, @t
   override def run(sparkSession: SparkSession): Seq[Row] = {
     val name = CommonUtils.cleanQuote(ctx.value.getText)
 
-    val rows = if (ctx.SOURCE() != null) {
-      val sourceConnector = registry.source(name)
-      if (sourceConnector == null) {
-        return Seq.empty[Row]
-      }
-      DataTunnelUtils.getConnectorDoc("Source", sourceConnector.getOptionClass)
-    } else if (ctx.SINK() != null) {
-      val sinkConnector = registry.sink(name)
-      if (sinkConnector == null) {
-        return Seq.empty[Row]
-      }
-      DataTunnelUtils.getConnectorDoc("Sink", sinkConnector.getOptionClass)
-    } else {
-      val sourceConnector = registry.source(name)
-      val sinkConnector = registry.sink(name)
-
-      val list: util.ArrayList[Row] = Lists.newArrayList()
-      if (sourceConnector != null) {
-        list.addAll(
-          DataTunnelUtils.getConnectorDoc(
-            "Source",
-            sourceConnector.getOptionClass
-          )
-        )
-      }
-      if (sinkConnector != null) {
-        list.addAll(
-          DataTunnelUtils.getConnectorDoc("Sink", sinkConnector.getOptionClass)
-        )
-      }
-
-      list
+    val rows: util.ArrayList[Row] = Lists.newArrayList()
+    if (ctx.SINK() == null) {
+      Option(registry.source(name)).foreach(source =>
+        rows.addAll(DataTunnelUtils.describe(source, "Source", source.getOptionClass))
+      )
     }
-
+    if (ctx.SOURCE() == null) {
+      Option(registry.sink(name)).foreach(sink =>
+        rows.addAll(DataTunnelUtils.describe(sink, "Sink", sink.getOptionClass))
+      )
+    }
     sparkSession.createDataFrame(rows, OUTPUT_TYPE).collect()
   }
 }

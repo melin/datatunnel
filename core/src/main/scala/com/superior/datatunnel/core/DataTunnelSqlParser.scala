@@ -159,8 +159,7 @@ class DtunnelAstBuilder(val sqlText: String, registry: ConnectorRegistry)
 
   override def visitDatatunnelExpr(ctx: DatatunnelExprContext): LogicalPlan =
     withOrigin(ctx) {
-      val maskSql = PasswordUtils.mask(sqlText)
-      logInfo(s"Datatunnel SQL: $maskSql")
+      logInfo("Parsing DATATUNNEL source and sink")
       DataTunnelExprCommand(sqlText, ctx, registry)
     }
 

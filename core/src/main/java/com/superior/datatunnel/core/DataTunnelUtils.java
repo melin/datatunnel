@@ -12,7 +12,9 @@ import static com.superior.datatunnel.api.DataSourceType.STARROCKS;
 import com.gitee.melin.bee.util.JsonUtils;
 import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
+import com.superior.datatunnel.api.ConnectorProvider;
 import com.superior.datatunnel.api.DataSourceType;
+import com.superior.datatunnel.api.OptionSchema;
 import com.superior.datatunnel.common.annotation.OptionDesc;
 import com.superior.datatunnel.common.util.CommonUtils;
 import io.github.melin.superior.parser.spark.antlr4.SparkSqlParser;
@@ -30,6 +32,50 @@ public class DataTunnelUtils {
     // 不支持流失写入类型
     public static final List<DataSourceType> SUPPORT_STREAMING_SINKS =
             Lists.newArrayList(HUDI, PAIMON, DELTA, ICEBERG, LOG, KAFKA, DORIS, STARROCKS);
+
+    private static OptionSchema schema(Object plugin, String direction) {
+        if (!(plugin instanceof ConnectorProvider)) {
+            return null;
+        }
+        var schema = ((ConnectorProvider) plugin).options(direction);
+        if (schema != null && !direction.equals(schema.direction)) {
+            throw new IllegalArgumentException("Wrong schema direction " + direction);
+        }
+        return schema;
+    }
+
+    public static void validateFields(Object plugin, String direction, Map<String, String> options, Object bean)
+            throws IllegalAccessException {
+        var schema = schema(plugin, direction);
+        if (schema != null) {
+            var typed = new java.util.LinkedHashMap<String, Object>();
+            for (String key : options.keySet()) {
+                Object value = FieldUtils.readField(bean, key, true);
+                if (value instanceof Boolean && !options.get(key).matches("(?i)true|false")) {
+                    throw new IllegalArgumentException("Invalid boolean " + key);
+                }
+                typed.put(key, value instanceof String[] ? java.util.Arrays.asList((String[]) value) : value);
+            }
+            schema.validate(typed);
+        }
+    }
+
+    public static List<Row> describe(Object plugin, String direction, Class<?> options) throws Exception {
+        var schema = schema(plugin, direction);
+        if (schema == null) {
+            return getConnectorDoc(direction, options);
+        }
+        var rows = new java.util.ArrayList<Row>();
+        for (var field : schema.fields) {
+            rows.add(RowFactory.create(
+                    direction,
+                    field.name,
+                    field.required,
+                    field.displayDefault(),
+                    field.label + " " + field.constraint()));
+        }
+        return rows;
+    }
 
     public static List<Row> getConnectorDoc(String type, Class<?> clazz) throws Exception {
         List<Row> options = Lists.newArrayList();

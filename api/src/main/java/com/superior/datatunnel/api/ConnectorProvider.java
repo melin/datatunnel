@@ -10,6 +10,10 @@ public interface ConnectorProvider {
         return Set.of();
     }
 
+    default OptionSchema options(String direction) {
+        return null;
+    }
+
     String sparkLine();
 
     String scalaBinary();
