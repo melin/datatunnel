@@ -199,3 +199,7 @@ DISTCP OPTIONS (
 5. https://sparkbyexamples.com/spark/add-multiple-jars-to-spark-submit-classpath/
 6. https://github.com/CoxAutomotiveDataSolutions/spark-distcp
 7. https://gitlab.com/lwaldmann/Hadoop-FTP-FTPS-SFTP-filesystem
+
+## 许可
+
+DataTunnel 自有代码使用 [Apache License 2.0](LICENSE)。第三方组件及其原有声明按各自许可处理。

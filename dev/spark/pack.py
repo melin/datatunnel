@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 import shutil
+import subprocess
 import tarfile
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -66,7 +67,12 @@ def freeze(line, output):
         ).hexdigest()
         for p in [*jars, launcher]
     }
-    (output / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    index = output / "manifest.json"
+    index.write_text(json.dumps(manifest, indent=2) + "\n")
+    if not subprocess.check_output(["git", "status", "--porcelain", "--untracked-files=no"]):
+        revision = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+        identity = {"commit": revision, "manifest": hashlib.sha256(index.read_bytes()).hexdigest()}
+        (output / "build.json").write_text(json.dumps(identity) + "\n")
 
 
 def verify(folder):
