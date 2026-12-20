@@ -17,7 +17,7 @@
 | 5.0.0 | BLOCKED | [FR-CONN-001](../requirements/functional/connector/FR-CONN-001.md) | 任务未完成 TASK-CONN-002、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
 | 5.0.0 | BLOCKED | [FR-CONN-002](../requirements/functional/connector/FR-CONN-002.md) | 任务未完成 TASK-CONN-003、前置条件未批准或阻断 FR-CONN-001、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
 | 5.0.0 | BLOCKED | [FR-CORE-001](../requirements/functional/core/FR-CORE-001.md) | 缺少匹配的通过证据 |
-| 5.0.0 | BLOCKED | [FR-CORE-002](../requirements/functional/core/FR-CORE-002.md) | 任务未完成 TASK-CORE-002、缺少匹配的通过证据 |
+| 5.0.0 | BLOCKED | [FR-CORE-002](../requirements/functional/core/FR-CORE-002.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [FR-CORE-003](../requirements/functional/core/FR-CORE-003.md) | 任务未完成 TASK-CORE-003、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
 | 5.0.0 | BLOCKED | [FR-DISTCP-001](../requirements/functional/distcp/FR-DISTCP-001.md) | 任务未完成 TASK-DISTCP-001、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
 | 5.0.0 | BLOCKED | [FR-EXPORT-001](../requirements/functional/export/FR-EXPORT-001.md) | 任务未完成 TASK-EXPORT-001、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
@@ -74,7 +74,6 @@
 | 5.0.0 | BLOCKED | 发行物 | 缺少候选构件 spark-3.5-jdk11,spark-3.5-jdk17,spark-4.1-jdk17,spark-4.1-jdk21 |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-COMPAT-002](../tasks/5.0.0/M3/TASK-COMPAT-002.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-COMPAT-003](../tasks/5.0.0/M3/TASK-COMPAT-003.md) |
-| 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-CORE-002](../tasks/5.0.0/M3/TASK-CORE-002.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-SQL-002](../tasks/5.0.0/M3/TASK-SQL-002.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-SQL-003](../tasks/5.0.0/M3/TASK-SQL-003.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-SQL-004](../tasks/5.0.0/M3/TASK-SQL-004.md) |

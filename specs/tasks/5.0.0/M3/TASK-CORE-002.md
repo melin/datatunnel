@@ -5,7 +5,7 @@ type: task
 title: 参数与逻辑数据源
 domain: CORE
 revision: 1
-status: IN_REVIEW
+status: DONE
 size: M
 targetVersion: 5.0.0
 milestone: M3
@@ -22,6 +22,12 @@ components:
 - core
 verification:
 - integration
+completion:
+  commit: 66ddafd1214f1a729182edd0ab756e7e2a891d8c
+  report: specs/reports/5.0.0/M3/TASK-CORE-002.md
+  expected: 绑定类型化窗口并查看报告，核对来源可定位且无凭据明文或二次替换。引用不存在的参数，核对停止并报告参数路径
+  actual: BindingChecks 用 H2 核对 [4,9) 仅写入 4=3.45，重复凭据引用只解析一次，含嵌套占位符的随机密码未展开且不进入报告。缺失参数报告 source.options.windowStart 与 param.absent，SDK
+    六测通过
 ---
 
 # TASK-CORE-002 · 参数与逻辑数据源
