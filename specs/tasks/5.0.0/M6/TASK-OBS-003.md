@@ -6,7 +6,7 @@ title: 统一错误码与排障指南
 domain: OBS
 revision: 1
 targetVersion: 5.0.0
-status: IN_REVIEW
+status: DONE
 size: M
 requirements:
 - FR-OBS-002
@@ -23,6 +23,11 @@ components:
 - assembly
 verification:
 - end-to-end
+completion:
+  commit: ad0d9f4ade2c6d59363a5e557788743173b2c68e
+  report: specs/reports/5.0.0/M6/TASK-OBS-003.md
+  expected: 每类返回稳定错误码、阶段和中文指南索引，保持原退出码。另需注入带敏感参数的异常或未分类异常，确认输出脱敏通用错误，结果未知时明确禁止自动重试
+  actual: 四组均正确识别错误输入、缺 Spark、源表缺失和重复主键写入，未知提交不重试且目标未变。未知异常字段被过滤
 ---
 
 # TASK-OBS-003 · 统一错误码与排障指南
