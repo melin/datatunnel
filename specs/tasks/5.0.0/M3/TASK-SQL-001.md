@@ -5,7 +5,7 @@ type: task
 title: 旧语法解析
 domain: SQL
 revision: 1
-status: IN_REVIEW
+status: DONE
 size: M
 targetVersion: 5.0.0
 milestone: M3
@@ -23,6 +23,11 @@ components:
 - common
 verification:
 - integration
+completion:
+  commit: f61c57bb4097a0ba368757519157b1db5d67ce1c
+  report: specs/reports/5.0.0/M3/TASK-SQL-001.md
+  expected: 解析并执行旧 SOURCE 与 SINK，核对等价投影及错误位置与语料一致。扩展语句中缺少右括号，核对报告扩展语法位置，不回退掩盖错误
+  actual: M2 的注释用例从 AS 开始截断。修复后 Replay 六例全部匹配，含注释和嵌套 WITH 返回 key_id=7，缺右括号定位第 3 行第 30 列（从零计列）
 ---
 
 # TASK-SQL-001 · 旧语法解析

@@ -48,7 +48,7 @@
 | [FR-SCHEMA-001](../requirements/functional/schema/FR-SCHEMA-001.md) | 安全建表与结构演进 | 5.2.0 | NEW | DRAFT | NOT_READY |
 | [FR-SDK-001](../requirements/functional/sdk/FR-SDK-001.md) | 参数元数据导出 | 5.0.0 | NEW | REVIEWING | NOT_READY |
 | [FR-SDK-002](../requirements/functional/sdk/FR-SDK-002.md) | 第三方模板和自助认证 | 5.5.0 | NEW | DRAFT | NOT_READY |
-| [FR-SQL-001](../requirements/functional/sql/FR-SQL-001.md) | 旧语法解析 | 5.0.0 | EXISTING | APPROVED | IN_PROGRESS |
+| [FR-SQL-001](../requirements/functional/sql/FR-SQL-001.md) | 旧语法解析 | 5.0.0 | EXISTING | APPROVED | IMPLEMENTED |
 | [FR-SQL-002](../requirements/functional/sql/FR-SQL-002.md) | 字符串变换 | 5.0.0 | EXISTING | APPROVED | READY |
 | [FR-SQL-003](../requirements/functional/sql/FR-SQL-003.md) | 只读预检与计划 | 5.0.0 | NEW | APPROVED | READY |
 | [FR-SQL-004](../requirements/functional/sql/FR-SQL-004.md) | 历史字段映射 | 5.0.0 | EXISTING | APPROVED | READY |
