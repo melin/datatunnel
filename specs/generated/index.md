@@ -31,7 +31,7 @@
 | [FR-JDBC-005](../requirements/functional/jdbc/FR-JDBC-005.md) | Oracle 与 SQL Server 认证 | 5.0.0 | EXISTING | REVIEWING | NOT_READY |
 | [FR-JDBC-006](../requirements/functional/jdbc/FR-JDBC-006.md) | 批量写入语义与并行策略 | 5.3.0 | NEW | DRAFT | NOT_READY |
 | [FR-JOB-001](../requirements/functional/job/FR-JOB-001.md) | 任务协议版本 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
-| [FR-JOB-002](../requirements/functional/job/FR-JOB-002.md) | 三入口等价 | 5.0.0 | NEW | APPROVED | READY |
+| [FR-JOB-002](../requirements/functional/job/FR-JOB-002.md) | 三入口等价 | 5.0.0 | NEW | APPROVED | IN_PROGRESS |
 | [FR-JOB-003](../requirements/functional/job/FR-JOB-003.md) | 作业参数作用域 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [FR-KAFKA-001](../requirements/functional/kafka/FR-KAFKA-001.md) | 普通消息流停止 | 5.0.0 | EXISTING | APPROVED | IMPLEMENTED |
 | [FR-KAFKA-002](../requirements/functional/kafka/FR-KAFKA-002.md) | 微批重放边界 | 5.0.0 | EXISTING | APPROVED | IMPLEMENTED |
@@ -41,7 +41,7 @@
 | [FR-LINEAGE-001](../requirements/functional/lineage/FR-LINEAGE-001.md) | 表级及字段血缘 | 5.4.0 | NEW | DRAFT | NOT_READY |
 | [FR-OBS-001](../requirements/functional/obs/FR-OBS-001.md) | 执行报告 | 5.0.0 | ENHANCED | APPROVED | IN_PROGRESS |
 | [FR-OLAP-001](../requirements/functional/olap/FR-OLAP-001.md) | 分析库专用读写 | 5.0.0 | EXISTING | REVIEWING | NOT_READY |
-| [FR-PLAN-001](../requirements/functional/plan/FR-PLAN-001.md) | 基础执行计划 | 5.0.0 | NEW | APPROVED | READY |
+| [FR-PLAN-001](../requirements/functional/plan/FR-PLAN-001.md) | 基础执行计划 | 5.0.0 | NEW | APPROVED | IN_PROGRESS |
 | [FR-PLAN-002](../requirements/functional/plan/FR-PLAN-002.md) | 多策略分片及一致快照 | 5.3.0 | NEW | DRAFT | NOT_READY |
 | [FR-REC-001](../requirements/functional/recovery/FR-REC-001.md) | 已发布结果恢复 | 5.1.0 | NEW | REVIEWING | NOT_READY |
 | [FR-REC-002](../requirements/functional/recovery/FR-REC-002.md) | 分区恢复 | 5.2.0 | NEW | DRAFT | NOT_READY |
