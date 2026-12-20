@@ -40,3 +40,12 @@ packages:
   M6.3: 选取存量任务完成隔离试跑和一次回退演练。确认旧版维护安排与已知限制。
   M6.4: 发布中文文档、变更与迁移说明、兼容矩阵、性能报告、许可证和测试证据。逐项核对 GA 门槛。
   DEV.1: 研发治理、提交追溯和质量检查
+developmentDeferrals:
+  TASK-FILE-002:
+    decision: APPROVED
+    targetVersion: 5.0.0
+    resume: 提供 OSS 隔离桶，与 MinIO 同键交叉读写并验证错误端点拒绝
+  TASK-OLAP-001:
+    decision: APPROVED
+    targetVersion: 5.0.0
+    resume: 提供 Doris 和 StarRocks 隔离库及匹配插件，分别验证读写与单端失败

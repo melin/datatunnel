@@ -70,7 +70,7 @@
 | [TR-BUILD-003](../requirements/technical/build/TR-BUILD-003.md) | 统一 Wrapper 与 BOM | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [TR-CONN-001](../requirements/technical/connector/TR-CONN-001.md) | 发行能力盘点 | 5.0.0 | NEW | APPROVED | VERIFIED |
 | [TR-CONN-002](../requirements/technical/connector/TR-CONN-002.md) | 旧 SPI 过渡适配 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
-| [TR-DEV-001](../requirements/technical/dev/TR-DEV-001.md) | FRS 任务流转与追溯 | 1.0.0-dev | NEW | APPROVED | VERIFIED |
+| [TR-DEV-001](../requirements/technical/dev/TR-DEV-001.md) | FRS 任务流转与追溯 | 1.0.0-dev | NEW | APPROVED | IN_PROGRESS |
 | [TR-DEV-002](../requirements/technical/dev/TR-DEV-002.md) | Git 提交关联需求 | 1.0.0-dev | NEW | APPROVED | VERIFIED |
 | [TR-DEV-003](../requirements/technical/dev/TR-DEV-003.md) | Codex 需求驱动研发 | 1.0.0-dev | NEW | APPROVED | VERIFIED |
 | [TR-DEV-004](../requirements/technical/dev/TR-DEV-004.md) | 研发质量门禁 | 1.0.0-dev | NEW | APPROVED | VERIFIED |

@@ -24,3 +24,9 @@
 ## M0.4 与 M1 实施批准
 
 产品负责人批准 NFR-PERF-001 TR-TEST-002 TR-BUILD-003 NFR-COMPAT-001 TR-SPARK-001 TR-SPARK-002 TR-SPARK-003 TR-SPARK-004 NFR-SPARK-001 TR-TEST-003 及对应的 TDS-PERF-001、TDS-BUILD-002、TDS-SPARK-001、TDS-SPARK-002。保持现有验收标准，先完成 M0.4 再启动 M1。
+
+## 5.0.0 可选连接器延期决定
+
+产品已批准 M5 两项真实环境验证延期，清单见 specs/registry/milestones.yaml。TASK-FILE-002 缺少 OSS 隔离桶，TASK-OLAP-001 缺少两套隔离库和对应插件。原因及实测边界保留在 specs/reports/5.0.0/M5 下的同名报告。恢复条件以清单为准，环境可用时解除对应阻断并重跑原 AC，目标仍为 5.0.0，RC1 前复核，未通过的组合不得标为正式支持。
+
+仅允许开发质量检查列出延期并继续，及 M5 远端检查通过后的独立 M6 研发。显式依赖、任务状态、进度、验收、发布和原有范围保持不变。未补齐前禁止 GA，跨版本延期需重新决策。

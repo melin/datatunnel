@@ -13,6 +13,7 @@ from unittest.mock import patch
 BASE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BASE))
 from dt_req import commits
+from dt_req.status import Assessment
 from dt_req.catalog import Catalog
 from dt_req.cli import command, parser
 
@@ -30,6 +31,42 @@ class Governance(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.catalog = Catalog(ROOT)
+
+    def test_development_deferral(self):
+        cat = self.catalog
+        a = Assessment(cat)
+        task = "TASK-FILE-002"
+        cli = "TASK-CLI-001"
+        entry = dict(decision="APPROVED", targetVersion="5.0.0", resume="OSS")
+        with tempfile.TemporaryDirectory() as tmp, patch.object(
+            cat, "specs", Path(tmp)
+        ), patch.dict(cat.milestones, developmentDeferrals={task: entry}), patch.dict(
+            a.o[task], status="IN_PROGRESS", blocked=True, blockReason="missing OSS"
+        ), patch.dict(a.o["TASK-OLAP-001"], status="DONE", completion=True, blocked=False):
+            gap = "前置里程碑未完成 M5"
+            self.assertIn(gap, a.task_gaps(cli))
+            report = Path(tmp) / "reports/5.0.0/M5/TASK-FILE-002.md"
+            report.parent.mkdir(parents=True)
+            report.write_text("TASK-FILE-002 FR-FILE-002 missing OSS")
+            self.assertNotIn(gap, a.task_gaps(cli))
+            self.assertIn(gap, a.task_gaps(cli, development=False))
+            self.assertFalse(a.done(task))
+            self.assertIn("任务阻断或取消", a.task_gaps(task))
+            self.assertNotIn("任务阻断或取消", a.task_gaps(task, quality=True))
+            self.assertIn("任务未完成 " + task, a.assess("FR-FILE-002")["blockers"])
+            with patch.dict(a.o[cli], dependsOn=[task]):
+                self.assertIn("未完成 " + task, a.task_gaps(cli))
+            with patch.dict(a.o[task], verification=[]):
+                self.assertIn("缺少 verification", a.task_gaps(task, quality=True))
+            for change in (dict(decision="DRAFT"), dict(resume=" "), dict(targetVersion="6")):
+                with patch.dict(entry, change):
+                    self.assertIn(gap, a.task_gaps(cli))
+            for change in (dict(status="CANCELLED"), dict(blockReason="new"),
+                           dict(blocked=False), dict(requirements=["FR-FILE-001"])):
+                with patch.dict(a.o[task], change):
+                    self.assertFalse(a.deferred(task))
+            with patch.dict(a.o["TASK-FILE-001"], blocked=True):
+                self.assertIn(gap, a.task_gaps(cli))
 
     def test_invalid_messages(self):
         for text in [

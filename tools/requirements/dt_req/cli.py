@@ -223,12 +223,13 @@ def command(c, args):
                     "IN_REVIEW",
                     "DONE",
                 ):
-                    errors.extend(k + " " + gap for gap in a.task_gaps(k))
+                    errors.extend(k + " " + gap for gap in a.task_gaps(k, quality=True))
                     if x["status"] == "DONE" and not a.done(k):
                         errors.append(k + " 缺少完成记录")
                 if x.get("approvalStatus") == "APPROVED":
                     errors.extend(k + " " + gap for gap in a.req_gaps(k))
         return (2 if errors else 0), {
+            "deferred": sorted(k for k in c.objects if a.deferred(k)),
             "objects": len(c.objects),
             "evidence": len(c.evidence),
             "errors": errors,

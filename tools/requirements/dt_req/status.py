@@ -139,10 +139,37 @@ class Assessment:
             and not task.get("blocked")
         )
 
-    def task_gaps(self, task):
+    def deferred(self, task):
+        # Product decision in dev-decisions.md, scoped to these two integrations.
+        if task not in ("TASK-FILE-002", "TASK-OLAP-001"):
+            return False
+        item = self.o[task]
+        record = self.c.milestones.get("developmentDeferrals", {}).get(task, {})
+        if not isinstance(record, dict):
+            return False
+        req = "FR-" + task[5:]
+        report = self.c.specs / "reports" / "5.0.0" / "M5" / (task + ".md")
+        if not (
+            item["status"] == "IN_PROGRESS"
+            and item.get("blocked") is True
+            and item.get("milestone") == "M5"
+            and item.get("workPackage") == "M5.3"
+            and item.get("requirements") == [req]
+            and item.get("targetVersion") == record.get("targetVersion") == "5.0.0"
+            and record.get("decision") == "APPROVED"
+            and isinstance(record.get("resume"), str) and record["resume"].strip()
+            and item.get("blockReason") and report.is_file()
+        ):
+            return False
+        body = report.read_text(encoding="utf-8")
+        return all(value in body for value in (task, req, item["blockReason"]))
+
+    def task_gaps(self, task, *, development=True, quality=False):
         o = self.o[task]
         gaps = []
-        if o.get("blocked") or o["status"] == "CANCELLED":
+        if o["status"] == "CANCELLED" or (
+            o.get("blocked") and not (quality and self.deferred(task))
+        ):
             gaps.append("任务阻断或取消")
         for k in ("criteria", "designs", "components", "verification", "targetVersion"):
             if not o.get(k):
@@ -169,7 +196,10 @@ class Assessment:
                 and t["status"] != "CANCELLED"
                 and t.get("targetVersion") == o.get("targetVersion")
             ]
-            if not group or not all(map(self.done, group)):
+            allow = development and stage == "M5" and o.get("milestone") == "M6"
+            if not group or not all(
+                self.done(i) or (allow and self.deferred(i)) for i in group
+            ):
                 gaps.append("前置里程碑未完成 " + stage)
         return sorted(set(gaps))
 
@@ -188,7 +218,7 @@ class Assessment:
             if not self.done(t):
                 gaps.append("任务未完成 " + t)
             else:
-                gaps.extend(self.task_gaps(t))
+                gaps.extend(self.task_gaps(t, development=False))
         if len(covered) != len(acs):
             gaps.append("用例或环境覆盖缺失")
         if len(passed) != len(acs):
