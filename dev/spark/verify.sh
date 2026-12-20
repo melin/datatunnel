@@ -12,6 +12,7 @@ cd "$dir"
 java=("$JAVA_HOME/bin/java" --add-opens=java.base/sun.nio.ch=ALL-UNNAMED --add-opens=java.base/java.nio=ALL-UNNAMED --add-opens=java.base/java.lang.invoke=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED -cp ".:$cp")
 "$JAVA_HOME/bin/javac" -cp "$cp" -d . "$here/BindingChecks.java" "$here/NativeChecks.java" "$here/RangeChecks.java" "$here/JobChecks.java" "$here/ReportChecks.java" "$here/RunChecks.java" "$here/Smoke.java" "$here/CatalogChecks.java" "$here/BridgeChecks.java" "$here/ExecutionChecks.java" "$here/../compat/Replay.java"
 bash "$here/../plugin/build.sh" "$line" "$bundle"/lib/datatunnel-api-*.jar "$bundle/spark" plugins
+bash "$here/../plugin/certify.sh" plugins/sample.jar "$cp" clean
 "$JAVA_HOME/bin/javac" -cp "plugins/sample.jar:$cp" -d . "$here/PluginChecks.java" "$here/OptionChecks.java"
 "${java[@]}" -cp ".:plugins/sample.jar:$cp" OptionChecks
 "${java[@]}" -cp ".:plugins/sample.jar:$cp" PluginChecks
