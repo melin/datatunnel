@@ -28,6 +28,6 @@
 
 使用 `bash dev/spark/verify.sh LINE BUNDLE RESULTS` 运行四组完整回归，`python3.11 dev/spark/matrix.py specs/reports/5.0.0/M6/matrix` 核对同线两份包清单摘要一致。矩阵中的 manifest 绑定开发运行类路径，scope 中的摘要绑定发行集合 SHA256SUMS。另从同次构建的 dist 空目录安装后验证命令、HELP、DistCp、故障处理及历史语料。新增 11 个用例各 4 个环境共 44 份记录。发行清单、SDK 和单写演练的复现方式见 [构建指南](../../../../dev/release/README.md)。
 
-### 仍待验证
+### 远程验证与剩余门槛
 
-[候选构建](TASK-RELEASE-005.md) 需独立检查远程上传和下载。M5 的 OSS 与 Doris、StarRocks 缺口保留。`release-check 5.0.0` 返回 BLOCKED，文档、兼容、性能、安装、迁移和正式基线均未签署。任务交付不表示正式验收通过。
+[草稿 PR #12](https://github.com/melin/datatunnel/pull/12) 的 12 项检查通过。[候选构建](TASK-RELEASE-005.md) 已完成上传、下载与摘要复验。手动触发和下载包的四环境正式验收仍待执行。M5 的 OSS 与 Doris、StarRocks 缺口保留。`release-check 5.0.0` 返回 BLOCKED，文档、兼容、性能、安装、迁移和正式基线均未签署。任务交付不表示正式验收通过。

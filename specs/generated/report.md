@@ -62,7 +62,7 @@
 | 5.0.0 | BLOCKED | [TR-MIGRATION-001](../requirements/technical/migration/TR-MIGRATION-001.md) | 前置里程碑未完成 M5 |
 | 5.0.0 | BLOCKED | [TR-RELEASE-001](../requirements/technical/release/TR-RELEASE-001.md) | 前置里程碑未完成 M5 |
 | 5.0.0 | BLOCKED | [TR-RELEASE-002](../requirements/technical/release/TR-RELEASE-002.md) | 前置里程碑未完成 M5、缺少匹配的通过证据 |
-| 5.0.0 | BLOCKED | [TR-RELEASE-003](../requirements/technical/release/TR-RELEASE-003.md) | 任务未完成 TASK-RELEASE-005、缺少匹配的通过证据 |
+| 5.0.0 | BLOCKED | [TR-RELEASE-003](../requirements/technical/release/TR-RELEASE-003.md) | 前置里程碑未完成 M5、缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [TR-SDK-001](../requirements/technical/sdk/TR-SDK-001.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [TR-SPARK-001](../requirements/technical/spark/TR-SPARK-001.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [TR-SPARK-002](../requirements/technical/spark/TR-SPARK-002.md) | 缺少匹配的通过证据 |
@@ -79,7 +79,6 @@
 | 5.0.0 | BLOCKED | 发行物 | 尚未冻结或规格已偏离基线 |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-FILE-002](../tasks/5.0.0/M5/TASK-FILE-002.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-OLAP-001](../tasks/5.0.0/M5/TASK-OLAP-001.md) |
-| 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-RELEASE-005](../tasks/5.0.0/M6/TASK-RELEASE-005.md) |
 | 5.0.0 | BLOCKED | 发行物 | 未关闭阻断缺陷 [BUG-COMMIT-001](../bugs/commit/BUG-COMMIT-001.md) |
 | 5.1.0 | BLOCKED | [FR-COMMIT-001](../requirements/functional/commit/FR-COMMIT-001.md) | AC 未分派 AC-FR-COMMIT-001-01,AC-FR-COMMIT-001-02,AC-FR-COMMIT-001-03,AC-FR-COMMIT-001-04,AC-FR-COMMIT-001-05、前置条件未批准或阻断 NFR-REC-002、用例或环境覆盖缺失、缺少匹配的通过证据、缺少已批准设计、缺少必要任务、需求未批准 |
 | 5.1.0 | BLOCKED | [FR-DQ-001](../requirements/functional/dq/FR-DQ-001.md) | AC 未分派 AC-FR-DQ-001-01,AC-FR-DQ-001-02、用例或环境覆盖缺失、缺少匹配的通过证据、缺少已批准设计、缺少必要任务、需求未批准 |

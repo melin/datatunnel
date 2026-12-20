@@ -6,7 +6,7 @@ title: GitHub Actions 候选发行物构建
 domain: RELEASE
 revision: 1
 targetVersion: 5.0.0
-status: IN_PROGRESS
+status: DONE
 size: M
 requirements:
 - TR-RELEASE-003
@@ -24,6 +24,11 @@ components:
 - assembly
 verification:
 - end-to-end
+completion:
+  commit: ef41c7e095f0dffd1d54e10bb32b0e6c3315b80e
+  report: specs/reports/5.0.0/M6/TASK-RELEASE-005.md
+  expected: 同一提交的双线构件可下载复验，拒绝损坏与混包
+  actual: 'PR #12 全部 12 项通过，下载摘要与锁文件一致，副本异常被拒绝。手动触发和正式验收待执行'
 ---
 
 # TASK-RELEASE-005 · GitHub Actions 候选发行物构建
