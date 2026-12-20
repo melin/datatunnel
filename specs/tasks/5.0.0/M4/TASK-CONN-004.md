@@ -5,7 +5,7 @@ type: task
 title: 旧 SPI 过渡适配
 domain: CONN
 revision: 1
-status: IN_REVIEW
+status: DONE
 size: M
 targetVersion: 5.0.0
 milestone: M4
@@ -24,6 +24,12 @@ components:
 - common
 verification:
 - build
+completion:
+  commit: 82f05d2e0c8e659b44c7f6ee53ace3a8d3ac7cbc
+  report: specs/reports/5.0.0/M4/TASK-CONN-004.md
+  expected: 用目标 Scala 重新构建并加载，核对历史标识正确分方向解析。旧插件没有声明提交能力，核对不自动赋予原子提交保证
+  actual: PluginChecks 通过 H2 主键元数据生成含 ID 的计划，执行后仅有一行 new。版本不符、移除主键后预检和旧计划执行均拒绝。两条 Scala 线的 Hive 与 Spark 命中同一 Bee 源，Log 仅有
+    WRITE，未授予原子提交
 ---
 
 # TASK-CONN-004 · 旧 SPI 过渡适配

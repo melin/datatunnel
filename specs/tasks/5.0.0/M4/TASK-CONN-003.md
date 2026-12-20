@@ -5,7 +5,7 @@ type: task
 title: 条件能力校验
 domain: CONN
 revision: 1
-status: IN_REVIEW
+status: DONE
 size: M
 targetVersion: 5.0.0
 milestone: M4
@@ -24,6 +24,12 @@ components:
 - common
 verification:
 - integration
+completion:
+  commit: 82f05d2e0c8e659b44c7f6ee53ace3a8d3ac7cbc
+  report: specs/reports/5.0.0/M4/TASK-CONN-003.md
+  expected: 请求按唯一键更新，核对返回可执行计划并保留键定义。移除唯一键再做预检，核对明确拒绝该组合
+  actual: PluginChecks 通过 H2 主键元数据生成含 ID 的计划，执行后仅有一行 new。版本不符、移除主键后预检和旧计划执行均拒绝。两条 Scala 线的 Hive 与 Spark 命中同一 Bee 源，Log 仅有
+    WRITE，未授予原子提交
 ---
 
 # TASK-CONN-003 · 条件能力校验
