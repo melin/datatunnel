@@ -1,0 +1,1 @@
+{"crm":{"type":"h2","url":"jdbc:h2:file:${WORK}/orders;DATABASE_TO_LOWER=TRUE;IFEXISTS=TRUE"}}
