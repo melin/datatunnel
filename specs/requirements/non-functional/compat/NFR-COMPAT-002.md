@@ -6,7 +6,7 @@ title: 原生 SQL 委托
 domain: COMPAT
 revision: 1
 feature: FEAT-COMPAT
-approvalStatus: REVIEWING
+approvalStatus: APPROVED
 priority: P0
 targetVersion: 5.0.0
 origin: NEW

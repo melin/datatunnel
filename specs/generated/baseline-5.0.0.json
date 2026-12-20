@@ -43,7 +43,7 @@
     },
     "FR-CORE-002": {
       "revision": 1,
-      "digest": "afc3aabc565138e335cebc9e19b88515232abbfe66a0131e5856147fb1e190e8"
+      "digest": "c60c1d7392c98dd18cee80d674665c622557c1f9f13a4e4432bf10afbafcb5b8"
     },
     "FR-CORE-003": {
       "revision": 1,
@@ -131,19 +131,19 @@
     },
     "FR-SQL-001": {
       "revision": 1,
-      "digest": "b434fba49c93ee809b9931b83a1b9529d4e4c66958f87e815d188e0de1bebdd5"
+      "digest": "def2974e284b31474fcf14c31295b9640f4e2760e21324172bbab0c847654168"
     },
     "FR-SQL-002": {
       "revision": 1,
-      "digest": "0f73f6b9bc94aa52f41598582fdc0a579f3fefe071245da37146acb3fd7ad9b1"
+      "digest": "8281b2dd2a0555a0f589ec52dbe2a6509bbe3cb3173b7e1d6dbb9b9c39930a7f"
     },
     "FR-SQL-003": {
       "revision": 1,
-      "digest": "0d90f37fa218cf3b8df15aff1aae48595aca74f405e848169479b910001ef7e3"
+      "digest": "8cb9f44530e574e6dd5ec5096105fe633a243b176d87ae39c6dc26440ed781fe"
     },
     "FR-SQL-004": {
       "revision": 1,
-      "digest": "6ed58bab91976fa4a7098faa0129a341f03da1b7dc10323579b789203ff2d686"
+      "digest": "b8d3c3d12f2693afd854f1e866c0b4febf2b7764936617df900979585731db89"
     },
     "FR-SYNC-001": {
       "revision": 1,
@@ -155,7 +155,7 @@
     },
     "NFR-COMPAT-002": {
       "revision": 1,
-      "digest": "6dab1f551f541f70ee5f9d230252b06a8ef563076cdd26976f5ad8f9dc95c766"
+      "digest": "003f23d09d5493760853d31e57d2608ab60df0a2f50c4d48aa9d283f86bd873b"
     },
     "NFR-PERF-001": {
       "revision": 1,
@@ -963,15 +963,15 @@
     },
     "TDS-SQL-001": {
       "revision": 1,
-      "digest": "e089302e5fa7004dfd32c2221dc6e7550cad6f9b728650bc3c2f2e104a2c483f"
+      "digest": "84613b52af1a7aa6f6a46d6db62b139bda6a9f8039555662dfaef9e424184865"
     },
     "TDS-SQL-002": {
       "revision": 1,
-      "digest": "b0b7717ff3900ad4af81669b007c998e863463825df2c8da4b552495fa2415bd"
+      "digest": "4f014db8de9e8cb3c517044f6c87b669760c6b45e5d8e7c760b16b622502600e"
     },
     "TDS-SQL-003": {
       "revision": 1,
-      "digest": "c3f2380d8e855dca3d95f7734d5213967c3adbcc0e86fb2d07a5d92963f4a071"
+      "digest": "d5fffa03870098cd65e4c70356398d83eb58e6b1eddf4548067c7f9b900d3fa1"
     },
     "TDS-TEST-001": {
       "revision": 1,

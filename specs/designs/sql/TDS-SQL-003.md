@@ -5,7 +5,7 @@ type: design
 title: 历史兼容验证
 domain: SQL
 revision: 1
-status: REVIEWING
+status: APPROVED
 requirements:
 - NFR-COMPAT-002
 - FR-SQL-004

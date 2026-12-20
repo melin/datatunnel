@@ -5,7 +5,7 @@ type: design
 title: 绑定与预检
 domain: SQL
 revision: 1
-status: REVIEWING
+status: APPROVED
 requirements:
 - FR-SQL-003
 - FR-CORE-002

@@ -6,7 +6,7 @@ title: 只读预检与计划
 domain: SQL
 revision: 1
 feature: FEAT-SQL
-approvalStatus: REVIEWING
+approvalStatus: APPROVED
 priority: P0
 targetVersion: 5.0.0
 origin: NEW

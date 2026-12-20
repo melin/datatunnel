@@ -5,7 +5,7 @@ type: design
 title: 语法分派
 domain: SQL
 revision: 1
-status: REVIEWING
+status: APPROVED
 requirements:
 - FR-SQL-001
 - FR-SQL-002
