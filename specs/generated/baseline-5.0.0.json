@@ -289,6 +289,38 @@
       "revision": 1,
       "digest": "df6b1a798075aeaf9702a60524901c463d6febc6dbad7f1ae4a975c7699ac006"
     },
+    "TASK-DOC-001": {
+      "revision": 1,
+      "digest": "99c8039deb38d3c003fda4c6bcab6d8e1006e62a777078482e31e67d3fd0c9aa"
+    },
+    "TASK-DOC-002": {
+      "revision": 1,
+      "digest": "418ac94ec60012bb5dc12e09e98d7e864a64cc7b4bd3e04b95a2b952a24816a1"
+    },
+    "TASK-DOC-003": {
+      "revision": 1,
+      "digest": "af233ab08bdf95d3d4853a5686bc557b947ed08721bf302e6634119cccb6b9dd"
+    },
+    "TASK-DOC-004": {
+      "revision": 1,
+      "digest": "7869d2b996620ca7ac06752033bb898e7b05aaf8f6d12ade1d27ce9e286d326f"
+    },
+    "TASK-DOC-005": {
+      "revision": 1,
+      "digest": "8138ba1602c61f0f06533014cbb71bd6dbc21fd8c9ceb16ec04f90492a2b028f"
+    },
+    "TASK-DOC-006": {
+      "revision": 1,
+      "digest": "7886dbb9092147f716dd778c521e1e0869a4032e9725db592ee42b1a73672268"
+    },
+    "TASK-DOC-007": {
+      "revision": 1,
+      "digest": "622673ab076172a0c916d9fed67db708918fa672a7270931a39f3c748f61ae6e"
+    },
+    "TASK-DOC-008": {
+      "revision": 1,
+      "digest": "0de911cd136a41bedde174ed85899f8453cb36841a06d83d721ea5323b84a174"
+    },
     "TASK-EXPORT-001": {
       "revision": 1,
       "digest": "fb5ef7f1805b3ec08a30de4b3a0d525ff0e849392a0df9e657ef645f308cf6c5"
@@ -612,6 +644,38 @@
     "TC-DISTCP-002": {
       "revision": 1,
       "digest": "be6f2c7550788a285de73f650f5cb8dddcd04bc6b31d7a361f331511a855e7f1"
+    },
+    "TC-DOC-001": {
+      "revision": 1,
+      "digest": "912ce6d3a4bf3ae1d5ffa5f529a41cc51a140ddb374da8fb2191d190327c6bbd"
+    },
+    "TC-DOC-002": {
+      "revision": 1,
+      "digest": "f7be1774ad6ff51fcef6a3d73c4afa61159f5b688d1e8f71eaae7c4bd27354b1"
+    },
+    "TC-DOC-003": {
+      "revision": 1,
+      "digest": "e124618b4450067309d4fb7c0c3471f2ba4c1bc70a51a7b6e30af2b4242c2f6b"
+    },
+    "TC-DOC-004": {
+      "revision": 1,
+      "digest": "3ff8d6d7faa9e788efab6cc1b2e5f770465f03ab4af3d3587923df92bc4edf9e"
+    },
+    "TC-DOC-005": {
+      "revision": 1,
+      "digest": "b9fd83affca4fdc48b3fe483ffb241e18b6465062dc6ac2880004bca6e3cc020"
+    },
+    "TC-DOC-006": {
+      "revision": 1,
+      "digest": "09f7fc50ffa434e5238a82a24a97480d49f17ba2a18077e5a496ecddacd161a3"
+    },
+    "TC-DOC-007": {
+      "revision": 1,
+      "digest": "c434619b5d9dcf81e2460836170a6b909466f044d956bdedc938b9f46198dbed"
+    },
+    "TC-DOC-008": {
+      "revision": 1,
+      "digest": "d77b41a5883c0428363834939579f32188eeb22314ff03549d94e3328c8ab2cf"
     },
     "TC-EXPORT-001": {
       "revision": 1,
@@ -997,6 +1061,38 @@
       "revision": 1,
       "digest": "56b854412c7af6a63f77b930eb0c5ad28210d35612416dce6cdb04516e894e5f"
     },
+    "TDS-DOC-001": {
+      "revision": 1,
+      "digest": "29cbd5796006acf54b40c4b06c2344937d70a8564317d6df19ec75cf262143fb"
+    },
+    "TDS-DOC-002": {
+      "revision": 1,
+      "digest": "b7612b25ccb0174898fca75ef1e1ed33077add72aadb6c5e8f4d27dba83a3607"
+    },
+    "TDS-DOC-003": {
+      "revision": 1,
+      "digest": "7b5652115751ae5ae862c03a7b03f4d224fdbcf44c4de39cff69e68a3b03efb4"
+    },
+    "TDS-DOC-004": {
+      "revision": 1,
+      "digest": "f3d8c7f010dde8dfe99dbee60fc4403b055240883537ff9bf1e4e722ac5bada6"
+    },
+    "TDS-DOC-005": {
+      "revision": 1,
+      "digest": "8cf558121080f45239f36ae6d30cc7102d90ff7af211e26608e1e1c12cb635e0"
+    },
+    "TDS-DOC-006": {
+      "revision": 1,
+      "digest": "a1cdbd3c8f644fef7079bd301a1c910db9cb5186d1fa05916ecb1e4a6b123175"
+    },
+    "TDS-DOC-007": {
+      "revision": 1,
+      "digest": "731e48a59dd180cac994365396949eeaffa965cdbf1f6d4ddba5623135ff56be"
+    },
+    "TDS-DOC-008": {
+      "revision": 1,
+      "digest": "4a42e0a9678ddb0bba0480bd2955d788b48d6ffc260232a177896059fc301382"
+    },
     "TDS-JDBC-001": {
       "revision": 1,
       "digest": "7bd321298afc380a45d9db3a8af37e214ce3cdd1e0786d705afe89e183c91ed8"
@@ -1088,6 +1184,38 @@
     "TR-CONN-002": {
       "revision": 1,
       "digest": "0f62e96118ea085dc9d7d9dfaccd1dc82ec8ab48dfe914edb9c0d3f04cf36a65"
+    },
+    "TR-DOC-001": {
+      "revision": 1,
+      "digest": "23e6454087487d21131670384979bab0dd51614bd882bf6b48e11a46492200e8"
+    },
+    "TR-DOC-002": {
+      "revision": 1,
+      "digest": "94ae78d6394675fec5620b1e75cc431a06edc9ced81cd03595ac039fda10bd75"
+    },
+    "TR-DOC-003": {
+      "revision": 1,
+      "digest": "0bed92a8c02b24d3bb3f6e40ce321483a6cc63d6f879c5257e7e903ca2af421f"
+    },
+    "TR-DOC-004": {
+      "revision": 1,
+      "digest": "a2eeba6db465d2fca41473b406a812b774d1bf3635cca310c9cfc3c440191a73"
+    },
+    "TR-DOC-005": {
+      "revision": 1,
+      "digest": "67734a286a81598c46cffdd373e5b7eef02dd422a6377a97eb67553d1641f9e9"
+    },
+    "TR-DOC-006": {
+      "revision": 1,
+      "digest": "a15b64f1be0929df0ff89ac4de64e40b4c9b41f89095bb5407da5db2d121fde6"
+    },
+    "TR-DOC-007": {
+      "revision": 1,
+      "digest": "db09dbbdf0debffe4e96817afa03b31e8ec9c2a8527219c8336fddda7492de21"
+    },
+    "TR-DOC-008": {
+      "revision": 1,
+      "digest": "776147a701262bd49ec0d2bd3be462ad81d39688e032d8c888cefc1d5020b341"
     },
     "TR-JDBC-001": {
       "revision": 1,

@@ -130,4 +130,12 @@
 | [GOV5](../../docs/planning/branch-decisions.md#L11) | 管理决策 | Codex 研发授权 | [TR-DEV-010](../requirements/technical/dev/TR-DEV-010.md) |
 | [GOV6](../../docs/planning/branch-decisions.md#L12) | 管理决策 | 产品版本和标签 | [TR-RELEASE-004](../requirements/technical/release/TR-RELEASE-004.md) |
 | [GOV7](../../docs/planning/branch-decisions.md#L13) | 管理决策 | 版本支持与构件推广 | [TR-RELEASE-005](../requirements/technical/release/TR-RELEASE-005.md) |
+| [DOC1](../../docs/planning/documentation-decisions.md#L7) | 管理决策 | 首页与历史迁移 | [TR-DOC-001](../requirements/technical/documentation/TR-DOC-001.md) |
+| [DOC2](../../docs/planning/documentation-decisions.md#L8) | 管理决策 | 构建与安装 | [TR-DOC-002](../requirements/technical/documentation/TR-DOC-002.md) |
+| [DOC3](../../docs/planning/documentation-decisions.md#L9) | 管理决策 | 作业与语法手册 | [TR-DOC-003](../requirements/technical/documentation/TR-DOC-003.md) |
+| [DOC4](../../docs/planning/documentation-decisions.md#L10) | 管理决策 | 连接器指南 | [TR-DOC-004](../requirements/technical/documentation/TR-DOC-004.md) |
+| [DOC5](../../docs/planning/documentation-decisions.md#L11) | 管理决策 | 连接器元数据 | [TR-DOC-005](../requirements/technical/documentation/TR-DOC-005.md) |
+| [DOC6](../../docs/planning/documentation-decisions.md#L12) | 管理决策 | 可验证示例 | [TR-DOC-006](../requirements/technical/documentation/TR-DOC-006.md) |
+| [DOC7](../../docs/planning/documentation-decisions.md#L13) | 管理决策 | 文档质量门禁 | [TR-DOC-007](../requirements/technical/documentation/TR-DOC-007.md) |
+| [DOC8](../../docs/planning/documentation-decisions.md#L14) | 管理决策 | 研发文档同步 | [TR-DOC-008](../requirements/technical/documentation/TR-DOC-008.md) |
 | [PROPOSAL](../../specs/README.md) | 提案 | 未归入既有决策的新提案 | 保留原约束或决策 |

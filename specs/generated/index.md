@@ -85,6 +85,14 @@
 | [TR-DEV-008](../requirements/technical/dev/TR-DEV-008.md) | 统一合并门禁 | 1.1.0-dev | NEW | APPROVED | VERIFIED |
 | [TR-DEV-009](../requirements/technical/dev/TR-DEV-009.md) | 补丁回移与紧急修复 | 1.1.0-dev | NEW | APPROVED | VERIFIED |
 | [TR-DEV-010](../requirements/technical/dev/TR-DEV-010.md) | Codex 研发授权 | 1.1.0-dev | NEW | APPROVED | VERIFIED |
+| [TR-DOC-001](../requirements/technical/documentation/TR-DOC-001.md) | 首页与历史迁移 | 5.0.0 | NEW | APPROVED | IN_PROGRESS |
+| [TR-DOC-002](../requirements/technical/documentation/TR-DOC-002.md) | 构建与安装 | 5.0.0 | NEW | APPROVED | IN_PROGRESS |
+| [TR-DOC-003](../requirements/technical/documentation/TR-DOC-003.md) | 作业与语法手册 | 5.0.0 | NEW | APPROVED | IN_PROGRESS |
+| [TR-DOC-004](../requirements/technical/documentation/TR-DOC-004.md) | 连接器指南 | 5.0.0 | NEW | APPROVED | IN_PROGRESS |
+| [TR-DOC-005](../requirements/technical/documentation/TR-DOC-005.md) | 连接器元数据 | 5.0.0 | NEW | APPROVED | IN_PROGRESS |
+| [TR-DOC-006](../requirements/technical/documentation/TR-DOC-006.md) | 可验证示例 | 5.0.0 | NEW | APPROVED | IN_PROGRESS |
+| [TR-DOC-007](../requirements/technical/documentation/TR-DOC-007.md) | 文档质量门禁 | 5.0.0 | NEW | APPROVED | IN_PROGRESS |
+| [TR-DOC-008](../requirements/technical/documentation/TR-DOC-008.md) | 研发文档同步 | 5.0.0 | NEW | APPROVED | IN_PROGRESS |
 | [TR-JDBC-001](../requirements/technical/jdbc/TR-JDBC-001.md) | 方言注册与驱动分发 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [TR-MIGRATION-001](../requirements/technical/migration/TR-MIGRATION-001.md) | 存量任务回退演练 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [TR-RELEASE-001](../requirements/technical/release/TR-RELEASE-001.md) | 三类发行物 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |

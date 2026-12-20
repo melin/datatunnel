@@ -508,3 +508,35 @@ GOV7:
   kind: 管理决策
   reference: docs/planning/branch-decisions.md#L13
   title: 版本支持与构件推广
+DOC1:
+  kind: 管理决策
+  reference: docs/planning/documentation-decisions.md#L7
+  title: 首页与历史迁移
+DOC2:
+  kind: 管理决策
+  reference: docs/planning/documentation-decisions.md#L8
+  title: 构建与安装
+DOC3:
+  kind: 管理决策
+  reference: docs/planning/documentation-decisions.md#L9
+  title: 作业与语法手册
+DOC4:
+  kind: 管理决策
+  reference: docs/planning/documentation-decisions.md#L10
+  title: 连接器指南
+DOC5:
+  kind: 管理决策
+  reference: docs/planning/documentation-decisions.md#L11
+  title: 连接器元数据
+DOC6:
+  kind: 管理决策
+  reference: docs/planning/documentation-decisions.md#L12
+  title: 可验证示例
+DOC7:
+  kind: 管理决策
+  reference: docs/planning/documentation-decisions.md#L13
+  title: 文档质量门禁
+DOC8:
+  kind: 管理决策
+  reference: docs/planning/documentation-decisions.md#L14
+  title: 研发文档同步
