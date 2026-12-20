@@ -5,7 +5,7 @@ type: task
 title: 原生语法差异白名单审查
 domain: COMPAT
 revision: 1
-status: IN_REVIEW
+status: DONE
 size: S
 targetVersion: 5.0.0
 milestone: M3
@@ -23,6 +23,11 @@ components:
 - core
 verification:
 - integration
+completion:
+  commit: f2dcba3991a5533c6869366a4bbfc7e770f13b8a
+  report: specs/reports/5.0.0/M3/TASK-COMPAT-003.md
+  expected: 未批准差异阻断回归
+  actual: 四组合均经 parsePlan 原样委托，七个场景零差异，非法语句位置 2:22。逐字节相同的对照输出见 [native.tsv](native.tsv)。单测分别修改入口、错误行、错误列、行集并清空语料，均被拒绝
 ---
 
 # TASK-COMPAT-003 · 原生语法差异白名单审查
