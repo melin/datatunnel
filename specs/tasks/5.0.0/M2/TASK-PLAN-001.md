@@ -20,6 +20,7 @@ criteria:
 - AC-FR-PLAN-001-01
 - AC-FR-PLAN-001-02
 components:
+- sdk
 - core
 verification:
 - unit

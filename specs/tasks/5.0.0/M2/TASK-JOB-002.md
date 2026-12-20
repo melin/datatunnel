@@ -21,6 +21,10 @@ criteria:
 - AC-FR-JOB-002-01
 - AC-FR-JOB-002-02
 components:
+- sdk
+- core
+- dev/spark/JobChecks.java
+- dev/spark/check-orders.sh
 - api
 - common
 verification:

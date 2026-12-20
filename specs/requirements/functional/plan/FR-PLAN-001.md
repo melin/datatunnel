@@ -16,6 +16,7 @@ sources:
 - Q63
 dependsOn: []
 components:
+- sdk
 - core
 ---
 

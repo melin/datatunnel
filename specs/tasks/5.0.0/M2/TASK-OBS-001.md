@@ -20,6 +20,8 @@ criteria:
 - AC-FR-OBS-001-01
 - AC-FR-OBS-001-02
 components:
+- sdk
+- dev/spark/ReportChecks.java
 - core
 verification:
 - integration

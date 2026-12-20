@@ -20,6 +20,7 @@ criteria:
 - AC-FR-JOB-001-01
 - AC-FR-JOB-001-02
 components:
+- sdk
 - api
 - common
 verification:

@@ -15,6 +15,8 @@ sources:
 - R04
 dependsOn: []
 components:
+- sdk
+- dev/spark/ReportChecks.java
 - core
 ---
 

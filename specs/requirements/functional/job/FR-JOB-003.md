@@ -15,6 +15,7 @@ sources:
 - Q55
 dependsOn: []
 components:
+- sdk
 - api
 - common
 ---

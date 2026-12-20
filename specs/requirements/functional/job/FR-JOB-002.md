@@ -16,6 +16,10 @@ sources:
 dependsOn:
 - FR-JOB-001
 components:
+- sdk
+- core
+- dev/spark/JobChecks.java
+- dev/spark/check-orders.sh
 - api
 - common
 ---

@@ -19,6 +19,7 @@ criteria:
 - AC-NFR-SDK-001-01
 - AC-NFR-SDK-001-02
 components:
+- sdk
 - api
 verification:
 - build

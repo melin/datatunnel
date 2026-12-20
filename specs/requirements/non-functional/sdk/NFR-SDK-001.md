@@ -15,6 +15,7 @@ sources:
 - Q77
 dependsOn: []
 components:
+- sdk
 - api
 ---
 
