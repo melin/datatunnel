@@ -5,7 +5,7 @@ type: task
 title: 三类发行物
 domain: RELEASE
 revision: 1
-status: IN_REVIEW
+status: DONE
 size: M
 targetVersion: 5.0.0
 milestone: M6
@@ -23,6 +23,11 @@ components:
 - assembly
 verification:
 - end-to-end
+completion:
+  commit: 15f0e0935389a893d3bb8204690b3e935e8cb378
+  report: specs/reports/5.0.0/M6/TASK-RELEASE-001.md
+  expected: 仅使用候选包在干净环境安装与查询，核对指纹、许可证、二进制范围和 SDK 坐标完整。引入另一 Spark 构件，核对安装检查拒绝冲突
+  actual: 四组离线安装和插件查询通过，核对内嵌 Apache-2.0、SDK 坐标和外部依赖摘要。混入异线 ZIP、额外 JAR 和缺依赖均拒绝
 ---
 
 # TASK-RELEASE-001 · 三类发行物
