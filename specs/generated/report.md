@@ -77,7 +77,6 @@
 | 5.0.0 | BLOCKED | 发行物 | 未满足发布条件 migration |
 | 5.0.0 | BLOCKED | 发行物 | 未满足发布条件 baseline |
 | 5.0.0 | BLOCKED | 发行物 | 尚未冻结或规格已偏离基线 |
-| 5.0.0 | BLOCKED | 发行物 | 缺少候选构件 spark-3.5-jdk11,spark-3.5-jdk17,spark-4.1-jdk17,spark-4.1-jdk21 |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-FILE-002](../tasks/5.0.0/M5/TASK-FILE-002.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-OLAP-001](../tasks/5.0.0/M5/TASK-OLAP-001.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-RELEASE-002](../tasks/5.0.0/M6/TASK-RELEASE-002.md) |

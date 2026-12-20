@@ -4,6 +4,18 @@ artifacts:
   host:
     gitCommit: 4bd4330b8aeed3fe6a608744591740130a52f11c
     digest: sha256:cff8f7da5b8a69098b174c9b2bb7c54362037f96c0b2a7b05c81c07d4813a65c
+  spark-3.5-jdk11:
+    gitCommit: e06170690580397b6b65bb578d32f84624d43ac5
+    digest: sha256:eb479c5ccc9d6338135e59b8cc6b954b68b6392a39fb3320be116bf8dff72f98
+  spark-3.5-jdk17:
+    gitCommit: e06170690580397b6b65bb578d32f84624d43ac5
+    digest: sha256:eb479c5ccc9d6338135e59b8cc6b954b68b6392a39fb3320be116bf8dff72f98
+  spark-4.1-jdk17:
+    gitCommit: e06170690580397b6b65bb578d32f84624d43ac5
+    digest: sha256:7f596416cde2708702ecc48edda29e55ff4f9a61f2845dd655b8f48f67339f91
+  spark-4.1-jdk21:
+    gitCommit: e06170690580397b6b65bb578d32f84624d43ac5
+    digest: sha256:7f596416cde2708702ecc48edda29e55ff4f9a61f2845dd655b8f48f67339f91
 gates:
   documentation: false
   compatibility: false

@@ -34,3 +34,9 @@ OLD_JAVA_HOME=/path/to/jdk17 python3.11 -B dev/release/migration.py BUILD OTHER 
 ```
 
 脚本固定 83037e8e 的五个历史场景。四项向 Log 写入，两行测试输入含空值，一项仅解析。分别验证两个独立进程的实际输出与同一预期完全匹配。SQLite 中演练本地调度切换，按批次核对键值和凭证。前三批依次由旧、新、旧实例写入，第四批仅落一行模拟丢失回执。保留数据库，不覆盖旧记录。该演练不代表线上数据库或分布式协调器已迁移。
+
+## 内部候选检查
+
+使用 tools/requirements 的 Python 环境，执行 `tools/requirements/.venv/bin/python -B dev/release/audit.py target/m6-rc1`。目录按 3.5 和 4.1 分开，每份包含 build.log 和 dist。核对锁定提交、构件和日志摘要，以及四组环境的 scope 记录，再运行 FRS release-check。任一缺口以 3 退出。通过仅表示可提交发布评审。
+
+执行 `tools/requirements/.venv/bin/python -B dev/release/test_audit.py target/m6-rc1` 在内存副本中逐项移除环境、替换摘要和提交、注入不同日志指纹。M5 延期决策见 [研发记录](../../docs/planning/dev-decisions.md)，仅适用于独立研发。OSS、Doris、StarRocks 暂无对应的正式认证。
