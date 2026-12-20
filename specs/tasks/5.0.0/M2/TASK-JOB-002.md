@@ -5,7 +5,7 @@ type: task
 title: 三入口等价
 domain: JOB
 revision: 1
-status: IN_REVIEW
+status: DONE
 size: M
 targetVersion: 5.0.0
 milestone: M2
@@ -29,6 +29,11 @@ components:
 - common
 verification:
 - integration
+completion:
+  commit: 56aa1fbd23380500717d7f6c8ca6800d6c7c77d6
+  report: specs/reports/5.0.0/M2/TASK-JOB-002.md
+  expected: 分别由 SQL、JSON、Builder 提交，核对规范化计划与最终键值集合一致。某入口传递类型错误的选项，核对在写入前指出参数路径和要求类型
+  actual: 四组合下 SQL、JSON、Builder 共 12 次真实跨库传输，均读 3 行，目标为 2=10.20、4=3.45、9=0.00。错误类型在写入前指出 options.maxRetries 和整数要求。另通过 H2 等价检查
 ---
 
 # TASK-JOB-002 · 三入口等价

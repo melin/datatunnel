@@ -1,0 +1,18 @@
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+Spark 3.5, Scala 2.12, Java 11, classes=162932
+  "lib/datatunnel-core-5.0.0-SNAPSHOT-spark-3.5_2.12.jar": "8eee6e11e4ba162e6f2352b2b0643d827262ec19b63d5352e41994e1d9e3217c",
+  "lib/datatunnel-sdk-5.0.0-SNAPSHOT.jar": "4d27ed2a23c361063b10b8a0c866cdc19f1676942b3cd8f5769dbd04c357470f",
+  "lib/datatunnel-common-5.0.0-SNAPSHOT-spark-3.5_2.12.jar": "2306346fceb0bd7aaa92f1afb3e8ae047ae57e8212d8b6751bf5553320587dd1",
+  "lib/datatunnel-api-5.0.0-SNAPSHOT-spark-3.5_2.12.jar": "275eec7f59d7355270bfc597cc3e4d7bff7a6ec1a5280f96b104b238cb9e5b9a",
+  "lib/datatunnel-distcp-5.0.0-SNAPSHOT-spark-3.5_2.12.jar": "388e03e2e8b7700d01d7b1876b615d682f43dabbd8d9492332e437e9403c7d9d",
+  "lib/datatunnel-connector-log-5.0.0-SNAPSHOT-spark-3.5_2.12.jar": "5c253f8e2aa0378f0582f4489f5b6b19f0448bb613c8c4c39a5740b252a537be",
+  "lib/datatunnel-connector-hive-5.0.0-SNAPSHOT-spark-3.5_2.12.jar": "1bf0478f1f8a30b1b9eedd97e53ca970c254b8d5f56a9f23a95562e1e732f4d8",
+  "lib/datatunnel-connector-jdbc-5.0.0-SNAPSHOT-spark-3.5_2.12.jar": "bf2035dd907117606f84d68fbc5dd1a56f55ebb22ebc10629629f924654795aa",
+  "lib/datatunnel-connector-redshift-5.0.0-SNAPSHOT-spark-3.5_2.12.jar": "f21d056a8098837c49001849db8a70c314ff58bae4398378a03fee84a8a77d52",
+  "lib/datatunnel-connector-kafka-5.0.0-SNAPSHOT-spark-3.5_2.12.jar": "e66f54b61591638461f3c481f478eaa237cb086da66770f3ba4752187a5be6ae",
+  "lib/datatunnel-connector-hdfs-5.0.0-SNAPSHOT-spark-3.5_2.12.jar": "86c4ab8d28e195ac9b9bdc4a9fa918fec47842370c9b264ffd1bcd29a57dfc36",
+  "lib/datatunnel-connector-s3-5.0.0-SNAPSHOT-spark-3.5_2.12.jar": "6df83ed79cd705796583453b3d1f160b05540e8f3c966897aa22ddcbbb3d0251",
+  "lib/datatunnel-connector-ftp-5.0.0-SNAPSHOT-spark-3.5_2.12.jar": "b3bd5547cec7ec85a0d2f7975dd4c5c9dada846cd27436726d87452683fb69f3",
+  "lib/datatunnel-connector-mongodb-5.0.0-SNAPSHOT-spark-3.5_2.12.jar": "a752d68672ac7c437cae2d4e8dfb5625b77d6b75ca1f739dac9cc59201f850fb",

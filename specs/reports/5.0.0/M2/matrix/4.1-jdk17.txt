@@ -1,0 +1,15 @@
+ISOLATED cancelled=1 retry=2 other=11 permits=2
+REPORT read=3,11 committed=UNKNOWN failed=1
+EQUIVALENT h2 -> h2 plans=3 runs=3 keys=2,4,9 committed=UNKNOWN
+PASS alpha.PUBLIC.FIXTURE=1
+PASS beta.PUBLIC.FIXTURE=2
+PASS FIXTURE=3
+PASS missing.PUBLIC.FIXTURE
+cte-star run id,name;1,A
+alias run key_id,caption;1,A
+escape run id,caption;1,O'Reilly
+nested run id;7
+SMOKE 4.1.2 17 3.4.3 2.13.17
+SUCCESS
+EQUIVALENT mysql -> postgresql plans=3 runs=3 keys=2,4,9 committed=UNKNOWN
+SUCCESS

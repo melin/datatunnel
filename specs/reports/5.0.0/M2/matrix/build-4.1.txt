@@ -1,0 +1,12 @@
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+Spark 4.1, Scala 2.13, Java 17, classes=156698
+  "lib/datatunnel-core-5.0.0-SNAPSHOT-spark-4.1_2.13.jar": "b633792ab41fce719880ad2eb37925f1e1568cd0b67ed284c00de3ddb89868f8",
+  "lib/datatunnel-sdk-5.0.0-SNAPSHOT.jar": "24ab9fd68cce6ecda0267b489f8442b3d9d351a70a610c69db5f43be862b01ce",
+  "lib/datatunnel-common-5.0.0-SNAPSHOT-spark-4.1_2.13.jar": "19c4f82482ac4011631970ada52e8e93e7bdfa6cf475b30fdbc6a2caee7d0b1b",
+  "lib/datatunnel-api-5.0.0-SNAPSHOT-spark-4.1_2.13.jar": "8708de849c6d3c0f41a5c042db0affb6f2489209c753fac4f13cf71a14a6cac3",
+  "lib/datatunnel-distcp-5.0.0-SNAPSHOT-spark-4.1_2.13.jar": "2111921f410eac6747594c4984aa278eda8faa57b8b33eb05aaed97cd1bd1ef3",
+  "lib/datatunnel-connector-log-5.0.0-SNAPSHOT-spark-4.1_2.13.jar": "3bd7c08bd0c51f40bff938ba1c07e763a1b527877ab0f4d7b28ea64bdb5dceef",
+  "lib/datatunnel-connector-hive-5.0.0-SNAPSHOT-spark-4.1_2.13.jar": "b4dc05b8219b80b8052ce2850925e4afa9099194fdf885fd0735da47eb5d4333",
+  "lib/datatunnel-connector-jdbc-5.0.0-SNAPSHOT-spark-4.1_2.13.jar": "09560cae572cb62bc7f341ddab05ce8f0c2e37c515056da91c446375c1ee3377",
