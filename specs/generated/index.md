@@ -18,7 +18,7 @@
 | [FR-DQ-001](../requirements/functional/dq/FR-DQ-001.md) | 脏数据隔离与阈值 | 5.1.0 | NEW | REVIEWING | NOT_READY |
 | [FR-DQ-002](../requirements/functional/dq/FR-DQ-002.md) | 预览与结果对账 | 5.4.0 | NEW | DRAFT | NOT_READY |
 | [FR-EXPORT-001](../requirements/functional/export/FR-EXPORT-001.md) | 导出格式兼容 | 5.0.0 | EXISTING | APPROVED | IMPLEMENTED |
-| [FR-FILE-001](../requirements/functional/file/FR-FILE-001.md) | 文件格式与路径 | 5.0.0 | EXISTING | APPROVED | IN_PROGRESS |
+| [FR-FILE-001](../requirements/functional/file/FR-FILE-001.md) | 文件格式与路径 | 5.0.0 | EXISTING | APPROVED | IMPLEMENTED |
 | [FR-FILE-002](../requirements/functional/file/FR-FILE-002.md) | 对象存储别名 | 5.0.0 | EXISTING | APPROVED | READY |
 | [FR-FILE-003](../requirements/functional/file/FR-FILE-003.md) | 文件增量发现与大小规划 | 5.3.0 | NEW | DRAFT | NOT_READY |
 | [FR-INC-001](../requirements/functional/incremental/FR-INC-001.md) | 时间戳增量窗口 | 5.1.0 | NEW | REVIEWING | NOT_READY |

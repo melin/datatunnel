@@ -5,7 +5,7 @@ type: task
 title: 文件格式与路径
 domain: FILE
 revision: 1
-status: IN_REVIEW
+status: DONE
 size: M
 targetVersion: 5.0.0
 milestone: M5
@@ -23,6 +23,11 @@ components:
 - common
 verification:
 - integration
+completion:
+  commit: 6185d942616a493ff343ef41d577b184cfeca950
+  report: specs/reports/5.0.0/M5/TASK-FILE-001.md
+  expected: 分别以 CSV、Parquet 写入再读取，核对行集、表头与旧 fileCount 行为可核对。选择未支持的存储格式组合，核对拒绝执行且不留下成功标记
+  actual: HDFS 与 S3 插件分别按 CSV、Parquet 写入和回读两行，列名及行值一致，fileCount=1 均为单文件。双列 TEXT 被拒且不产生 _SUCCESS
 ---
 
 # TASK-FILE-001 · 文件格式与路径
