@@ -123,6 +123,8 @@ def submit(data):
         raise FileNotFoundError("expected one core")
     core = cores[0]
     spark = Path(os.environ["SPARK_HOME"]) / "jars" if "SPARK_HOME" in os.environ else ROOT / "spark"
+    if (ROOT / "release.json").is_file() and spark.resolve() != (ROOT / "spark").resolve():
+        raise FileNotFoundError("conflicting Spark home")
     if not list(spark.glob("spark-core_*.jar")):
         raise FileNotFoundError("missing spark")
     java = str(Path(os.environ["JAVA_HOME"]) / "bin/java") if "JAVA_HOME" in os.environ else "java"
@@ -202,7 +204,10 @@ def diagnose(command):
             if not path.resolve().is_relative_to(ROOT) or not path.is_file():
                 raise OSError()
             with path.open("rb") as f:
-                if hashlib.file_digest(f, "sha256").hexdigest() != digest:
+                actual = hashlib.sha256()
+                for chunk in iter(lambda: f.read(1024 * 1024), b""):
+                    actual.update(chunk)
+                if actual.hexdigest() != digest:
                     bad.append(name)
         except OSError:
             bad.append(name)
