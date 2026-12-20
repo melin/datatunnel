@@ -5,7 +5,7 @@ type: task
 title: CLI 运行与退出状态
 domain: CLI
 revision: 1
-status: IN_REVIEW
+status: DONE
 size: M
 targetVersion: 5.0.0
 milestone: M6
@@ -22,6 +22,11 @@ components:
 - assembly
 verification:
 - end-to-end
+completion:
+  commit: 5bcba5130274c4a9bc1f025371be090977156fa1
+  report: specs/reports/5.0.0/M6/TASK-CLI-001.md
+  expected: 从独立 CLI 执行 run、validate、explain，核对执行行集一致，只读无副作用，JSON 与日志分流。参数错误和运行失败分别发生，核对返回可区分的非零状态
+  actual: 四组各执行 8 个独立进程，SQL 和 JSON 均得到 2=10.20、4=3.45、9=0.00。只读检查目标保持为空，错误定义返回 2，删除测试源表后退出 3 且目标未变
 ---
 
 # TASK-CLI-001 · CLI 运行与退出状态
