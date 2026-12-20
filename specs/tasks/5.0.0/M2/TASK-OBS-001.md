@@ -5,7 +5,7 @@ type: task
 title: 执行报告
 domain: OBS
 revision: 1
-status: IN_REVIEW
+status: DONE
 size: M
 targetVersion: 5.0.0
 milestone: M2
@@ -23,6 +23,11 @@ components:
 - core
 verification:
 - integration
+completion:
+  commit: acbb2d9fd0d00e96188fdb8ab0b698c2cd68999a
+  report: specs/reports/5.0.0/M2/TASK-OBS-001.md
+  expected: 依次收集运行事件和终态，核对每份报告含独立执行标识和可核实的读取指标。目标未返回已提交行数，核对报告明确未知而非伪造零或空成功
+  actual: 四组合独立运行 ID 分别报告 3 和 11，提交量为未知，注入目标失败保留 FAILED 且释放许可
 ---
 
 # TASK-OBS-001 · 执行报告
