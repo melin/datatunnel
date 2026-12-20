@@ -5,7 +5,7 @@ type: task
 title: 历史字段映射
 domain: SQL
 revision: 1
-status: IN_REVIEW
+status: DONE
 size: M
 targetVersion: 5.0.0
 milestone: M3
@@ -24,6 +24,11 @@ components:
 - common
 verification:
 - integration
+completion:
+  commit: facb9b4d21500751a3a665f69afbd08b76b41184
+  report: specs/reports/5.0.0/M3/TASK-SQL-004.md
+  expected: 执行位置映射及星号分支，核对每列值和列序符合原语义。显式字段数不符且无星号，核对拒绝写入并指明映射冲突
+  actual: Replay 十条语料匹配。second_col,first_col 对应 1,A。源或目标使用星号均按给定样例返回 name,id 对应 A,1。显式二对一映射在写入前报告两侧列名
 ---
 
 # TASK-SQL-004 · 历史字段映射
