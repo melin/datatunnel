@@ -1,6 +1,6 @@
-# 独立湖表批处理
+# lake 模块
 
-`LakeCatalog.PAIMON` 和 `LakeCatalog.ICEBERG` 只提供限定表名的批读和追加。运行时由宿主单独装配，使用原始 jar 名。启动 Spark 前为 Paimon 配置 `spark.sql.extensions=org.apache.paimon.spark.extensions.PaimonSparkSessionExtensions`。在独立会话执行 `configure(spark, name, warehouse)`，由调用方预建表，再调用 `append(data, "catalog.db.table")` 和 `read(spark, "catalog.db.table")`。运行时检查覆盖 Catalog 类唯一性、Spark/Scala 版本标识和 JVM 类加载，不验证重命名 jar 的真实性。
+使用说明见 [paimon](../../docs/connectors/paimon.md)、[iceberg](../../docs/connectors/iceberg.md)。依赖与编译范围见 [POM](pom.xml)。
 
 ## 重放
 
