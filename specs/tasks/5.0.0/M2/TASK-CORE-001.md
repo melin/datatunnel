@@ -5,7 +5,7 @@ type: task
 title: 运行身份隔离
 domain: CORE
 revision: 1
-status: IN_REVIEW
+status: DONE
 size: M
 targetVersion: 5.0.0
 milestone: M2
@@ -23,6 +23,11 @@ components:
 - core
 verification:
 - integration
+completion:
+  commit: 32d17303186b07d964c8e44422756d99055dde8c
+  report: specs/reports/5.0.0/M2/TASK-CORE-001.md
+  expected: 对其中一个表执行第二次尝试，核对Job 和单元稳定，Run 区分两次，Attempt 递增。取消其中一次运行，核对另一运行的临时视图、许可和事件不受污染
+  actual: 四组合均保留另一会话的 11 行视图，取消后许可数为 1，最终归还 2，显式第二次尝试继承作业和单元身份
 ---
 
 # TASK-CORE-001 · 运行身份隔离
