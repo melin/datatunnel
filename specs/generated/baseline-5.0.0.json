@@ -25,6 +25,22 @@
       "revision": 1,
       "digest": "f847718d0437ff354511d0d4939fdfe5f13659b6f48f79a805c5d542ed01abbd"
     },
+    "FR-CLI-002": {
+      "revision": 1,
+      "digest": "b28f1c3c6df8fd6af5bf39e4c61fac839d0615175d91dad486fb792b910540f3"
+    },
+    "FR-CLI-003": {
+      "revision": 1,
+      "digest": "4fd9ef648f815faf4b6418eb4abc11925992406d6370825e0db08efd72c585fe"
+    },
+    "FR-CLI-004": {
+      "revision": 1,
+      "digest": "768b0ddf552667b4c349c7ad56d5c9b7d214eac59ab764427d11279d0ec1c99f"
+    },
+    "FR-CLI-005": {
+      "revision": 1,
+      "digest": "238701748e0408043e91f17d23309134962b9b2c713347c304bb80d532bec70a"
+    },
     "FR-COMMIT-002": {
       "revision": 1,
       "digest": "77a49db31a02365884e5ddba94d9bff867ce97253789f10d83bd4f6ea6a0ecf1"
@@ -200,6 +216,22 @@
     "TASK-CLI-002": {
       "revision": 1,
       "digest": "8d8a6189b4f2ceb869ab5f3346fc60954974ac7f85052f3dd32515cc069d2ffa"
+    },
+    "TASK-CLI-003": {
+      "revision": 1,
+      "digest": "063f735e5948da766a80133668da79a67a3a6aadd6761635eda51c171832e7c0"
+    },
+    "TASK-CLI-004": {
+      "revision": 1,
+      "digest": "884a98f01465d5fb5acbdb1cb7d960a5cdb7dd73133ad1e196b0c63eda4859e3"
+    },
+    "TASK-CLI-005": {
+      "revision": 1,
+      "digest": "62d8254fbce1c3091ec809eabf3bcbbddb88648ea220b148533fa0ac5c736f56"
+    },
+    "TASK-CLI-006": {
+      "revision": 1,
+      "digest": "d3a3ae54771e0911c16d512e3d0018fa0bd4a5238ea5bed2aa9a48532ceb86d0"
     },
     "TASK-COMMIT-001": {
       "revision": 1,
@@ -464,6 +496,22 @@
     "TC-CLI-002": {
       "revision": 1,
       "digest": "2137d6d450931168323e57dc2b777025db0d7f8acd394e3a40d20496d24d1294"
+    },
+    "TC-CLI-003": {
+      "revision": 1,
+      "digest": "e3f158cd455201866eb14bfed47b9459fd78ffd47c3e2a791aa67396d491fc2a"
+    },
+    "TC-CLI-004": {
+      "revision": 1,
+      "digest": "ad75a91904291443a1ae1d295ff9106662ca987aa2d2d96eb6a02dbfb1a4a29f"
+    },
+    "TC-CLI-005": {
+      "revision": 1,
+      "digest": "abc1fe03babad9b57316c7ec4cad0a735945a4654d6274973a24f7f81f806f65"
+    },
+    "TC-CLI-006": {
+      "revision": 1,
+      "digest": "e28ae28d681e883c79153b86fba8e3c59c62829621b34e0c2f7bf702326d2209"
     },
     "TC-COMMIT-001": {
       "revision": 1,
@@ -892,6 +940,22 @@
     "TDS-CLI-001": {
       "revision": 1,
       "digest": "f8f8354e216c4f946c49c18c7dc2fe3deb7a67c870180ea325dfbeffa81b835a"
+    },
+    "TDS-CLI-002": {
+      "revision": 1,
+      "digest": "6638478466190c595b0e005b201173b720cc27160bba5f317468febb9078ad76"
+    },
+    "TDS-CLI-003": {
+      "revision": 1,
+      "digest": "7692b64c8679c73873486fdd5c86d1b10b173a7e82738dd278d6d2222b360aab"
+    },
+    "TDS-CLI-004": {
+      "revision": 1,
+      "digest": "c0545ffe5ea8143ee4acc42e9a05077302b3805b631ea9c267ef8c85ffc4f909"
+    },
+    "TDS-CLI-005": {
+      "revision": 1,
+      "digest": "9ef707afe2e12833ff2c828de108f805acc1a077cfdfb69b6c35e58b35cf2596"
     },
     "TDS-COMMIT-001": {
       "revision": 1,

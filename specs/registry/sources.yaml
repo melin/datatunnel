@@ -456,3 +456,19 @@ DEV5:
   kind: 管理决策
   reference: docs/planning/dev-decisions.md#L11
   title: 规格与研发报告一致性
+Q96:
+  kind: 管理决策
+  reference: docs/planning/16-decision-records.md#L153
+  title: 运行环境诊断
+Q97:
+  kind: 管理决策
+  reference: docs/planning/16-decision-records.md#L154
+  title: 插件能力清单
+Q98:
+  kind: 管理决策
+  reference: docs/planning/16-decision-records.md#L155
+  title: 发行版本识别
+Q99:
+  kind: 管理决策
+  reference: docs/planning/16-decision-records.md#L156
+  title: 分环境配置

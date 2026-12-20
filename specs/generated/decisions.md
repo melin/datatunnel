@@ -117,4 +117,8 @@
 | [DEV3](../../docs/planning/dev-decisions.md#L9) | 管理决策 | Codex 需求驱动研发 | [TR-DEV-003](../requirements/technical/dev/TR-DEV-003.md) |
 | [DEV4](../../docs/planning/dev-decisions.md#L10) | 管理决策 | 研发质量门禁 | [TR-DEV-004](../requirements/technical/dev/TR-DEV-004.md) |
 | [DEV5](../../docs/planning/dev-decisions.md#L11) | 管理决策 | 规格与研发报告一致性 | [TR-DEV-005](../requirements/technical/dev/TR-DEV-005.md) |
+| [Q96](../../docs/planning/16-decision-records.md#L153) | 管理决策 | 运行环境诊断 | [FR-CLI-002](../requirements/functional/cli/FR-CLI-002.md) |
+| [Q97](../../docs/planning/16-decision-records.md#L154) | 管理决策 | 插件能力清单 | [FR-CLI-003](../requirements/functional/cli/FR-CLI-003.md) |
+| [Q98](../../docs/planning/16-decision-records.md#L155) | 管理决策 | 发行版本识别 | [FR-CLI-004](../requirements/functional/cli/FR-CLI-004.md) |
+| [Q99](../../docs/planning/16-decision-records.md#L156) | 管理决策 | 分环境配置 | [FR-CLI-005](../requirements/functional/cli/FR-CLI-005.md) |
 | [PROPOSAL](../../specs/README.md) | 提案 | 未归入既有决策的新提案 | 保留原约束或决策 |

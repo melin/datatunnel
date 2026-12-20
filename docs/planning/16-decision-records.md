@@ -150,3 +150,7 @@
 | Q93 | 5.1 至 5.5 分主题交付 | 先补可靠性，再扩整库、性能、体验和生态 | [版本路线图](03-product-roadmap.md) |
 | Q94 | 里程碑驱动，暂不承诺日期 | 以 M0、M1 实际投入校准 | [5.0 研发计划与验收清单](15-development-plan.md) |
 | Q95 | 中文 Markdown 规划和设计交付 | 本轮只写文档，不修改业务代码 | [DataTunnel 5.x 产品规划与技术设计](README.md) |
+| Q96 | 运行环境诊断 | doctor | [M6 交付](15-development-plan.md) |
+| Q97 | 插件能力清单 | plugins list | [M6 交付](15-development-plan.md) |
+| Q98 | 发行版本识别 | version | [M6 交付](15-development-plan.md) |
+| Q99 | 分环境配置 | run / validate / explain --profile | [M6 交付](15-development-plan.md) |
