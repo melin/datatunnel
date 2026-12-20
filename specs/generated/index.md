@@ -12,7 +12,7 @@
 | [FR-CONN-003](../requirements/functional/connector/FR-CONN-003.md) | 长尾连接器扩展认证 | 5.5.0 | NEW | DRAFT | NOT_READY |
 | [FR-CORE-001](../requirements/functional/core/FR-CORE-001.md) | 运行身份隔离 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [FR-CORE-002](../requirements/functional/core/FR-CORE-002.md) | 参数与逻辑数据源 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
-| [FR-CORE-003](../requirements/functional/core/FR-CORE-003.md) | Spark 表与调试输出 | 5.0.0 | EXISTING | APPROVED | IN_PROGRESS |
+| [FR-CORE-003](../requirements/functional/core/FR-CORE-003.md) | Spark 表与调试输出 | 5.0.0 | EXISTING | APPROVED | IMPLEMENTED |
 | [FR-DBS-001](../requirements/functional/dbs/FR-DBS-001.md) | 整库发现与表级隔离 | 5.2.0 | NEW | DRAFT | NOT_READY |
 | [FR-DISTCP-001](../requirements/functional/distcp/FR-DISTCP-001.md) | 文件复制兼容 | 5.0.0 | EXISTING | APPROVED | READY |
 | [FR-DQ-001](../requirements/functional/dq/FR-DQ-001.md) | 脏数据隔离与阈值 | 5.1.0 | NEW | REVIEWING | NOT_READY |

@@ -5,7 +5,7 @@ type: task
 title: Spark 表与调试输出
 domain: CORE
 revision: 1
-status: IN_REVIEW
+status: DONE
 size: M
 targetVersion: 5.0.0
 milestone: M5
@@ -22,6 +22,11 @@ components:
 - core
 verification:
 - integration
+completion:
+  commit: 0c946e520f374ea0caac5b1d3098f0b20d880d09
+  report: specs/reports/5.0.0/M5/TASK-CORE-003.md
+  expected: 将 Hive 查询结果分别写入隔离表及 Log，核对行集一致且 Log 描述只声明写入。将 Log 作为读取端，核对按方向明确拒绝
+  actual: 两个查询结果行完全相同，Log 读取抛出 Missing source，既有 PluginChecks 检查 WRITE 描述。
 ---
 
 # TASK-CORE-003 · Spark 表与调试输出
