@@ -87,6 +87,46 @@ object PostgreSqlHelper extends Logging {
     sqlBuilder.toString
   }
 
+  // The connection belongs to this write. TEMP, lock and publication share one transaction.
+  def replace(conn: java.sql.Connection, df: DataFrame, table: String): Unit = {
+    require(table.matches("""(?:"[^"]+"|[a-zA-Z_]\w*)(?:\.(?:"[^"]+"|[a-zA-Z_]\w*))?"""), "Expected a PostgreSQL table")
+    require(
+      df.schema.fields.forall(f =>
+        Set("byte", "short", "integer", "long", "decimal", "float", "double", "string", "boolean", "date", "timestamp")
+          .contains(f.dataType.typeName)
+      ),
+      "Unsupported JDBC overwrite type"
+    )
+    val cols = df.columns.map(name => "\"" + name.replace("\"", "\"\"") + "\"").mkString(",")
+    val stage = "dt_stage_" + java.util.UUID.randomUUID().toString.replace("-", "")
+    conn.setAutoCommit(false)
+    val stmt = conn.createStatement()
+    var publishing = false
+    try {
+      stmt.execute(s"LOCK TABLE $table IN SHARE ROW EXCLUSIVE MODE")
+      stmt.execute(s"CREATE TEMP TABLE $stage (LIKE $table INCLUDING DEFAULTS INCLUDING CONSTRAINTS) ON COMMIT DROP")
+      val copied = new CopyManager(conn.unwrap(classOf[BaseConnection])).copyIn(
+        s"COPY $stage ($cols) FROM STDIN DELIMITER '${Constants.FIELD_DELIMITER}'",
+        rowsToInputStream(df.toLocalIterator().asScala)
+      )
+      stmt.execute(s"TRUNCATE TABLE $table")
+      val inserted = stmt.executeLargeUpdate(s"INSERT INTO $table ($cols) SELECT $cols FROM $stage")
+      require(inserted == copied, "JDBC overwrite row count mismatch")
+      publishing = true
+      conn.commit()
+    } catch {
+      case error: Throwable =>
+        try conn.rollback()
+        catch { case failure: Throwable => error.addSuppressed(failure) }
+        if (publishing) {
+          throw new java.sql.SQLException(s"UNKNOWN commit for $table, stage=$stage; reconcile before retry", error)
+        }
+        throw error
+    } finally {
+      stmt.close()
+    }
+  }
+
   def copyIn(
       parameters: Map[String, String]
   )(df: DataFrame, table: String): Unit = {

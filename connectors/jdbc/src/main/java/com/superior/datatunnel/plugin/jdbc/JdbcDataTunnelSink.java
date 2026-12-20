@@ -104,6 +104,14 @@ public class JdbcDataTunnelSink implements DataTunnelSink {
 
             String[] preActions = sinkOption.getPreActions();
             String[] postActions = sinkOption.getPostActions();
+            if ((writeMode == WriteMode.BULKINSERT && sinkOption.isTruncate())
+                    || (writeMode == WriteMode.OVERWRITE
+                            && (dataSourceType != POSTGRESQL
+                                    || !jdbcUrl.startsWith("jdbc:postgresql:")
+                                    || !sinkOption.isTruncate()
+                                    || (preActions != null && preActions.length > 0)))) {
+                throw new DataTunnelException("Unsafe JDBC overwrite refused before preActions");
+            }
 
             String fullTableName = JdbcDialectUtils.quoteIdentifier(dataSourceType, schemaName) + "."
                     + JdbcDialectUtils.quoteIdentifier(dataSourceType, tableName);

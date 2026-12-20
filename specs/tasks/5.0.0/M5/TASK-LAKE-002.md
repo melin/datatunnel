@@ -5,7 +5,7 @@ type: task
 title: Iceberg 批量通路
 domain: LAKE
 revision: 1
-status: TODO
+status: IN_PROGRESS
 size: M
 targetVersion: 5.0.0
 milestone: M5

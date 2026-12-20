@@ -35,8 +35,8 @@
 | [FR-JOB-003](../requirements/functional/job/FR-JOB-003.md) | 作业参数作用域 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [FR-KAFKA-001](../requirements/functional/kafka/FR-KAFKA-001.md) | 普通消息流停止 | 5.0.0 | EXISTING | APPROVED | IMPLEMENTED |
 | [FR-KAFKA-002](../requirements/functional/kafka/FR-KAFKA-002.md) | 微批重放边界 | 5.0.0 | EXISTING | APPROVED | IMPLEMENTED |
-| [FR-LAKE-001](../requirements/functional/lake/FR-LAKE-001.md) | Paimon 批量通路 | 5.0.0 | NEW | APPROVED | READY |
-| [FR-LAKE-002](../requirements/functional/lake/FR-LAKE-002.md) | Iceberg 批量通路 | 5.0.0 | NEW | APPROVED | READY |
+| [FR-LAKE-001](../requirements/functional/lake/FR-LAKE-001.md) | Paimon 批量通路 | 5.0.0 | NEW | APPROVED | IN_PROGRESS |
+| [FR-LAKE-002](../requirements/functional/lake/FR-LAKE-002.md) | Iceberg 批量通路 | 5.0.0 | NEW | APPROVED | IN_PROGRESS |
 | [FR-LAKE-003](../requirements/functional/lake/FR-LAKE-003.md) | 湖表快照与版本增量 | 5.2.0 | NEW | DRAFT | NOT_READY |
 | [FR-LINEAGE-001](../requirements/functional/lineage/FR-LINEAGE-001.md) | 表级及字段血缘 | 5.4.0 | NEW | DRAFT | NOT_READY |
 | [FR-OBS-001](../requirements/functional/obs/FR-OBS-001.md) | 执行报告 | 5.0.0 | ENHANCED | APPROVED | IMPLEMENTED |
@@ -59,7 +59,7 @@
 | [NFR-COMPAT-001](../requirements/non-functional/compat/NFR-COMPAT-001.md) | 字节码与依赖兼容 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [NFR-COMPAT-002](../requirements/non-functional/compat/NFR-COMPAT-002.md) | 原生 SQL 委托 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [NFR-PERF-001](../requirements/non-functional/perf/NFR-PERF-001.md) | 规划与传输基准 | 5.0.0 | ENHANCED | APPROVED | IMPLEMENTED |
-| [NFR-PERF-002](../requirements/non-functional/perf/NFR-PERF-002.md) | 数据库资源上限 | 5.0.0 | NEW | APPROVED | READY |
+| [NFR-PERF-002](../requirements/non-functional/perf/NFR-PERF-002.md) | 数据库资源上限 | 5.0.0 | NEW | APPROVED | IN_PROGRESS |
 | [NFR-PERF-003](../requirements/non-functional/perf/NFR-PERF-003.md) | 自适应限流及可靠物化 | 5.3.0 | NEW | DRAFT | NOT_READY |
 | [NFR-REC-001](../requirements/non-functional/recovery/NFR-REC-001.md) | 未知提交禁止盲重试 | 5.0.0 | NEW | APPROVED | READY |
 | [NFR-REC-002](../requirements/non-functional/recovery/NFR-REC-002.md) | 保障等级与删除边界 | 5.1.0 | NEW | REVIEWING | NOT_READY |
