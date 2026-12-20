@@ -13,7 +13,7 @@
 | 1.0.0-dev | BLOCKED | 发行物 | 尚未冻结或规格已偏离基线 |
 | 1.0.0-dev | BLOCKED | 发行物 | 缺少候选构件 spark-3.5-jdk11,spark-3.5-jdk17,spark-4.1-jdk17,spark-4.1-jdk21 |
 | 5.0.0 | BLOCKED | [FR-CLI-001](../requirements/functional/cli/FR-CLI-001.md) | 任务未完成 TASK-CLI-001、任务未完成 TASK-CLI-002、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
-| 5.0.0 | BLOCKED | [FR-COMMIT-002](../requirements/functional/commit/FR-COMMIT-002.md) | 任务未完成 TASK-COMMIT-001、缺少匹配的通过证据、阻断缺陷 [BUG-COMMIT-001](../bugs/commit/BUG-COMMIT-001.md) |
+| 5.0.0 | BLOCKED | [FR-COMMIT-002](../requirements/functional/commit/FR-COMMIT-002.md) | 缺少匹配的通过证据、阻断缺陷 [BUG-COMMIT-001](../bugs/commit/BUG-COMMIT-001.md) |
 | 5.0.0 | BLOCKED | [FR-CONN-001](../requirements/functional/connector/FR-CONN-001.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [FR-CONN-002](../requirements/functional/connector/FR-CONN-002.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [FR-CORE-001](../requirements/functional/core/FR-CORE-001.md) | 缺少匹配的通过证据 |
@@ -72,7 +72,6 @@
 | 5.0.0 | BLOCKED | 发行物 | 未满足发布条件 baseline |
 | 5.0.0 | BLOCKED | 发行物 | 尚未冻结或规格已偏离基线 |
 | 5.0.0 | BLOCKED | 发行物 | 缺少候选构件 spark-3.5-jdk11,spark-3.5-jdk17,spark-4.1-jdk17,spark-4.1-jdk21 |
-| 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-COMMIT-001](../tasks/5.0.0/M5/TASK-COMMIT-001.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-DISTCP-001](../tasks/5.0.0/M5/TASK-DISTCP-001.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-EXPORT-001](../tasks/5.0.0/M5/TASK-EXPORT-001.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-FILE-001](../tasks/5.0.0/M5/TASK-FILE-001.md) |

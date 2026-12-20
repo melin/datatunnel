@@ -5,7 +5,7 @@ type: task
 title: 首版覆盖保护
 domain: COMMIT
 revision: 1
-status: IN_REVIEW
+status: DONE
 size: M
 targetVersion: 5.0.0
 milestone: M5
@@ -25,6 +25,11 @@ components:
 - common
 verification:
 - fault-injection
+completion:
+  commit: 8518e23c8bfed8aa9559ed2a31ae4b47b968b0b0
+  report: specs/reports/5.0.0/M5/TASK-COMMIT-001.md
+  expected: 在新数据首分片后中断，核对旧表内容与依赖保留，或不安全路径已在首次写前拒绝。要求无法提供的安全模式，核对明确拒绝且不回退普通覆盖
+  actual: PostgreSQL 首分区两行有效，第二分区触发目标检查约束，旧键 1 到 10000、视图及约束保持。三种不支持的请求全部拒绝，后续事务成功发布 10001 和 10002
 ---
 
 # TASK-COMMIT-001 · 首版覆盖保护
