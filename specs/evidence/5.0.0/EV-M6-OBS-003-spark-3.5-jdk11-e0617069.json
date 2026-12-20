@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "1.0",
+  "evidenceId": "EV-M6-OBS-003-spark-3.5-jdk11-e0617069",
+  "testCaseId": "TC-OBS-003",
+  "testRevision": 1,
+  "requirements": {
+    "FR-OBS-002": 1
+  },
+  "criteria": [
+    "AC-FR-OBS-002-01",
+    "AC-FR-OBS-002-02"
+  ],
+  "environment": "spark-3.5-jdk11",
+  "environmentDetails": {
+    "os": "macOS arm64",
+    "spark": "3.5.8",
+    "scala": "2.12.18",
+    "jdk": "11",
+    "storage": "H2 2.3.232 / local files / SQLite rehearsal",
+    "scope": "internal local only"
+  },
+  "version": "5.0.0",
+  "gitCommit": "e06170690580397b6b65bb578d32f84624d43ac5",
+  "artifactDigest": "sha256:eb479c5ccc9d6338135e59b8cc6b954b68b6392a39fb3320be116bf8dff72f98",
+  "method": "end-to-end",
+  "result": "PASSED",
+  "executedAt": "2026-12-20T05:23:25.706362+00:00",
+  "expected": "错误码区分输入、依赖、执行和未知提交，敏感输入不回显",
+  "actual": "错误 JSON 中的 DO_NOT_PRINT 未出现在输出，缺 Spark、源表缺失、重复主键分别识别，未知提交 retryable 为 false",
+  "reportPath": "specs/reports/5.0.0/M6/spark-3.5-jdk11.md"
+}

@@ -5,9 +5,9 @@
 | 指标 | 已满足 | 总数 | 百分比 |
 |---|---|---|---|
 | tasks | 67 | 70 | 95.71 |
-| criteria | 8 | 124 | 6.45 |
+| criteria | 24 | 124 | 19.35 |
 | cases | 124 | 124 | 100.0 |
-| environments | 8 | 406 | 1.97 |
+| environments | 72 | 406 | 17.73 |
 | approved | 62 | 62 | 100.0 |
 | designDraft | 62 | 62 | 100.0 |
 | designApproved | 62 | 62 | 100.0 |

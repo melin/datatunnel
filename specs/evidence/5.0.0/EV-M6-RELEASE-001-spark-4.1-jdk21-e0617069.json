@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "1.0",
+  "evidenceId": "EV-M6-RELEASE-001-spark-4.1-jdk21-e0617069",
+  "testCaseId": "TC-RELEASE-001",
+  "testRevision": 1,
+  "requirements": {
+    "TR-RELEASE-001": 1
+  },
+  "criteria": [
+    "AC-TR-RELEASE-001-01"
+  ],
+  "environment": "spark-4.1-jdk21",
+  "environmentDetails": {
+    "os": "macOS arm64",
+    "spark": "4.1.2",
+    "scala": "2.13.17",
+    "jdk": "21",
+    "storage": "H2 2.3.232 / local files / SQLite rehearsal",
+    "scope": "internal local only"
+  },
+  "version": "5.0.0",
+  "gitCommit": "e06170690580397b6b65bb578d32f84624d43ac5",
+  "artifactDigest": "sha256:7f596416cde2708702ecc48edda29e55ff4f9a61f2845dd655b8f48f67339f91",
+  "method": "end-to-end",
+  "result": "PASSED",
+  "executedAt": "2026-12-20T05:23:23.110621+00:00",
+  "expected": "三类构件及许可证、坐标完整",
+  "actual": "离线核对 SHA256SUMS、LICENSE、SDK 内嵌许可和 POM，实际安装查询成功",
+  "reportPath": "specs/reports/5.0.0/M6/spark-4.1-jdk21.md"
+}

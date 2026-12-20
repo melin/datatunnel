@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "1.0",
+  "evidenceId": "EV-M6-MIGRATION-001-spark-3.5-jdk17-e0617069",
+  "testCaseId": "TC-MIGRATION-001",
+  "testRevision": 1,
+  "requirements": {
+    "TR-MIGRATION-001": 1
+  },
+  "criteria": [
+    "AC-TR-MIGRATION-001-01"
+  ],
+  "environment": "spark-3.5-jdk17",
+  "environmentDetails": {
+    "os": "macOS arm64",
+    "spark": "3.5.8",
+    "scala": "2.12.18",
+    "jdk": "17",
+    "storage": "H2 2.3.232 / local files / SQLite rehearsal",
+    "scope": "internal local only"
+  },
+  "version": "5.0.0",
+  "gitCommit": "e06170690580397b6b65bb578d32f84624d43ac5",
+  "artifactDigest": "sha256:eb479c5ccc9d6338135e59b8cc6b954b68b6392a39fb3320be116bf8dff72f98",
+  "method": "end-to-end",
+  "result": "PASSED",
+  "executedAt": "2026-12-20T05:17:33.316087+00:00",
+  "expected": "比较行集后单写切换和回退",
+  "actual": "M0.2 与试跑包四条执行、一条解析相符，旧新旧三批键值摘要一致",
+  "reportPath": "specs/reports/5.0.0/M6/spark-3.5-jdk17.md"
+}
