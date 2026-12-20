@@ -5,7 +5,7 @@ type: task
 title: 任务协议版本
 domain: JOB
 revision: 1
-status: TODO
+status: IN_REVIEW
 size: M
 targetVersion: 5.0.0
 milestone: M2

@@ -10,7 +10,7 @@ public final class DataTunnelJobSpec {
     public final List<SinkSpec> sinks;
 
     private DataTunnelJobSpec(Builder b) {
-        specVersion = SpecValues.text(b.version, "specVersion");
+        specVersion = JobJson.version(b.version);
         jobId = SpecValues.text(b.id, "jobId");
         options = SpecValues.options(b.options);
         source = Objects.requireNonNull(b.source, "source");
