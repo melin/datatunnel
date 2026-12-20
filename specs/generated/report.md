@@ -45,7 +45,7 @@
 | 5.0.0 | BLOCKED | [FR-SQL-004](../requirements/functional/sql/FR-SQL-004.md) | 任务未完成 TASK-SQL-004、缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [FR-SYNC-001](../requirements/functional/sync/FR-SYNC-001.md) | 任务未完成 TASK-SYNC-001、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
 | 5.0.0 | BLOCKED | [NFR-COMPAT-001](../requirements/non-functional/compat/NFR-COMPAT-001.md) | 缺少匹配的通过证据 |
-| 5.0.0 | BLOCKED | [NFR-COMPAT-002](../requirements/non-functional/compat/NFR-COMPAT-002.md) | 任务未完成 TASK-COMPAT-002、任务未完成 TASK-COMPAT-003、缺少匹配的通过证据 |
+| 5.0.0 | BLOCKED | [NFR-COMPAT-002](../requirements/non-functional/compat/NFR-COMPAT-002.md) | 任务未完成 TASK-COMPAT-003、缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [NFR-PERF-001](../requirements/non-functional/perf/NFR-PERF-001.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [NFR-PERF-002](../requirements/non-functional/perf/NFR-PERF-002.md) | 任务未完成 TASK-PERF-002、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
 | 5.0.0 | BLOCKED | [NFR-REC-001](../requirements/non-functional/recovery/NFR-REC-001.md) | 任务未完成 TASK-REC-001、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
@@ -72,7 +72,6 @@
 | 5.0.0 | BLOCKED | 发行物 | 未满足发布条件 baseline |
 | 5.0.0 | BLOCKED | 发行物 | 尚未冻结或规格已偏离基线 |
 | 5.0.0 | BLOCKED | 发行物 | 缺少候选构件 spark-3.5-jdk11,spark-3.5-jdk17,spark-4.1-jdk17,spark-4.1-jdk21 |
-| 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-COMPAT-002](../tasks/5.0.0/M3/TASK-COMPAT-002.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-COMPAT-003](../tasks/5.0.0/M3/TASK-COMPAT-003.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-SQL-003](../tasks/5.0.0/M3/TASK-SQL-003.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-SQL-004](../tasks/5.0.0/M3/TASK-SQL-004.md) |

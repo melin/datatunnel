@@ -5,7 +5,7 @@ type: task
 title: 原生 SQL 委托
 domain: COMPAT
 revision: 1
-status: IN_REVIEW
+status: DONE
 size: M
 targetVersion: 5.0.0
 milestone: M3
@@ -23,6 +23,11 @@ components:
 - core
 verification:
 - integration
+completion:
+  commit: 08221a9c6b0e15ab8f17a0842307379976d5f792
+  report: specs/reports/5.0.0/M3/TASK-COMPAT-002.md
+  expected: 执行普通 SELECT、WITH、DDL 与 DML，核对返回一致行集和目标变化。提交非法原生 SQL，核对保留原生错误位置
+  actual: NativeChecks 两组独立 Session 的七个场景逐项一致，插入保留两个重复键，覆盖仅余 3,C，DROP 后表不存在，非法 WITH 保留原始错误位置
 ---
 
 # TASK-COMPAT-002 · 原生 SQL 委托
