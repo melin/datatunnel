@@ -4,7 +4,10 @@ import com.superior.datatunnel.api.ConnectorProvider;
 import com.superior.datatunnel.api.DataSourceType;
 import com.superior.datatunnel.api.DataTunnelSink;
 import com.superior.datatunnel.api.DataTunnelSource;
+import com.superior.datatunnel.api.UpsertSink;
+import java.io.IOException;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.ServiceLoader;
@@ -12,6 +15,10 @@ import java.util.ServiceLoader;
 /** A fixed registry for one parser. No global class loader cache or hot replacement. */
 public final class ConnectorRegistry {
     private final Map<String, ConnectorProvider> plugins = new HashMap<>();
+
+    private final LegacyConnectors<DataTunnelSource> sources = new LegacyConnectors<>(DataTunnelSource.class);
+
+    private final LegacyConnectors<DataTunnelSink> sinks = new LegacyConnectors<>(DataTunnelSink.class);
 
     private final Map<String, DataSourceType> legacy = new HashMap<>();
 
@@ -54,6 +61,10 @@ public final class ConnectorRegistry {
 
     private void register(String name, ConnectorProvider plugin) {
         String key = normalize(name);
+        String old = sources.origin(key) != null ? sources.origin(key) : sinks.origin(key);
+        if (old != null) {
+            throw new IllegalArgumentException("Connector collision " + key + ": " + old + " vs " + origin(plugin));
+        }
         var other = plugins.putIfAbsent(key, plugin);
         if (legacy.containsKey(key) || other != null) {
             throw new IllegalArgumentException("Connector collision " + key + ": "
@@ -65,27 +76,43 @@ public final class ConnectorRegistry {
         return legacy.get(normalize(name));
     }
 
+    public java.util.Set<String> capabilities(String name) {
+        var result = new java.util.HashSet<String>();
+        String key = normalize(name);
+        var provider = plugins.get(key);
+        if (sources.origin(key) != null || provider instanceof DataTunnelSource) {
+            result.add("READ");
+        }
+        if (sinks.origin(key) != null || provider instanceof DataTunnelSink) {
+            result.add("WRITE");
+        }
+        if (provider instanceof UpsertSink) {
+            result.add("UPSERT");
+        }
+        return java.util.Set.copyOf(result);
+    }
+
+    public UpsertPlan planUpsert(String name, String table, String version, List<String> keys) throws IOException {
+        var target = sink(name);
+        if (!(target instanceof UpsertSink)) {
+            throw new IllegalArgumentException(name + " does not support UPSERT");
+        }
+        return new UpsertPlan((UpsertSink) target, table, version, keys);
+    }
+
     public DataTunnelSource source(String name) {
         var plugin = plugins.get(normalize(name));
-        var type = legacyType(name);
         if (plugin instanceof DataTunnelSource) {
             return (DataTunnelSource) plugin;
         }
-        if (type != null) {
-            return DatatunnelUtils.getSourceConnector(type);
-        }
-        return null;
+        return sources.resolve(normalize(name));
     }
 
     public DataTunnelSink sink(String name) {
         var plugin = plugins.get(normalize(name));
-        var type = legacyType(name);
         if (plugin instanceof DataTunnelSink) {
             return (DataTunnelSink) plugin;
         }
-        if (type != null) {
-            return DatatunnelUtils.getSinkConnector(type);
-        }
-        return null;
+        return sinks.resolve(normalize(name));
     }
 }

@@ -231,11 +231,11 @@
     },
     "TASK-CONN-003": {
       "revision": 1,
-      "digest": "452f1cbab1399342c8954afd5c9320c1de43417ff3e2e877c2eee404dcb89a5d"
+      "digest": "f923179b3c1de95692e9fe29ae0e2c838dac4f5203d7809ab57f86646182f14d"
     },
     "TASK-CONN-004": {
       "revision": 1,
-      "digest": "6eb111a28fa6014585a4589b2c68e5ec9504c3909b418e88a6e571cb30fda9c1"
+      "digest": "12be971a1948bc0ed63f5c3fdc0258622618c4f6d2691ec93300d7d6167f0abf"
     },
     "TASK-CORE-001": {
       "revision": 1,
@@ -275,7 +275,7 @@
     },
     "TASK-JDBC-003": {
       "revision": 1,
-      "digest": "1161983beba9dcf9f589e69139f39c134ce48193c12b3ea6081ff9ba2d704473"
+      "digest": "a151c255d38269c74a75945feb0e1486b3bdb151917425c74de144fd2594d0b6"
     },
     "TASK-JDBC-004": {
       "revision": 1,
