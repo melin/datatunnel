@@ -5,7 +5,7 @@ type: task
 title: 存量任务回退演练
 domain: MIGRATION
 revision: 1
-status: TODO
+status: IN_REVIEW
 size: M
 targetVersion: 5.0.0
 milestone: M6

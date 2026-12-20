@@ -24,3 +24,13 @@ check.py 只针对受信任的本地构建。先验证清单、SDK POM 和内嵌
 candidate.yml 可手动触发，仓库内修改工作流或 dev/release 的 PR 也执行构建验证。每条线先上传一日有效的 staging 构件和构建日志。汇总步骤只在两条线成功后运行，检查完整文件列表、项目许可、版本范围、构件摘要、POM 和 SDK 类内容。SDK JAR 归档时间戳可以不同，发布至 Maven 前必须指定唯一构件。七日有效的 candidate 构件包含两份 dist、日志与 lock.json，不会创建标签或 GitHub Release。
 
 `python3.11 -B dev/release/test_collect.py BUILD35 BUILD41 COMMIT` 在副本中验证缺失构建、错误提交、损坏的日志、许可、ZIP 和摘要都会阻断汇总。
+
+## 迁移试跑
+
+[本地 RC1 试跑清单](../../specs/reports/5.0.0/M6/rc1-local.json) 锁定首轮内部验证构件。它们仍是 SNAPSHOT，没有签名、标签或公开发行。切换其他构件须重新试跑。旧侧使用 [M0.2 归档](../compat/matrix.md) 和 JDK 17，保持原有 Spark 3.5 线。新侧用当前 JAVA_HOME 运行。先核对两份 dist/SHA256SUMS 的校验值，再执行以下命令。
+
+```sh
+OLD_JAVA_HOME=/path/to/jdk17 python3.11 -B dev/release/migration.py BUILD OTHER OLD_TAR BUILD35/bundle NEW_RECORD.sqlite
+```
+
+脚本固定 83037e8e 的五个历史场景。四项向 Log 写入，两行测试输入含空值，一项仅解析。分别验证两个独立进程的实际输出与同一预期完全匹配。SQLite 中演练本地调度切换，按批次核对键值和凭证。前三批依次由旧、新、旧实例写入，第四批仅落一行模拟丢失回执。保留数据库，不覆盖旧记录。该演练不代表线上数据库或分布式协调器已迁移。
