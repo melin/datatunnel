@@ -5,7 +5,7 @@ type: task
 title: 导出格式兼容
 domain: EXPORT
 revision: 1
-status: IN_PROGRESS
+status: IN_REVIEW
 size: M
 targetVersion: 5.0.0
 milestone: M5

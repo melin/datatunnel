@@ -64,7 +64,11 @@ case class ExportTableCommand(
     } else false
 
     logger.info("export excel file in " + distPath)
-    if (!overwrite) {
+    val provider =
+      Thread.currentThread.getContextClassLoader.getResource("com/crealytics/spark/excel/DefaultSource.class")
+    if (provider == null) {
+      com.superior.datatunnel.core.WorkbookExport.write(df, distPath, overwrite)
+    } else if (!overwrite) {
       dataFrame.write
         .format("com.crealytics.spark.excel")
         .option("dataAddress", "MyTable[#All]")
@@ -103,7 +107,6 @@ case class ExportTableCommand(
       }
     }
 
-    writer.save(distPath)
     logger.info("export json file in " + distPath)
     if (!overwrite) {
       writer.option("inferSchema", "true").mode(SaveMode.Append).save(distPath)
