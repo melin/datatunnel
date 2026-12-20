@@ -45,6 +45,8 @@ public final class SparkRun {
 
     private boolean retried;
 
+    private volatile boolean sinkStarted;
+
     public SparkRun(SparkSession session, String jobId, String unitId, Semaphore permits) {
         this(session, jobId, unitId, permits, 1);
     }
@@ -62,6 +64,10 @@ public final class SparkRun {
     }
 
     public synchronized SparkRun nextAttempt() {
+        if (sinkStarted && (state == State.FAILED || state == State.CANCELLED)) {
+            throw new IllegalStateException(
+                    "UNKNOWN commit, reconcile before retry: " + unitId + " run=" + runId + " attempt=" + attempt);
+        }
         if (retried || state == State.PLANNED || state == State.RUNNING || state == State.SUCCEEDED) {
             throw new IllegalStateException("No retry available");
         }
@@ -105,7 +111,11 @@ public final class SparkRun {
         if (current == State.PLANNED || current == State.RUNNING) {
             throw new IllegalStateException("Run has no terminal report");
         }
-        return new RunReport(jobId, runId, unitId, attempt, RunReport.State.valueOf(current.name()), readRows, null);
+        var scope = sinkStarted && current != State.SUCCEEDED
+                ? java.util.Map.of("commit", "UNKNOWN", "reconcileUnit", unitId)
+                : java.util.Map.<String, String>of();
+        return new RunReport(
+                jobId, runId, unitId, attempt, RunReport.State.valueOf(current.name()), readRows, null, scope);
     }
 
     /** The sink must synchronously consume the frame. No extra source scan for counters. */
@@ -115,6 +125,7 @@ public final class SparkRun {
             var data = read.apply(session)
                     .observe(observation, functions.count(functions.lit(1)).as("readRows"));
             checkActive();
+            sinkStarted = true;
             sink.accept(data);
             try {
                 var metrics = scala.concurrent.Await.result(
