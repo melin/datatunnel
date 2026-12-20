@@ -223,7 +223,7 @@
     },
     "TASK-CLI-003": {
       "revision": 1,
-      "digest": "063f735e5948da766a80133668da79a67a3a6aadd6761635eda51c171832e7c0"
+      "digest": "bc3ff5352da2db9c592e5977a4359a55a50cd6d87a4bcef6a51ec166704ea3d9"
     },
     "TASK-CLI-004": {
       "revision": 1,
@@ -231,7 +231,7 @@
     },
     "TASK-CLI-005": {
       "revision": 1,
-      "digest": "62d8254fbce1c3091ec809eabf3bcbbddb88648ea220b148533fa0ac5c736f56"
+      "digest": "aa3feade7f5027aa759c35b4ed067625128bf727ae68c6c1d5bca916c6c2339b"
     },
     "TASK-CLI-006": {
       "revision": 1,
@@ -403,7 +403,7 @@
     },
     "TASK-RELEASE-003": {
       "revision": 1,
-      "digest": "96507ccabb00b11c2f06adfcf7b17d9201616ea66202c812f2456bccf03b0019"
+      "digest": "98a35514c778d18a1320116c38b823dde2bd16b30f2de3f765855fc2ff849ae2"
     },
     "TASK-RELEASE-004": {
       "revision": 1,
