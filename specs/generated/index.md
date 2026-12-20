@@ -84,7 +84,7 @@
 | [TR-MIGRATION-001](../requirements/technical/migration/TR-MIGRATION-001.md) | 存量任务回退演练 | 5.0.0 | NEW | APPROVED | READY |
 | [TR-RELEASE-001](../requirements/technical/release/TR-RELEASE-001.md) | 三类发行物 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [TR-RELEASE-002](../requirements/technical/release/TR-RELEASE-002.md) | 版本交付清单 | 5.0.0 | NEW | APPROVED | READY |
-| [TR-RELEASE-003](../requirements/technical/release/TR-RELEASE-003.md) | GitHub Actions 候选发行物构建 | 5.0.0 | NEW | APPROVED | READY |
+| [TR-RELEASE-003](../requirements/technical/release/TR-RELEASE-003.md) | GitHub Actions 候选发行物构建 | 5.0.0 | NEW | APPROVED | IN_PROGRESS |
 | [TR-SDK-001](../requirements/technical/sdk/TR-SDK-001.md) | 外部插件认证 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [TR-SPARK-001](../requirements/technical/spark/TR-SPARK-001.md) | ParserInterface 版本隔离 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [TR-SPARK-002](../requirements/technical/spark/TR-SPARK-002.md) | 命令与 Catalog 适配 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |

@@ -18,3 +18,9 @@ check.py 只针对受信任的本地构建。先验证清单、SDK POM 和内嵌
 ## 安装演练
 
 将上面的 check.py 换为 offline.py，执行同一矩阵。运行时只加载已安装的 spark、lib 与临时编译的 Smoke 检查类。测试 HELP、原生 SQL、DistCp、SQL 和 JSON JDBC 读写，以及依赖缺失、重复主键和丢失源表。使用独立 HOME 与临时目录，试跑后回收测试副本。
+
+## Actions 候选集合
+
+candidate.yml 可手动触发，仓库内修改工作流或 dev/release 的 PR 也执行构建验证。每条线先上传一日有效的 staging 构件和构建日志。汇总步骤只在两条线成功后运行，检查完整文件列表、项目许可、版本范围、构件摘要、POM 和 SDK 类内容。SDK JAR 归档时间戳可以不同，发布至 Maven 前必须指定唯一构件。七日有效的 candidate 构件包含两份 dist、日志与 lock.json，不会创建标签或 GitHub Release。
+
+`python3.11 -B dev/release/test_collect.py BUILD35 BUILD41 COMMIT` 在副本中验证缺失构建、错误提交、损坏的日志、许可、ZIP 和摘要都会阻断汇总。

@@ -6,7 +6,7 @@ title: GitHub Actions 候选发行物构建
 domain: RELEASE
 revision: 1
 targetVersion: 5.0.0
-status: TODO
+status: IN_PROGRESS
 size: M
 requirements:
 - TR-RELEASE-003

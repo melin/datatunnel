@@ -1,0 +1,67 @@
+name: Candidate build
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/candidate.yml'
+      - 'dev/release/**'
+permissions:
+  contents: read
+jobs:
+  build:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        line: ['3.5', '4.1']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: bash dev/release/build.sh '${{ matrix.line }}' "$RUNNER_TEMP/output" "$RUNNER_TEMP/maven" -s dev/spark/ci-settings.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: staging-${{ matrix.line }}
+          path: |
+            ${{ runner.temp }}/output/dist
+            ${{ runner.temp }}/output/build.log
+          retention-days: 1
+          if-no-files-found: error
+  collect:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          name: staging-3.5
+          path: candidate/3.5
+      - uses: actions/download-artifact@v4
+        with:
+          name: staging-4.1
+          path: candidate/4.1
+      - run: python3.11 dev/release/collect.py candidate "$(git rev-parse HEAD)" > candidate/lock.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: candidate-${{ github.event.pull_request.head.sha || github.sha }}
+          path: candidate
+          retention-days: 7
+          if-no-files-found: error
