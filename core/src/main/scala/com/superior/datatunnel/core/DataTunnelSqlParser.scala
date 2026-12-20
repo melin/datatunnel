@@ -1,6 +1,7 @@
 package com.superior.datatunnel.core
 
 import com.gitee.melin.bee.util.PasswordUtils
+import com.superior.datatunnel.common.util.ConnectorRegistry
 import io.github.melin.superior.common.relational.io.ExportTable
 import io.github.melin.superior.parser.spark.{SparkSqlHelper, SparkSqlPostProcessor}
 import io.github.melin.superior.parser.spark.antlr4.SparkSqlParser._
@@ -28,6 +29,8 @@ import scala.collection.JavaConverters._
 /** huaixin 2021/12/27 2:48 PM
   */
 class DataTunnelSqlParser(spark: SparkSession, val delegate: ParserInterface) extends ParserBridge with Logging {
+
+  val registry = new ConnectorRegistry(org.apache.spark.SPARK_VERSION, scala.util.Properties.versionNumberString)
 
   // Look only at command boundaries. In particular, a WITH name may itself be "datatunnel".
   override def parsePlan(sqlText: String): LogicalPlan = {
@@ -68,7 +71,7 @@ class DataTunnelSqlParser(spark: SparkSession, val delegate: ParserInterface) ex
   }
 
   private def legacyPlan(sqlText: String): LogicalPlan = parse(sqlText) { parser =>
-    val builder = new DtunnelAstBuilder(sqlText)
+    val builder = new DtunnelAstBuilder(sqlText, registry)
     builder.visit(parser.singleStatement()) match {
       case plan: LogicalPlan => plan
       case _                 => throw new IllegalArgumentException("Unsupported DataTunnel statement")
@@ -150,13 +153,15 @@ class DataTunnelSqlParser(spark: SparkSession, val delegate: ParserInterface) ex
   }
 }
 
-class DtunnelAstBuilder(val sqlText: String) extends SparkSqlParserBaseVisitor[AnyRef] with Logging {
+class DtunnelAstBuilder(val sqlText: String, registry: ConnectorRegistry)
+    extends SparkSqlParserBaseVisitor[AnyRef]
+    with Logging {
 
   override def visitDatatunnelExpr(ctx: DatatunnelExprContext): LogicalPlan =
     withOrigin(ctx) {
       val maskSql = PasswordUtils.mask(sqlText)
       logInfo(s"Datatunnel SQL: $maskSql")
-      DataTunnelExprCommand(sqlText, ctx: DatatunnelExprContext)
+      DataTunnelExprCommand(sqlText, ctx, registry)
     }
 
   override def visitDistCpExpr(ctx: DistCpExprContext): LogicalPlan =
@@ -167,7 +172,7 @@ class DtunnelAstBuilder(val sqlText: String) extends SparkSqlParserBaseVisitor[A
   override def visitDatatunnelHelp(ctx: DatatunnelHelpContext): LogicalPlan =
     withOrigin(ctx) {
       logInfo(s"Datatunnel SQL: $sqlText")
-      DataTunnelHelpCommand(sqlText, ctx: DatatunnelHelpContext)
+      DataTunnelHelpCommand(sqlText, ctx, registry)
     }
 
   override def visitExportTable(ctx: ExportTableContext): LogicalPlan =

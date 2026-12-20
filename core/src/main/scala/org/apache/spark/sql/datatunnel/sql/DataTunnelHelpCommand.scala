@@ -1,8 +1,7 @@
 package org.apache.spark.sql.datatunnel.sql
 
 import com.google.common.collect.Lists
-import com.superior.datatunnel.api.DataSourceType
-import com.superior.datatunnel.common.util.{CommonUtils, DatatunnelUtils}
+import com.superior.datatunnel.common.util.{CommonUtils, ConnectorRegistry}
 import com.superior.datatunnel.core.DataTunnelUtils
 import io.github.melin.superior.parser.spark.antlr4.SparkSqlParser.DatatunnelHelpContext
 import org.apache.spark.internal.Logging
@@ -16,7 +15,9 @@ import java.util
 /** @author
   *   melin 2021/6/28 2:23 下午
   */
-case class DataTunnelHelpCommand(sqlText: String, ctx: DatatunnelHelpContext) extends LeafRunnableCommand with Logging {
+case class DataTunnelHelpCommand(sqlText: String, ctx: DatatunnelHelpContext, @transient registry: ConnectorRegistry)
+    extends LeafRunnableCommand
+    with Logging {
 
   private val OUTPUT_TYPE = new StructType(
     Array[StructField](
@@ -53,25 +54,23 @@ case class DataTunnelHelpCommand(sqlText: String, ctx: DatatunnelHelpContext) ex
   }
 
   override def run(sparkSession: SparkSession): Seq[Row] = {
-    val datasourceType = DataSourceType.valueOf(
-      CommonUtils.cleanQuote(ctx.value.getText).toUpperCase
-    )
+    val name = CommonUtils.cleanQuote(ctx.value.getText)
 
     val rows = if (ctx.SOURCE() != null) {
-      val sourceConnector = DatatunnelUtils.getSourceConnector(datasourceType)
+      val sourceConnector = registry.source(name)
       if (sourceConnector == null) {
         return Seq.empty[Row]
       }
       DataTunnelUtils.getConnectorDoc("Source", sourceConnector.getOptionClass)
     } else if (ctx.SINK() != null) {
-      val sinkConnector = DatatunnelUtils.getSinkConnector(datasourceType)
+      val sinkConnector = registry.sink(name)
       if (sinkConnector == null) {
         return Seq.empty[Row]
       }
       DataTunnelUtils.getConnectorDoc("Sink", sinkConnector.getOptionClass)
     } else {
-      val sourceConnector = DatatunnelUtils.getSourceConnector(datasourceType)
-      val sinkConnector = DatatunnelUtils.getSinkConnector(datasourceType)
+      val sourceConnector = registry.source(name)
+      val sinkConnector = registry.sink(name)
 
       val list: util.ArrayList[Row] = Lists.newArrayList()
       if (sourceConnector != null) {

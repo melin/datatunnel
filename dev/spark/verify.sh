@@ -11,6 +11,9 @@ export SPARK_LOCAL_IP=127.0.0.1
 cd "$dir"
 java=("$JAVA_HOME/bin/java" --add-opens=java.base/sun.nio.ch=ALL-UNNAMED --add-opens=java.base/java.nio=ALL-UNNAMED --add-opens=java.base/java.lang.invoke=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED -cp ".:$cp")
 "$JAVA_HOME/bin/javac" -cp "$cp" -d . "$here/BindingChecks.java" "$here/NativeChecks.java" "$here/JobChecks.java" "$here/ReportChecks.java" "$here/RunChecks.java" "$here/Smoke.java" "$here/CatalogChecks.java" "$here/BridgeChecks.java" "$here/ExecutionChecks.java" "$here/../compat/Replay.java"
+bash "$here/../plugin/build.sh" "$line" "$bundle"/lib/datatunnel-api-*.jar "$bundle/spark" plugins
+"$JAVA_HOME/bin/javac" -cp "plugins/sample.jar:$cp" -d . "$here/PluginChecks.java"
+"${java[@]}" -cp ".:plugins/sample.jar:$cp" PluginChecks
 "${java[@]}" BridgeChecks "$line"
 "${java[@]}" RunChecks
 "${java[@]}" ReportChecks

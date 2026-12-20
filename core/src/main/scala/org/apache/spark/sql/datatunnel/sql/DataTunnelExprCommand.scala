@@ -3,7 +3,7 @@ package org.apache.spark.sql.datatunnel.sql
 import com.gitee.melin.bee.util.{JsonUtils, PasswordUtils}
 import com.superior.datatunnel.api._
 import com.superior.datatunnel.api.model.{DataTunnelSinkOption, DataTunnelSourceOption}
-import com.superior.datatunnel.common.util.{CommonUtils, DatatunnelUtils}
+import com.superior.datatunnel.common.util.{CommonUtils, ConnectorRegistry}
 import com.superior.datatunnel.core.DataTunnelUtils
 import com.superior.datatunnel.api.DataSourceType._
 import com.superior.datatunnel.core.DataTunnelUtils._
@@ -21,7 +21,9 @@ import scala.collection.JavaConverters._
 /** @author
   *   melin 2021/6/28 2:23 下午
   */
-case class DataTunnelExprCommand(sqlText: String, ctx: DatatunnelExprContext) extends LeafRunnableCommand with Logging {
+case class DataTunnelExprCommand(sqlText: String, ctx: DatatunnelExprContext, @transient registry: ConnectorRegistry)
+    extends LeafRunnableCommand
+    with Logging {
 
   override def run(sparkSession: SparkSession): Seq[Row] = {
     val sourceName = CommonUtils.cleanQuote(ctx.sourceName.getText)
@@ -33,15 +35,17 @@ case class DataTunnelExprCommand(sqlText: String, ctx: DatatunnelExprContext) ex
         CommonUtils.cleanQuote(ctx.transfromSql.getText)
       else null
 
-    val sourceType = DataSourceType.valueOf(sourceName.toUpperCase)
-    val sinkType = DataSourceType.valueOf(sinkName.toUpperCase)
+    val sourceType = registry.legacyType(sourceName)
+    val sinkType = registry.legacyType(sinkName)
 
     if (KAFKA == sourceType && !SUPPORT_STREAMING_SINKS.contains(sinkType)) {
       throw new DataTunnelException("kafka 数据源, 不支持写入: " + sinkType)
     }
 
-    val sourceConnector = DatatunnelUtils.getSourceConnector(sourceType)
-    val sinkConnector = DatatunnelUtils.getSinkConnector(sinkType)
+    val sourceConnector =
+      Option(registry.source(sourceName)).getOrElse(throw new DataTunnelException(s"Missing source: $sourceName"))
+    val sinkConnector =
+      Option(registry.sink(sinkName)).getOrElse(throw new DataTunnelException(s"Missing sink: $sinkName"))
 
     var errorMsg = s"source $sourceName not have parameter: "
     val sourceOption: DataTunnelSourceOption = CommonUtils.toJavaBean(
