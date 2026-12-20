@@ -5,7 +5,7 @@ type: task
 title: 运行身份隔离
 domain: CORE
 revision: 1
-status: IN_PROGRESS
+status: IN_REVIEW
 size: M
 targetVersion: 5.0.0
 milestone: M2
