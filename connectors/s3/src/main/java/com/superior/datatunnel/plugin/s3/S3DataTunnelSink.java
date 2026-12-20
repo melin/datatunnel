@@ -22,15 +22,17 @@ public class S3DataTunnelSink implements DataTunnelSink {
     public void sink(Dataset<Row> dataset, DataTunnelContext context) throws IOException {
         S3DataTunnelSinkOption sinkOption = (S3DataTunnelSinkOption) context.getSinkOption();
 
-        // 在aws 运行环境，不需要指定 reigon 和 endpoint, 如果本地调试需要指定 region。
-        if (context.getSinkType() != DataSourceType.S3) {
-            if (StringUtils.isBlank(sinkOption.getRegion()) && StringUtils.isBlank(sinkOption.getEndpoint())) {
-                throw new DataTunnelException("region 和 endpoint 不能同时为空");
-            }
+        DataSourceType type = context.getSinkType();
+        if ((type == DataSourceType.MINIO || type == DataSourceType.OSS)
+                && StringUtils.isBlank(sinkOption.getEndpoint())) {
+            throw new DataTunnelException(type + " requires an explicit endpoint");
         }
-
-        SparkSession sparkSession = context.getSparkSession();
-        Configuration hadoopConf = sparkSession.sparkContext().hadoopConfiguration();
+        if (type != DataSourceType.S3
+                && StringUtils.isBlank(sinkOption.getRegion())
+                && StringUtils.isBlank(sinkOption.getEndpoint())) {
+            throw new DataTunnelException("region 和 endpoint 不能同时为空");
+        }
+        Configuration hadoopConf = new Configuration(false);
         sinkOption.getProperties().forEach((key, value) -> {
             if (key.startsWith("fs.")) {
                 hadoopConf.set(key, value);
@@ -56,7 +58,14 @@ public class S3DataTunnelSink implements DataTunnelSink {
             }
         });
 
-        setObjConfig(context.getSinkType(), sinkOption, hadoopConf);
+        setObjConfig(type, sinkOption, hadoopConf);
+        if (type == DataSourceType.MINIO || type == DataSourceType.OSS || type == DataSourceType.S3) {
+            String scheme = type == DataSourceType.OSS ? "oss" : "s3a";
+            hadoopConf.setBoolean("fs." + scheme + ".impl.disable.cache", true);
+        }
+        for (var entry : hadoopConf) {
+            writer.option(entry.getKey(), entry.getValue());
+        }
 
         if ("csv".equalsIgnoreCase(format)) {
             writer.option("sep", sinkOption.getSep());

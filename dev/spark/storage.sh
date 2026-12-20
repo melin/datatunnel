@@ -13,4 +13,4 @@ fi
 "$JAVA_HOME/bin/javac" -cp "$cp" -d . "$here/StorageChecks.java"
 "$JAVA_HOME/bin/java" --add-opens=java.base/sun.nio.ch=ALL-UNNAMED --add-opens=java.base/java.nio=ALL-UNNAMED \
     --add-opens=java.base/java.lang.invoke=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED \
-    -cp ".:$cp" StorageChecks "$2"
+    -cp ".:$cp" StorageChecks "${@:2}"

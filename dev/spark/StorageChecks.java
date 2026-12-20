@@ -29,10 +29,40 @@ public class StorageChecks {
             var context = new DataTunnelContext();
             context.setSourceType(hdfs ? DataSourceType.HDFS : DataSourceType.S3);
             context.setSinkType(context.getSourceType());
+            if (!hdfs && args.length>1) {
+                context.setSourceType(DataSourceType.MINIO);
+                context.setSinkType(DataSourceType.MINIO);
+            }
+            if (!hdfs) {
+                for (DataSourceType alias : List.of(DataSourceType.MINIO, DataSourceType.OSS)) {
+                    var negative = new DataTunnelContext();
+                    negative.setSinkType(alias);
+                    var sink = new S3DataTunnelSinkOption();
+                    sink.setPath(args[0]+"/must-not-write-"+UUID.randomUUID());
+                    sink.setRegion("us-east-1");
+                    sink.setFormat(FileFormat.CSV);
+                    negative.setSinkOption(sink);
+                    try {
+                        new S3DataTunnelSink().sink(input,negative);
+                        throw new AssertionError("endpoint fallback");
+                    } catch (Exception expected) {
+                        if (!expected.toString().contains("requires an explicit endpoint")) throw expected;
+                    }
+                }
+            }
             for (var format : List.of(FileFormat.CSV, FileFormat.PARQUET, FileFormat.TEXT)) {
                 var dir = new Path(args[0]+"/orders-"+UUID.randomUUID());
                 String path = dir.toString();
-                var conf = spark.sparkContext().hadoopConfiguration();
+                var shared = spark.sparkContext().hadoopConfiguration();
+                var conf = new org.apache.hadoop.conf.Configuration(shared);
+                if (!hdfs) {
+                    conf.set("fs.s3a.endpoint",System.getenv("M5_ENDPOINT"));
+                    conf.set("fs.s3a.access.key",System.getenv("M5_ACCESS"));
+                    conf.set("fs.s3a.secret.key",System.getenv("M5_SECRET"));
+                    conf.set("fs.s3a.endpoint.region","us-east-1");
+                    conf.set("fs.s3a.connection.ssl.enabled","false");
+                    conf.set("fs.s3a.path.style.access","true");
+                }
                 try {
                     org.apache.spark.sql.Dataset<org.apache.spark.sql.Row> actual;
                     if (hdfs) {
@@ -62,6 +92,8 @@ public class StorageChecks {
                         context.setSourceOption(source);
                         actual = new S3DataTunnelSource().read(context);
                     }
+                    if (!hdfs && System.getenv("M5_ENDPOINT").equals(shared.get("fs.s3a.endpoint")))
+                        throw new AssertionError("endpoint leaked");
                     var files=dir.getFileSystem(conf).listStatus(dir, p->p.getName().startsWith("part-"));
                     if (format==FileFormat.TEXT || files.length!=1
                             || !java.util.Arrays.equals(actual.columns(),input.columns())
