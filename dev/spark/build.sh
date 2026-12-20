@@ -14,7 +14,21 @@ export SPARK_LOCAL_IP=127.0.0.1
 (
   git rev-parse HEAD
   "$JAVA_HOME/bin/java" -version
-  ./mvnw -B -ntp "-Dmaven.repo.local=$repo" "-Pspark-$line" -pl assembly -am clean verify "$@"
+  # Retry only distribution downloads. Never rerun a failed build or checksum check.
+  for attempt in 1 2 3; do
+    if ./mvnw --version >"$out/wrapper.log" 2>&1; then
+      cat "$out/wrapper.log"
+      break
+    else
+      status=$?
+      cat "$out/wrapper.log" >&2
+      if [[ $attempt == 3 ]] || ! grep -Eq '^(wget|curl): Failed to fetch ' "$out/wrapper.log"; then
+        exit "$status"
+      fi
+      sleep "$((attempt * 10))"
+    fi
+  done
+  ./mvnw -B "-Dmaven.repo.local=$repo" "-Pspark-$line" -pl assembly -am clean verify "$@"
   python3.11 dev/spark/pack.py "$out/bundle" --freeze "$line"
   cp=$(python3.11 dev/spark/pack.py "$out/bundle")
   "$JAVA_HOME/bin/java" dev/spark/CheckClasspath.java "$line" "$cp"
