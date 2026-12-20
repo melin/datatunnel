@@ -255,7 +255,7 @@
     },
     "TASK-EXPORT-001": {
       "revision": 1,
-      "digest": "d3ebc250a04c761e3977244a6227592b9b61c084cabd49f29f3ce8f5edb1aaad"
+      "digest": "71c7827e016a2708650cfc95f57fca7cbf72e10455fee32af5ecf95d8a719243"
     },
     "TASK-FILE-001": {
       "revision": 1,
@@ -279,11 +279,11 @@
     },
     "TASK-JDBC-004": {
       "revision": 1,
-      "digest": "c129f40e7419a3ae896c0a5cce7c0914332549f26bc67608dc3ec86712bab33c"
+      "digest": "fc35ae4d9622ef094312cf20055dbf03e4dd836cdb733e341d42905d28000509"
     },
     "TASK-JDBC-005": {
       "revision": 1,
-      "digest": "3b50d8dd51a6db41515a9220b3dc4679498bc78613072add78dfd52729060ca3"
+      "digest": "bbf8203df9469be1dc526994c4b0b7d1270fe35d88edf89bd7efc11e9d596757"
     },
     "TASK-JDBC-006": {
       "revision": 1,
@@ -419,7 +419,7 @@
     },
     "TASK-SYNC-001": {
       "revision": 1,
-      "digest": "6016585161ab47a2db606f57901583d1e02aeb18a7e0c3fc026067cd8eecbddd"
+      "digest": "486a078a8d23da59227c6f2b33cadcb513ab3e2d6986010c3acd3ebd71972e7b"
     },
     "TASK-TEST-001": {
       "revision": 1,

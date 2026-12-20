@@ -10,7 +10,7 @@ import org.apache.spark.sql.jdbc.JdbcDialects
 import org.apache.spark.sql.{DataFrame, Row}
 
 import java.io.InputStream
-import java.nio.ByteBuffer
+import java.nio.charset.StandardCharsets
 
 // https://gist.github.com/longcao/bb61f1798ccbbfa4a0d7b76e49982f84
 object LoadDataSqlHelper extends Logging {
@@ -18,67 +18,19 @@ object LoadDataSqlHelper extends Logging {
   private val fieldDelimiter = ",";
 
   def rowsToInputStream(rows: Iterator[Row]): InputStream = {
-    val bytes: Iterator[Byte] = rows.flatMap { row =>
-      {
-        val columns = row.toSeq.map { v =>
-          if (v == null) {
-            Array[Byte]('\\', 'N')
-          } else {
-            v match {
-              case decimal: java.math.BigDecimal =>
-                decimal.toPlainString.getBytes()
-              case _ =>
-                v.toString.getBytes()
-            }
+    val bytes = rows.flatMap { row =>
+      val fields = row.toSeq.map {
+        case null => "\\N"
+        case value =>
+          val raw = value match {
+            case decimal: java.math.BigDecimal => decimal.toPlainString
+            case _                             => value.toString
           }
-        }
-
-        val bytesSize = columns.map(_.length).sum
-        val byteBuffer = ByteBuffer.allocate((bytesSize * 2 + 10).toInt)
-
-        var index: Int = 0;
-        columns.foreach(bytes => {
-          if (index > 0) {
-            byteBuffer.put(fieldDelimiter.getBytes)
-          }
-
-          if (
-            bytes.length == 2 && bytes(0) == '\\'.toByte && bytes(
-              1
-            ) == 'N'.toByte
-          ) {
-            byteBuffer.put(bytes)
-          } else {
-            byteBuffer.put('"'.toByte)
-            bytes.foreach(ch => {
-              if (ch == '"'.toByte) {
-                byteBuffer.put('\\'.toByte).put('"'.toByte)
-              } else if (ch == '\\') {
-                byteBuffer.put('\\'.toByte).put(ch)
-              } else {
-                byteBuffer.put(ch)
-              }
-            })
-            byteBuffer.put('"'.toByte)
-          }
-
-          index = index + 1
-        })
-
-        byteBuffer.put('\n'.toByte)
-        byteBuffer.flip()
-        val bytesArray = new Array[Byte](byteBuffer.remaining)
-        byteBuffer.get(bytesArray, 0, bytesArray.length)
-        bytesArray
+          "\"" + raw.replace("\\", "\\\\").replace("\"", "\\\"") + "\""
       }
+      fields.mkString("", fieldDelimiter, "\n").getBytes(StandardCharsets.UTF_8).iterator
     }
-
-    () =>
-      if (bytes.hasNext) {
-        bytes.next & 0xff // bitwise AND - make the signed byte an unsigned int from 0-255
-      } else {
-        -1
-      }
+    () => if (bytes.hasNext) bytes.next() & 0xff else -1
   }
 
   def loadData(

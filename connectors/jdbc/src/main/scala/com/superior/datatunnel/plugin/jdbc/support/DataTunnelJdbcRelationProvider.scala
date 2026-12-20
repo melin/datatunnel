@@ -46,7 +46,7 @@ class DataTunnelJdbcRelationProvider extends JdbcRelationProvider with Logging {
     )
 
     try {
-      if (StringUtils.endsWithIgnoreCase(writeMode, "BULKINSERT")) {
+      if ("BULKINSERT".equalsIgnoreCase(writeMode)) {
         if (
           dataSourceType.equalsIgnoreCase("POSTGRESQL") || dataSourceType
             .equalsIgnoreCase("GAUSSDWS")
@@ -75,6 +75,9 @@ class DataTunnelJdbcRelationProvider extends JdbcRelationProvider with Logging {
           )
         }
       } else {
+        if (StringUtils.endsWithIgnoreCase(writeMode, "BULKINSERT")) {
+          throw new DataTunnelException("Ambiguous bulk mode; MySQL BULKINSERT uses REPLACE, use APPEND for inserts")
+        }
         val tableExists = SparkJdbcUtils.tableExists(conn, options)
         if (tableExists) {
           saveMode match {
