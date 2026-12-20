@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import zipfile
 import sys
 import tempfile
 
@@ -35,6 +36,8 @@ def read(path):
 
 
 def request(argv):
+    if argv == ["plugins", "list"]:
+        return {"command": "plugins", "profile": None}
     parser = Parser(prog="datatunnel", allow_abbrev=False)
     parser.add_argument("command", choices=("run", "validate", "explain"))
     files = parser.add_mutually_exclusive_group(required=True)
@@ -88,6 +91,30 @@ def request(argv):
                 sql=bool(args.sql_file), connections=connections, param=params, conf=config)
 
 
+def inventory(result, lib):
+    drivers = {"mysql": "mysql-connector-j-", "postgresql": "postgresql-", "oracle": "ojdbc",
+               "sqlserver": "mssql-jdbc-", "dameng": "DmJdbcDriver", "db2": "jcc-",
+               "hana": "ngdbc-", "gauss": "gauss", "kingbasees": "kingbase",
+               "oceanbase": "oceanbase-", "greenplum": "postgresql-", "hashdata": "postgresql-"}
+    for plugin in result["plugins"]:
+        driver = drivers.get(plugin["name"])
+        for direction, jar in plugin["directions"].items():
+            version = "UNKNOWN"
+            with zipfile.ZipFile(lib / jar) as archive:
+                for name in archive.namelist():
+                    if name.startswith("META-INF/maven/") and name.endswith("/pom.properties"):
+                        for line in archive.read(name).decode("latin1").splitlines():
+                            if line.startswith("version="):
+                                version = line.split("=", 1)[1]
+                                break
+                        if version != "UNKNOWN":
+                            break
+            missing = driver and not any(lib.glob(driver + "*.jar"))
+            plugin["directions"][direction] = dict(source=jar, version=version,
+                status="MISSING_DRIVER" if missing else "DISCOVERED", certification="UNVERIFIED")
+    return result
+
+
 def submit(data):
     lib = ROOT / "lib" if (ROOT / "lib").is_dir() else ROOT
     core, = lib.glob("datatunnel-core-*.jar")
@@ -106,7 +133,10 @@ def submit(data):
         # Raw driver output can include connection details. Only emit classified failures.
         subprocess.run(cmd, cwd=work, input=json.dumps(data).encode(), check=True,
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        return read(report)
+        result = read(report)
+        if data["command"] == "plugins" and result.get("state") == "SUCCEEDED":
+            return inventory(result, lib)
+        return result
 
 
 def main(argv):
@@ -127,7 +157,7 @@ def main(argv):
                 read_rows, committed = report.get("readRows"), report.get("committedRows")
                 if read_rows is not None and committed is not None and committed != read_rows:
                     result["state"] = "PARTIAL"
-        except (OSError, ValueError, subprocess.SubprocessError):
+        except (OSError, ValueError, zipfile.BadZipFile, subprocess.SubprocessError):
             result = {"state": "FAILED"}
         result.update(command=data["command"], inputDigest=digest)
         if data["profile"]:

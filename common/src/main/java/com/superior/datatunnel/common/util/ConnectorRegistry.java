@@ -72,6 +72,39 @@ public final class ConnectorRegistry {
         }
     }
 
+    /** Installed services only. Discovery never certifies a direction or opens a connection. */
+    public List<Map<String, Object>> inventory() {
+        var result = new java.util.ArrayList<Map<String, Object>>();
+        var names = new java.util.TreeSet<String>();
+        names.addAll(sources.names());
+        names.addAll(sinks.names());
+        for (ConnectorProvider provider : plugins.values()) {
+            names.add(normalize(provider.identifier()));
+        }
+        for (String name : names) {
+            var plugin = plugins.get(name);
+            var aliases = new java.util.TreeSet<String>();
+            if (plugin != null) {
+                aliases.addAll(plugin.aliases());
+            }
+            var directions = new java.util.TreeMap<String, String>();
+            for (String direction : capabilities(name)) {
+                String source = plugin != null
+                        ? plugin.getClass()
+                                .getProtectionDomain()
+                                .getCodeSource()
+                                .getLocation()
+                                .toString()
+                        : direction.equals("READ") ? sources.origin(name) : sinks.origin(name);
+                int end = source.indexOf("!/");
+                String path = end < 0 ? source : source.substring(0, end);
+                directions.put(direction, path.substring(path.lastIndexOf('/') + 1));
+            }
+            result.add(Map.of("name", name, "aliases", aliases, "directions", directions));
+        }
+        return result;
+    }
+
     public DataSourceType legacyType(String name) {
         return legacy.get(normalize(name));
     }

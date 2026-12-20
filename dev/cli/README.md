@@ -48,3 +48,9 @@ bin/datatunnel run --config orders.json --bindings connections.json --param biz_
 ```
 
 同名连接整体替换，避免混用账号和端点。param 与 conf 分别按键覆盖。`--param table=orders_new` 仅覆盖 param，不能作为分环境连接名。报告 configOrigins 标记键来自 common、环境名或 cli。`python3.11 dev/cli/profiles.py BUNDLE` 检查覆盖顺序、跨环境隔离、异常拒绝和唯一目标行。
+
+## 本地插件检查
+
+`bin/datatunnel plugins list` 调用 ConnectorRegistry，列出包中 SPI 服务。按方向输出来源 JAR、Maven 版本和发现状态。插件未携带版本时显示 UNKNOWN。MISSING_DRIVER 表示缺少已知 JDBC 驱动，DISCOVERED 只表示发现服务。无匹配认证记录时统一标记 UNVERIFIED。别名冲突会拒绝整份清单，避免静默覆盖。仅安装可信插件。
+
+`python3.11 dev/cli/plugins.py BUNDLE` 使用隔离目录创建样例插件、移除 MySQL 驱动链接并注入同名服务。

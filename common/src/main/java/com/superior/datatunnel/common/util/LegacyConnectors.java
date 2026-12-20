@@ -45,6 +45,10 @@ final class LegacyConnectors<T> {
         }
     }
 
+    java.util.Set<String> names() {
+        return origins.keySet();
+    }
+
     String origin(String name) {
         return origins.get(name);
     }

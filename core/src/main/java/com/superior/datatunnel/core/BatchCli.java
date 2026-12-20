@@ -18,6 +18,11 @@ public final class BatchCli {
     private static Map<String, Object> execute() throws Exception {
         var request = JSON.readTree(System.in);
         String command = request.path("command").asText();
+        if (command.equals("plugins")) {
+            var registry = new com.superior.datatunnel.common.util.ConnectorRegistry(
+                    org.apache.spark.package$.MODULE$.SPARK_VERSION(), scala.util.Properties.versionNumberString());
+            return Map.of("state", "SUCCEEDED", "plugins", registry.inventory());
+        }
         String content = request.path("input").asText();
         var spec = request.path("sql").asBoolean() ? JobSql.parse(content) : JobJson.read(content);
         SparkJobs.plan(spec);
