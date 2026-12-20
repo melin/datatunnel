@@ -31,3 +31,12 @@ class SnapshotTest(unittest.TestCase):
             self.assertRaisesRegex(ValueError, "unsafe password"),
         ):
             snapshot.cases()
+
+
+class FrozenInputs(unittest.TestCase):
+    def test_legacy_baseline(self):
+        entries = snapshot.declarations()
+        self.assertEqual(len(entries), 66)
+        self.assertIn(("oceabase", "read"), entries)
+        self.assertIn(("guassdb", "write"), entries)
+        self.assertEqual(len(snapshot.cases()), 10)

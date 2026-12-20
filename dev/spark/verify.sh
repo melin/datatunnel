@@ -31,6 +31,7 @@ python3.11 "$here/exports.py"
 "${java[@]}" JobChecks
 # Actions artifact downloads drop the executable bit.
 chmod +x "$bundle/bin/datatunnel"
+bash "$here/../docs/run.sh" "$bundle"
 env -u SPARK_HOME python3.11 "$here/../cli/check.py" "$bundle"
 "${java[@]}" CatalogChecks
 "${java[@]}" Replay "$here/../compat/cases.tsv"
