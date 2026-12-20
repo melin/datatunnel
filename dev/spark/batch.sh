@@ -18,3 +18,4 @@ run() {
 }
 run BulkChecks "$1" "$2"
 run ShardChecks "$1"
+run BudgetChecks "$2"

@@ -33,6 +33,35 @@ public final class SparkJobs {
 
     private final Semaphore permits;
 
+    private final ConnectionBudget budget;
+
+    /** Share one instance across bindings using the same database capacity. */
+    public static final class ConnectionBudget {
+        private final Semaphore slots;
+
+        public ConnectionBudget(int connections) {
+            if (connections < 1) {
+                throw new IllegalArgumentException("Positive JDBC connection budget required");
+            }
+            slots = new Semaphore(connections, true);
+        }
+
+        public int available() {
+            return slots.availablePermits();
+        }
+
+        private <T> T reserve(int count, java.util.function.Supplier<T> action) {
+            if (!slots.tryAcquire(count)) {
+                throw new IllegalStateException("JDBC connection budget exhausted");
+            }
+            try {
+                return action.get();
+            } finally {
+                slots.release(count);
+            }
+        }
+    }
+
     public static final class Endpoint {
         private final String url;
 
@@ -63,7 +92,8 @@ public final class SparkJobs {
         }
     }
 
-    private SparkJobs(DataSourceProvider bindings, ParameterResolver resolver, int limit) {
+    private SparkJobs(DataSourceProvider bindings, ParameterResolver resolver, int limit, ConnectionBudget budget) {
+        this.budget = budget;
         if (limit < 1) {
             throw new IllegalArgumentException("positive run limit required");
         }
@@ -77,7 +107,19 @@ public final class SparkJobs {
     }
 
     public static void bind(SparkSession session, DataSourceProvider provider, ParameterResolver resolver, int limit) {
-        SESSIONS.put(session, new SparkJobs(provider, resolver, limit));
+        SESSIONS.put(session, new SparkJobs(provider, resolver, limit, new ConnectionBudget(Integer.MAX_VALUE)));
+    }
+
+    public static void bind(
+            SparkSession session,
+            DataSourceProvider provider,
+            ParameterResolver resolver,
+            int limit,
+            ConnectionBudget budget) {
+        if (session.sparkContext().getConf().getBoolean("spark.speculation", false)) {
+            throw new IllegalArgumentException("Bounded JDBC requires spark.speculation=false");
+        }
+        SESSIONS.put(session, new SparkJobs(provider, resolver, limit, java.util.Objects.requireNonNull(budget)));
     }
 
     public static void unbind(SparkSession session) {
@@ -165,6 +207,8 @@ public final class SparkJobs {
     }
 
     private static final class Prepared {
+        private final ConnectionBudget budget;
+
         private final JdbcRead read;
 
         private final SparkRun run;
@@ -194,6 +238,7 @@ public final class SparkJobs {
             if (bound == null) {
                 throw new IllegalStateException("No JDBC bindings for session");
             }
+            budget = bound.budget;
             var source = job.source.options;
             var sink = job.sinks.get(0);
             run = execute
@@ -232,10 +277,18 @@ public final class SparkJobs {
         }
 
         private Map<String, Object> inspect() {
-            return JdbcInspection.describe(plan, parameters.origins, in.url, reader, table, out.url, writer, dest);
+            return budget.reserve(
+                    1,
+                    () -> JdbcInspection.describe(
+                            plan, parameters.origins, in.url, reader, table, out.url, writer, dest));
         }
 
         private RunReport execute() {
+            // One writer, one driver connection and at most one reader per planned partition.
+            return budget.reserve(Math.addExact(read.partitions, 2), this::transfer);
+        }
+
+        private RunReport transfer() {
             var columns = ((List<?>) plan.job.source.options.get("columns"))
                     .stream().map(v -> functions.col(v.toString())).toArray(org.apache.spark.sql.Column[]::new);
             var report = run.transfer(
