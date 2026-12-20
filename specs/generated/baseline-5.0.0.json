@@ -275,7 +275,7 @@
     },
     "TASK-JDBC-003": {
       "revision": 1,
-      "digest": "a151c255d38269c74a75945feb0e1486b3bdb151917425c74de144fd2594d0b6"
+      "digest": "b73d78dcca8fe77e74280ce1a7be8bb83d3dec11fcb472c978f246b92b24756e"
     },
     "TASK-JDBC-004": {
       "revision": 1,
@@ -375,7 +375,7 @@
     },
     "TASK-SDK-002": {
       "revision": 1,
-      "digest": "bc31f09876669339a8661e4a6a5b8c0281b43c1c44755fde7f999e94fe210f55"
+      "digest": "bf25b13dfccda6a161118c121c123d9621c7d1c9d4651342b85915889bc9b58b"
     },
     "TASK-SDK-003": {
       "revision": 1,

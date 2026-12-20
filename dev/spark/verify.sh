@@ -14,6 +14,7 @@ java=("$JAVA_HOME/bin/java" --add-opens=java.base/sun.nio.ch=ALL-UNNAMED --add-o
 bash "$here/../plugin/build.sh" "$line" "$bundle"/lib/datatunnel-api-*.jar "$bundle/spark" plugins
 "$JAVA_HOME/bin/javac" -cp "plugins/sample.jar:$cp" -d . "$here/PluginChecks.java"
 "${java[@]}" -cp ".:plugins/sample.jar:$cp" PluginChecks
+bash "$here/drivers.sh" "$bundle" "$cp" "$bundle"/lib/datatunnel-api-*.jar "$bundle"/lib/datatunnel-common-*.jar
 "${java[@]}" BridgeChecks "$line"
 "${java[@]}" RunChecks
 "${java[@]}" ReportChecks

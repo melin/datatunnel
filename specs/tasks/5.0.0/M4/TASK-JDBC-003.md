@@ -5,7 +5,7 @@ type: task
 title: 方言注册与驱动分发
 domain: JDBC
 revision: 1
-status: IN_PROGRESS
+status: IN_REVIEW
 size: M
 targetVersion: 5.0.0
 milestone: M4
