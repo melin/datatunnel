@@ -23,6 +23,8 @@ components:
 - common
 verification:
 - integration
+blocked: true
+blockReason: 缺少 Doris 与 StarRocks 隔离集群和匹配运行时。待两库各自验证导入、回读及单端失败隔离后恢复。
 ---
 
 # TASK-OLAP-001 · 分析库专用读写
