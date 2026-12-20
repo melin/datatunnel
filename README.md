@@ -1,4 +1,14 @@
-## 基于spark 的数据集成平台 (基于 Spark 4.2 版本)
+# DataTunnel
+
+5.0.0 内部验证覆盖 Spark 3.5.8 / Scala 2.12 和 Spark 4.1.2 / Scala 2.13。两条线必须分别安装。当前没有 GA 结论。
+
+- [验证包构建和安装](dev/release/README.md) · [CLI](dev/cli/README.md) · [错误处理](dev/cli/troubleshooting.md)
+- [按构件核对的插件方向](dev/release/plugins.md) · [升级与回退](docs/planning/14-migration-guide.md) · [第三方依赖](dev/release/DEPENDENCIES.md)
+- OSS、Doris 和 StarRocks 保留验证缺口。Kafka 仅覆盖普通消息，产品不扩展 CDC。
+
+## 历史版本用法
+
+以下示例和能力表供旧任务迁移时查阅。5.0 验证包使用上方分版本安装说明，不要将两个版本的 JAR 混放。
 
 DataTunnel 是一个基于spark引擎的超高性能的分布式数据集成软件，支持海量数据的同步。基于spark extensions 扩展的DSL语法，结合的Spark SQL，更加便捷融入数仓 ETLT 过程中，简单易用。
 
@@ -69,7 +79,7 @@ SINK("redshift") OPTIONS (
 
 ```
 
-## 支持数据源
+## 历史数据源声明
 
 JDBC 写入支持Append，Overwrite, Upsert, bulkInsert。bulkInsert 支持mysql（load data），Postgresql(基于copy from，兼容pg数据库都可以)，
 

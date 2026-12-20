@@ -5,7 +5,7 @@ type: task
 title: 核对文档与实际产物
 domain: RELEASE
 revision: 1
-status: TODO
+status: IN_REVIEW
 size: S
 targetVersion: 5.0.0
 milestone: M6

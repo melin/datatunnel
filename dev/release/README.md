@@ -40,3 +40,7 @@ OLD_JAVA_HOME=/path/to/jdk17 python3.11 -B dev/release/migration.py BUILD OTHER 
 使用 tools/requirements 的 Python 环境，执行 `tools/requirements/.venv/bin/python -B dev/release/audit.py target/m6-rc1`。目录按 3.5 和 4.1 分开，每份包含 build.log 和 dist。核对锁定提交、构件和日志摘要，以及四组环境的 scope 记录，再运行 FRS release-check。任一缺口以 3 退出。通过仅表示可提交发布评审。
 
 执行 `tools/requirements/.venv/bin/python -B dev/release/test_audit.py target/m6-rc1` 在内存副本中逐项移除环境、替换摘要和提交、注入不同日志指纹。M5 延期决策见 [研发记录](../../docs/planning/dev-decisions.md)，仅适用于独立研发。OSS、Doris、StarRocks 暂无对应的正式认证。
+
+## 对照插件文档
+
+使用 JDK 17 执行 `python3.11 -B dev/release/catalog.py BUILD35 BUILD41`，从两套已锁定的安装包分别执行 version 和 plugins list，对照 [服务名和方向](plugins.md)。仅在审核新的安装包和锁定清单后添加 `--write` 重建页面。没有实测证据的组合不得由发现结果推断为已认证。
