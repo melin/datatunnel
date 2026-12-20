@@ -5,7 +5,7 @@ type: task
 title: JDBC 查询与范围分片
 domain: JDBC
 revision: 1
-status: IN_REVIEW
+status: DONE
 size: M
 targetVersion: 5.0.0
 milestone: M4
@@ -24,6 +24,11 @@ components:
 - common
 verification:
 - integration
+completion:
+  commit: 467733649b09dac71ff25b7e0d42ff9677d70869
+  report: specs/reports/5.0.0/M4/TASK-JDBC-002.md
+  expected: 执行带条件的并行读取并与单连接比较，核对记录集合无遗漏和重复，业务谓词独立生效。改用自定义 query 且未配置分片，核对单连接正确读取投影和过滤结果
+  actual: RangeChecks 用两个 H2 数据库对比单分区、四分区与自定义查询，三次实际均写入 8 行，含分片列 NULL 和上下界之外的值，主键与金额完全一致。非法范围、超限和查询分片组合被拒绝
 ---
 
 # TASK-JDBC-002 · JDBC 查询与范围分片
