@@ -1,6 +1,6 @@
 # M5 批处理连接器本地验证
 
-在 [M4 草稿 PR 的 9 项检查通过](../M4/remote.md) 后开始。15 项任务中 12 项完成本地交付，3 项阻塞。尚未推送 M5、创建 M5 PR 或发布。每项任务的输入、提交和验证范围见同目录报告。
+在 [M4 草稿 PR 的 9 项检查通过](../M4/remote.md) 后开始。15 项任务中 13 项完成本地交付，2 项阻塞。尚未推送 M5、创建 M5 PR 或发布。每项任务的输入、提交和验证范围见同目录报告。
 
 ## 最终本地回归
 
@@ -15,12 +15,13 @@
 
 [S3A 与 HDFS](TASK-FILE-001.md) 验证使用本机 MinIO 和 MiniDFSCluster，不涵盖 AWS 托管端点。Spark 4.1 的 S3A 运行时需另行提供。湖表验证使用独立运行时和本地仓库，详见 [使用说明](../../../../connectors/lake/README.md)。
 
+[Oracle 与 SQL Server](TASK-JDBC-006.md) 已使用上述构建包分别完成四组读写和精度拒绝测试。SQL Server 使用独立的 Rosetta 环境。
+
 ## 仍阻断质量检查的任务
 
 | 任务 | 已验证 | 恢复条件 |
 | --- | --- | --- |
-| [FR-JDBC-005](TASK-JDBC-006.md) | Oracle Free 23 四组均通过 | SQL Server Developer 模拟启动退出 139，需可运行的 SQL Server 测试实例 |
 | [FR-FILE-002](TASK-FILE-002.md) | MinIO 别名读写和端点缺失拒绝 | 独立 OSS 测试桶，同键交叉核对 |
 | [FR-OLAP-001](TASK-OLAP-001.md) | Spark 3.5 回归入口编译和缺配置阻断 | Doris、StarRocks 真实服务与匹配插件，读写和失败隔离分别核对 |
 
-`tools/requirements/ci.sh quality` 的基础校验和 27 项工具测试通过，质量检查准确列出上表三项阻塞。保留阻塞，未放宽门禁。任务报告不等同于候选包发布证据。
+`tools/requirements/ci.sh quality` 的基础校验和 27 项工具测试通过，质量检查准确列出上表两项阻塞。保留阻塞，未放宽门禁。任务报告不等同于候选包发布证据。

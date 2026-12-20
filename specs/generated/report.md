@@ -27,7 +27,7 @@
 | 5.0.0 | BLOCKED | [FR-JDBC-002](../requirements/functional/jdbc/FR-JDBC-002.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [FR-JDBC-003](../requirements/functional/jdbc/FR-JDBC-003.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [FR-JDBC-004](../requirements/functional/jdbc/FR-JDBC-004.md) | 缺少匹配的通过证据 |
-| 5.0.0 | BLOCKED | [FR-JDBC-005](../requirements/functional/jdbc/FR-JDBC-005.md) | 任务未完成 TASK-JDBC-006、缺少匹配的通过证据 |
+| 5.0.0 | BLOCKED | [FR-JDBC-005](../requirements/functional/jdbc/FR-JDBC-005.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [FR-JOB-001](../requirements/functional/job/FR-JOB-001.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [FR-JOB-002](../requirements/functional/job/FR-JOB-002.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [FR-JOB-003](../requirements/functional/job/FR-JOB-003.md) | 缺少匹配的通过证据 |
@@ -73,7 +73,6 @@
 | 5.0.0 | BLOCKED | 发行物 | 尚未冻结或规格已偏离基线 |
 | 5.0.0 | BLOCKED | 发行物 | 缺少候选构件 spark-3.5-jdk11,spark-3.5-jdk17,spark-4.1-jdk17,spark-4.1-jdk21 |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-FILE-002](../tasks/5.0.0/M5/TASK-FILE-002.md) |
-| 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-JDBC-006](../tasks/5.0.0/M5/TASK-JDBC-006.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-OLAP-001](../tasks/5.0.0/M5/TASK-OLAP-001.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-CLI-001](../tasks/5.0.0/M6/TASK-CLI-001.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-CLI-002](../tasks/5.0.0/M6/TASK-CLI-002.md) |

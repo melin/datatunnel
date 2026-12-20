@@ -5,7 +5,7 @@ type: task
 title: Oracle 与 SQL Server 认证
 domain: JDBC
 revision: 1
-status: IN_PROGRESS
+status: DONE
 size: M
 targetVersion: 5.0.0
 milestone: M5
@@ -23,8 +23,11 @@ components:
 - common
 verification:
 - integration
-blocked: true
-blockReason: Oracle 已通过。SQL Server 2022 Developer 在当前 ARM64 Docker 的 amd64 模拟层启动失败，需可运行的独立 SQL Server 实例后恢复。
+completion:
+  commit: ed55d9bb99e9359123ad52c0949f61c298ccb0ff
+  report: specs/reports/5.0.0/M5/TASK-JDBC-006.md
+  expected: Oracle 与 SQL Server 保留字键和高精度金额往返一致，超限转化写入前明确拒绝
+  actual: 两库各四组读写与精度拒绝通过，超限后目标仍一行，清理后测试表残留均为零
 ---
 
 # TASK-JDBC-006 · Oracle 与 SQL Server 认证

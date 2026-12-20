@@ -28,7 +28,7 @@
 | [FR-JDBC-002](../requirements/functional/jdbc/FR-JDBC-002.md) | JDBC 查询与范围分片 | 5.0.0 | EXISTING | APPROVED | IMPLEMENTED |
 | [FR-JDBC-003](../requirements/functional/jdbc/FR-JDBC-003.md) | MySQL 批量写入 | 5.0.0 | EXISTING | APPROVED | IMPLEMENTED |
 | [FR-JDBC-004](../requirements/functional/jdbc/FR-JDBC-004.md) | PostgreSQL 批量写入 | 5.0.0 | EXISTING | APPROVED | IMPLEMENTED |
-| [FR-JDBC-005](../requirements/functional/jdbc/FR-JDBC-005.md) | Oracle 与 SQL Server 认证 | 5.0.0 | EXISTING | APPROVED | IN_PROGRESS |
+| [FR-JDBC-005](../requirements/functional/jdbc/FR-JDBC-005.md) | Oracle 与 SQL Server 认证 | 5.0.0 | EXISTING | APPROVED | IMPLEMENTED |
 | [FR-JDBC-006](../requirements/functional/jdbc/FR-JDBC-006.md) | 批量写入语义与并行策略 | 5.3.0 | NEW | DRAFT | NOT_READY |
 | [FR-JOB-001](../requirements/functional/job/FR-JOB-001.md) | 任务协议版本 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [FR-JOB-002](../requirements/functional/job/FR-JOB-002.md) | 三入口等价 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
