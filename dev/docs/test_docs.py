@@ -46,3 +46,21 @@ class Documentation(unittest.TestCase):
     def test_outside_examples(self):
         with self.assertRaises(ValueError):
             snippet(ROOT / "other.sql")
+
+    def test_governance(self):
+        for path in ("AGENTS.md", "specs/governance/definition-of-done.md",
+                     ".agents/skills/dt-review/SKILL.md", ".agents/skills/dt-implement/SKILL.md"):
+            text = (ROOT / path).read_text()
+            self.assertIn("dev/docs/check.py", text)
+            self.assertIn("不能仅更新时间", text)
+
+    def test_entry_points(self):
+        guide = ROOT / "docs"
+        for name in ("getting-started/build", "getting-started/installation",
+                     "getting-started/quick-start", "sql/job-sql", "sql/connector-sql"):
+            self.assertIn(name + ".md", (guide / "README.md").read_text())
+        build = (guide / "getting-started/build.md").read_text()
+        for line in ("3.5", "4.1"):
+            self.assertIn(f'dev/release/build.sh {line} "$OUT/{line}" "$CACHE/{line}"', build)
+        self.assertIn("maxRetries=0", (guide / "sql/job-sql.md").read_text())
+        self.assertIn("CLI 不接受", (guide / "sql/connector-sql.md").read_text())

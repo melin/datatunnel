@@ -50,6 +50,11 @@ def validate(path, text, expected):
     if text.count("```") % 2 or text.count("<!-- GENERATED:") != 2 * text.count(":BEGIN -->"):
         raise ValueError(f"unbalanced blocks in {path}")
     safe(text)
+    if path.parent in (PAGES, DOCS / "sql", DOCS / "examples") or path == ROOT / "README.md":
+        for match in re.finditer(r"```sql\n(.*?)```", text, re.S):
+            if re.search(r"(?i)\b(DATATUNNEL|DISTCP|EXPORT TABLE)\b", match[1]):
+                if not text[:match.start()].endswith(":BEGIN -->\n"):
+                    raise ValueError(f"untracked SQL example in {path}")
     for data in re.findall(r"```json\n(.*?)```", text, re.S):
         json.loads(data, object_pairs_hook=unique)
     return links(path, text)

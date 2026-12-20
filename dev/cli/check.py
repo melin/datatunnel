@@ -28,8 +28,13 @@ def check(bundle, work):
     expected = sql("select id,amount from orders order by id")
     empty = rows()
     assert len(expected) == 4 and len(empty) == 1
+    data = (examples / "datasets/orders.csv").read_text().splitlines()
+    assert [",".join(cell.strip() for cell in row.split("|")) for row in expected] == data
     template = (examples / "conf/bindings.json").read_text()
-    (work / "bindings").write_text(template.replace("${WORK}", str(work)))
+    bindings = json.loads(template)
+    assert bindings == {"crm": {"type": "h2", "url": "jdbc:h2:file:${WORK}/orders;DATABASE_TO_LOWER=TRUE;IFEXISTS=TRUE"}}
+    bindings["crm"]["url"] = url + ";IFEXISTS=TRUE"
+    (work / "bindings").write_text(json.dumps(bindings))
     for src in ("sql/orders.sql", "json/orders.json"):
         (work / Path(src).name).write_bytes((examples / src).read_bytes())
 
