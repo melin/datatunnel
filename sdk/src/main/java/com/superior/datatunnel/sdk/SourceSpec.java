@@ -17,7 +17,7 @@ public final class SourceSpec {
 
     public SourceSpec option(String key, Object value) {
         var copy = new LinkedHashMap<>(options);
-        if (copy.put(key, value) != null) throw new IllegalArgumentException("duplicate option " + key);
+        OptionScope.add(copy, "source.options", key, value);
         return new SourceSpec(type, copy);
     }
 }

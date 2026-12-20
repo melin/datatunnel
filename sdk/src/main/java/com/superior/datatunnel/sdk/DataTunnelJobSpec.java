@@ -15,6 +15,9 @@ public final class DataTunnelJobSpec {
         options = SpecValues.options(b.options);
         source = Objects.requireNonNull(b.source, "source");
         sinks = List.copyOf(b.sinks);
+        OptionScope.validate("options", options);
+        OptionScope.validate("source.options", source.options);
+        for (int i = 0; i < sinks.size(); i++) OptionScope.validate("sinks[" + i + "].options", sinks.get(i).options);
         if (sinks.isEmpty()) throw new IllegalArgumentException("sinks must not be empty");
     }
 
@@ -34,18 +37,19 @@ public final class DataTunnelJobSpec {
         }
 
         public Builder jobId(String value) {
-            id = value;
+            if (id != null) throw new IllegalArgumentException("conflicting builder jobId");
+            id = SpecValues.text(value, "jobId");
             return this;
         }
 
         public Builder option(String key, Object value) {
-            if (options.containsKey(key)) throw new IllegalArgumentException("duplicate option " + key);
-            options.put(key, SpecValues.freeze(value));
+            OptionScope.add(options, "options", key, value);
             return this;
         }
 
         public Builder source(SourceSpec value) {
-            source = value;
+            if (source != null) throw new IllegalArgumentException("conflicting builder source");
+            source = Objects.requireNonNull(value);
             return this;
         }
 

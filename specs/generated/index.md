@@ -10,7 +10,7 @@
 | [FR-CONN-001](../requirements/functional/connector/FR-CONN-001.md) | 动态标识注册 | 5.0.0 | NEW | REVIEWING | NOT_READY |
 | [FR-CONN-002](../requirements/functional/connector/FR-CONN-002.md) | 条件能力校验 | 5.0.0 | NEW | REVIEWING | NOT_READY |
 | [FR-CONN-003](../requirements/functional/connector/FR-CONN-003.md) | 长尾连接器扩展认证 | 5.5.0 | NEW | DRAFT | NOT_READY |
-| [FR-CORE-001](../requirements/functional/core/FR-CORE-001.md) | 运行身份隔离 | 5.0.0 | NEW | APPROVED | READY |
+| [FR-CORE-001](../requirements/functional/core/FR-CORE-001.md) | 运行身份隔离 | 5.0.0 | NEW | APPROVED | IN_PROGRESS |
 | [FR-CORE-002](../requirements/functional/core/FR-CORE-002.md) | 参数与逻辑数据源 | 5.0.0 | NEW | REVIEWING | NOT_READY |
 | [FR-CORE-003](../requirements/functional/core/FR-CORE-003.md) | Spark 表与调试输出 | 5.0.0 | EXISTING | REVIEWING | NOT_READY |
 | [FR-DBS-001](../requirements/functional/dbs/FR-DBS-001.md) | 整库发现与表级隔离 | 5.2.0 | NEW | DRAFT | NOT_READY |
@@ -32,7 +32,7 @@
 | [FR-JDBC-006](../requirements/functional/jdbc/FR-JDBC-006.md) | 批量写入语义与并行策略 | 5.3.0 | NEW | DRAFT | NOT_READY |
 | [FR-JOB-001](../requirements/functional/job/FR-JOB-001.md) | 任务协议版本 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [FR-JOB-002](../requirements/functional/job/FR-JOB-002.md) | 三入口等价 | 5.0.0 | NEW | APPROVED | READY |
-| [FR-JOB-003](../requirements/functional/job/FR-JOB-003.md) | 作业参数作用域 | 5.0.0 | NEW | APPROVED | READY |
+| [FR-JOB-003](../requirements/functional/job/FR-JOB-003.md) | 作业参数作用域 | 5.0.0 | NEW | APPROVED | IN_PROGRESS |
 | [FR-KAFKA-001](../requirements/functional/kafka/FR-KAFKA-001.md) | 普通消息流停止 | 5.0.0 | EXISTING | APPROVED | IMPLEMENTED |
 | [FR-KAFKA-002](../requirements/functional/kafka/FR-KAFKA-002.md) | 微批重放边界 | 5.0.0 | EXISTING | APPROVED | IMPLEMENTED |
 | [FR-LAKE-001](../requirements/functional/lake/FR-LAKE-001.md) | Paimon 批量通路 | 5.0.0 | NEW | REVIEWING | NOT_READY |

@@ -5,7 +5,7 @@ type: task
 title: 作业参数作用域
 domain: JOB
 revision: 1
-status: TODO
+status: IN_REVIEW
 size: M
 targetVersion: 5.0.0
 milestone: M2

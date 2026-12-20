@@ -239,7 +239,7 @@
     },
     "TASK-CORE-001": {
       "revision": 1,
-      "digest": "4a000a7d94944f4228e61fc06a38d2fb6d8bfae48ac89362fcdc1a950625672f"
+      "digest": "928ea02f70ae92981cd7074a48d8209a75cb6c0780cd630b4c990de5e76bfd32"
     },
     "TASK-CORE-002": {
       "revision": 1,
@@ -299,7 +299,7 @@
     },
     "TASK-JOB-003": {
       "revision": 1,
-      "digest": "a4a43a7b0b369a92527c7a772f4a1e3966e7c0296fa669c18d94f489fad77d2d"
+      "digest": "ce095fe2102c7714e47a13d65e767883520e1d84efff0ebcd28eb1ae4c4ff0ec"
     },
     "TASK-KAFKA-001": {
       "revision": 1,

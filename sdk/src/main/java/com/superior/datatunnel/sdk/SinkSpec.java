@@ -17,7 +17,7 @@ public final class SinkSpec {
 
     public SinkSpec option(String key, Object value) {
         var copy = new LinkedHashMap<>(options);
-        if (copy.put(key, value) != null) throw new IllegalArgumentException("duplicate option " + key);
+        OptionScope.add(copy, "sink.options", key, value);
         return new SinkSpec(type, copy);
     }
 }
