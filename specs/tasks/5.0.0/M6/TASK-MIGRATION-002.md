@@ -5,7 +5,7 @@ type: task
 title: 提交边界回退预演
 domain: MIGRATION
 revision: 1
-status: IN_REVIEW
+status: DONE
 size: S
 targetVersion: 5.0.0
 milestone: M6
@@ -23,6 +23,11 @@ components:
 - docs/planning
 verification:
 - end-to-end
+completion:
+  commit: d59fd4ef2c29954c23cf494cc80fdba34266e45d
+  report: specs/reports/5.0.0/M6/TASK-MIGRATION-002.md
+  expected: 按范围核对键集、状态与提交凭证，未知实例不能自动重启。提交可重放脚本和结果差异。复用前置任务的构件，不扩大已批准范围
+  actual: 四份记录均区分未发布与已确认。部分写入、回执缺失、键值变更、上批损坏以及实例未知均冻结
 ---
 
 # TASK-MIGRATION-002 · 提交边界回退预演
