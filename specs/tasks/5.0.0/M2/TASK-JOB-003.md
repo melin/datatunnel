@@ -5,7 +5,7 @@ type: task
 title: 作业参数作用域
 domain: JOB
 revision: 1
-status: IN_REVIEW
+status: DONE
 size: M
 targetVersion: 5.0.0
 milestone: M2
@@ -24,6 +24,11 @@ components:
 - common
 verification:
 - unit
+completion:
+  commit: 53383cd963117f856570dcb3f8d4a10490833a53
+  report: specs/reports/5.0.0/M2/TASK-JOB-003.md
+  expected: 规范化任务配置，核对三个作用域独立保存且 jobId 位于顶层。新语法同作用域存在冲突参数，核对指出冲突字段及来源
+  actual: 作业重试 2、源并发 4、目标批次 500 各自独立。重复 JSON 与 Builder 字段被拒绝并指示来源
 ---
 
 # TASK-JOB-003 · 作业参数作用域

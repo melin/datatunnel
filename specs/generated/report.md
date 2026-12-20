@@ -30,7 +30,7 @@
 | 5.0.0 | BLOCKED | [FR-JDBC-005](../requirements/functional/jdbc/FR-JDBC-005.md) | 任务未完成 TASK-JDBC-006、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
 | 5.0.0 | BLOCKED | [FR-JOB-001](../requirements/functional/job/FR-JOB-001.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [FR-JOB-002](../requirements/functional/job/FR-JOB-002.md) | 任务未完成 TASK-JOB-002、缺少匹配的通过证据 |
-| 5.0.0 | BLOCKED | [FR-JOB-003](../requirements/functional/job/FR-JOB-003.md) | 任务未完成 TASK-JOB-003、缺少匹配的通过证据 |
+| 5.0.0 | BLOCKED | [FR-JOB-003](../requirements/functional/job/FR-JOB-003.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [FR-KAFKA-001](../requirements/functional/kafka/FR-KAFKA-001.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [FR-KAFKA-002](../requirements/functional/kafka/FR-KAFKA-002.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [FR-LAKE-001](../requirements/functional/lake/FR-LAKE-001.md) | 任务未完成 TASK-LAKE-001、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
@@ -74,7 +74,6 @@
 | 5.0.0 | BLOCKED | 发行物 | 缺少候选构件 spark-3.5-jdk11,spark-3.5-jdk17,spark-4.1-jdk17,spark-4.1-jdk21 |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-CORE-001](../tasks/5.0.0/M2/TASK-CORE-001.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-JOB-002](../tasks/5.0.0/M2/TASK-JOB-002.md) |
-| 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-JOB-003](../tasks/5.0.0/M2/TASK-JOB-003.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-OBS-001](../tasks/5.0.0/M2/TASK-OBS-001.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-PLAN-001](../tasks/5.0.0/M2/TASK-PLAN-001.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-COMPAT-002](../tasks/5.0.0/M3/TASK-COMPAT-002.md) |
