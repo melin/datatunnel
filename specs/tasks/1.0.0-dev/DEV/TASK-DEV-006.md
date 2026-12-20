@@ -6,7 +6,7 @@ title: 限制可选连接器延期的研发范围
 domain: DEV
 revision: 1
 targetVersion: 1.0.0-dev
-status: IN_REVIEW
+status: DONE
 size: S
 components:
 - tools/requirements
@@ -21,6 +21,11 @@ criteria:
 dependsOn: []
 workPackage: DEV.1
 milestone: DEV
+completion:
+  commit: 9c66d10006dd13cc01beacf317f53cd25c4bbede
+  report: specs/reports/governance/TASK-DEV-006.md
+  expected: 允许独立研发且保留验收阻断
+  actual: 28 项通过，两项仍阻断，发布检查退出 3
 ---
 
 # TASK-DEV-006 · 限制可选连接器延期的研发范围
