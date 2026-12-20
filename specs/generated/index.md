@@ -14,7 +14,7 @@
 | [FR-CORE-002](../requirements/functional/core/FR-CORE-002.md) | 参数与逻辑数据源 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [FR-CORE-003](../requirements/functional/core/FR-CORE-003.md) | Spark 表与调试输出 | 5.0.0 | EXISTING | APPROVED | IMPLEMENTED |
 | [FR-DBS-001](../requirements/functional/dbs/FR-DBS-001.md) | 整库发现与表级隔离 | 5.2.0 | NEW | DRAFT | NOT_READY |
-| [FR-DISTCP-001](../requirements/functional/distcp/FR-DISTCP-001.md) | 文件复制兼容 | 5.0.0 | EXISTING | APPROVED | IN_PROGRESS |
+| [FR-DISTCP-001](../requirements/functional/distcp/FR-DISTCP-001.md) | 文件复制兼容 | 5.0.0 | EXISTING | APPROVED | IMPLEMENTED |
 | [FR-DQ-001](../requirements/functional/dq/FR-DQ-001.md) | 脏数据隔离与阈值 | 5.1.0 | NEW | REVIEWING | NOT_READY |
 | [FR-DQ-002](../requirements/functional/dq/FR-DQ-002.md) | 预览与结果对账 | 5.4.0 | NEW | DRAFT | NOT_READY |
 | [FR-EXPORT-001](../requirements/functional/export/FR-EXPORT-001.md) | 导出格式兼容 | 5.0.0 | EXISTING | APPROVED | IMPLEMENTED |

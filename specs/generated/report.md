@@ -19,7 +19,7 @@
 | 5.0.0 | BLOCKED | [FR-CORE-001](../requirements/functional/core/FR-CORE-001.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [FR-CORE-002](../requirements/functional/core/FR-CORE-002.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [FR-CORE-003](../requirements/functional/core/FR-CORE-003.md) | 缺少匹配的通过证据 |
-| 5.0.0 | BLOCKED | [FR-DISTCP-001](../requirements/functional/distcp/FR-DISTCP-001.md) | 任务未完成 TASK-DISTCP-001、缺少匹配的通过证据 |
+| 5.0.0 | BLOCKED | [FR-DISTCP-001](../requirements/functional/distcp/FR-DISTCP-001.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [FR-EXPORT-001](../requirements/functional/export/FR-EXPORT-001.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [FR-FILE-001](../requirements/functional/file/FR-FILE-001.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [FR-FILE-002](../requirements/functional/file/FR-FILE-002.md) | 任务未完成 TASK-FILE-002、缺少匹配的通过证据 |
@@ -72,7 +72,6 @@
 | 5.0.0 | BLOCKED | 发行物 | 未满足发布条件 baseline |
 | 5.0.0 | BLOCKED | 发行物 | 尚未冻结或规格已偏离基线 |
 | 5.0.0 | BLOCKED | 发行物 | 缺少候选构件 spark-3.5-jdk11,spark-3.5-jdk17,spark-4.1-jdk17,spark-4.1-jdk21 |
-| 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-DISTCP-001](../tasks/5.0.0/M5/TASK-DISTCP-001.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-FILE-002](../tasks/5.0.0/M5/TASK-FILE-002.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-JDBC-006](../tasks/5.0.0/M5/TASK-JDBC-006.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-OLAP-001](../tasks/5.0.0/M5/TASK-OLAP-001.md) |

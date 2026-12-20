@@ -5,7 +5,7 @@ type: task
 title: 文件复制兼容
 domain: DISTCP
 revision: 1
-status: IN_REVIEW
+status: DONE
 size: M
 targetVersion: 5.0.0
 milestone: M5
@@ -23,6 +23,11 @@ components:
 - distcp
 verification:
 - integration
+completion:
+  commit: 35a6d4c2538c5b4a671ea0b521e4937b1da4dc89
+  report: specs/reports/5.0.0/M5/TASK-DISTCP-001.md
+  expected: 按排除规则执行无删除复制并开启限速，核对目标清单及内容一致，记录实际限速范围。复制中断，核对报告未完成文件且不误报整批成功
+  actual: 保留目标旧文件、排除 tmp、逐字节核对 1 MiB 文件。配置每 Executor JVM 每秒 524288 字节，含调度实测 5289 到 7282 毫秒。限速传输中断返回含 interrupted.bin 的失败且未发布目标
 ---
 
 # TASK-DISTCP-001 · 文件复制兼容
