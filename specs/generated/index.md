@@ -49,7 +49,7 @@
 | [FR-SDK-001](../requirements/functional/sdk/FR-SDK-001.md) | 参数元数据导出 | 5.0.0 | NEW | REVIEWING | NOT_READY |
 | [FR-SDK-002](../requirements/functional/sdk/FR-SDK-002.md) | 第三方模板和自助认证 | 5.5.0 | NEW | DRAFT | NOT_READY |
 | [FR-SQL-001](../requirements/functional/sql/FR-SQL-001.md) | 旧语法解析 | 5.0.0 | EXISTING | APPROVED | IMPLEMENTED |
-| [FR-SQL-002](../requirements/functional/sql/FR-SQL-002.md) | 字符串变换 | 5.0.0 | EXISTING | APPROVED | READY |
+| [FR-SQL-002](../requirements/functional/sql/FR-SQL-002.md) | 字符串变换 | 5.0.0 | EXISTING | APPROVED | IN_PROGRESS |
 | [FR-SQL-003](../requirements/functional/sql/FR-SQL-003.md) | 只读预检与计划 | 5.0.0 | NEW | APPROVED | READY |
 | [FR-SQL-004](../requirements/functional/sql/FR-SQL-004.md) | 历史字段映射 | 5.0.0 | EXISTING | APPROVED | READY |
 | [FR-SQL-005](../requirements/functional/sql/FR-SQL-005.md) | 显式映射与查询变换 | 5.4.0 | NEW | DRAFT | NOT_READY |
@@ -57,7 +57,7 @@
 | [FR-SYNC-001](../requirements/functional/sync/FR-SYNC-001.md) | 全量同步与历史分表合并 | 5.0.0 | EXISTING | REVIEWING | NOT_READY |
 | [FR-SYNC-002](../requirements/functional/sync/FR-SYNC-002.md) | 条件分流和目标恢复 | 5.4.0 | NEW | DRAFT | NOT_READY |
 | [NFR-COMPAT-001](../requirements/non-functional/compat/NFR-COMPAT-001.md) | 字节码与依赖兼容 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
-| [NFR-COMPAT-002](../requirements/non-functional/compat/NFR-COMPAT-002.md) | 原生 SQL 委托 | 5.0.0 | NEW | APPROVED | READY |
+| [NFR-COMPAT-002](../requirements/non-functional/compat/NFR-COMPAT-002.md) | 原生 SQL 委托 | 5.0.0 | NEW | APPROVED | IN_PROGRESS |
 | [NFR-PERF-001](../requirements/non-functional/perf/NFR-PERF-001.md) | 规划与传输基准 | 5.0.0 | ENHANCED | APPROVED | IMPLEMENTED |
 | [NFR-PERF-002](../requirements/non-functional/perf/NFR-PERF-002.md) | 数据库资源上限 | 5.0.0 | NEW | REVIEWING | NOT_READY |
 | [NFR-PERF-003](../requirements/non-functional/perf/NFR-PERF-003.md) | 自适应限流及可靠物化 | 5.3.0 | NEW | DRAFT | NOT_READY |

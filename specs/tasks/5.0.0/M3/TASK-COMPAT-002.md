@@ -5,7 +5,7 @@ type: task
 title: 原生 SQL 委托
 domain: COMPAT
 revision: 1
-status: TODO
+status: IN_PROGRESS
 size: M
 targetVersion: 5.0.0
 milestone: M3

@@ -19,7 +19,17 @@ import org.apache.spark.sql.functions;
 public final class SparkJobs {
     private static final Map<SparkSession, SparkJobs> SESSIONS = Collections.synchronizedMap(new WeakHashMap<>());
 
-    private final Map<String, Endpoint> bindings;
+    public interface DataSourceProvider {
+        Endpoint lookup(String name);
+    }
+
+    public interface ParameterResolver {
+        Object resolve(String namespace, String name);
+    }
+
+    private final DataSourceProvider bindings;
+
+    private final ParameterResolver resolver;
 
     private final Semaphore permits;
 
@@ -40,37 +50,38 @@ public final class SparkJobs {
         }
     }
 
-    private SparkJobs(Map<String, Endpoint> bindings, int limit) {
+    private SparkJobs(DataSourceProvider bindings, ParameterResolver resolver, int limit) {
         if (limit < 1) {
             throw new IllegalArgumentException("positive run limit required");
         }
-        this.bindings = Map.copyOf(bindings);
+        this.bindings = bindings;
+        this.resolver = resolver;
         permits = new Semaphore(limit);
     }
 
     public static void bind(SparkSession session, Map<String, Endpoint> bindings, int limit) {
-        SESSIONS.put(session, new SparkJobs(bindings, limit));
+        bind(session, Map.copyOf(bindings)::get, (namespace, name) -> null, limit);
+    }
+
+    public static void bind(SparkSession session, DataSourceProvider provider, ParameterResolver resolver, int limit) {
+        SESSIONS.put(session, new SparkJobs(provider, resolver, limit));
     }
 
     public static void unbind(SparkSession session) {
         SESSIONS.remove(session);
     }
 
-    private Endpoint resolve(String type, Map<String, Object> options, String path) {
-        String name = identifier(options, "datasource", path);
-        Endpoint endpoint = bindings.get(name);
+    private Endpoint resolve(String type, String name, String path) {
+        Endpoint endpoint;
+        try {
+            endpoint = bindings.lookup(name);
+        } catch (RuntimeException failure) {
+            endpoint = null;
+        }
         if (endpoint == null || !type.equals(endpoint.type)) {
             throw new IllegalArgumentException(path + ".datasource binding unavailable for " + type);
         }
         return endpoint;
-    }
-
-    private static String identifier(Map<String, Object> options, String key, String path) {
-        var value = options.get(key);
-        if (!(value instanceof String) || !((String) value).matches("[A-Za-z_][A-Za-z0-9_]*")) {
-            throw new IllegalArgumentException(path + "." + key + " requires a simple identifier");
-        }
-        return (String) value;
     }
 
     private static void validate(Map<String, Object> opts, String path, Set<String> keys) {
@@ -92,7 +103,15 @@ public final class SparkJobs {
         validate(
                 job.source.options,
                 "source.options",
-                Set.of("tableName", "datasource", "columns", "syncMode", "parallelism"));
+                Set.of(
+                        "tableName",
+                        "datasource",
+                        "columns",
+                        "syncMode",
+                        "parallelism",
+                        "windowColumn",
+                        "windowStart",
+                        "windowEnd"));
         var sink = job.sinks.get(0);
         validate(
                 sink.options,
@@ -127,25 +146,40 @@ public final class SparkJobs {
         }
         var source = job.source.options;
         var sink = job.sinks.get(0);
-        var in = bound.resolve(job.source.type, source, "source.options");
-        var out = bound.resolve(sink.type, sink.options, "sinks[0].options");
-        String table = identifier(source, "tableName", "source.options");
-        String dest = identifier(sink.options, "tableName", "sinks[0].options");
+        var run = new SparkRun(
+                session, job.jobId, source.get("datasource") + "." + source.get("tableName"), bound.permits);
+        var parameters = new JobBindings(bound.resolver, run.runId);
+        var window = parameters.window(source);
+        String table = parameters.identifier(source, "tableName", "source.options");
+        String dest = parameters.identifier(sink.options, "tableName", "sinks[0].options");
+        var in = bound.resolve(
+                job.source.type, parameters.identifier(source, "datasource", "source.options"), "source.options");
+        var out = bound.resolve(
+                sink.type, parameters.identifier(sink.options, "datasource", "sinks[0].options"), "sinks[0].options");
         if (in.url.equals(out.url) && dest.equalsIgnoreCase(table)) {
             throw new IllegalArgumentException("Cannot append into source table");
         }
         var columns = ((List<?>) source.get("columns"))
                 .stream().map(v -> functions.col(v.toString())).toArray(org.apache.spark.sql.Column[]::new);
-        var run = new SparkRun(session, job.jobId, source.get("datasource") + "." + table, bound.permits);
-        var writer = new Properties();
-        writer.putAll(out.properties);
+        var reader = parameters.properties(in.properties, "source.connection");
+        var writer = parameters.properties(out.properties, "sinks[0].connection");
         if (sink.options.containsKey("batchSize")) {
             writer.setProperty("batchsize", sink.options.get("batchSize").toString());
         }
-        return run.transfer(s -> s.read().jdbc(in.url, table, in.properties).select(columns), rows -> rows.coalesce(
-                        plan.parallelism)
-                .write()
-                .mode(SaveMode.Append)
-                .jdbc(out.url, dest, writer));
+        var report = run.transfer(
+                s -> window.apply(s.read().jdbc(in.url, table, reader)).select(columns),
+                rows -> rows.coalesce(plan.parallelism)
+                        .write()
+                        .mode(SaveMode.Append)
+                        .jdbc(out.url, dest, writer));
+        return new RunReport(
+                report.jobId,
+                report.runId,
+                report.unitId,
+                report.attempt,
+                report.state,
+                report.readRows,
+                report.committedRows,
+                parameters.origins);
     }
 }

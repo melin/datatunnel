@@ -18,6 +18,13 @@ public final class RunReport {
     /** A null counter means UNKNOWN. */
     public final Long readRows, committedRows;
 
+    public final java.util.Map<String, String> origins;
+
+    public RunReport(
+            String jobId, String runId, String unitId, int attempt, State state, Long readRows, Long committedRows) {
+        this(jobId, runId, unitId, attempt, state, readRows, committedRows, null);
+    }
+
     @JsonCreator
     public RunReport(
             @JsonProperty("jobId") String jobId,
@@ -26,7 +33,9 @@ public final class RunReport {
             @JsonProperty("attempt") int attempt,
             @JsonProperty("state") State state,
             @JsonProperty("readRows") Long readRows,
-            @JsonProperty("committedRows") Long committedRows) {
+            @JsonProperty("committedRows") Long committedRows,
+            @JsonProperty("origins") java.util.Map<String, String> origins) {
+        this.origins = origins == null ? java.util.Map.of() : java.util.Map.copyOf(origins);
         this.jobId = SpecValues.text(jobId, "jobId");
         this.runId = SpecValues.text(runId, "runId");
         this.unitId = SpecValues.text(unitId, "unitId");
