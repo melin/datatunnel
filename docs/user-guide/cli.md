@@ -1,0 +1,21 @@
+# 本地命令行
+
+[DataTunnel](../../README.md) › [手册](../README.md) › 本地命令行
+
+在[快速开始](../getting-started/quick-start.md)创建的隔离环境中，从仓库根目录选择一个输入。
+
+```bash
+
+"$DT_HOME/bin/datatunnel" validate --sql-file examples/sql/orders.sql --bindings "$WORK/bindings.json"
+
+"$DT_HOME/bin/datatunnel" explain --config examples/json/orders.json --bindings "$WORK/bindings.json"
+
+```
+
+确认列差异为空、目标未写且权限已核实后，才将 explain 改为 run。--config 与 --sql-file 二选一。CLI 不执行任意 Spark SQL。安装身份用 version、doctor 检查，插件用 plugins list 检查。
+
+调度器只解析 stdout 的单个 JSON 对象，同时校验[状态与退出码](../reference/error-codes.md)。stderr 留给诊断。输入摘要可用于关联定义，不能作为事务提交证明。
+
+---
+
+[连接器](../connectors/README.md) · [故障排查](../user-guide/troubleshooting.md)
