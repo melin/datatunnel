@@ -54,3 +54,9 @@ bin/datatunnel run --config orders.json --bindings connections.json --param biz_
 `bin/datatunnel plugins list` 调用 ConnectorRegistry，列出包中 SPI 服务。按方向输出来源 JAR、Maven 版本和发现状态。插件未携带版本时显示 UNKNOWN。MISSING_DRIVER 表示缺少已知 JDBC 驱动，DISCOVERED 只表示发现服务。无匹配认证记录时统一标记 UNVERIFIED。别名冲突会拒绝整份清单，避免静默覆盖。仅安装可信插件。
 
 `python3.11 dev/cli/plugins.py BUNDLE` 使用隔离目录创建样例插件、移除 MySQL 驱动链接并注入同名服务。
+
+## 安装身份与诊断
+
+在安装完成的目录执行 `bin/datatunnel version` 或 `bin/datatunnel doctor`。两者均离线验证 release.json、安装文件和外部依赖摘要、实际 Java 版本、运行库及目录权限。doctor 还列出逐项检查和修复提示。未安装、缺清单、跨线混用或依赖损坏时退出 3，禁止据此推断发行身份。安装后请取消额外的 SPARK_HOME 设置，以使用已锁定的运行库。
+
+在同一次构建的两个输出目录上运行 `python3.11 -B dev/release/diagnose.py BUILD OTHER`，核对版本、诊断及四种异常。

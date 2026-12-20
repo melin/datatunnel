@@ -6,7 +6,7 @@ title: 发行版本识别
 domain: CLI
 revision: 1
 targetVersion: 5.0.0
-status: IN_PROGRESS
+status: IN_REVIEW
 size: M
 requirements:
 - FR-CLI-004
