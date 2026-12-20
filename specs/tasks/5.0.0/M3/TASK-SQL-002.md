@@ -5,7 +5,7 @@ type: task
 title: 字符串变换
 domain: SQL
 revision: 1
-status: IN_REVIEW
+status: DONE
 size: M
 targetVersion: 5.0.0
 milestone: M3
@@ -24,6 +24,11 @@ components:
 - common
 verification:
 - integration
+completion:
+  commit: 8a06f711f2c646eb5fc74e285781e06ee63b69c8
+  report: specs/reports/5.0.0/M3/TASK-SQL-002.md
+  expected: 执行历史 TRANSFORM，核对返回过滤结果且不叠加自动列映射。缺少源视图名称，核对写目标前给出兼容诊断
+  actual: 旧包复现 transform view leaked。Replay 的带引号过滤保留 kept=1，不追加映射。原有两处 TRANSFORM 视图均已清理，缺失名称时提前拒绝且无输出
 ---
 
 # TASK-SQL-002 · 字符串变换

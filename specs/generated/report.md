@@ -40,7 +40,7 @@
 | 5.0.0 | BLOCKED | [FR-PLAN-001](../requirements/functional/plan/FR-PLAN-001.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [FR-SDK-001](../requirements/functional/sdk/FR-SDK-001.md) | 任务未完成 TASK-SDK-002、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
 | 5.0.0 | BLOCKED | [FR-SQL-001](../requirements/functional/sql/FR-SQL-001.md) | 缺少匹配的通过证据 |
-| 5.0.0 | BLOCKED | [FR-SQL-002](../requirements/functional/sql/FR-SQL-002.md) | 任务未完成 TASK-SQL-002、缺少匹配的通过证据 |
+| 5.0.0 | BLOCKED | [FR-SQL-002](../requirements/functional/sql/FR-SQL-002.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [FR-SQL-003](../requirements/functional/sql/FR-SQL-003.md) | 任务未完成 TASK-SQL-003、缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [FR-SQL-004](../requirements/functional/sql/FR-SQL-004.md) | 任务未完成 TASK-SQL-004、缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [FR-SYNC-001](../requirements/functional/sync/FR-SYNC-001.md) | 任务未完成 TASK-SYNC-001、缺少匹配的通过证据、缺少已批准设计、需求未批准 |
@@ -74,7 +74,6 @@
 | 5.0.0 | BLOCKED | 发行物 | 缺少候选构件 spark-3.5-jdk11,spark-3.5-jdk17,spark-4.1-jdk17,spark-4.1-jdk21 |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-COMPAT-002](../tasks/5.0.0/M3/TASK-COMPAT-002.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-COMPAT-003](../tasks/5.0.0/M3/TASK-COMPAT-003.md) |
-| 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-SQL-002](../tasks/5.0.0/M3/TASK-SQL-002.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-SQL-003](../tasks/5.0.0/M3/TASK-SQL-003.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-SQL-004](../tasks/5.0.0/M3/TASK-SQL-004.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-CONN-002](../tasks/5.0.0/M4/TASK-CONN-002.md) |
