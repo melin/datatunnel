@@ -30,7 +30,13 @@ import scala.collection.JavaConverters._
   */
 class DataTunnelSqlParser(spark: SparkSession, val delegate: ParserInterface) extends ParserBridge with Logging {
 
-  override def parsePlan(sqlText: String): LogicalPlan = parse(sqlText) { parser =>
+  private val versionedJob = java.util.regex.Pattern.compile("(?is)^\\s*DATATUNNEL\\s+OPTIONS\\s*\\(")
+
+  override def parsePlan(sqlText: String): LogicalPlan =
+    if (versionedJob.matcher(sqlText).find()) JobSpecCommand(com.superior.datatunnel.sdk.JobSql.parse(sqlText))
+    else legacyPlan(sqlText)
+
+  private def legacyPlan(sqlText: String): LogicalPlan = parse(sqlText) { parser =>
     val sql = StringUtils.trim(SqlUtils.cleanSqlComment(sqlText))
     val builder = new DtunnelAstBuilder(sql)
     builder.visit(parser.singleStatement()) match {
@@ -199,5 +205,17 @@ class UpperCaseCharStream(wrapped: CodePointCharStream) extends CharStream {
     val la = wrapped.LA(i)
     if (la == 0 || la == IntStream.EOF) la
     else Character.toUpperCase(la)
+  }
+}
+
+case class JobSpecCommand(spec: com.superior.datatunnel.sdk.DataTunnelJobSpec)
+    extends org.apache.spark.sql.execution.command.LeafRunnableCommand {
+  override lazy val output = Seq(
+    org.apache.spark.sql.catalyst.expressions.AttributeReference("report", org.apache.spark.sql.types.StringType)()
+  )
+
+  override def run(session: SparkSession): Seq[org.apache.spark.sql.Row] = {
+    val report = SparkJobs.submit(session, spec)
+    Seq(org.apache.spark.sql.Row(new com.fasterxml.jackson.databind.ObjectMapper().writeValueAsString(report)))
   }
 }
