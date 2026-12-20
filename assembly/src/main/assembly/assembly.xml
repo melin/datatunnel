@@ -8,6 +8,14 @@
     </formats>
     <includeBaseDirectory>true</includeBaseDirectory>
 
+    <fileSets>
+        <fileSet>
+            <directory>src/main/bin</directory>
+            <outputDirectory>bin</outputDirectory>
+            <fileMode>0755</fileMode>
+        </fileSet>
+    </fileSets>
+
     <dependencySets>
         <dependencySet>
             <outputFileNameMapping>${artifact.file.name}</outputFileNameMapping>

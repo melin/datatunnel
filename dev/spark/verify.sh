@@ -29,6 +29,9 @@ python3.11 "$here/../compat/compare.py" native.tsv extended.tsv
 python3.11 "$here/exports.py"
 "${java[@]}" CopyChecks
 "${java[@]}" JobChecks
+# Actions artifact downloads drop the executable bit.
+chmod +x "$bundle/bin/datatunnel"
+env -u SPARK_HOME python3.11 "$here/../cli/check.py" "$bundle"
 "${java[@]}" CatalogChecks
 "${java[@]}" Replay "$here/../compat/cases.tsv"
 "${java[@]}" ExecutionChecks 2>&1 | tee events.log

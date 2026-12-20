@@ -30,8 +30,14 @@ def freeze(line, output):
             raise ValueError(src)
         shutil.copyfile(src, dst)
         jars.append(dst)
+    launcher = output / "bin" / "datatunnel"
     with tarfile.open(archive) as tar:
         for member in tar:
+            if member.isfile() and member.name.endswith("/bin/datatunnel"):
+                launcher.parent.mkdir(exist_ok=True)
+                with launcher.open("xb") as dest:
+                    shutil.copyfileobj(tar.extractfile(member), dest)
+                launcher.chmod(0o755)
             if member.isfile() and member.name.endswith(".jar"):
                 dst = output / "lib" / Path(member.name).name
                 dst.parent.mkdir(exist_ok=True)
@@ -58,7 +64,7 @@ def freeze(line, output):
         str(p.relative_to(output)): hashlib.file_digest(
             p.open("rb"), "sha256"
         ).hexdigest()
-        for p in jars
+        for p in [*jars, launcher]
     }
     (output / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
 
@@ -72,7 +78,8 @@ def verify(folder):
             or hashlib.file_digest(jar.open("rb"), "sha256").hexdigest() != digest
         ):
             raise ValueError(path)
-        jars.append(str(jar.resolve()))
+        if path != "bin/datatunnel":
+            jars.append(str(jar.resolve()))
     print(":".join(jars))
 
 

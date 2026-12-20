@@ -5,7 +5,7 @@ type: task
 title: CLI 运行与退出状态
 domain: CLI
 revision: 1
-status: TODO
+status: IN_REVIEW
 size: M
 targetVersion: 5.0.0
 milestone: M6
