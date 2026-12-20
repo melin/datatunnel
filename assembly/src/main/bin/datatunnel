@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 import subprocess
 import zipfile
@@ -159,7 +160,72 @@ def classify_error(result):
                 guide="troubleshooting.md#" + code.lower())
 
 
+def diagnose(command):
+    checks = {}
+
+    def record(name, ok, expected, fix):
+        checks[name] = dict(status="PASS" if ok else "FAIL", expected=expected, fix="" if ok else fix)
+
+    try:
+        manifest = read(ROOT / "release.json")
+        version, revision, spark, scala = [manifest[k] for k in ("version", "commit", "spark", "scala")]
+        if not all(isinstance(s, str) and re.fullmatch(r"[A-Za-z0-9.-]+", s)
+                   for s in (version, revision, spark, scala)) or not re.fullmatch("[0-9a-f]{40}", revision):
+            raise ValueError("identity")
+        line, binary = spark.rsplit(".", 1)[0], scala.rsplit(".", 1)[0]
+        if {"3.5": "2.12", "4.1": "2.13"}.get(line) != binary:
+            raise ValueError("binary")
+        expected = unique([*manifest["files"].items(), *manifest["external"].items()])
+        if not manifest["plugins"] or not set(manifest["plugins"]).issubset(expected):
+            raise ValueError("plugins")
+    except (ValueError, KeyError, TypeError, AttributeError, OSError):
+        record("manifest", False, "release.json", "从原始 Runtime 重新安装清单")
+        return {"state": "FAILED", "checks": checks, "errorCode": "DT-DEP"}
+    record("manifest", True, revision, "")
+    java = str(Path(os.environ["JAVA_HOME"]) / "bin/java") if "JAVA_HOME" in os.environ else "java"
+    try:
+        details = subprocess.run([java, "-version"], text=True, capture_output=True, check=True, timeout=15)
+        current = re.search(r'version "([0-9][^"]*)"', details.stderr).group(1)
+    except (OSError, AttributeError, subprocess.SubprocessError):
+        current = "UNKNOWN"
+    supported = ("11", "17") if line == "3.5" else ("17", "21")
+    record("java", current.split(".")[0] in supported, "/".join(supported), "切换 JAVA_HOME")
+    record("permissions", os.access(ROOT / "lib", os.R_OK | os.X_OK) and
+           os.access(tempfile.gettempdir(), os.W_OK | os.X_OK), "read lib, write tmp", "检查安装目录和 TMPDIR 权限")
+    required = {"spark": f"spark/spark-core_{binary}-{spark}.jar",
+                "scala": f"spark/scala-library-{scala}.jar",
+                "core": f"lib/datatunnel-core-{version}-spark-{line}_{binary}.jar"}
+    bad = []
+    for name, digest in expected.items():
+        path = ROOT / name
+        try:
+            if not path.resolve().is_relative_to(ROOT) or not path.is_file():
+                raise OSError()
+            with path.open("rb") as f:
+                if hashlib.file_digest(f, "sha256").hexdigest() != digest:
+                    bad.append(name)
+        except OSError:
+            bad.append(name)
+    for key, name in required.items():
+        record(key, name in expected and name not in bad, name, "恢复匹配版本的运行库")
+    extra = [str(p.relative_to(ROOT)) for p in ROOT.rglob("*.jar") if str(p.relative_to(ROOT)) not in expected]
+    record("dependencies", not bad and not extra, f"Spark {spark}, Scala {scala}", "移除混装 JAR，按清单补齐依赖")
+    checks["dependencies"].update(missingOrChanged=bad, unexpected=sorted(extra))
+    if not all(c["status"] == "PASS" for c in checks.values()):
+        return {"state": "FAILED", "checks": checks, "errorCode": "DT-DEP"}
+    result = dict(state="SUCCEEDED", version=version, commit=revision, spark=spark, scala=scala, java=current)
+    if command == "doctor":
+        result["checks"] = checks
+    return result
+
+
 def main(argv):
+    if argv in (["version"], ["doctor"]):
+        result = diagnose(argv[0])
+        if result["state"] == "FAILED":
+            result = {**classify_error(result), "checks": result["checks"]}
+        print(json.dumps(dict(result, command=argv[0])))
+        return EXIT[result["state"]]
     try:
         data = request(argv)
         digest = hashlib.sha256(json.dumps(data, sort_keys=True).encode()).hexdigest()
