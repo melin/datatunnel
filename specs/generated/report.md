@@ -13,9 +13,9 @@
 | 1.0.0-dev | BLOCKED | 发行物 | 尚未冻结或规格已偏离基线 |
 | 1.0.0-dev | BLOCKED | 发行物 | 缺少候选构件 spark-3.5-jdk11,spark-3.5-jdk17,spark-4.1-jdk17,spark-4.1-jdk21 |
 | 5.0.0 | BLOCKED | [FR-CLI-001](../requirements/functional/cli/FR-CLI-001.md) | 前置里程碑未完成 M5、缺少匹配的通过证据 |
-| 5.0.0 | BLOCKED | [FR-CLI-002](../requirements/functional/cli/FR-CLI-002.md) | 任务未完成 TASK-CLI-003、缺少匹配的通过证据 |
+| 5.0.0 | BLOCKED | [FR-CLI-002](../requirements/functional/cli/FR-CLI-002.md) | 前置里程碑未完成 M5、缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [FR-CLI-003](../requirements/functional/cli/FR-CLI-003.md) | 前置里程碑未完成 M5、缺少匹配的通过证据 |
-| 5.0.0 | BLOCKED | [FR-CLI-004](../requirements/functional/cli/FR-CLI-004.md) | 任务未完成 TASK-CLI-005、缺少匹配的通过证据 |
+| 5.0.0 | BLOCKED | [FR-CLI-004](../requirements/functional/cli/FR-CLI-004.md) | 前置里程碑未完成 M5、缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [FR-CLI-005](../requirements/functional/cli/FR-CLI-005.md) | 前置里程碑未完成 M5、缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [FR-COMMIT-002](../requirements/functional/commit/FR-COMMIT-002.md) | 缺少匹配的通过证据、阻断缺陷 [BUG-COMMIT-001](../bugs/commit/BUG-COMMIT-001.md) |
 | 5.0.0 | BLOCKED | [FR-CONN-001](../requirements/functional/connector/FR-CONN-001.md) | 缺少匹配的通过证据 |
@@ -80,8 +80,6 @@
 | 5.0.0 | BLOCKED | 发行物 | 缺少候选构件 spark-3.5-jdk11,spark-3.5-jdk17,spark-4.1-jdk17,spark-4.1-jdk21 |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-FILE-002](../tasks/5.0.0/M5/TASK-FILE-002.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-OLAP-001](../tasks/5.0.0/M5/TASK-OLAP-001.md) |
-| 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-CLI-003](../tasks/5.0.0/M6/TASK-CLI-003.md) |
-| 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-CLI-005](../tasks/5.0.0/M6/TASK-CLI-005.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-MIGRATION-001](../tasks/5.0.0/M6/TASK-MIGRATION-001.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-MIGRATION-002](../tasks/5.0.0/M6/TASK-MIGRATION-002.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-RELEASE-002](../tasks/5.0.0/M6/TASK-RELEASE-002.md) |
