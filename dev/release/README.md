@@ -14,3 +14,7 @@ python3.11 -B dev/release/check.py "$OUT/4.1" "$OUT/3.5"
 check.py 只针对受信任的本地构建。先验证清单、SDK POM 和内嵌许可，使用空 HOME 安装并查询插件。注入另一条线的 ZIP、缺失依赖和额外核心 JAR，确认安装或复验失败。3.5 分别用 JDK 11、17 执行，4.1 用 JDK 17、21 执行。保留每次构建来源和摘要，重新构建必须重新验证。
 
 开发版带 SNAPSHOT 后缀。自动生成的摘要用于完整性对照，不代表签名或发行批准。
+
+## 安装演练
+
+将上面的 check.py 换为 offline.py，执行同一矩阵。运行时只加载已安装的 spark、lib 与临时编译的 Smoke 检查类。测试 HELP、原生 SQL、DistCp、SQL 和 JSON JDBC 读写，以及依赖缺失、重复主键和丢失源表。使用独立 HOME 与临时目录，试跑后回收测试副本。

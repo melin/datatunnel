@@ -5,7 +5,7 @@ type: task
 title: 离线安装演练
 domain: RELEASE
 revision: 1
-status: IN_PROGRESS
+status: IN_REVIEW
 size: S
 targetVersion: 5.0.0
 milestone: M6
