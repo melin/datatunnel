@@ -5,7 +5,7 @@ type: task
 title: Iceberg 批量通路
 domain: LAKE
 revision: 1
-status: IN_REVIEW
+status: DONE
 size: M
 targetVersion: 5.0.0
 milestone: M5
@@ -25,6 +25,11 @@ components:
 - common
 verification:
 - integration
+completion:
+  commit: add75624e65f47a61df54ae9f5d7f8de8cf918d8
+  report: specs/reports/5.0.0/M5/TASK-LAKE-002.md
+  expected: 写入 Iceberg 并按限定名回读，核对核对值及分区，Kafka 插件不作为前提。加载错误版本的 Runtime，核对禁止混装并提示目标版本
+  actual: MySQL 8 和 PostgreSQL 16 各两行回写源库新表，键、金额、时间戳与分区值均相等，Iceberg 两分区。缺 Paimon 和错线 Iceberg 被拒绝，未创建仓库
 ---
 
 # TASK-LAKE-002 · Iceberg 批量通路

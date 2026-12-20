@@ -35,8 +35,8 @@
 | [FR-JOB-003](../requirements/functional/job/FR-JOB-003.md) | 作业参数作用域 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [FR-KAFKA-001](../requirements/functional/kafka/FR-KAFKA-001.md) | 普通消息流停止 | 5.0.0 | EXISTING | APPROVED | IMPLEMENTED |
 | [FR-KAFKA-002](../requirements/functional/kafka/FR-KAFKA-002.md) | 微批重放边界 | 5.0.0 | EXISTING | APPROVED | IMPLEMENTED |
-| [FR-LAKE-001](../requirements/functional/lake/FR-LAKE-001.md) | Paimon 批量通路 | 5.0.0 | NEW | APPROVED | IN_PROGRESS |
-| [FR-LAKE-002](../requirements/functional/lake/FR-LAKE-002.md) | Iceberg 批量通路 | 5.0.0 | NEW | APPROVED | IN_PROGRESS |
+| [FR-LAKE-001](../requirements/functional/lake/FR-LAKE-001.md) | Paimon 批量通路 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
+| [FR-LAKE-002](../requirements/functional/lake/FR-LAKE-002.md) | Iceberg 批量通路 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [FR-LAKE-003](../requirements/functional/lake/FR-LAKE-003.md) | 湖表快照与版本增量 | 5.2.0 | NEW | DRAFT | NOT_READY |
 | [FR-LINEAGE-001](../requirements/functional/lineage/FR-LINEAGE-001.md) | 表级及字段血缘 | 5.4.0 | NEW | DRAFT | NOT_READY |
 | [FR-OBS-001](../requirements/functional/obs/FR-OBS-001.md) | 执行报告 | 5.0.0 | ENHANCED | APPROVED | IMPLEMENTED |

@@ -33,8 +33,8 @@
 | 5.0.0 | BLOCKED | [FR-JOB-003](../requirements/functional/job/FR-JOB-003.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [FR-KAFKA-001](../requirements/functional/kafka/FR-KAFKA-001.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [FR-KAFKA-002](../requirements/functional/kafka/FR-KAFKA-002.md) | 缺少匹配的通过证据 |
-| 5.0.0 | BLOCKED | [FR-LAKE-001](../requirements/functional/lake/FR-LAKE-001.md) | 任务未完成 TASK-LAKE-001、缺少匹配的通过证据 |
-| 5.0.0 | BLOCKED | [FR-LAKE-002](../requirements/functional/lake/FR-LAKE-002.md) | 任务未完成 TASK-LAKE-002、缺少匹配的通过证据 |
+| 5.0.0 | BLOCKED | [FR-LAKE-001](../requirements/functional/lake/FR-LAKE-001.md) | 缺少匹配的通过证据 |
+| 5.0.0 | BLOCKED | [FR-LAKE-002](../requirements/functional/lake/FR-LAKE-002.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [FR-OBS-001](../requirements/functional/obs/FR-OBS-001.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [FR-OLAP-001](../requirements/functional/olap/FR-OLAP-001.md) | 任务未完成 TASK-OLAP-001、缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [FR-PLAN-001](../requirements/functional/plan/FR-PLAN-001.md) | 缺少匹配的通过证据 |
@@ -77,8 +77,6 @@
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-FILE-001](../tasks/5.0.0/M5/TASK-FILE-001.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-FILE-002](../tasks/5.0.0/M5/TASK-FILE-002.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-JDBC-006](../tasks/5.0.0/M5/TASK-JDBC-006.md) |
-| 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-LAKE-001](../tasks/5.0.0/M5/TASK-LAKE-001.md) |
-| 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-LAKE-002](../tasks/5.0.0/M5/TASK-LAKE-002.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-OLAP-001](../tasks/5.0.0/M5/TASK-OLAP-001.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-PERF-002](../tasks/5.0.0/M5/TASK-PERF-002.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-CLI-001](../tasks/5.0.0/M6/TASK-CLI-001.md) |

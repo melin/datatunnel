@@ -311,11 +311,11 @@
     },
     "TASK-LAKE-001": {
       "revision": 1,
-      "digest": "b92e4b37451ff7e7aae6a29d7ff454af9ad85569f2ef81099d2613af59fcee00"
+      "digest": "e92e0ec17e8b10a7610080f04d3847af52f4b1fe4ffece9f902e75cb4845610b"
     },
     "TASK-LAKE-002": {
       "revision": 1,
-      "digest": "751fd780c9d5fb750c20d4327b91c67b63a3627a38a666b4ac2805de8f254542"
+      "digest": "6fa57d8e290f0d7de3a2f0dd073eddd48a41c92d957ff537dc73f377216d5e7f"
     },
     "TASK-MIGRATION-001": {
       "revision": 1,
