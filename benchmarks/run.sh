@@ -22,6 +22,15 @@ for i in {1..60}; do
   sleep 1
 done
 docker exec "$id" pg_isready -h 127.0.0.1 -U postgres -q
-"$JAVA_HOME/bin/java" -Xmx2g --add-opens=java.base/java.nio=ALL-UNNAMED --add-opens=java.base/java.lang.invoke=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.base/sun.nio.ch=ALL-UNNAMED -cp ".:$DT_CP" Baseline "$port" >"$out/spark.log" 2>&1
+cpu_snapshot() {
+  docker exec "$id" cat /sys/fs/cgroup/cpu.stat >"$out/cpu-$1.txt"
+}
+jvm=()
+if [[ ${DT_DIAGNOSTICS:-0} == 1 ]]; then
+  cpu_snapshot before
+  jvm+=("-Xlog:gc:file=$out/gc.log:uptime,level,tags")
+fi
+"$JAVA_HOME/bin/java" ${jvm[@]+"${jvm[@]}"} -Xmx2g --add-opens=java.base/java.nio=ALL-UNNAMED --add-opens=java.base/java.lang.invoke=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.base/sun.nio.ch=ALL-UNNAMED -cp ".:$DT_CP" Baseline "$port" >"$out/spark.log" 2>&1
+if [[ ${DT_DIAGNOSTICS:-0} == 1 ]]; then cpu_snapshot after; fi
 docker logs "$id" >"$out/postgres.log" 2>&1
 grep '^RESULT ' "$out/spark.log" >"$out/results.txt"

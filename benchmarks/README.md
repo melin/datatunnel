@@ -15,3 +15,22 @@ python3.11 -B -m unittest discover benchmarks
 - 每表第一次走未预热的 Spark 查询路径，随后三次复用会话。未手动清除主机或数据库缓存，不把首次耗时当作物理冷盘指标。规划从 read 入口计至返回 Dataset。总耗时包含规划、加载与核对。P95 为该轮 Task 时长最近秩，字节速只统计 payload。
 - 文件复制通过 Hadoop 本地文件系统执行 DistCp，按相对路径逐个比较 SHA-256。复制后在第二次核对前删除一份目标文件，只把完整副本的耗时写入基线。覆盖测试在临时库走 truncate，按主键唯一性、范围、数量与排序摘要复核。此处未评估故障安全。
 - 在相同硬件、网络和配置下使用 `--previous /path/to/prior.json`。任一表三次热运行行速逐次均低于对应历史值的 90% 时，必须提供 `--reason` 记录调查结论，仍以状态 2 退出。无历史结果只报告首次基准。结果不外推到远程文件系统或集群。
+
+## JDK 11 交叉复测
+
+使用相同 Spark 运行时、绝对路径和两套解压的应用包。A 是原包，B 是待验证包。每次运行使用独立数据库，两批合计四对，各方向两对。下列脚本需要 Linux cgroup v2 容器。JVM 日志仅统计 Spark 进程，CPU 计数仅统计 PostgreSQL 容器，在数据库就绪后和 Spark 退出后采集。
+
+```bash
+set -e
+export DT_DIAGNOSTICS=1
+for name in A1 B1 B2 A2 B3 A3 A4 B4; do
+  case "$name" in
+    A*) export DT_CP="$CONTROL_CP" ;;
+    B*) export DT_CP="$CANDIDATE_CP" ;;
+  esac
+  bash benchmarks/run.sh "$OUT/$name"
+done
+python3.11 -B benchmarks/diagnose.py "$OUT" > "$OUT/diagnostics.json"
+```
+
+每对按相同输入和配置检查三个热样本，任一对触发原有回退规则都以 2 退出。报告中的比值和中位数仅用于解释。整轮累计 GC 暂停和限流计数不能归因给某个查询。
