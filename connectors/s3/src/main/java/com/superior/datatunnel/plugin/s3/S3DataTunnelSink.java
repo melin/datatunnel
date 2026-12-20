@@ -89,7 +89,7 @@ public class S3DataTunnelSink implements DataTunnelSink {
             if (StringUtils.isNotBlank(sinkOption.getFsClientImpl())) {
                 hadoopConf.set(S3Configs.AWS_S3A_CLIENT_IMPL, sinkOption.getFsClientImpl());
             } else {
-                hadoopConf.set(S3Configs.OSS_S3A_CLIENT_IMPL, "org.apache.hadoop.fs.s3a.S3AFileSystem");
+                hadoopConf.set(S3Configs.AWS_S3A_CLIENT_IMPL, "org.apache.hadoop.fs.s3a.S3AFileSystem");
             }
         } else if (sinkType == DataSourceType.OSS) {
             if (StringUtils.isNotBlank(sinkOption.getAccessKey())) {

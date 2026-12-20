@@ -17,6 +17,8 @@
         <module>hive</module>
         <module>jdbc</module>
         <module>lake</module>
+        <module>s3</module>
+        <module>hdfs</module>
     </modules>
 
     <dependencies>
@@ -35,12 +37,10 @@
             </activation>
             <modules>
                 <module>clickhouse</module>
-                <module>hdfs</module>
                 <module>kafka</module>
                 <module>doris</module>
                 <module>starrocks</module>
                 <module>cassandra</module>
-                <module>s3</module>
                 <module>ftp</module>
                 <module>redshift</module>
                 <module>snowflake</module>
