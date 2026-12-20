@@ -5,7 +5,7 @@ type: task
 title: 存量任务回退演练
 domain: MIGRATION
 revision: 1
-status: IN_REVIEW
+status: DONE
 size: M
 targetVersion: 5.0.0
 milestone: M6
@@ -23,6 +23,11 @@ components:
 - docs/planning
 verification:
 - end-to-end
+completion:
+  commit: 4d650aa8f141749a528b0c7840844a94b0abebdf
+  report: specs/reports/5.0.0/M6/TASK-MIGRATION-001.md
+  expected: 比较结果后仅切换一位写入者，再模拟回退，核对记录旧新状态和目标一致的恢复点。目标部分发布且结果未知，核对冻结切换并保留现场
+  actual: 四组均通过四次执行和一次解析，旧新旧三批键值摘要相同。第四批仅一行时保留最后成功批次 3 并拒绝切换及重放
 ---
 
 # TASK-MIGRATION-001 · 存量任务回退演练
