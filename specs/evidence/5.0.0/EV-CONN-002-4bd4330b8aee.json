@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "1.0",
+  "evidenceId": "EV-CONN-002-4bd4330b8aee",
+  "testCaseId": "TC-CONN-002",
+  "testRevision": 1,
+  "requirements": {
+    "TR-CONN-001": 1
+  },
+  "criteria": [
+    "AC-TR-CONN-001-02"
+  ],
+  "environment": "host",
+  "environmentDetails": {
+    "platform": "macOS arm64",
+    "spark": "3.5.8",
+    "java": "17",
+    "runner": "local[2]"
+  },
+  "version": "5.0.0",
+  "gitCommit": "4bd4330b8aeed3fe6a608744591740130a52f11c",
+  "artifactDigest": "sha256:cff8f7da5b8a69098b174c9b2bb7c54362037f96c0b2a7b05c81c07d4813a65c",
+  "method": "review",
+  "result": "PASSED",
+  "executedAt": "2026-12-19T16:05:06.199369+00:00",
+  "expected": "仅有读包时提示缺写",
+  "actual": "reader-only.tar.gz 样例写方向显示声明缺包且 NOT_RUN",
+  "reportPath": "specs/reports/5.0.0/M0/TASK-CONN-001.md"
+}

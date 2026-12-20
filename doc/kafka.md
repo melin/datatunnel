@@ -7,6 +7,7 @@
 | 参数key               | 数据类型    | 是否必填  | 默认值  | 描述                                                                                                                                                   |
 |:--------------------|:--------| :-----   |:-----|:-----------------------------------------------------------------------------------------------------------------------------------------------------|
 | format              | string  |√          |      | 支持：json，text                                                                                                                                         |
+| deliveryGuarantee | string | | at-least-once | 普通消息微批重放语义。仅接受 at-least-once。 |
 | subscribe           | string  |          |      | kafka topic, 多个topic逗号分割                                                                                                                             |
 | servers             | string  |          |      | kafka 服务器地址                                                                                                                                          |
 | includeHeaders      | boolean |          |      | 输出kafka 消息元数据信息，在transform 可以直接使用元数据字段。包含：kafka_key, kafka_topic, kafka_timestamp, kafka_timestampType, kafka_partition, kafka_offset, kafka_headers |
@@ -17,7 +18,15 @@
 | properties.*        | string  |          |      | 其它参数参考：https://spark.apache.org/docs/latest/structured-streaming-kafka-integration.html                                                                                                                                                     |
 
 
-> 基于spark streaming kafka 实现，
+#### 停止和重放
+
+Kafka 源负责启动流和等待终止。主动停止已启动的查询后命令正常结束。目标写入失败时保留流异常及其原因。停止成功不表示所有待消费的偏移都已提交。
+
+普通消息源在启动前检查 `deliveryGuarantee`。请求 `exactly-once` 会直接失败，原 checkpoint 保持不变。参数放在 SOURCE OPTIONS 顶层。每个查询使用独立的持久 checkpoint。
+
+- Kafka 追加及 Iceberg 微批追加都可能重放已写入的数据。目标写入与 Spark checkpoint 没有共同事务。同一个 batchId 再次执行可能产生重复行。
+- Iceberg 按键合并会对批内同键行去重。没有排序规则时可选中任一输入值，不保证最新值。
+- 该设置只描述重放语义。请另行确保偏移仍可用、目标持久化与 checkpoint 可恢复。默认 failOnDataLoss=false 可能跳过已过期偏移。Log 仅用于观察，其他目标需要分别验证。
 
 ### Kafka Writer
 

@@ -1,0 +1,3 @@
+#!/bin/sh
+set -eu
+exec tools/requirements/dt-req commit-check --message-file "$1"

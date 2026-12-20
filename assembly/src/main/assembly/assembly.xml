@@ -8,9 +8,27 @@
     </formats>
     <includeBaseDirectory>true</includeBaseDirectory>
 
+    <fileSets>
+        <fileSet>
+            <directory>src/main/bin</directory>
+            <outputDirectory>bin</outputDirectory>
+            <fileMode>0755</fileMode>
+        </fileSet>
+        <fileSet>
+            <directory>../dev/cli</directory>
+            <outputDirectory>/</outputDirectory>
+            <includes>
+                <include>troubleshooting.md</include>
+            </includes>
+        </fileSet>
+    </fileSets>
+
     <dependencySets>
         <dependencySet>
+            <outputFileNameMapping>${artifact.file.name}</outputFileNameMapping>
             <excludes>
+                <!-- Optional MongoDB codec for Java records requires Java 17. -->
+                <exclude>org.mongodb:bson-record-codec:jar</exclude>
                 <exclude>com.superior.datatunnel:datatunnel-assembly:jar</exclude>
                 <exclude>*:commons-collections4:jar</exclude>
                 <exclude>*:commons-compress:jar</exclude>

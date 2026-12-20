@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "1.0",
+  "evidenceId": "EV-M6-CLI-003-spark-4.1-jdk17-e0617069",
+  "testCaseId": "TC-CLI-003",
+  "testRevision": 1,
+  "requirements": {
+    "FR-CLI-002": 1
+  },
+  "criteria": [
+    "AC-FR-CLI-002-01",
+    "AC-FR-CLI-002-02"
+  ],
+  "environment": "spark-4.1-jdk17",
+  "environmentDetails": {
+    "os": "macOS arm64",
+    "spark": "4.1.2",
+    "scala": "2.13.17",
+    "jdk": "17",
+    "storage": "H2 2.3.232 / local files / SQLite rehearsal",
+    "scope": "internal local only"
+  },
+  "version": "5.0.0",
+  "gitCommit": "e06170690580397b6b65bb578d32f84624d43ac5",
+  "artifactDigest": "sha256:7f596416cde2708702ecc48edda29e55ff4f9a61f2845dd655b8f48f67339f91",
+  "method": "end-to-end",
+  "result": "PASSED",
+  "executedAt": "2026-12-20T05:15:36.484905+00:00",
+  "expected": "依赖正常时通过，冲突或缺失时拒绝",
+  "actual": "doctor 成功，混入不同 Scala 和移除 MySQL 驱动分别返回非零和修复提示",
+  "reportPath": "specs/reports/5.0.0/M6/spark-4.1-jdk17.md"
+}

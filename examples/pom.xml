@@ -5,7 +5,7 @@
     <parent>
         <groupId>com.superior.datatunnel</groupId>
         <artifactId>datatunnel</artifactId>
-        <version>4.2.0</version>
+        <version>5.0.0-SNAPSHOT</version>
     </parent>
 
     <artifactId>examples</artifactId>
@@ -119,12 +119,12 @@
 
         <dependency>
             <groupId>io.delta</groupId>
-            <artifactId>delta-spark_2.13</artifactId>
+            <artifactId>delta-spark_${scala.bin.version}</artifactId>
             <version>${delta.version}</version>
         </dependency>
         <dependency>
             <groupId>org.apache.paimon</groupId>
-            <artifactId>paimon-spark-4.0_2.13</artifactId>
+            <artifactId>paimon-spark-3.5_${scala.bin.version}</artifactId>
             <version>${paimon.version}</version>
         </dependency>
         <dependency>
@@ -134,7 +134,7 @@
         </dependency>
         <dependency>
             <groupId>org.apache.iceberg</groupId>
-            <artifactId>iceberg-spark-runtime-4.1_2.13</artifactId>
+            <artifactId>iceberg-spark-runtime-3.5_${scala.bin.version}</artifactId>
             <version>${iceberg.version}</version>
         </dependency>
 

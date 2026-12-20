@@ -314,7 +314,7 @@ public class JdbcDataTunnelSource implements DataTunnelSource {
         return new JDBCOptions(url, dbtable, javaMapToScala(params));
     }
 
-    private static scala.collection.immutable.Map<String, String> javaMapToScala(Map<String, String> params) {
+    static scala.collection.immutable.Map<String, String> javaMapToScala(Map<String, String> params) {
         scala.collection.mutable.Map scalaMap = JavaConverters.mapAsScalaMap(params);
         Object obj = Map$.MODULE$.<String, String>newBuilder().$plus$plus$eq(scalaMap.toSeq());
         Object result = ((scala.collection.mutable.Builder<?, ?>) obj).result();
@@ -489,17 +489,9 @@ public class JdbcDataTunnelSource implements DataTunnelSource {
 
             LogUtils.info("ExecTimes: {}, table {} record count: {}", execTimes, fullTableName, count);
 
-            Object minObj = resultSet.getObject("min_value");
-            if (minObj != null) {
-                LogUtils.info("table {} min rowid hash value: {}", fullTableName, minObj);
-                sourceOption.setLowerBound(minObj.toString());
-            }
-
-            Object maxObj = resultSet.getObject("min_value");
-            if (maxObj != null) {
-                LogUtils.info("table {} max rowid hash value: {}", fullTableName, maxObj);
-                sourceOption.setUpperBound(maxObj.toString());
-            }
+            // Options are shared across tables. An empty aggregate must clear both bounds.
+            sourceOption.setLowerBound(resultSet.getString("min_value"));
+            sourceOption.setUpperBound(resultSet.getString("max_value"));
 
             int numPartitions = (int) Math.ceil((double) count / partitionRecordCount);
             if (numPartitions == 0) {

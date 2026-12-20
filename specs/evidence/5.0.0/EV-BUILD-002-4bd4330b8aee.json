@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "1.0",
+  "evidenceId": "EV-BUILD-002-4bd4330b8aee",
+  "testCaseId": "TC-BUILD-002",
+  "testRevision": 1,
+  "requirements": {
+    "TR-BUILD-001": 1
+  },
+  "criteria": [
+    "AC-TR-BUILD-001-02"
+  ],
+  "environment": "host",
+  "environmentDetails": {
+    "os": "macOS arm64",
+    "jdk": "17.0.13",
+    "maven": "3.9.16",
+    "spark": "3.5.8",
+    "scala": "2.12.18",
+    "repository": "empty Maven local repository per clone, file mirror without DataTunnel artifacts"
+  },
+  "version": "5.0.0",
+  "gitCommit": "4bd4330b8aeed3fe6a608744591740130a52f11c",
+  "artifactDigest": "sha256:cff8f7da5b8a69098b174c9b2bb7c54362037f96c0b2a7b05c81c07d4813a65c",
+  "method": "build",
+  "result": "PASSED",
+  "executedAt": "2026-12-19T15:41:56.429908+00:00",
+  "expected": "第二个空仓库重新构建",
+  "actual": "两次独立 checkout 和空 Maven 本地仓库 verify 成功，均无工作区差异，未解析外部 DataTunnel 父包",
+  "reportPath": "specs/reports/5.0.0/M0/TASK-BUILD-001.md"
+}

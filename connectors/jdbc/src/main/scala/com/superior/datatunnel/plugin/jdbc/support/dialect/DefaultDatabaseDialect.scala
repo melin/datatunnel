@@ -10,7 +10,7 @@ import org.apache.spark.sql.DataFrame
 import org.apache.spark.sql.execution.datasources.jdbc.{JDBCOptions, JdbcOptionsInWrite}
 import org.apache.spark.sql.execution.datasources.jdbc.JdbcUtils.{conf, savePartition}
 import org.apache.spark.sql.jdbc.JdbcDialect
-import org.apache.spark.sql.types.StructType
+import org.apache.spark.sql.types.{DecimalType, StructType}
 
 import java.sql.{Connection, Statement}
 
@@ -105,6 +105,21 @@ class DefaultDatabaseDialect(
       primaryKeys: Array[String]
   ): Unit = {
 
+    if (dataSourceType == DataSourceType.ORACLE || dataSourceType == DataSourceType.SQLSERVER) {
+      tableSchema.foreach { target =>
+        val columns = getColumns(df.schema, tableSchema)
+        require(columns.length == df.schema.length, "JDBC column count mismatch")
+        df.schema.fields.zip(columns).foreach { case (field, column) =>
+          val resolved = target.fields.find(f => jdbcDialect.quoteIdentifier(f.name) == column)
+          (field.dataType, resolved.map(_.dataType)) match {
+            case (source: DecimalType, Some(dest: DecimalType))
+                if source.scale > dest.scale || source.precision - source.scale > dest.precision - dest.scale =>
+              throw new IllegalArgumentException(s"Unsafe decimal conversion for $column from $source to $dest")
+            case _ =>
+          }
+        }
+      }
+    }
     if ("upsert" == writeMode) {
       this.upsertTable(df, tableSchema, options, primaryKeys)
     } else {

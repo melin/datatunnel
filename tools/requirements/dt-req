@@ -1,0 +1,12 @@
+#!/bin/sh
+set -eu
+base=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+cd "$base/../.."
+if [ -x "$base/.venv/bin/python" ]; then
+  python="$base/.venv/bin/python"
+elif command -v python3.11 >/dev/null; then
+  python=python3.11
+else
+  python=python3
+fi
+exec "$python" "$base/dt_req.py" "$@"

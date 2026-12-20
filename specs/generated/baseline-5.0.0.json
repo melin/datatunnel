@@ -1,0 +1,1145 @@
+{
+  "version": "5.0.0",
+  "objects": {
+    "BUG-COMMIT-001": {
+      "revision": 1,
+      "digest": "e335d5b9de7a2011a36b0eab9045525b1504171e459ccb4fcfbf20ebf9b9a1f0"
+    },
+    "BUG-JDBC-001": {
+      "revision": 1,
+      "digest": "b0feeb2ab8f93f730a73edbec999c654a514593a44a7dc669fcea3ab2cbf53c0"
+    },
+    "BUG-KAFKA-001": {
+      "revision": 1,
+      "digest": "a2e22f3e91c9f142a750d02d455bf19e15ff91dba273e376329d16bf6401ef9d"
+    },
+    "BUG-OBS-001": {
+      "revision": 1,
+      "digest": "1f7ea1b92ef5fcf28c5055097f6fafa590eeeadc9c1dfe04ba8a25f9bbd51d3f"
+    },
+    "BUG-OBS-002": {
+      "revision": 1,
+      "digest": "7f5b28dd0cbc73557063d9bf386a4b7f63149a7fd1ed075a17fb62a089eccb45"
+    },
+    "FR-CLI-001": {
+      "revision": 1,
+      "digest": "f847718d0437ff354511d0d4939fdfe5f13659b6f48f79a805c5d542ed01abbd"
+    },
+    "FR-CLI-002": {
+      "revision": 1,
+      "digest": "46e45ce8bc23511db9ade6d37a31ded832ff9de148a43174c80ed93f6924d58d"
+    },
+    "FR-CLI-003": {
+      "revision": 1,
+      "digest": "49a9b2e49a5b482a350ee9dcacb73d3a51672adf1a1421216610d1fb26c4e5e3"
+    },
+    "FR-CLI-004": {
+      "revision": 1,
+      "digest": "b588e3c2c969d4eff8acd693675f69062f3a7b66783111804281b597dc909028"
+    },
+    "FR-CLI-005": {
+      "revision": 1,
+      "digest": "58a63adbbfaaf17bab09c07bc2e03b4cac803879e3e8883f70b7b242b6c6b4b0"
+    },
+    "FR-COMMIT-002": {
+      "revision": 1,
+      "digest": "77a49db31a02365884e5ddba94d9bff867ce97253789f10d83bd4f6ea6a0ecf1"
+    },
+    "FR-CONN-001": {
+      "revision": 1,
+      "digest": "748a9227b63d3fb0d6f17d0e5d964eef77291bb6b8cc5ae908828a88c923f24f"
+    },
+    "FR-CONN-002": {
+      "revision": 1,
+      "digest": "03c5e3cf37a835f986604c0c46490009930614a086350f9ba45bd81655e07ce0"
+    },
+    "FR-CORE-001": {
+      "revision": 1,
+      "digest": "0652da63510253e9b17df6527c1ea6bc601a7ab166194b083685451614ca462f"
+    },
+    "FR-CORE-002": {
+      "revision": 1,
+      "digest": "c60c1d7392c98dd18cee80d674665c622557c1f9f13a4e4432bf10afbafcb5b8"
+    },
+    "FR-CORE-003": {
+      "revision": 1,
+      "digest": "c52821e43cde139ebdb56b5e860ce3055acc6aa79dd27b24dd1644c16770cf96"
+    },
+    "FR-DISTCP-001": {
+      "revision": 1,
+      "digest": "a916fb0fdb1fba5a9e27a2b70b9c56d009d16d51712f204be113f11aea98bb5b"
+    },
+    "FR-EXPORT-001": {
+      "revision": 1,
+      "digest": "7c4920ce86e82910ec82ff14705452d7fef01876236800cece83fd5c45862abc"
+    },
+    "FR-FILE-001": {
+      "revision": 1,
+      "digest": "46838f22d851bbff6dbf5682b1ac08991bf9eaa093a39bb4383161b15b7478a7"
+    },
+    "FR-FILE-002": {
+      "revision": 1,
+      "digest": "6a930c843d3fc0d8304ac079f06fef01dc5d57495db30016280013cad24c6e8f"
+    },
+    "FR-JDBC-001": {
+      "revision": 1,
+      "digest": "aeac07a4df6e2e6901f99ce327921791f1be43aafcff727080ad904a29a86eb6"
+    },
+    "FR-JDBC-002": {
+      "revision": 1,
+      "digest": "9f0753149acf569bac78ef2052c1e1b239bb1e294a448f5183d036ecc88eecaa"
+    },
+    "FR-JDBC-003": {
+      "revision": 1,
+      "digest": "56ef899f1c0f23cdc9dce8546d3f25a824987f67b6182f5bbe16e2a9cc5a2ea0"
+    },
+    "FR-JDBC-004": {
+      "revision": 1,
+      "digest": "bd9ea65f6270a350fe3d52aa02c880aece4a9f37c1943facf4f5fbaf13ddcd65"
+    },
+    "FR-JDBC-005": {
+      "revision": 1,
+      "digest": "fd3463044e6f9705f81916161f94aa1eb99fb28b3d551b4a57f0977e7726323e"
+    },
+    "FR-JOB-001": {
+      "revision": 1,
+      "digest": "17561783dc1ea389e26c2db5901e647ae2b8873b157982ecaac28c8324102bc5"
+    },
+    "FR-JOB-002": {
+      "revision": 1,
+      "digest": "39e2efb77ac24189aad1f0a495317365087b338fa5d35ff9cd5f00d8c68b1f8e"
+    },
+    "FR-JOB-003": {
+      "revision": 1,
+      "digest": "d29e35d770f8051c005fae5e51424fd3bb25f9fe974755091dc27880d0e1a0b7"
+    },
+    "FR-KAFKA-001": {
+      "revision": 1,
+      "digest": "67a42c98b1e1b597c6d80266eee8021213d48d388e5f2e52ffc0d88df0bf75e9"
+    },
+    "FR-KAFKA-002": {
+      "revision": 1,
+      "digest": "27ad54b54925896ca9578237a0237a0950555e3df77337b2a21747459e794742"
+    },
+    "FR-LAKE-001": {
+      "revision": 1,
+      "digest": "936ce3893f519ba8b3026e819524ef2d7d55b92eeb7755eea1002aa7774eec83"
+    },
+    "FR-LAKE-002": {
+      "revision": 1,
+      "digest": "6264caa68a162a15aabedaccf757841619850c4e58edf570020353440da52cb0"
+    },
+    "FR-OBS-001": {
+      "revision": 1,
+      "digest": "17227d80470e4457a6322efd880fb6371bb214398bcb366508e2aaca218051b5"
+    },
+    "FR-OBS-002": {
+      "revision": 1,
+      "digest": "63fe375046484c9c449e2615506f8cbb118befa1b8a65a87e305ac80ef8aa635"
+    },
+    "FR-OLAP-001": {
+      "revision": 1,
+      "digest": "43d6c229b27147dab92f86bce993c2557c49eebd51a3c28c13d8e8c2738850d6"
+    },
+    "FR-PLAN-001": {
+      "revision": 1,
+      "digest": "cd64f9f7e92dbf7131fb043de87537a589ef2c64cfafb727d7b101b56c6f4187"
+    },
+    "FR-SDK-001": {
+      "revision": 1,
+      "digest": "638a51e4782221ec23449127dd3e29eff4e3dbc7c3a86b3a26bdd3b1d0b7e3ee"
+    },
+    "FR-SQL-001": {
+      "revision": 1,
+      "digest": "def2974e284b31474fcf14c31295b9640f4e2760e21324172bbab0c847654168"
+    },
+    "FR-SQL-002": {
+      "revision": 1,
+      "digest": "8281b2dd2a0555a0f589ec52dbe2a6509bbe3cb3173b7e1d6dbb9b9c39930a7f"
+    },
+    "FR-SQL-003": {
+      "revision": 1,
+      "digest": "8cb9f44530e574e6dd5ec5096105fe633a243b176d87ae39c6dc26440ed781fe"
+    },
+    "FR-SQL-004": {
+      "revision": 1,
+      "digest": "b8d3c3d12f2693afd854f1e866c0b4febf2b7764936617df900979585731db89"
+    },
+    "FR-SYNC-001": {
+      "revision": 1,
+      "digest": "3af3daaace2223e4d3ab6e2f089e18be7f46af339c39df5d95b29e29ce63dd42"
+    },
+    "NFR-COMPAT-001": {
+      "revision": 1,
+      "digest": "f169933b201559c77c392fab5ef3ccac26a98a42f7e620e12846053c92d54464"
+    },
+    "NFR-COMPAT-002": {
+      "revision": 1,
+      "digest": "003f23d09d5493760853d31e57d2608ab60df0a2f50c4d48aa9d283f86bd873b"
+    },
+    "NFR-PERF-001": {
+      "revision": 1,
+      "digest": "29fdc6d0066157243a52442698841aecc1063f8124f6a047d496da6964740d39"
+    },
+    "NFR-PERF-002": {
+      "revision": 1,
+      "digest": "5b740acaa276fdb630689b68daa65f06aa31bcac44b3e7afb5e7786d34ad5082"
+    },
+    "NFR-REC-001": {
+      "revision": 1,
+      "digest": "04b47256aa66791ebcfbe9a69b0c8a4f1265aaa0d0e4048d9ad1037559446709"
+    },
+    "NFR-SDK-001": {
+      "revision": 1,
+      "digest": "ebd50d47657ed2e4c56a8aeac8f2a13678f27c645af91eef25df3a384748dc0a"
+    },
+    "NFR-SPARK-001": {
+      "revision": 1,
+      "digest": "0dcdb0f9eca7bb9d0b2450cdd4aa2beb565cc5459ffa6cd49097b983c67a1f82"
+    },
+    "TASK-BUILD-001": {
+      "revision": 1,
+      "digest": "935ffdcdd0617bc1fcae638fbbd46f5dedbcee02402fcab78669152f6fd04512"
+    },
+    "TASK-BUILD-002": {
+      "revision": 1,
+      "digest": "82a67fcc5a31d6e9bbf67667741cc0e0548fea58ad82798706768de5dd637f54"
+    },
+    "TASK-BUILD-003": {
+      "revision": 1,
+      "digest": "05cebb41579818db4683cd46189946427fe153ba7f67806efe4f51dbcb6d1253"
+    },
+    "TASK-BUILD-004": {
+      "revision": 1,
+      "digest": "029309e2ce8b63c2d5dc1d5dc22cc91fbd0c6b3c9389ab620ecfd58e6e5696e9"
+    },
+    "TASK-CLI-001": {
+      "revision": 1,
+      "digest": "ee7f9f9079c4943c878785ba654f768b0473e50fdbf2826114132f6448566b33"
+    },
+    "TASK-CLI-002": {
+      "revision": 1,
+      "digest": "16b59a5904a30e0edeb65f18f3f60b28afdb1da515c3f26448dce596e30bc4ac"
+    },
+    "TASK-CLI-003": {
+      "revision": 1,
+      "digest": "55465c96cfdda0dcd67320d691ecbe8843309c0fcd3df58d1a4cc299872f1234"
+    },
+    "TASK-CLI-004": {
+      "revision": 1,
+      "digest": "6f376c4e44d17b0689a995b9a828ed29c8708fd3815326ea6ee9eb0107d84732"
+    },
+    "TASK-CLI-005": {
+      "revision": 1,
+      "digest": "cdcca132459041483c6a49da375c6a8e5d9f32cdec6d66fdb9effb62446ecde7"
+    },
+    "TASK-CLI-006": {
+      "revision": 1,
+      "digest": "05cddb0efa7e045c14d5ca691a38b94ace1be7da51db635b0fcf653cdc4e0b44"
+    },
+    "TASK-COMMIT-001": {
+      "revision": 1,
+      "digest": "5168ce24ed49c5efddc076d2ed11842009f36707812e77d97a4f1cc1959d948e"
+    },
+    "TASK-COMMIT-002": {
+      "revision": 1,
+      "digest": "04cecdc7ac153659a47ee9f02e4be02d858b59e02bafe81b63a8a43125362ce6"
+    },
+    "TASK-COMPAT-001": {
+      "revision": 1,
+      "digest": "0af944d43c668408abf82bf7e27a4fc754f03067631fbbb6897780dfb6530dba"
+    },
+    "TASK-COMPAT-002": {
+      "revision": 1,
+      "digest": "9a2d0e315c50d8402cd572cbfae530ccc04886aa89e6b7269856c56e9960ee3d"
+    },
+    "TASK-COMPAT-003": {
+      "revision": 1,
+      "digest": "0738a9613b33e832506b32a33af0b022263eb2f7a52a7c0bf3042fd59928e943"
+    },
+    "TASK-CONN-001": {
+      "revision": 1,
+      "digest": "7753ea8efa90cb42ec0f3b22e78a18627b1e73609b242a05aabe9026bce2e06b"
+    },
+    "TASK-CONN-002": {
+      "revision": 1,
+      "digest": "266789661fd14d3c6304767fa3192f1223209a8f33969613589f049aa8315d7c"
+    },
+    "TASK-CONN-003": {
+      "revision": 1,
+      "digest": "2463ecfc058fbba14d2df4cc2cdf75e7152c3fb7207841693d070bd1be0100ec"
+    },
+    "TASK-CONN-004": {
+      "revision": 1,
+      "digest": "5236231ca446529021791773fd495669e0d7ec917d2a3757c7151daf8ae43297"
+    },
+    "TASK-CORE-001": {
+      "revision": 1,
+      "digest": "da5401dbea73a87adfb62789eb74f880fca270e2b0ed357635564cb4126b0ad1"
+    },
+    "TASK-CORE-002": {
+      "revision": 1,
+      "digest": "4b44338bbedefe8da920f47663115fcc9c399bf14e371d9afce3723b47f38ca7"
+    },
+    "TASK-CORE-003": {
+      "revision": 1,
+      "digest": "3417a8384fa3ff1896c0ad70aac39a013081cfe7bf42a959f716539dd0fa3376"
+    },
+    "TASK-DISTCP-001": {
+      "revision": 1,
+      "digest": "df6b1a798075aeaf9702a60524901c463d6febc6dbad7f1ae4a975c7699ac006"
+    },
+    "TASK-EXPORT-001": {
+      "revision": 1,
+      "digest": "fb5ef7f1805b3ec08a30de4b3a0d525ff0e849392a0df9e657ef645f308cf6c5"
+    },
+    "TASK-FILE-001": {
+      "revision": 1,
+      "digest": "4a2a4a605d69092fae946ad646ee53cb588e58500cc3116af185cf3354e1e63e"
+    },
+    "TASK-FILE-002": {
+      "revision": 1,
+      "digest": "1a194025a9af40270807654067fb57159d7a95995c5f3c9fccd519860e4bc311"
+    },
+    "TASK-JDBC-001": {
+      "revision": 1,
+      "digest": "ebe5f46a5940fac73a3cec782f9945bc0a9664554e7e0fcaf3a750462eefaa5a"
+    },
+    "TASK-JDBC-002": {
+      "revision": 1,
+      "digest": "6959b2e8f3ed2c7322e17362497c97edf5b6101111f1deca20ee8301948c1947"
+    },
+    "TASK-JDBC-003": {
+      "revision": 1,
+      "digest": "6cf718c302e0cc96f7b6b118945e4175d504ba54df4f804d63a3bef98784b944"
+    },
+    "TASK-JDBC-004": {
+      "revision": 1,
+      "digest": "b79a220cfa3095d919132dbe0b410aaebd1f88141318a7923b6d8a7a82c5ddb2"
+    },
+    "TASK-JDBC-005": {
+      "revision": 1,
+      "digest": "39b4fc82a808290d3f9ce1e5f7a65ff37f504c577e5b6d9fd5b65fe59b5202f3"
+    },
+    "TASK-JDBC-006": {
+      "revision": 1,
+      "digest": "ee7e9147fd034065f89325235d700f407cd5f08c377582be0053139839aa3bbd"
+    },
+    "TASK-JOB-001": {
+      "revision": 1,
+      "digest": "87706187e4076590e05482510ce077359f79d7e1a54a961b37c00f08b0d5d7a6"
+    },
+    "TASK-JOB-002": {
+      "revision": 1,
+      "digest": "b96f544c744dd9cac9993638a53be6ddeedd9668e849ba107678012479a702da"
+    },
+    "TASK-JOB-003": {
+      "revision": 1,
+      "digest": "cf19588a8d3edda0c79329e4f384c27d25222c4d7c137d20b9bb8a1f3f8de262"
+    },
+    "TASK-KAFKA-001": {
+      "revision": 1,
+      "digest": "ab006eb1cf2099a050556b92ef96e537d144fe102a90968cb409a7708a82ac05"
+    },
+    "TASK-KAFKA-002": {
+      "revision": 1,
+      "digest": "31259969f112038d0300d4e4859027847077c1537d6385d9f0d4747d0fdb3008"
+    },
+    "TASK-LAKE-001": {
+      "revision": 1,
+      "digest": "e92e0ec17e8b10a7610080f04d3847af52f4b1fe4ffece9f902e75cb4845610b"
+    },
+    "TASK-LAKE-002": {
+      "revision": 1,
+      "digest": "6fa57d8e290f0d7de3a2f0dd073eddd48a41c92d957ff537dc73f377216d5e7f"
+    },
+    "TASK-MIGRATION-001": {
+      "revision": 1,
+      "digest": "e46a4cc826e337549aff8e8bd1707326d230055dca450f379cd5ac84444cafd8"
+    },
+    "TASK-MIGRATION-002": {
+      "revision": 1,
+      "digest": "11eaee8f33d48cbbbd9cdc3e27ddf5335a8340d0a3af530d18358320bafd619c"
+    },
+    "TASK-OBS-001": {
+      "revision": 1,
+      "digest": "2da6488ef2a3814721f2b03053eb488422e1709b81a9cf49e9f4a232403c504f"
+    },
+    "TASK-OBS-002": {
+      "revision": 1,
+      "digest": "c9b67ca3d8edbe29945c1b4bd09285f0bf8aae29b5098ced90cc7e84c47c36e5"
+    },
+    "TASK-OBS-003": {
+      "revision": 1,
+      "digest": "d276ee4e30529f724f5daf46ee693a96d3c619314047890872a9a4f6f7c3cde8"
+    },
+    "TASK-OLAP-001": {
+      "revision": 1,
+      "digest": "fe28187066e69ccc54fddf44bcb6ff05f3bccf0424ea1b7164ee93daf98d4e9d"
+    },
+    "TASK-PERF-001": {
+      "revision": 1,
+      "digest": "3129a5d32d433586f8ccb07f066176f7ddd1dd9ae8116ca6c60c73bdff18c529"
+    },
+    "TASK-PERF-002": {
+      "revision": 1,
+      "digest": "583d1f6f28e5aa308b73d6d666b53e609c8f10c98ea523f0ebba8923ddfee448"
+    },
+    "TASK-PLAN-001": {
+      "revision": 1,
+      "digest": "c0877a1aff7b7060195082e65a61654ba98eaff9b4d59373a4371679ec2d4619"
+    },
+    "TASK-REC-001": {
+      "revision": 1,
+      "digest": "e74575c4898e4dfff9e0524dc73068c1c871a5fd7a64253d0db28cc5e94e75b8"
+    },
+    "TASK-RELEASE-001": {
+      "revision": 1,
+      "digest": "ed67a73ad5bd69457c2d8f2411d1c3fbab91259a2b13beb9032c782dd3c7bc33"
+    },
+    "TASK-RELEASE-002": {
+      "revision": 1,
+      "digest": "274c9438fa9b9376987b7b71c0655330b71781d99f02b3d43ee0b8608cae6da5"
+    },
+    "TASK-RELEASE-003": {
+      "revision": 1,
+      "digest": "14c447a55a734aa55d5f311173f213f66c5aa750f9795a5b922172c2a705a48d"
+    },
+    "TASK-RELEASE-004": {
+      "revision": 1,
+      "digest": "621f669f5685ce8e2254a0685b5c39023e7eca3ded793fbf4db0c965602c9678"
+    },
+    "TASK-RELEASE-005": {
+      "revision": 1,
+      "digest": "1f185413608bfae3e0d8c590e97f003cedcc4140d3bf1b3108c940f57e0795ef"
+    },
+    "TASK-SDK-001": {
+      "revision": 1,
+      "digest": "7cfcd7725b1e3c586468b13083fa5a7998b831228d9580de3c8345d9026c64a8"
+    },
+    "TASK-SDK-002": {
+      "revision": 1,
+      "digest": "6e97f32fbc865c0cace1fd6d7b0da4c0430e5d9d34757758adf0d305b6efcb38"
+    },
+    "TASK-SDK-003": {
+      "revision": 1,
+      "digest": "aa3bfdb39a192cc847c210642ba5eb7107a00498f4789041225bd79fae85705a"
+    },
+    "TASK-SPARK-001": {
+      "revision": 1,
+      "digest": "38b5515b0b5bd0e972f6e86be98bb4af2fe1e9b78b0bde8fca63d24df2dd4b7e"
+    },
+    "TASK-SPARK-002": {
+      "revision": 1,
+      "digest": "a2803828e6b8a30cf79af3e6dfcb8fe593e380ed6abe9e5940d637843343dc9b"
+    },
+    "TASK-SPARK-003": {
+      "revision": 1,
+      "digest": "85cbd1f94fd387b6e80e9e6421de72e5d5444063666ea3a882ddad685f5a9cbb"
+    },
+    "TASK-SPARK-004": {
+      "revision": 1,
+      "digest": "16649feb1c20b831ad0ba5f6acbfe67b2cf6592a2e070510ecd2779c42f9f093"
+    },
+    "TASK-SPARK-005": {
+      "revision": 1,
+      "digest": "c621ace0f4634b0a289ac0ddafbbd69c2ea88e361aeb8587e3f05499b2d7ed60"
+    },
+    "TASK-SQL-001": {
+      "revision": 1,
+      "digest": "97c7205ccff77b168b5fdad416181655e9d3b65b7a9f1c236414cfff41431a58"
+    },
+    "TASK-SQL-002": {
+      "revision": 1,
+      "digest": "bc33e3d80abcdc9c915d489ff80b931c11f7c38d668fd8965dd2a10140ae4a37"
+    },
+    "TASK-SQL-003": {
+      "revision": 1,
+      "digest": "78ed6d1c1b4b1714ef65389e8d1db17cdd48fcd2cf0c1551a09b76e51e19014b"
+    },
+    "TASK-SQL-004": {
+      "revision": 1,
+      "digest": "b73edde1b7ab3b61aa1b110dda700041e5f3d7ee94c67c82b4a9f50689561c97"
+    },
+    "TASK-SYNC-001": {
+      "revision": 1,
+      "digest": "a2af4fe6ab42e4d484042a14f2f5d2c493d1c42e990e7f5875a351618583bfd2"
+    },
+    "TASK-TEST-001": {
+      "revision": 1,
+      "digest": "7f9fffda65a292aaac8a61369dbc59ce78d85e11fc3c854ef24c721b7c454e78"
+    },
+    "TASK-TEST-002": {
+      "revision": 1,
+      "digest": "298b9b188d9cec29be972825a810e7fc5461eab70547a0f095d3371a91d29ffb"
+    },
+    "TASK-TEST-003": {
+      "revision": 1,
+      "digest": "fc749e74e7da25a432f0d060626953bc81b6d6fef24847900077f14d1bee508a"
+    },
+    "TC-BUILD-001": {
+      "revision": 1,
+      "digest": "0362b1acf50d0318422fc89c974220a0578e9bf166f94d427e19e2d16c63f225"
+    },
+    "TC-BUILD-002": {
+      "revision": 1,
+      "digest": "f831b8eebc3662a23f023ada2b0fe71797464896d08f4fe24c64645c352ac7ea"
+    },
+    "TC-BUILD-003": {
+      "revision": 1,
+      "digest": "380786f9bebb5e307515294373c8dbcc6e1d9ac7c5f19d22c359ff4c098bb4bd"
+    },
+    "TC-BUILD-004": {
+      "revision": 1,
+      "digest": "37fce85787c4cf22eb1dc7a849d570be853f930c45120d72ee3540287ce58848"
+    },
+    "TC-BUILD-005": {
+      "revision": 1,
+      "digest": "5a10075fd0ce6d3bb70f7ee01dc1dec539ce69603b31a33e2f3e917c478545b1"
+    },
+    "TC-BUILD-006": {
+      "revision": 1,
+      "digest": "8171ff2b56e63eb32d81f71b9475861025b24af06b39af50b8dd5d8600de0ce8"
+    },
+    "TC-CLI-001": {
+      "revision": 1,
+      "digest": "506df7cd585db665a32cd6ff8581365fbd98f264394f535808d109deb6506ba0"
+    },
+    "TC-CLI-002": {
+      "revision": 1,
+      "digest": "2137d6d450931168323e57dc2b777025db0d7f8acd394e3a40d20496d24d1294"
+    },
+    "TC-CLI-003": {
+      "revision": 1,
+      "digest": "e3f158cd455201866eb14bfed47b9459fd78ffd47c3e2a791aa67396d491fc2a"
+    },
+    "TC-CLI-004": {
+      "revision": 1,
+      "digest": "ad75a91904291443a1ae1d295ff9106662ca987aa2d2d96eb6a02dbfb1a4a29f"
+    },
+    "TC-CLI-005": {
+      "revision": 1,
+      "digest": "abc1fe03babad9b57316c7ec4cad0a735945a4654d6274973a24f7f81f806f65"
+    },
+    "TC-CLI-006": {
+      "revision": 1,
+      "digest": "e28ae28d681e883c79153b86fba8e3c59c62829621b34e0c2f7bf702326d2209"
+    },
+    "TC-COMMIT-001": {
+      "revision": 1,
+      "digest": "4291c5c39a33f46d87686c106b08212bfd37b3c957759515201d5df66495e88c"
+    },
+    "TC-COMMIT-002": {
+      "revision": 1,
+      "digest": "0ff3af0d9323555414452c21384aec4e4acc9f4b8d464cebfb2e99c0ad675d53"
+    },
+    "TC-COMPAT-001": {
+      "revision": 1,
+      "digest": "73a8394e129e1c5d9984fd816b1108d5ffb8d24c8536bd52a7c8c16ec1a74915"
+    },
+    "TC-COMPAT-002": {
+      "revision": 1,
+      "digest": "df9d6d5aa43c6924ce4e175aab4cb01661ce63395171dd0034f3eb84111fe7cb"
+    },
+    "TC-COMPAT-003": {
+      "revision": 1,
+      "digest": "7c1da34fcb2450ea17c25849af5434b28ec594d5d8edf8fa7a9b3ebad769170c"
+    },
+    "TC-COMPAT-004": {
+      "revision": 1,
+      "digest": "abc860136effa89223a5dba4939152cdc65ca5466f7a903f77bff39c8a8a1878"
+    },
+    "TC-CONN-001": {
+      "revision": 1,
+      "digest": "9f95ae19fa8fc7f0f3f8d370589a0b92f83fd69f7c1bb08a13a8faa7191f0f73"
+    },
+    "TC-CONN-002": {
+      "revision": 1,
+      "digest": "90fab8c83c95f115659006c4788f3ccdc26c096571bb24c5b8bc94835ee8a4a2"
+    },
+    "TC-CONN-003": {
+      "revision": 1,
+      "digest": "e6d8dfffd6f4e5a478e9acd1fd43001eecb7825898624c64db83e031164f5517"
+    },
+    "TC-CONN-004": {
+      "revision": 1,
+      "digest": "9098c1f6266e8a7ac9a33f2005e31769b28e5d53767402fd3458581bc555d70b"
+    },
+    "TC-CONN-005": {
+      "revision": 1,
+      "digest": "b29aecd353e51cefe2fb1d9c06a537e2c9ea47d5b9b8d3489f2da442c4f61e25"
+    },
+    "TC-CONN-006": {
+      "revision": 1,
+      "digest": "8bb527b34a1b43aaefa2ea2c87588acdab5b3550c6d61f35316cbb1d461c59e5"
+    },
+    "TC-CONN-007": {
+      "revision": 1,
+      "digest": "97d8eb58e999d6d80d522331c7bdc2cea0812c2e2e93840aed4630fc38123104"
+    },
+    "TC-CONN-008": {
+      "revision": 1,
+      "digest": "857cd19983dc126e702aca51aa2cb2e1d8971f61b58bd36fe8dc27c24ba0bb49"
+    },
+    "TC-CORE-001": {
+      "revision": 1,
+      "digest": "5ac46bae0c0abc75a3910314a6d18c37a8f826252b32dbeafcf2b238d094b78a"
+    },
+    "TC-CORE-002": {
+      "revision": 1,
+      "digest": "8d9d3839db941371484e003ef85e3e37d375a45643d443c91548788e60c39619"
+    },
+    "TC-CORE-003": {
+      "revision": 1,
+      "digest": "b0f83f6676aae450c3afb91c89e83dc49194d45d75717a15056e24e8c34f608f"
+    },
+    "TC-CORE-004": {
+      "revision": 1,
+      "digest": "21221c4bc03f3fab403f05ee8c6bdd123f2c40ab0873fd6907406b5d9f56d5d0"
+    },
+    "TC-CORE-005": {
+      "revision": 1,
+      "digest": "11beecf501d03da8a07bb6621adb50ea21b8de3624dd7a2bf0b66d38324a09fd"
+    },
+    "TC-CORE-006": {
+      "revision": 1,
+      "digest": "b3dabf1451cdf93716fc9e84cf76160dab7614fa617386b4e92ef7a9a158c9d6"
+    },
+    "TC-DISTCP-001": {
+      "revision": 1,
+      "digest": "1dc1deb0cb203f12e8da81847d2a271346e2b9d95ea322ea8fae6857a6c18dde"
+    },
+    "TC-DISTCP-002": {
+      "revision": 1,
+      "digest": "be6f2c7550788a285de73f650f5cb8dddcd04bc6b31d7a361f331511a855e7f1"
+    },
+    "TC-EXPORT-001": {
+      "revision": 1,
+      "digest": "c553c679eed55559ace00ab26a658afe9ee11e676522618b9b90c8086d161ec8"
+    },
+    "TC-EXPORT-002": {
+      "revision": 1,
+      "digest": "ed9d67710b0a13f5cc4f073fe391c3b56083a59cb6c52c500dd56f22631a6dea"
+    },
+    "TC-FILE-001": {
+      "revision": 1,
+      "digest": "3821e384ac430448604fe6ba91363f681397ea8cf40ac5fc8c2158d2d38f252b"
+    },
+    "TC-FILE-002": {
+      "revision": 1,
+      "digest": "217d4ed4d57df1c10314584ad3db7cc58a7d10dc09775e0bec6dbd7501d5a644"
+    },
+    "TC-FILE-003": {
+      "revision": 1,
+      "digest": "3fb0c8bc35fb66a06a5d4c2de5dfeecd6a199a35d2d4f46dd2e0a00f485e9790"
+    },
+    "TC-FILE-004": {
+      "revision": 1,
+      "digest": "3ca8b0a57bbc4f33c048fd4779a8ec15233e8b31b3ecc9c20fe040253df36f9f"
+    },
+    "TC-JDBC-001": {
+      "revision": 1,
+      "digest": "b9389bcf9364d8c0971a0f5af75f5b11c582a6b4f6e80c414961391a8d364866"
+    },
+    "TC-JDBC-002": {
+      "revision": 1,
+      "digest": "f5510f744f7278edb985d0647f20e889b9a09224854e06599f2bfa2de069e73c"
+    },
+    "TC-JDBC-003": {
+      "revision": 1,
+      "digest": "061780c21e952850d98915869e907d7165c80d036eb23c4344665f227d2f9ce2"
+    },
+    "TC-JDBC-004": {
+      "revision": 1,
+      "digest": "aed026e8e33fc0598c399088635f397ddda157e727bb12508e499f02e05c1f53"
+    },
+    "TC-JDBC-005": {
+      "revision": 1,
+      "digest": "59553d0ede840aeb3283b8b1c98353de7fb6058c49cf51ca7ab6b2c1974b4c33"
+    },
+    "TC-JDBC-006": {
+      "revision": 1,
+      "digest": "e5339ed576a3f3be01d6f463f141ec3954516a9cae75f922f0ff08fa27689af5"
+    },
+    "TC-JDBC-007": {
+      "revision": 1,
+      "digest": "e20d64a1a23583d641db54b71785bf52e7a8a1f25ab2a04ee6739fa6190622b3"
+    },
+    "TC-JDBC-008": {
+      "revision": 1,
+      "digest": "11f6aac4491b0ba74bbfac135657ae53b4a222af7b7a735bd0950c921c241b89"
+    },
+    "TC-JDBC-009": {
+      "revision": 1,
+      "digest": "b7e5d08023535e82fff4c4e15a9e10491515bc891d6359e490948c66d9b184dd"
+    },
+    "TC-JDBC-010": {
+      "revision": 1,
+      "digest": "677c970e9e35b01ae7d1d49b9407a35168f66284e9249e34cdcfdb8e999631c5"
+    },
+    "TC-JDBC-011": {
+      "revision": 1,
+      "digest": "fc856ce97a9e4ff4c8b77d4bf884f0aedf284fc88108b20b066250a7f17f8172"
+    },
+    "TC-JDBC-012": {
+      "revision": 1,
+      "digest": "affb1be2936f05ea84efe77261e014dfd6db2e564c500e0a47d8e3cd0b292123"
+    },
+    "TC-JOB-001": {
+      "revision": 1,
+      "digest": "91731232494556211deef982f2286d9df6aafeb61009c63bf3f7b3fee7899958"
+    },
+    "TC-JOB-002": {
+      "revision": 1,
+      "digest": "b0bafea07211a91be0d2bd1106a346f1139c24225b45585dd64068643eb4a3e5"
+    },
+    "TC-JOB-003": {
+      "revision": 1,
+      "digest": "d9d00798739f3e3a1aae25829142de826d60b88fb29b2479c5de56040c398b40"
+    },
+    "TC-JOB-004": {
+      "revision": 1,
+      "digest": "205018298ab53c04a49e49065a309cc99858382773fb2c6bbd218ed1d5b8d516"
+    },
+    "TC-JOB-005": {
+      "revision": 1,
+      "digest": "16d6ff4c4349e3c75d3db4182d0ad0e57c2a6b9f605dc4d7d6d41e6814e6d13f"
+    },
+    "TC-JOB-006": {
+      "revision": 1,
+      "digest": "cb1ba5304b1b9f3d63323d9e103104c0819839d8289f5a1dd517a56a00f6cb73"
+    },
+    "TC-KAFKA-001": {
+      "revision": 1,
+      "digest": "fab0de0daa0d6d9c63b477ec96c0f392caa737a74f833009c71776fedb8959eb"
+    },
+    "TC-KAFKA-002": {
+      "revision": 1,
+      "digest": "eac131f513d6bf68aa04b057647abb31011be877bf84578fb0a48a0dc1687a2b"
+    },
+    "TC-KAFKA-003": {
+      "revision": 1,
+      "digest": "07b70024897d219c84640ec9b6a539c0bf836623fec7ab6acfcdf1308d31635b"
+    },
+    "TC-KAFKA-004": {
+      "revision": 1,
+      "digest": "8d84c645d3206ad69e3500391923e1d6f885806ed02a52c8a6b61055a799ae2a"
+    },
+    "TC-LAKE-001": {
+      "revision": 1,
+      "digest": "77464eec0c574561f66e8fcd5c3f508fd9732657d98426471241d0a13b7b5da1"
+    },
+    "TC-LAKE-002": {
+      "revision": 1,
+      "digest": "ddd0dd0954f5160733d88c24bef3032bf52090ea29191f42e471bfe84d607915"
+    },
+    "TC-LAKE-003": {
+      "revision": 1,
+      "digest": "1574816d991a0e87469ce0d9a6ff196cafe51101e27c6d6a30b6e448549635b5"
+    },
+    "TC-LAKE-004": {
+      "revision": 1,
+      "digest": "f30c36c9b5138732f22c01f407ef83a98557cb9a46b723b7a567ef988a8a1cb7"
+    },
+    "TC-MIGRATION-001": {
+      "revision": 1,
+      "digest": "28a7b10808b9cfa8963ab53162d2ea9554788341b1a7123786e40cb65f5867b8"
+    },
+    "TC-MIGRATION-002": {
+      "revision": 1,
+      "digest": "5ec558ed1ce338825768efb74330383a3f2bf10851485c9e43aa80fbfab11622"
+    },
+    "TC-OBS-001": {
+      "revision": 1,
+      "digest": "32ea7385468c2051e44ed1090d2ef4b349aa29bd0df1a50a85d2b9ee86cbcc16"
+    },
+    "TC-OBS-002": {
+      "revision": 1,
+      "digest": "3b85cd44deba1cf879cea033754e238a52289fd7879919953046442a518aa514"
+    },
+    "TC-OBS-003": {
+      "revision": 1,
+      "digest": "a27f52defefb95bc9a2383b837aea3161d856efb189a76c629ffd4e079c5c0f1"
+    },
+    "TC-OLAP-001": {
+      "revision": 1,
+      "digest": "3fd3a8dbe355910ce6da782daf904320f5a59704566e6e6f82204e6389cd923c"
+    },
+    "TC-OLAP-002": {
+      "revision": 1,
+      "digest": "0d7da0d57de947d22858abc593cbcb38c9941bece82529cd7bc31394d298b214"
+    },
+    "TC-PERF-001": {
+      "revision": 1,
+      "digest": "8dfda08379b088a16be991ed2a5dfb9be624bea186603127cc59f33361f38ac2"
+    },
+    "TC-PERF-002": {
+      "revision": 1,
+      "digest": "27ca8d6f441a3c3498f459fc8cee9e27239acda1f0506e04ad92b4c15c675d6d"
+    },
+    "TC-PERF-003": {
+      "revision": 1,
+      "digest": "0b51ee068b19485702ef19f84cce8d40dc14b24b6b72a59fb0ea50564ca7b8bf"
+    },
+    "TC-PERF-004": {
+      "revision": 1,
+      "digest": "45dcbb3375fee1763c2dbae6feca479af3147a03e0d30bb2115c83c61ba64af9"
+    },
+    "TC-PLAN-001": {
+      "revision": 1,
+      "digest": "45dbce445b0adb501603d2256cdae1692545042d44df8c29c24e99667492144f"
+    },
+    "TC-PLAN-002": {
+      "revision": 1,
+      "digest": "89d6130b6ea0ac476c8354d509037bea51338e34b4c5370f9d545e0c64437c95"
+    },
+    "TC-REC-001": {
+      "revision": 1,
+      "digest": "4d7917d1f260ef02534c9949fe4128a26d5dc09f173f257cc48f907bb3a26747"
+    },
+    "TC-REC-002": {
+      "revision": 1,
+      "digest": "4fbc6545da1c594acdf195ccb0c7b5e063c5c070444a1471cda73d790a5814d9"
+    },
+    "TC-RELEASE-001": {
+      "revision": 1,
+      "digest": "94050297c9f6d0f5ed2d53f380f695f95cea6c858432f0201fec814a821853f8"
+    },
+    "TC-RELEASE-002": {
+      "revision": 1,
+      "digest": "c44d8cf1fdecd77a1263fefd620da996a0aec183e3e931475f9d1b68a6825846"
+    },
+    "TC-RELEASE-003": {
+      "revision": 1,
+      "digest": "89f45559585c892c82c74e7670933833ca6500bc3593eb9b87fcbfc2789e334e"
+    },
+    "TC-RELEASE-004": {
+      "revision": 1,
+      "digest": "0fc55288040d870dea98c47049437eaf3eb194eb4c596482ba0c2fa84d9b6ab9"
+    },
+    "TC-RELEASE-005": {
+      "revision": 1,
+      "digest": "a2803afb2db13598d622cdb17eda31d70cc1d4843ee7e5eb61b6684a77ed4a73"
+    },
+    "TC-SDK-001": {
+      "revision": 1,
+      "digest": "395191928366eb9bbdedb7c3f35c336603341f27393f9f8c0278fdc2adb90a9f"
+    },
+    "TC-SDK-002": {
+      "revision": 1,
+      "digest": "cf60b1b7286f756cecfdb6db094dbebb569ef4bc4d7259137011762b189641e1"
+    },
+    "TC-SDK-003": {
+      "revision": 1,
+      "digest": "5c8e5ef88ddddba330b61c1fd6942899b32877fdbf1fd02768a691e4befb20e5"
+    },
+    "TC-SDK-004": {
+      "revision": 1,
+      "digest": "7c24a838847496ad5e93b3022895d7d82714d5d882a46b68b92a4e6664185601"
+    },
+    "TC-SDK-005": {
+      "revision": 1,
+      "digest": "be50e7651ac77d6cd00f976d32e88e9d5b7c6ad7f74580c3482fa2c3cc77c058"
+    },
+    "TC-SDK-006": {
+      "revision": 1,
+      "digest": "6ef4420c3c40c7a818f6cd3635ff1b501efbcca6780aafb2a374572000db030c"
+    },
+    "TC-SPARK-001": {
+      "revision": 1,
+      "digest": "c79f064f9ed0856fab35bfe1e667c6cf996653ae159fa86e0725c3001ed63492"
+    },
+    "TC-SPARK-002": {
+      "revision": 1,
+      "digest": "b46f9807442e1366105ac123673e2a281b5bc3ab2a00649dd89969e83e5d5449"
+    },
+    "TC-SPARK-003": {
+      "revision": 1,
+      "digest": "dab078bc5aa2a173abe239ee652294c6c2ba5f2f6b47eff9e0bc4c0dc194bb32"
+    },
+    "TC-SPARK-004": {
+      "revision": 1,
+      "digest": "c1de7bd698a683c95075c783b695ace60d5cfc23bdc044d1a7221319328f90d4"
+    },
+    "TC-SPARK-005": {
+      "revision": 1,
+      "digest": "03f3c7ac61e9b97e27207260a3885d5bef0730e4ec00210dba8b972ba8d2c920"
+    },
+    "TC-SPARK-006": {
+      "revision": 1,
+      "digest": "c8a5fc2704d30d6f879225998f97df24b08b1bac1d41caf93fa835bab20ee2d6"
+    },
+    "TC-SPARK-007": {
+      "revision": 1,
+      "digest": "41aa1505f32d7c16a8811e578a692acd2851d42b8c6a9cb0b84c3df7cbfdfb19"
+    },
+    "TC-SPARK-008": {
+      "revision": 1,
+      "digest": "753f0f6286fe90579f6a4fabfbaabc3d7fcfc559dbb53dd039b51257f62093d0"
+    },
+    "TC-SPARK-009": {
+      "revision": 1,
+      "digest": "40afcd6423a8cc037d79c115740bd1cff6aeb83142e9609f063f78c5136b4694"
+    },
+    "TC-SPARK-010": {
+      "revision": 1,
+      "digest": "ac00374bc6435f28ef9045e85490b0cf6d4655f22ea41b1b31224af3d811c7c5"
+    },
+    "TC-SQL-001": {
+      "revision": 1,
+      "digest": "0dc8822ede9de3e51c45dfd75f4a20e073e650746233daf8ef88efae91646b2f"
+    },
+    "TC-SQL-002": {
+      "revision": 1,
+      "digest": "5d3376efede411430481ead176e89e2f0db2a9e54673c0e64a00759c783afc5b"
+    },
+    "TC-SQL-003": {
+      "revision": 1,
+      "digest": "2da36b821093a35add745622d33a2b0aa1915a0498f606792e81dc1867f89c71"
+    },
+    "TC-SQL-004": {
+      "revision": 1,
+      "digest": "2a6c2a3a9e2f5edae69240a5fde7c0ab14532f4df37fa7c9842807aad6ac8e03"
+    },
+    "TC-SQL-005": {
+      "revision": 1,
+      "digest": "1b496707733900fb11fdf983add8785a64f8906da6c3f1483bb8121ad14a5f87"
+    },
+    "TC-SQL-006": {
+      "revision": 1,
+      "digest": "3eb48e865e075159dd9dd827f6d08354947488b96e3fc4981e579994993df812"
+    },
+    "TC-SQL-007": {
+      "revision": 1,
+      "digest": "0d4d8b84216ac05fed4f53bc8c18c3c2cc4905a93f38d1564c85153ea793921a"
+    },
+    "TC-SQL-008": {
+      "revision": 1,
+      "digest": "0917d4dd536b7f3677065780d4c13fef9ca2a3413e2b1324a8a09d7bd78c564b"
+    },
+    "TC-SYNC-001": {
+      "revision": 1,
+      "digest": "304b29c4574c408591bfc54e31131dbc36d94c9997f3998079773fa9f4587a0c"
+    },
+    "TC-SYNC-002": {
+      "revision": 1,
+      "digest": "38054abe9eb8b0d38bf46b3db15f945221265eb60fbe9a7e69b9673975a7c83d"
+    },
+    "TC-TEST-001": {
+      "revision": 1,
+      "digest": "afcc7fcbc57dfb801c14e10580f9a396fb13a6474070d1041417b9c88ecd8caa"
+    },
+    "TC-TEST-002": {
+      "revision": 1,
+      "digest": "3f3f76e76edf3cdf2ec15f6ddb5614eea70d842c5c2776db84d91eee1a668b18"
+    },
+    "TC-TEST-003": {
+      "revision": 1,
+      "digest": "d4235eea33c460c40e41a05b6821de9d14d97bab1c08afeddfe10d60b7e4fcd9"
+    },
+    "TC-TEST-004": {
+      "revision": 1,
+      "digest": "5fa5d79ea887fe49e744e66aa1935c909657dbaf414c0189cabeddb6b2b64a86"
+    },
+    "TC-TEST-005": {
+      "revision": 1,
+      "digest": "2633763be7b844e037022f88452dfec78aa8b30f746ca04e1262cae3250d663e"
+    },
+    "TC-TEST-006": {
+      "revision": 1,
+      "digest": "4d86c835e10d1ae5a3e0610eb005b56bea149d192ed98c180df6055de71dc766"
+    },
+    "TDS-BUILD-001": {
+      "revision": 1,
+      "digest": "47a1f3e5681fe8626c97d34ddc55d1b1d4d2b991026657ee39c75e407e339055"
+    },
+    "TDS-BUILD-002": {
+      "revision": 1,
+      "digest": "16ec83aec63b78016d9a3c473339b74c346c7735de5c2ff98e00adfbc929a705"
+    },
+    "TDS-CLI-001": {
+      "revision": 1,
+      "digest": "f8f8354e216c4f946c49c18c7dc2fe3deb7a67c870180ea325dfbeffa81b835a"
+    },
+    "TDS-CLI-002": {
+      "revision": 1,
+      "digest": "4c0df9471264dac4e1e745b772cbc26c8dcf1d05b5470459035a0bbbafa321f8"
+    },
+    "TDS-CLI-003": {
+      "revision": 1,
+      "digest": "632308a9f2af40ce4b4ce1e1e41d15b939dd44eec8d6c73248bf138e8b117eac"
+    },
+    "TDS-CLI-004": {
+      "revision": 1,
+      "digest": "d8aa9997bba830a9a4dbf7fa3d8b29a519b867d5f0c76cd10df66535cfe01a1b"
+    },
+    "TDS-CLI-005": {
+      "revision": 1,
+      "digest": "3b0bd52f240343ab632e5d76765f2fe296c950d63d199bd93be683144214f793"
+    },
+    "TDS-COMMIT-001": {
+      "revision": 1,
+      "digest": "6655d015cc9417ab80ceb7901516cb2b33b2bcd7a713ae54e03d02f267437df9"
+    },
+    "TDS-COMPAT-001": {
+      "revision": 1,
+      "digest": "d6e28109b4c14647e71193562ab08a0f5d15946ac4e768f131c05f09317fb3cf"
+    },
+    "TDS-CONN-001": {
+      "revision": 1,
+      "digest": "96c558b7449646e804f0b06f99cf02a3282b77004c9ab9b3cc84b199ddcedc45"
+    },
+    "TDS-CONN-002": {
+      "revision": 1,
+      "digest": "356af2db65d6103dbfde8cdd8414dbab814e18f7fc94acf9dedade74ccb69287"
+    },
+    "TDS-CORE-001": {
+      "revision": 1,
+      "digest": "56b854412c7af6a63f77b930eb0c5ad28210d35612416dce6cdb04516e894e5f"
+    },
+    "TDS-JDBC-001": {
+      "revision": 1,
+      "digest": "7bd321298afc380a45d9db3a8af37e214ce3cdd1e0786d705afe89e183c91ed8"
+    },
+    "TDS-JDBC-002": {
+      "revision": 1,
+      "digest": "23681a5bd37306390a550ddf3d2a3ad98b7917d785b51f7b64fe17acf17394fb"
+    },
+    "TDS-JOB-001": {
+      "revision": 1,
+      "digest": "fd52efcc47bb9eb9dc7aa84ff6458edd7e7586390dcb913e16b9cf732b6d0aae"
+    },
+    "TDS-JOB-002": {
+      "revision": 1,
+      "digest": "6369982daae5a89179e12f4fac297e7983ccb156f4554f77d018b6967058814c"
+    },
+    "TDS-LAKE-001": {
+      "revision": 1,
+      "digest": "f7877dec4adb6ffce20750323053138fefcded643a09f6fd29dfabe63b0e62dc"
+    },
+    "TDS-MIGRATION-001": {
+      "revision": 1,
+      "digest": "16ae0cba090968caa618be787c9294ad359beac96b22d73b470a50d7a351dc4e"
+    },
+    "TDS-OBS-001": {
+      "revision": 1,
+      "digest": "a9b7b70a9cc9cd4afcc2876d041860f37cc30d76071a78352c5cd33f88ed5652"
+    },
+    "TDS-PERF-001": {
+      "revision": 1,
+      "digest": "ef7e273b95d9a7a27e4cddf696a56871acc21042c488774e33d101377e28a910"
+    },
+    "TDS-RELEASE-001": {
+      "revision": 1,
+      "digest": "d56df90bb5b86448f98b7bb05ac1e1c2cd21b55dd136b4cf65847403f82531d6"
+    },
+    "TDS-RELEASE-002": {
+      "revision": 1,
+      "digest": "bb78f1353e080ab53a26ad995c48dea72f8ebb6c602a861253296c0e80005c5b"
+    },
+    "TDS-RELEASE-003": {
+      "revision": 1,
+      "digest": "633268d33419ca24806c0ed7bfa7eed1bf9760e6685d8bb46912021569ca2072"
+    },
+    "TDS-SDK-001": {
+      "revision": 1,
+      "digest": "bbbf5dc16483d5207f969db7a21d7b47f2a17552e2ac48ec0718354026fae4f6"
+    },
+    "TDS-SPARK-001": {
+      "revision": 1,
+      "digest": "5cd64df37bb1fe6f0a6adff90d78118daba4fd6be58485856804ee6337207314"
+    },
+    "TDS-SPARK-002": {
+      "revision": 1,
+      "digest": "b72d7bb5b949705b18eb8552ac5115a51afc6930635c31f6c2cf13543dfa9fba"
+    },
+    "TDS-SQL-001": {
+      "revision": 1,
+      "digest": "84613b52af1a7aa6f6a46d6db62b139bda6a9f8039555662dfaef9e424184865"
+    },
+    "TDS-SQL-002": {
+      "revision": 1,
+      "digest": "4f014db8de9e8cb3c517044f6c87b669760c6b45e5d8e7c760b16b622502600e"
+    },
+    "TDS-SQL-003": {
+      "revision": 1,
+      "digest": "d5fffa03870098cd65e4c70356398d83eb58e6b1eddf4548067c7f9b900d3fa1"
+    },
+    "TDS-TEST-001": {
+      "revision": 1,
+      "digest": "8092878bc96a652e44a46fedd2430bb923efdf457ff96fbd9f5ee7ee4cbffc50"
+    },
+    "TR-BUILD-001": {
+      "revision": 1,
+      "digest": "b704175a5d87e47d5db8466a1234081adc7b2c789a28831a33f136a533ba677c"
+    },
+    "TR-BUILD-002": {
+      "revision": 1,
+      "digest": "311f6d540e68d16df7abb0de3e2ae7d87f858b43b7379be902f29be63cffffa9"
+    },
+    "TR-BUILD-003": {
+      "revision": 1,
+      "digest": "197fb42afb9057fcfad634388d33b8dfa17bfc762e042a46e64f84504e5f26da"
+    },
+    "TR-CONN-001": {
+      "revision": 1,
+      "digest": "da6ae7ff2c427c1058b360f05d304f934df29d5f1469697525105a3dff82e29b"
+    },
+    "TR-CONN-002": {
+      "revision": 1,
+      "digest": "0f62e96118ea085dc9d7d9dfaccd1dc82ec8ab48dfe914edb9c0d3f04cf36a65"
+    },
+    "TR-JDBC-001": {
+      "revision": 1,
+      "digest": "39b9489eedd78b3b1848e38ce0161a8a557ba7c77f27e58555345acab6172b70"
+    },
+    "TR-MIGRATION-001": {
+      "revision": 1,
+      "digest": "99df71bd3889cd36e1fa9c518db8c05229bd94b0a42400399553dd9ae3b8b9c2"
+    },
+    "TR-RELEASE-001": {
+      "revision": 1,
+      "digest": "87b37f543957fd9418eb48a0db65128323d2c07c833ac2c5e59f16ddfdc09417"
+    },
+    "TR-RELEASE-002": {
+      "revision": 1,
+      "digest": "144a8163cd6ee4183fa686834e265f2e6537f255905af7a804507842e34072d7"
+    },
+    "TR-RELEASE-003": {
+      "revision": 1,
+      "digest": "fa1bf02646241f476e36f8103b3187de79ee5f23674342113b7ef85b54cb5c2d"
+    },
+    "TR-SDK-001": {
+      "revision": 1,
+      "digest": "13da2e64de6f750f1a67b2ad5215b6e9a8f35ee432a263878b9006ee011b4bfc"
+    },
+    "TR-SPARK-001": {
+      "revision": 1,
+      "digest": "72b2fa6d0e79140a2384f8f2970a894179898d6fde430906c38630b3d5b83a66"
+    },
+    "TR-SPARK-002": {
+      "revision": 1,
+      "digest": "9aa2d335100230f541363e7f77c4b895a3a3ad32aac64a6d2736f8ddcaf4e524"
+    },
+    "TR-SPARK-003": {
+      "revision": 1,
+      "digest": "18f4a978a4f929c78e7bf5a26167d029d62ab528308baf164f1e6f7f9b383637"
+    },
+    "TR-SPARK-004": {
+      "revision": 1,
+      "digest": "805a681eda6ab5ba751e380b3d63841c186842f89a07508e4da961fa30d2bb63"
+    },
+    "TR-TEST-001": {
+      "revision": 1,
+      "digest": "29e60d278eaae17660e253860e83f3eed3c755eda5787a486be638710b7bdd96"
+    },
+    "TR-TEST-002": {
+      "revision": 1,
+      "digest": "4a9ea7fd78b44f9ca202d2aadc72a9d6612cfc50876da251b970884a36092ebc"
+    },
+    "TR-TEST-003": {
+      "revision": 1,
+      "digest": "c3cc7ca4a153443b4ffd5062d6cf5dfdeea5ee222849659b09bc53e9ace708f9"
+    }
+  }
+}

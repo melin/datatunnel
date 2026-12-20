@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "required": {
+      "type": "boolean"
+    },
+    "verification": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "review",
+          "build",
+          "unit",
+          "integration",
+          "end-to-end",
+          "fault-injection",
+          "benchmark"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "environments": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "required",
+    "verification",
+    "environments"
+  ]
+}

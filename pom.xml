@@ -5,35 +5,38 @@
 
     <groupId>com.superior.datatunnel</groupId>
     <artifactId>datatunnel</artifactId>
-    <version>3.5.0</version>
+    <version>5.0.0-SNAPSHOT</version>
     <packaging>pom</packaging>
 
     <name>Datatunnel : Parent</name>
 
     <modules>
+        <module>sdk</module>
         <module>api</module>
         <module>common</module>
         <module>core</module>
         <module>assembly</module>
         <module>connectors</module>
         <module>distcp</module>
-        <module>examples</module>
     </modules>
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <java.version>11</java.version>
-        <maven.compiler.source>${java.version}</maven.compiler.source>
-        <maven.compiler.target>${java.version}</maven.compiler.target>
+        <maven.compiler.release>${java.version}</maven.compiler.release>
         <spotless.version>2.46.1</spotless.version>
         <libScope>compile</libScope>
 
+        <spark.line>3.5</spark.line>
+        <spark35.enabled>false</spark35.enabled>
+        <spark41.enabled>false</spark41.enabled>
         <scala.version>2.12.18</scala.version>
         <scala.bin.version>2.12</scala.bin.version>
         <spark.version>3.5.8</spark.version>
         <slf4j.version>2.0.17</slf4j.version>
         <log4j2.version>2.24.3</log4j2.version>
         <bee.version>1.9.23</bee.version>
+        <jackson.annotations.version>${jackson.version}</jackson.annotations.version>
         <jackson.version>2.15.3</jackson.version>
         <kafka.version>3.4.1</kafka.version>
         <jedis.version>3.10.0</jedis.version>
@@ -66,6 +69,37 @@
 
     <dependencyManagement>
         <dependencies>
+            <dependency>
+                <groupId>org.antlr</groupId>
+                <artifactId>antlr4-runtime</artifactId>
+                <version>${antlr4.version}</version>
+            </dependency>
+            <!-- Resolve connector version ranges consistently on the Spark 3.5 line. -->
+            <dependency>
+                <groupId>org.mongodb</groupId>
+                <artifactId>mongodb-driver-sync</artifactId>
+                <version>5.1.4</version>
+            </dependency>
+            <dependency>
+                <groupId>com.aliyun</groupId>
+                <artifactId>tea</artifactId>
+                <version>1.4.1</version>
+            </dependency>
+            <dependency>
+                <groupId>com.fasterxml.jackson.core</groupId>
+                <artifactId>jackson-annotations</artifactId>
+                <version>${jackson.annotations.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.fasterxml.jackson.core</groupId>
+                <artifactId>jackson-core</artifactId>
+                <version>${jackson.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.fasterxml.jackson.core</groupId>
+                <artifactId>jackson-databind</artifactId>
+                <version>${jackson.version}</version>
+            </dependency>
             <dependency>
                 <groupId>com.gitee.melin</groupId>
                 <artifactId>bee</artifactId>
@@ -114,6 +148,11 @@
                 <artifactId>hadoop-hdfs</artifactId>
                 <version>${hadoop.version}</version>
                 <exclusions>
+                    <!-- Use Spark's Netty modules, not the server aggregate. -->
+                    <exclusion>
+                        <groupId>io.netty</groupId>
+                        <artifactId>netty-all</artifactId>
+                    </exclusion>
                     <exclusion>
                         <groupId>org.eclipse.jetty</groupId>
                         <artifactId>jetty-server</artifactId>
@@ -233,7 +272,7 @@
 
         <dependency>
             <groupId>org.apache.logging.log4j</groupId>
-            <artifactId>log4j-slf4j-impl</artifactId>
+            <artifactId>log4j-slf4j2-impl</artifactId>
             <version>${log4j2.version}</version>
             <scope>${libScope}</scope>
         </dependency>
@@ -247,7 +286,35 @@
     </dependencies>
 
     <build>
+        <finalName>${project.artifactId}-${project.version}-spark-${spark.line}_${scala.bin.version}</finalName>
         <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-antrun-plugin</artifactId>
+                <version>3.2.0</version>
+                <executions>
+                    <execution>
+                        <id>spark-profile-guard</id>
+                        <goals>
+                            <goal>run</goal>
+                        </goals>
+                        <phase>validate</phase>
+                        <configuration>
+                            <target>
+                                <fail message="Conflicting profiles: spark-3.5 and spark-4.1">
+                                    <condition>
+                                        <and>
+                                            <istrue value="${spark35.enabled}" />
+                                            <istrue value="${spark41.enabled}" />
+                                        </and>
+                                    </condition>
+                                </fail>
+                                <echo message="DataTunnel Spark ${spark.version} Scala ${scala.version} Java ${java.version}" />
+                            </target>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
             <plugin>
                 <groupId>com.diffplug.spotless</groupId>
                 <artifactId>spotless-maven-plugin</artifactId>
@@ -264,7 +331,7 @@
                         <scalafmt>
                             <version>3.8.3</version>
                             <scalaMajorVersion>2.12</scalaMajorVersion>
-                            <file>dev/scalafmt.conf</file>
+                            <file>${maven.multiModuleProjectDirectory}/dev/scalafmt.conf</file>
                         </scalafmt>
                     </scala>
                     <pom>
@@ -304,7 +371,7 @@
                 <version>3.6.0</version>
                 <configuration>
                     <includeTestSourceDirectory>true</includeTestSourceDirectory>
-                    <configLocation>/dev/checkstyle.xml</configLocation>
+                    <configLocation>${maven.multiModuleProjectDirectory}/dev/checkstyle.xml</configLocation>
                     <logViolationsToConsole>true</logViolationsToConsole>
                     <failOnViolation>true</failOnViolation>
                 </configuration>
@@ -332,9 +399,7 @@
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>3.15.0</version>
                 <configuration>
-                    <!-- 不用 release：maxcompute 等模块依赖 sun.misc，release 会屏蔽该包 -->
-                    <source>1.8</source>
-                    <target>1.8</target>
+                    <release>${java.version}</release>
                     <encoding>UTF-8</encoding>
                 </configuration>
             </plugin>
@@ -353,7 +418,7 @@
                         <arg>-deprecation</arg>
                         <arg>-feature</arg>
                         <arg>-explaintypes</arg>
-                        <arg>-target:jvm-1.8</arg>
+                        <arg>-release:${java.version}</arg>
                     </args>
                 </configuration>
                 <executions>
@@ -365,12 +430,29 @@
                         </goals>
                         <phase>process-resources</phase>
                     </execution>
+                    <execution>
+                        <id>scala-test-compile</id>
+                        <goals>
+                            <goal>testCompile</goal>
+                        </goals>
+                        <phase>process-test-resources</phase>
+                    </execution>
                 </executions>
+            </plugin>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.5.4</version>
+                <configuration>
+                    <argLine>--add-opens=java.base/sun.nio.ch=ALL-UNNAMED</argLine>
+                </configuration>
             </plugin>
 
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>
                 <artifactId>build-helper-maven-plugin</artifactId>
+                <version>3.6.2</version>
                 <executions>
                     <execution>
                         <id>add-sources</id>
@@ -381,6 +463,7 @@
                         <configuration>
                             <sources>
                                 <source>src/main/scala</source>
+                                <source>src/main/spark-${spark.line}</source>
                                 <source>src/main/java</source>
                             </sources>
                         </configuration>
@@ -428,6 +511,33 @@
     </repositories>
 
     <profiles>
+        <profile>
+            <id>spark-3.5</id>
+            <activation>
+                <activeByDefault>true</activeByDefault>
+            </activation>
+            <modules>
+                <module>examples</module>
+            </modules>
+            <properties>
+                <spark35.enabled>true</spark35.enabled>
+            </properties>
+        </profile>
+        <profile>
+            <id>spark-4.1</id>
+            <properties>
+                <spark41.enabled>true</spark41.enabled>
+                <spark.line>4.1</spark.line>
+                <spark.version>4.1.2</spark.version>
+                <scala.version>2.13.17</scala.version>
+                <scala.bin.version>2.13</scala.bin.version>
+                <java.version>17</java.version>
+                <antlr4.version>4.13.1</antlr4.version>
+                <jackson.version>2.21.2</jackson.version>
+                <jackson.annotations.version>2.21</jackson.annotations.version>
+                <hadoop.version>3.4.3</hadoop.version>
+            </properties>
+        </profile>
         <profile>
             <id>dist</id>
             <build>

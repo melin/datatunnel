@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+base=7db6d86a94ae5e8c012183eb4dcb55efd0b8c644
+while read -r local_ref local_sha remote_ref remote_sha; do
+    case "$local_sha" in 0000000000000000000000000000000000000000) continue;; esac
+    if ! git cat-file -e "$remote_sha^{commit}" 2>/dev/null; then remote_sha=$base; fi
+    tools/requirements/dt-req commit-check --range "$remote_sha..$local_sha"
+done
+exec tools/requirements/ci.sh quality

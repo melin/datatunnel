@@ -1,0 +1,23 @@
+package com.superior.datatunnel.sdk;
+
+import java.util.*;
+
+public final class SinkSpec {
+    public final String type;
+    public final Map<String, Object> options;
+
+    SinkSpec(String type, Map<String, Object> options) {
+        this.type = SpecValues.text(type, "type");
+        this.options = SpecValues.options(options);
+    }
+
+    public static SinkSpec of(String type) {
+        return new SinkSpec(type, Map.of());
+    }
+
+    public SinkSpec option(String key, Object value) {
+        var copy = new LinkedHashMap<>(options);
+        OptionScope.add(copy, "sink.options", key, value);
+        return new SinkSpec(type, copy);
+    }
+}

@@ -1,0 +1,10 @@
+version: 5.2.0
+status: PLANNED
+artifacts: {}
+gates:
+  documentation: false
+  compatibility: false
+  performance: false
+  installation: false
+  migration: false
+  baseline: false

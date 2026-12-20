@@ -5,7 +5,7 @@
     <parent>
         <groupId>com.superior.datatunnel</groupId>
         <artifactId>datatunnel</artifactId>
-        <version>4.2.0</version>
+        <version>5.0.0-SNAPSHOT</version>
     </parent>
 
     <artifactId>datatunnel-connectors</artifactId>
@@ -14,26 +14,11 @@
 
     <modules>
         <module>log</module>
-        <module>clickhouse</module>
-        <module>hdfs</module>
         <module>hive</module>
         <module>jdbc</module>
-        <module>kafka</module>
-        <module>doris</module>
-        <module>starrocks</module>
-        <module>cassandra</module>
+        <module>lake</module>
         <module>s3</module>
-        <!-- <module>redis</module> -->
-        <module>ftp</module>
-        <!-- <module>maxcompute</module> -->
-        <module>redshift</module>
-        <module>snowflake</module>
-        <module>hbase</module>
-        <module>mongodb</module>
-        <!-- <module>oceanbase</module> -->
-        <!-- <module>elasticsearch</module> -->
-        <module>opensearch</module>
-        <module>http</module>
+        <module>hdfs</module>
     </modules>
 
     <dependencies>
@@ -44,4 +29,29 @@
         </dependency>
     </dependencies>
 
+    <profiles>
+        <profile>
+            <id>spark-3.5</id>
+            <activation>
+                <activeByDefault>true</activeByDefault>
+            </activation>
+            <modules>
+                <module>clickhouse</module>
+                <module>kafka</module>
+                <module>doris</module>
+                <module>starrocks</module>
+                <module>cassandra</module>
+                <module>ftp</module>
+                <module>redshift</module>
+                <module>snowflake</module>
+                <module>hbase</module>
+                <module>mongodb</module>
+                <module>opensearch</module>
+                <module>http</module>
+            </modules>
+        </profile>
+        <profile>
+            <id>spark-4.1</id>
+        </profile>
+    </profiles>
 </project>

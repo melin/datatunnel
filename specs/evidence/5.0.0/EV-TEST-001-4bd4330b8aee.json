@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "1.0",
+  "evidenceId": "EV-TEST-001-4bd4330b8aee",
+  "testCaseId": "TC-TEST-001",
+  "testRevision": 1,
+  "requirements": {
+    "TR-TEST-001": 1
+  },
+  "criteria": [
+    "AC-TR-TEST-001-01"
+  ],
+  "environment": "host",
+  "environmentDetails": {
+    "platform": "macOS arm64",
+    "spark": "3.5.8",
+    "java": "17",
+    "runner": "local[2]"
+  },
+  "version": "5.0.0",
+  "gitCommit": "4bd4330b8aeed3fe6a608744591740130a52f11c",
+  "artifactDigest": "sha256:cff8f7da5b8a69098b174c9b2bb7c54362037f96c0b2a7b05c81c07d4813a65c",
+  "method": "review",
+  "result": "PASSED",
+  "executedAt": "2026-12-19T16:05:03.480134+00:00",
+  "expected": "历史语法与输出一致",
+  "actual": "cte-star、alias、escape、nested 的表头与行集均匹配 cases.tsv",
+  "reportPath": "specs/reports/5.0.0/M0/TASK-TEST-001.md"
+}

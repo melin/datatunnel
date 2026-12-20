@@ -4,7 +4,6 @@ import com.gitee.melin.bee.util.JdbcUtils
 import com.google.common.collect.Lists
 import com.superior.datatunnel.plugin.jdbc.Constants
 import org.apache.commons.lang3.StringUtils
-import org.apache.hadoop.shaded.com.nimbusds.jose.util.StandardCharset
 import org.apache.spark.internal.Logging
 import org.apache.spark.sql.execution.datasources.jdbc.JdbcOptionsInWrite
 import org.apache.spark.sql.jdbc.JdbcDialects
@@ -14,7 +13,7 @@ import org.apache.spark.sql.{DataFrame, Row}
 import org.postgresql.copy.CopyManager
 import org.postgresql.core.BaseConnection
 
-import java.nio.ByteBuffer
+import java.nio.charset.StandardCharsets
 import java.util
 import scala.collection.JavaConverters._
 
@@ -22,57 +21,24 @@ import scala.collection.JavaConverters._
 object PostgreSqlHelper extends Logging {
 
   def rowsToInputStream(rows: Iterator[Row]): InputStream = {
-    val bytes: Iterator[Byte] = rows.flatMap { row =>
-      {
-        val columns = row.toSeq.map { v =>
-          if (v == null) {
-            "\\N".getBytes()
-          } else {
-            v match {
-              case decimal: java.math.BigDecimal =>
-                decimal.toPlainString.getBytes()
-              case _ =>
-                v.toString.getBytes(StandardCharset.UTF_8)
-            }
+    val bytes = rows.flatMap { row =>
+      val fields = row.toSeq.map {
+        case null => "\\N"
+        case value =>
+          val raw = value match {
+            case decimal: java.math.BigDecimal => decimal.toPlainString
+            case _                             => value.toString
           }
-        }
-
-        val bytesSize = columns.filter(_ != null).map(_.length).sum
-        val byteBuffer = ByteBuffer.allocate(bytesSize * 2 + 10)
-
-        var index: Int = 0;
-        columns.foreach(bytes => {
-          if (index > 0) {
-            byteBuffer.put(Constants.FIELD_DELIMITER.getBytes)
-          }
-
-          if (
-            bytes.length == 2 && bytes(0) == '\\'.toByte && bytes(
-              1
-            ) == 'N'.toByte
-          ) {
-            byteBuffer.put(bytes)
-          } else {
-            Constants.handlePgIdentifierBytes(bytes, byteBuffer)
-          }
-
-          index = index + 1
-        })
-
-        byteBuffer.put('\n'.toByte)
-        byteBuffer.flip()
-        val bytesArray = new Array[Byte](byteBuffer.remaining)
-        byteBuffer.get(bytesArray, 0, bytesArray.length)
-        bytesArray
+          require(!raw.contains('\u0000'), "COPY text cannot contain NUL")
+          raw
+            .replace("\\", "\\\\")
+            .replace(Constants.FIELD_DELIMITER, "\\001")
+            .replace("\r", "\\r")
+            .replace("\n", "\\n")
       }
+      fields.mkString("", Constants.FIELD_DELIMITER, "\n").getBytes(StandardCharsets.UTF_8).iterator
     }
-
-    () =>
-      if (bytes.hasNext) {
-        bytes.next & 0xff // bitwise AND - make the signed byte an unsigned int from 0-255
-      } else {
-        -1
-      }
+    () => if (bytes.hasNext) bytes.next() & 0xff else -1
   }
 
   def buildUpsertPGSql(
@@ -121,6 +87,46 @@ object PostgreSqlHelper extends Logging {
     sqlBuilder.toString
   }
 
+  // The connection belongs to this write. TEMP, lock and publication share one transaction.
+  def replace(conn: java.sql.Connection, df: DataFrame, table: String): Unit = {
+    require(table.matches("""(?:"[^"]+"|[a-zA-Z_]\w*)(?:\.(?:"[^"]+"|[a-zA-Z_]\w*))?"""), "Expected a PostgreSQL table")
+    require(
+      df.schema.fields.forall(f =>
+        Set("byte", "short", "integer", "long", "decimal", "float", "double", "string", "boolean", "date", "timestamp")
+          .contains(f.dataType.typeName)
+      ),
+      "Unsupported JDBC overwrite type"
+    )
+    val cols = df.columns.map(name => "\"" + name.replace("\"", "\"\"") + "\"").mkString(",")
+    val stage = "dt_stage_" + java.util.UUID.randomUUID().toString.replace("-", "")
+    conn.setAutoCommit(false)
+    val stmt = conn.createStatement()
+    var publishing = false
+    try {
+      stmt.execute(s"LOCK TABLE $table IN SHARE ROW EXCLUSIVE MODE")
+      stmt.execute(s"CREATE TEMP TABLE $stage (LIKE $table INCLUDING DEFAULTS INCLUDING CONSTRAINTS) ON COMMIT DROP")
+      val copied = new CopyManager(conn.unwrap(classOf[BaseConnection])).copyIn(
+        s"COPY $stage ($cols) FROM STDIN DELIMITER '${Constants.FIELD_DELIMITER}'",
+        rowsToInputStream(df.toLocalIterator().asScala)
+      )
+      stmt.execute(s"TRUNCATE TABLE $table")
+      val inserted = stmt.executeLargeUpdate(s"INSERT INTO $table ($cols) SELECT $cols FROM $stage")
+      require(inserted == copied, "JDBC overwrite row count mismatch")
+      publishing = true
+      conn.commit()
+    } catch {
+      case error: Throwable =>
+        try conn.rollback()
+        catch { case failure: Throwable => error.addSuppressed(failure) }
+        if (publishing) {
+          throw new java.sql.SQLException(s"UNKNOWN commit for $table, stage=$stage; reconcile before retry", error)
+        }
+        throw error
+    } finally {
+      stmt.close()
+    }
+  }
+
   def copyIn(
       parameters: Map[String, String]
   )(df: DataFrame, table: String): Unit = {
@@ -133,7 +139,17 @@ object PostgreSqlHelper extends Logging {
         val sql =
           s"COPY $table FROM STDIN DELIMITER '${Constants.FIELD_DELIMITER}' ";
         logInfo(s"copy from sql: $sql")
-        cm.copyIn(sql, rowsToInputStream(rows))
+        val task = org.apache.spark.TaskContext.get()
+        try {
+          cm.copyIn(sql, rowsToInputStream(rows))
+        } catch {
+          case e: java.sql.SQLException =>
+            throw new java.sql.SQLException(
+              s"COPY partition=${task.partitionId()} attempt=${task.attemptNumber()} SQLState=${e.getSQLState}; verify other partitions before retry",
+              e.getSQLState,
+              e
+            )
+        }
         ()
       } finally {
         JdbcUtils.closeConnection(conn)

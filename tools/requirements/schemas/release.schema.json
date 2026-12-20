@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "type": "string",
+      "pattern": "^(\\d+\\.\\d+\\.\\d+(-[0-9A-Za-z.-]+)?)$"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "PLANNED",
+        "DEVELOPING",
+        "RC",
+        "RELEASED"
+      ]
+    },
+    "artifacts": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "gitCommit": {
+            "type": "string",
+            "pattern": "^([0-9a-f]{7,40})$"
+          },
+          "digest": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "gitCommit",
+          "digest"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "gates": {
+      "type": "object",
+      "properties": {
+        "documentation": {
+          "type": "boolean"
+        },
+        "compatibility": {
+          "type": "boolean"
+        },
+        "performance": {
+          "type": "boolean"
+        },
+        "installation": {
+          "type": "boolean"
+        },
+        "migration": {
+          "type": "boolean"
+        },
+        "baseline": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "documentation",
+        "compatibility",
+        "performance",
+        "installation",
+        "migration",
+        "baseline"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "version",
+    "status",
+    "artifacts",
+    "gates"
+  ]
+}

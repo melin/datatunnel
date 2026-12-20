@@ -1,0 +1,103 @@
+epics:
+  EPIC-001: 执行平台
+  EPIC-002: 数据接入
+  EPIC-003: 同步可靠性
+  EPIC-004: 质量与运营
+  EPIC-005: 工程交付
+features:
+  FEAT-CORE:
+    epic: EPIC-001
+    name: 核心执行
+  FEAT-SQL:
+    epic: EPIC-001
+    name: SQL语法
+  FEAT-JOB:
+    epic: EPIC-001
+    name: 作业模型
+  FEAT-SPARK:
+    epic: EPIC-001
+    name: 版本适配
+  FEAT-CLI:
+    epic: EPIC-001
+    name: 命令行
+  FEAT-SDK:
+    epic: EPIC-001
+    name: 开发接口
+  FEAT-PLAN:
+    epic: EPIC-001
+    name: 执行计划
+  FEAT-CONN:
+    epic: EPIC-002
+    name: 连接器体系
+  FEAT-JDBC:
+    epic: EPIC-002
+    name: 数据库
+  FEAT-FILE:
+    epic: EPIC-002
+    name: 文件集成
+  FEAT-LAKE:
+    epic: EPIC-002
+    name: 湖仓
+  FEAT-OLAP:
+    epic: EPIC-002
+    name: 分析数据库
+  FEAT-DISTCP:
+    epic: EPIC-002
+    name: 文件复制
+  FEAT-EXPORT:
+    epic: EPIC-002
+    name: 数据导出
+  FEAT-KAFKA:
+    epic: EPIC-002
+    name: 消息同步
+  FEAT-SYNC:
+    epic: EPIC-003
+    name: 同步模式
+  FEAT-INC:
+    epic: EPIC-003
+    name: 增量同步
+  FEAT-DBS:
+    epic: EPIC-003
+    name: 整库同步
+  FEAT-SCHEMA:
+    epic: EPIC-003
+    name: 结构管理
+  FEAT-STATE:
+    epic: EPIC-003
+    name: 状态管理
+  FEAT-COMMIT:
+    epic: EPIC-003
+    name: 提交管理
+  FEAT-REC:
+    epic: EPIC-003
+    name: 失败恢复
+  FEAT-DQ:
+    epic: EPIC-004
+    name: 数据质量
+  FEAT-OBS:
+    epic: EPIC-004
+    name: 可观测性
+  FEAT-LINEAGE:
+    epic: EPIC-004
+    name: 血缘
+  FEAT-PERF:
+    epic: EPIC-004
+    name: 性能
+  FEAT-BUILD:
+    epic: EPIC-005
+    name: 工程构建
+  FEAT-TEST:
+    epic: EPIC-005
+    name: 测试体系
+  FEAT-RELEASE:
+    epic: EPIC-005
+    name: 版本发布
+  FEAT-COMPAT:
+    epic: EPIC-005
+    name: 兼容性
+  FEAT-MIGRATION:
+    epic: EPIC-005
+    name: 迁移
+  FEAT-DEV:
+    epic: EPIC-005
+    name: 研发治理

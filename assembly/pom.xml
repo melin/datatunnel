@@ -5,7 +5,7 @@
     <parent>
         <groupId>com.superior.datatunnel</groupId>
         <artifactId>datatunnel</artifactId>
-        <version>4.2.0</version>
+        <version>5.0.0-SNAPSHOT</version>
     </parent>
     <artifactId>datatunnel-assembly</artifactId>
     <packaging>pom</packaging>
@@ -34,24 +34,12 @@
         </dependency>
         <dependency>
             <groupId>com.superior.datatunnel</groupId>
+            <artifactId>datatunnel-connector-lake</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.superior.datatunnel</groupId>
             <artifactId>datatunnel-connector-jdbc</artifactId>
-            <version>${project.version}</version>
-        </dependency>
-        <!--
-        <dependency>
-            <groupId>com.superior.datatunnel</groupId>
-            <artifactId>datatunnel-connector-maxcompute</artifactId>
-            <version>${project.version}</version>
-        </dependency>
-        -->
-        <dependency>
-            <groupId>com.superior.datatunnel</groupId>
-            <artifactId>datatunnel-connector-redshift</artifactId>
-            <version>${project.version}</version>
-        </dependency>
-        <dependency>
-            <groupId>com.superior.datatunnel</groupId>
-            <artifactId>datatunnel-connector-kafka</artifactId>
             <version>${project.version}</version>
         </dependency>
         <dependency>
@@ -64,64 +52,6 @@
             <artifactId>datatunnel-connector-s3</artifactId>
             <version>${project.version}</version>
         </dependency>
-        <dependency>
-            <groupId>org.apache.kyuubi</groupId>
-            <artifactId>kyuubi-extension-spark-4-1_2.13</artifactId>
-            <version>${kyuubi.version}</version>
-            <exclusions>
-                <exclusion>
-                    <groupId>*</groupId>
-                    <artifactId>*</artifactId>
-                </exclusion>
-            </exclusions>
-        </dependency>
-
-        <!--
-        <dependency>
-            <groupId>com.superior.datatunnel</groupId>
-            <artifactId>datatunnel-connector-clickhouse</artifactId>
-            <version>${project.version}</version>
-        </dependency>
-        -->
-        <dependency>
-            <groupId>com.superior.datatunnel</groupId>
-            <artifactId>datatunnel-connector-ftp</artifactId>
-            <version>${project.version}</version>
-        </dependency>
-        <!--
-        <dependency>
-            <groupId>com.superior.datatunnel</groupId>
-            <artifactId>datatunnel-connector-starrocks</artifactId>
-            <version>${project.version}</version>
-        </dependency>
-        <dependency>
-            <groupId>com.superior.datatunnel</groupId>
-            <artifactId>datatunnel-connector-doris</artifactId>
-            <version>${project.version}</version>
-        </dependency>
-        <dependency>
-            <groupId>com.superior.datatunnel</groupId>
-            <artifactId>datatunnel-connector-redis</artifactId>
-            <version>${project.version}</version>
-        </dependency>
-        -->
-        <dependency>
-            <groupId>com.superior.datatunnel</groupId>
-            <artifactId>datatunnel-connector-mongodb</artifactId>
-            <version>${project.version}</version>
-        </dependency>
-        <!--
-        <dependency>
-            <groupId>com.superior.datatunnel</groupId>
-            <artifactId>datatunnel-connector-elasticsearch</artifactId>
-            <version>${project.version}</version>
-        </dependency>
-        <dependency>
-            <groupId>com.superior.datatunnel</groupId>
-            <artifactId>datatunnel-connector-snowflake</artifactId>
-            <version>${project.version}</version>
-        </dependency>
-        -->
     </dependencies>
 
     <build>
@@ -129,6 +59,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-deploy-plugin</artifactId>
+                <version>3.1.4</version>
                 <configuration>
                     <skip>true</skip>
                 </configuration>
@@ -136,6 +67,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-install-plugin</artifactId>
+                <version>3.1.4</version>
                 <configuration>
                     <skip>true</skip>
                 </configuration>
@@ -146,7 +78,7 @@
                 <artifactId>maven-assembly-plugin</artifactId>
                 <version>3.6.0</version>
                 <configuration>
-                    <finalName>datatunnel-${project.version}</finalName>
+                    <finalName>datatunnel-${project.version}-spark-${spark.line}_${scala.bin.version}</finalName>
                     <appendAssemblyId>false</appendAssemblyId>
                     <descriptors>
                         <descriptor>src/main/assembly/assembly.xml</descriptor>
@@ -164,4 +96,48 @@
             </plugin>
         </plugins>
     </build>
+    <profiles>
+        <profile>
+            <id>spark-3.5</id>
+            <activation>
+                <activeByDefault>true</activeByDefault>
+            </activation>
+            <dependencies>
+                <dependency>
+                    <groupId>com.superior.datatunnel</groupId>
+                    <artifactId>datatunnel-connector-redshift</artifactId>
+                    <version>${project.version}</version>
+                </dependency>
+                <dependency>
+                    <groupId>com.superior.datatunnel</groupId>
+                    <artifactId>datatunnel-connector-kafka</artifactId>
+                    <version>${project.version}</version>
+                </dependency>
+                <dependency>
+                    <groupId>org.apache.kyuubi</groupId>
+                    <artifactId>kyuubi-extension-spark-3-5_${scala.bin.version}</artifactId>
+                    <version>${kyuubi.version}</version>
+                    <exclusions>
+                        <exclusion>
+                            <groupId>*</groupId>
+                            <artifactId>*</artifactId>
+                        </exclusion>
+                    </exclusions>
+                </dependency>
+                <dependency>
+                    <groupId>com.superior.datatunnel</groupId>
+                    <artifactId>datatunnel-connector-ftp</artifactId>
+                    <version>${project.version}</version>
+                </dependency>
+                <dependency>
+                    <groupId>com.superior.datatunnel</groupId>
+                    <artifactId>datatunnel-connector-mongodb</artifactId>
+                    <version>${project.version}</version>
+                </dependency>
+            </dependencies>
+        </profile>
+        <profile>
+            <id>spark-4.1</id>
+        </profile>
+    </profiles>
 </project>

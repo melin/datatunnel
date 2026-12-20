@@ -1,0 +1,13 @@
+{
+  "artifacts": {
+    "3.5": {
+      "buildLog": "0f67fbcb299a32f7e8dddadd9d7e422a77b1b8e69f5654e40f8636fb8aef48cf",
+      "index": "eb479c5ccc9d6338135e59b8cc6b954b68b6392a39fb3320be116bf8dff72f98"
+    },
+    "4.1": {
+      "buildLog": "3a2c2fdce2a4091ad2abb7e2879f9b13fd110e16508d587e1e3f3c4aa4c17a64",
+      "index": "7f596416cde2708702ecc48edda29e55ff4f9a61f2845dd655b8f48f67339f91"
+    }
+  },
+  "commit": "e06170690580397b6b65bb578d32f84624d43ac5"
+}

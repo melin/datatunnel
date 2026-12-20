@@ -32,7 +32,6 @@ class DataTunnelJdbcRelationProvider extends JdbcRelationProvider with Logging {
       else false
 
     val jdbcDialect = JdbcDialects.get(options.url)
-    val conn = jdbcDialect.createConnectionFactory(options)(-1)
     val writeMode = parameters.getOrElse("writeMode", "append")
     val dataSourceType = parameters.getOrElse("dataSourceType", "UNKNOW")
     var upsertKeyColumns =
@@ -45,8 +44,20 @@ class DataTunnelJdbcRelationProvider extends JdbcRelationProvider with Logging {
       DataSourceType.valueOf(dataSourceType.toUpperCase)
     )
 
+    val bulk = "BULKINSERT".equalsIgnoreCase(writeMode)
+    val overwrite = saveMode == SaveMode.Overwrite
+    if (
+      "SAFE_OVERWRITE".equalsIgnoreCase(writeMode) ||
+      ("OVERWRITE".equalsIgnoreCase(writeMode) && !overwrite) ||
+      (bulk && (overwrite || options.isTruncate)) ||
+      (overwrite && (!dataSourceType.equalsIgnoreCase("POSTGRESQL") ||
+        !options.url.startsWith("jdbc:postgresql:") || !options.isTruncate))
+    ) {
+      throw new DataTunnelException("Unsupported SAFE_OVERWRITE or unsafe JDBC overwrite; refusing before write")
+    }
+    val conn = jdbcDialect.createConnectionFactory(options)(-1)
     try {
-      if (StringUtils.endsWithIgnoreCase(writeMode, "BULKINSERT")) {
+      if ("BULKINSERT".equalsIgnoreCase(writeMode)) {
         if (
           dataSourceType.equalsIgnoreCase("POSTGRESQL") || dataSourceType
             .equalsIgnoreCase("GAUSSDWS")
@@ -75,45 +86,14 @@ class DataTunnelJdbcRelationProvider extends JdbcRelationProvider with Logging {
           )
         }
       } else {
+        if (StringUtils.endsWithIgnoreCase(writeMode, "BULKINSERT")) {
+          throw new DataTunnelException("Ambiguous bulk mode; MySQL BULKINSERT uses REPLACE, use APPEND for inserts")
+        }
         val tableExists = SparkJdbcUtils.tableExists(conn, options)
         if (tableExists) {
           saveMode match {
             case SaveMode.Overwrite =>
-              if (
-                options.isTruncate && isCascadingTruncateTable(
-                  options.url
-                ) == Some(false)
-              ) {
-                // In this case, we should truncate table and then load.
-                truncateTable(conn, options)
-                val tableSchema = SparkJdbcUtils.getSchemaOption(conn, options)
-                databaseDialect.saveTable(
-                  df,
-                  tableSchema,
-                  isCaseSensitive,
-                  options,
-                  writeMode,
-                  upsertKeyColumns
-                )
-              } else {
-                // Otherwise, do not truncate the table, instead drop and recreate it
-                dropTable(conn, options.table, options)
-                createTable(
-                  conn,
-                  options.table,
-                  df.schema,
-                  isCaseSensitive,
-                  options
-                )
-                databaseDialect.saveTable(
-                  df,
-                  Some(df.schema),
-                  isCaseSensitive,
-                  options,
-                  writeMode,
-                  upsertKeyColumns
-                )
-              }
+              PostgreSqlHelper.replace(conn, df, options.table)
 
             case SaveMode.Append =>
               val tableSchema = SparkJdbcUtils.getSchemaOption(conn, options)
@@ -137,6 +117,9 @@ class DataTunnelJdbcRelationProvider extends JdbcRelationProvider with Logging {
             // Therefore, it is okay to do nothing here and then just return the relation below.
           }
         } else {
+          if (overwrite) {
+            throw new DataTunnelException("Cannot verify JDBC overwrite target")
+          }
           createTable(conn, options.table, df.schema, isCaseSensitive, options)
           databaseDialect.saveTable(
             df,

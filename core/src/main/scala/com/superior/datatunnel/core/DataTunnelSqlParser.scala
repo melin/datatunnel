@@ -1,6 +1,7 @@
 package com.superior.datatunnel.core
 
-import com.gitee.melin.bee.util.{PasswordUtils, SqlUtils}
+import com.gitee.melin.bee.util.PasswordUtils
+import com.superior.datatunnel.common.util.ConnectorRegistry
 import io.github.melin.superior.common.relational.io.ExportTable
 import io.github.melin.superior.parser.spark.{SparkSqlHelper, SparkSqlPostProcessor}
 import io.github.melin.superior.parser.spark.antlr4.SparkSqlParser._
@@ -8,15 +9,13 @@ import io.github.melin.superior.parser.spark.antlr4.{SparkSqlLexer, SparkSqlPars
 import org.antlr.v4.runtime.{CharStream, CharStreams, CodePointCharStream, CommonTokenStream, IntStream, misc}
 import org.antlr.v4.runtime.atn.PredictionMode
 import org.antlr.v4.runtime.misc.{Interval, ParseCancellationException}
-import org.apache.commons.lang3.StringUtils
 import org.apache.spark.internal.Logging
 import org.apache.spark.sql.{AnalysisException, SparkSession}
 import org.apache.spark.sql.catalyst.expressions.Expression
 import org.apache.spark.sql.catalyst.{FunctionIdentifier, TableIdentifier}
-import org.apache.spark.sql.catalyst.parser.{ParseErrorListener, ParseException, ParserInterface}
-import org.apache.spark.sql.catalyst.parser.ParserUtils.withOrigin
+import org.apache.spark.sql.catalyst.parser.{ParseException, ParserInterface}
+import com.superior.datatunnel.core.ParserSupport.withOrigin
 import org.apache.spark.sql.catalyst.plans.logical.LogicalPlan
-import org.apache.spark.sql.catalyst.trees.Origin
 import org.apache.spark.sql.datatunnel.sql.{
   DataTunnelExprCommand,
   DataTunnelHelpCommand,
@@ -29,14 +28,53 @@ import scala.collection.JavaConverters._
 
 /** huaixin 2021/12/27 2:48 PM
   */
-class DataTunnelSqlParser(spark: SparkSession, val delegate: ParserInterface) extends ParserInterface with Logging {
+class DataTunnelSqlParser(spark: SparkSession, val delegate: ParserInterface) extends ParserBridge with Logging {
 
-  override def parsePlan(sqlText: String): LogicalPlan = parse(sqlText) { parser =>
-    val sql = StringUtils.trim(SqlUtils.cleanSqlComment(sqlText))
-    val builder = new DtunnelAstBuilder(sql)
+  val registry = new ConnectorRegistry(org.apache.spark.SPARK_VERSION, scala.util.Properties.versionNumberString)
+
+  // Look only at command boundaries. In particular, a WITH name may itself be "datatunnel".
+  override def parsePlan(sqlText: String): LogicalPlan = {
+    val lexer = new SparkSqlLexer(new UpperCaseCharStream(CharStreams.fromString(sqlText)))
+    lexer.removeErrorListeners()
+    val tokens = new CommonTokenStream(lexer)
+    def word = tokens.LT(1).getText.toUpperCase(java.util.Locale.ROOT)
+    def advance(): Unit = if (tokens.LA(1) != IntStream.EOF) tokens.consume()
+    val cte = word == "WITH"
+    if (cte) {
+      var depth = 0
+      var scanning = true
+      while (scanning && tokens.LA(1) != IntStream.EOF) {
+        word match {
+          case "(" => depth += 1
+          case ")" if depth > 0 =>
+            depth -= 1
+            advance()
+            if (depth == 0 && word != "," && word != "AS") scanning = false
+          case _ =>
+        }
+        if (scanning) advance()
+      }
+    }
+    val command = word
+    advance()
+    command match {
+      case "VALIDATE" | "EXPLAIN" if !cte && word == "DATATUNNEL" =>
+        val start = tokens.LT(1).getStartIndex
+        val sql = lexer.getInputStream.getText(new Interval(start, lexer.getInputStream.size() - 1))
+        JobSpecCommand(com.superior.datatunnel.sdk.JobSql.parse(sql), readOnly = true)
+      case "DATATUNNEL" if !cte && word == "OPTIONS" =>
+        JobSpecCommand(com.superior.datatunnel.sdk.JobSql.parse(sqlText))
+      case "DATATUNNEL" | "DISTCP"     => legacyPlan(sqlText)
+      case "EXPORT" if word == "TABLE" => legacyPlan(sqlText)
+      case _                           => delegate.parsePlan(sqlText)
+    }
+  }
+
+  private def legacyPlan(sqlText: String): LogicalPlan = parse(sqlText) { parser =>
+    val builder = new DtunnelAstBuilder(sqlText, registry)
     builder.visit(parser.singleStatement()) match {
       case plan: LogicalPlan => plan
-      case _                 => delegate.parsePlan(sqlText)
+      case _                 => throw new IllegalArgumentException("Unsupported DataTunnel statement")
     }
   }
 
@@ -45,13 +83,13 @@ class DataTunnelSqlParser(spark: SparkSession, val delegate: ParserInterface) ex
       new UpperCaseCharStream(CharStreams.fromString(command))
     )
     lexer.removeErrorListeners()
-    lexer.addErrorListener(ParseErrorListener)
+    lexer.addErrorListener(ParserSupport.listener)
 
     val tokenStream = new CommonTokenStream(lexer)
     val parser = new SparkSqlParser(tokenStream)
     parser.addParseListener(new SparkSqlPostProcessor())
     parser.removeErrorListeners()
-    parser.addErrorListener(ParseErrorListener)
+    parser.addErrorListener(ParserSupport.listener)
 
     try {
       try {
@@ -74,13 +112,7 @@ class DataTunnelSqlParser(spark: SparkSession, val delegate: ParserInterface) ex
       case e: ParseException =>
         throw e.withCommand(command)
       case e: AnalysisException =>
-        val position = Origin(e.line, e.startPosition)
-        throw new ParseException(
-          Option(command),
-          e.origin,
-          e.errorClass.getOrElse(null),
-          e.messageParameters
-        )
+        throw analysisError(command, e)
     }
   }
 
@@ -119,19 +151,16 @@ class DataTunnelSqlParser(spark: SparkSession, val delegate: ParserInterface) ex
   override def parseQuery(sqlText: String): LogicalPlan = {
     delegate.parseQuery(sqlText)
   }
-
-  override def parseRoutineParam(sqlText: String): StructType = parse(sqlText) { parser =>
-    delegate.parseRoutineParam(sqlText)
-  }
 }
 
-class DtunnelAstBuilder(val sqlText: String) extends SparkSqlParserBaseVisitor[AnyRef] with Logging {
+class DtunnelAstBuilder(val sqlText: String, registry: ConnectorRegistry)
+    extends SparkSqlParserBaseVisitor[AnyRef]
+    with Logging {
 
   override def visitDatatunnelExpr(ctx: DatatunnelExprContext): LogicalPlan =
     withOrigin(ctx) {
-      val maskSql = PasswordUtils.mask(sqlText)
-      logInfo(s"Datatunnel SQL: $maskSql")
-      DataTunnelExprCommand(sqlText, ctx: DatatunnelExprContext)
+      logInfo("Parsing DATATUNNEL source and sink")
+      DataTunnelExprCommand(sqlText, ctx, registry)
     }
 
   override def visitDistCpExpr(ctx: DistCpExprContext): LogicalPlan =
@@ -142,7 +171,7 @@ class DtunnelAstBuilder(val sqlText: String) extends SparkSqlParserBaseVisitor[A
   override def visitDatatunnelHelp(ctx: DatatunnelHelpContext): LogicalPlan =
     withOrigin(ctx) {
       logInfo(s"Datatunnel SQL: $sqlText")
-      DataTunnelHelpCommand(sqlText, ctx: DatatunnelHelpContext)
+      DataTunnelHelpCommand(sqlText, ctx, registry)
     }
 
   override def visitExportTable(ctx: ExportTableContext): LogicalPlan =
@@ -181,7 +210,7 @@ class DtunnelAstBuilder(val sqlText: String) extends SparkSqlParserBaseVisitor[A
     // Check for duplicate names.
     val duplicates = ctes.groupBy(_._1).filter(_._2.size > 1).keys
     if (duplicates.nonEmpty) {
-      throw new ParseException(
+      throw ParserSupport.syntax(
         s"CTE definition can't have duplicate names: ${duplicates.mkString("'", "', '", "'")}.",
         ctx
       )
@@ -210,5 +239,17 @@ class UpperCaseCharStream(wrapped: CodePointCharStream) extends CharStream {
     val la = wrapped.LA(i)
     if (la == 0 || la == IntStream.EOF) la
     else Character.toUpperCase(la)
+  }
+}
+
+case class JobSpecCommand(spec: com.superior.datatunnel.sdk.DataTunnelJobSpec, readOnly: Boolean = false)
+    extends org.apache.spark.sql.execution.command.LeafRunnableCommand {
+  override lazy val output = Seq(
+    org.apache.spark.sql.catalyst.expressions.AttributeReference("report", org.apache.spark.sql.types.StringType)()
+  )
+
+  override def run(session: SparkSession): Seq[org.apache.spark.sql.Row] = {
+    val report = if (readOnly) SparkJobs.inspect(session, spec) else SparkJobs.submit(session, spec)
+    Seq(org.apache.spark.sql.Row(new com.fasterxml.jackson.databind.ObjectMapper().writeValueAsString(report)))
   }
 }

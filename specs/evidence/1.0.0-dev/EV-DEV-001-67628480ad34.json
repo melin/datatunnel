@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "1.0",
+  "evidenceId": "EV-DEV-001-67628480ad34",
+  "testCaseId": "TC-DEV-001",
+  "testRevision": 1,
+  "requirements": {
+    "TR-DEV-001": 1
+  },
+  "criteria": [
+    "AC-TR-DEV-001-01"
+  ],
+  "environment": "host",
+  "environmentDetails": {
+    "platform": "macOS arm64",
+    "python": "3.11",
+    "runner": "local",
+    "remoteActions": "NOT_RUN"
+  },
+  "version": "1.0.0-dev",
+  "gitCommit": "67628480ad34340eae8f4bc3716d0fad131c6a11",
+  "artifactDigest": "git-tree:f655cc37bd5eb98ba734a2a0ce73163136b7c3e0",
+  "method": "unit",
+  "result": "PASSED",
+  "executedAt": "2026-12-19T15:37:07.898620+00:00",
+  "expected": "拒绝非法转换和报告",
+  "actual": "临时 Git 仓库中验证任务流转、非祖先提交和缺少提交引用的报告",
+  "reportPath": "specs/reports/governance/TASK-DEV-001.md"
+}

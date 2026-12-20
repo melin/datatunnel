@@ -153,7 +153,8 @@ public class HiveDataTunnelSink implements DataTunnelSink {
     public void createTable(Dataset<Row> dataset, DataTunnelContext context) {
         HiveDataTunnelSinkOption sinkOption = (HiveDataTunnelSinkOption) context.getSinkOption();
 
-        TableCatalog catalog = HiveUtils.getSessionCatalog(context.getSparkSession(), getCatalogName(context, sinkOption));
+        TableCatalog catalog =
+                HiveUtils.getSessionCatalog(context.getSparkSession(), getCatalogName(context, sinkOption));
         Identifier identifier = Identifier.of(new String[] {sinkOption.getDatabaseName()}, sinkOption.getTableName());
         boolean tableExists = catalog.tableExists(identifier);
         if (tableExists) {

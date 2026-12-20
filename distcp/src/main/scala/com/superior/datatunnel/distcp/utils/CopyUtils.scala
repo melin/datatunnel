@@ -365,6 +365,8 @@ object CopyUtils extends Logging {
 
       var remaining = bytes.toDouble
       while (remaining > 0.0) {
+        checkInterrupted()
+        if (rate.get() <= 0L) return
         var nanosToWait: Long = 0L
         val acquired = synchronized {
           val now = System.nanoTime()
@@ -419,9 +421,16 @@ object CopyUtils extends Logging {
     val buffer = new Array[Byte](bufferSize)
     var bytesRead = -1
     while ({ bytesRead = in.read(buffer); bytesRead > 0 }) {
+      checkInterrupted()
       out.write(buffer, 0, bytesRead)
       // Acquire tokens for bytes just written — blocks if global usage exceeds rate
       BandwidthLimiter.acquire(bytesRead)
+    }
+  }
+
+  private def checkInterrupted(): Unit = {
+    if (Thread.currentThread().isInterrupted || Option(org.apache.spark.TaskContext.get()).exists(_.isInterrupted())) {
+      throw new java.io.InterruptedIOException("DistCp interrupted")
     }
   }
 
@@ -464,6 +473,7 @@ object CopyUtils extends Logging {
         out.foreach(_.close())
       }
     }.map { _ =>
+      checkInterrupted()
       val tempFile = destFS.getFileStatus(tempPath)
       if (sourceFile.getLen != tempFile.getLen)
         throw new RuntimeException(
@@ -501,6 +511,10 @@ object CopyUtils extends Logging {
           sourceFile.len,
           CopyActionResult.Copied
         )
+      case Failure(e: java.io.InterruptedIOException) =>
+        val failure = new java.io.InterruptedIOException(s"DistCp incomplete: ${sourceFile.getPath} -> $destPath")
+        failure.initCause(e)
+        throw failure
       case Failure(e) if ignoreErrors =>
         logError(
           s"Failed to copy file [${sourceFile.getPath}] to [$destPath]",
@@ -513,7 +527,7 @@ object CopyUtils extends Logging {
           CopyActionResult.Failed(e)
         )
       case Failure(e) =>
-        throw e
+        throw new java.io.IOException(s"DistCp incomplete: ${sourceFile.getPath} -> $destPath", e)
     }
 
   }

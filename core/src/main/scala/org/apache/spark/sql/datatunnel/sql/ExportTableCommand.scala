@@ -1,15 +1,10 @@
 package org.apache.spark.sql.datatunnel.sql
 
-import com.superior.datatunnel.common.util.CommonUtils
 import io.github.melin.jobserver.spark.api.LogUtils
 import io.github.melin.superior.common.SQLParserException
 import io.github.melin.superior.common.relational.io.ExportTable
 import org.apache.commons.lang3.StringUtils
 import org.apache.spark.sql._
-import org.apache.spark.sql.catalyst.TableIdentifier
-import org.apache.spark.sql.catalyst.catalog.CatalogTable
-import org.apache.spark.sql.catalyst.encoders.{ExpressionEncoder, RowEncoder}
-import org.apache.spark.sql.catalyst.plans.logical.LogicalPlan
 import org.apache.spark.sql.execution.command.LeafRunnableCommand
 import org.apache.spark.sql.functions._
 import org.apache.spark.sql.types._
@@ -69,7 +64,11 @@ case class ExportTableCommand(
     } else false
 
     logger.info("export excel file in " + distPath)
-    if (!overwrite) {
+    val provider =
+      Thread.currentThread.getContextClassLoader.getResource("com/crealytics/spark/excel/DefaultSource.class")
+    if (provider == null) {
+      com.superior.datatunnel.core.WorkbookExport.write(df, distPath, overwrite)
+    } else if (!overwrite) {
       dataFrame.write
         .format("com.crealytics.spark.excel")
         .option("dataAddress", "MyTable[#All]")
@@ -108,7 +107,6 @@ case class ExportTableCommand(
       }
     }
 
-    writer.save(distPath)
     logger.info("export json file in " + distPath)
     if (!overwrite) {
       writer.option("inferSchema", "true").mode(SaveMode.Append).save(distPath)
@@ -224,39 +222,39 @@ case class ExportTableCommand(
     }
   }
 
-  private def getPartitionCondition(catalogTable: CatalogTable): String = {
+  private def getPartitionCondition(partitionColumnNames: Seq[String]): String = {
     if (
-      catalogTable.partitionColumnNames.isEmpty && exportData.getPartitionVals
+      partitionColumnNames.isEmpty && exportData.getPartitionVals
         .size() > 0
     ) {
       throw new SQLParserException("非分区表，不用指定分区")
     }
 
     if (
-      catalogTable.partitionColumnNames.nonEmpty && exportData.getPartitionVals
+      partitionColumnNames.nonEmpty && exportData.getPartitionVals
         .size() == 0
     ) {
       throw new SQLParserException("分区表导出请指定具体分区")
     }
 
-    if (catalogTable.partitionColumnNames.nonEmpty) {
+    if (partitionColumnNames.nonEmpty) {
       val map = new util.HashMap[String, String]()
       for (partition <- exportData.getPartitionVals.entrySet().asScala) {
         val key = partition.getKey
         val value = partition.getValue
-        if (catalogTable.partitionColumnNames.contains(key)) {
+        if (partitionColumnNames.contains(key)) {
           map.put(key, value)
         } else {
           throw new SQLParserException(
-            s"当前表没有分区字段: $key, 分区字段为: " + catalogTable.partitionColumnNames
+            s"当前表没有分区字段: $key, 分区字段为: " + partitionColumnNames
               .mkString(",")
           )
         }
       }
 
-      if (map.keySet().size() != catalogTable.partitionColumnNames.size) {
+      if (map.keySet().size() != partitionColumnNames.size) {
         throw new SQLParserException(
-          "当前表分区字段为: " + catalogTable.partitionColumnNames.mkString(",")
+          "当前表分区字段为: " + partitionColumnNames.mkString(",")
         )
       }
 
@@ -269,61 +267,23 @@ case class ExportTableCommand(
   }
 
   private def cteQueryAction(sparkSession: SparkSession): DataFrame = {
-    val catalog = sparkSession.sessionState.catalog
-    val tableName = exportData.getTableId.getTableName
-    val db = CommonUtils.getCurrentDatabase(exportData.getTableId.getSchemaName)
-    var dataFrame: DataFrame = null
-    val dbTable = TableIdentifier(tableName, Option(db))
-    // 如果有 cte 语法，先注册临时表
-    if (nameAndQuery.nonEmpty) {
-      nameAndQuery.foreach { case (name, query) =>
-        sparkSession.sql(query).createOrReplaceTempView(name)
-      }
-      dataFrame = sparkSession.table(tableName)
-    } else if (catalog.tableExists(dbTable)) {
-      val catalogTable = catalog.getTableMetadata(dbTable)
-      logger.info(
-        "table {} type {}, location: {}",
-        tableName,
-        catalogTable.tableType,
-        catalogTable.location.getPath
-      )
-
-      val condition = getPartitionCondition(catalogTable)
-      val sql = if (StringUtils.isBlank(condition)) {
-        s"select * from ${db}.${tableName}"
-      } else {
-        s"select * from ${db}.${tableName} where $condition"
-      }
-
-      logger.info("export sql: " + sql)
-      dataFrame = sparkSession.sql(sql)
-    } else if (catalog.getTempView(tableName).isDefined) {
-      val logicPlan = catalog.getTempView(tableName).get
-      val execution = sparkSession.sessionState.executePlan(logicPlan)
-      execution.assertAnalyzed()
-
-      val clazz = classOf[Dataset[Row]]
-      val constructor = clazz.getDeclaredConstructor(
-        classOf[SparkSession],
-        classOf[LogicalPlan],
-        classOf[Encoder[_]]
-      )
-      dataFrame = constructor.newInstance(
-        sparkSession,
-        logicPlan,
-        ExpressionEncoder.apply(execution.analyzed.schema)
-      )
-    } else {
-      throw new SQLParserException(
-        String.format(
-          "table %s is neither exists in database %s nor in the temp view!",
-          tableName,
-          db
-        )
-      )
+    nameAndQuery.foreach { case (name, query) =>
+      sparkSession.sql(query).createOrReplaceTempView(name)
     }
-
-    dataFrame
+    val id = exportData.getTableId
+    val parts = Seq(id.getCatalogName, id.getSchemaName, id.getTableName)
+      .filter(StringUtils.isNotBlank(_))
+    val qualified = parts.map(s => "`" + s.replace("`", "``") + "`").mkString(".")
+    val (frame, partitions) =
+      try {
+        val table = sparkSession.table(qualified)
+        val columns = sparkSession.catalog.listColumns(qualified).collect()
+        (table, columns.filter(_.isPartition).map(_.name).toList)
+      } catch {
+        case e: AnalysisException =>
+          throw new IllegalArgumentException("Cannot resolve " + parts.mkString("."), e)
+      }
+    val condition = getPartitionCondition(partitions)
+    if (StringUtils.isBlank(condition)) frame else frame.where(condition)
   }
 }

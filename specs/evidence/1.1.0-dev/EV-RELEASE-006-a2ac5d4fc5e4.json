@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1.0",
+  "evidenceId": "EV-RELEASE-006-a2ac5d4fc5e4",
+  "testCaseId": "TC-RELEASE-006",
+  "testRevision": 1,
+  "requirements": {
+    "TR-RELEASE-004": 1
+  },
+  "criteria": [
+    "AC-TR-RELEASE-004-01"
+  ],
+  "environment": "host",
+  "environmentDetails": {
+    "platform": "Darwin",
+    "python": "3.11.11",
+    "runner": "local"
+  },
+  "version": "1.1.0-dev",
+  "gitCommit": "a2ac5d4fc5e478fef1a3380c33c9562e512c3759",
+  "artifactDigest": "git-tree:a45f6a1b529d9ef886fcd9c40bccc8e260773a09",
+  "method": "unit",
+  "result": "PASSED",
+  "executedAt": "2026-12-20T06:29:31.805636+00:00",
+  "expected": "按产品 SemVer 使用 SNAPSHOT 和带注释的 tag- 前缀，候选序号从 1 开始",
+  "actual": "候选与 GA 标签测试通过，错误版本、轻量、重复及零编号被拒绝。",
+  "reportPath": "specs/reports/governance/TASK-RELEASE-006.md"
+}

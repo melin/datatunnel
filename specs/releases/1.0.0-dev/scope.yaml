@@ -1,0 +1,13 @@
+version: 1.0.0-dev
+status: DEVELOPING
+artifacts:
+  host:
+    gitCommit: 67628480ad34340eae8f4bc3716d0fad131c6a11
+    digest: git-tree:f655cc37bd5eb98ba734a2a0ce73163136b7c3e0
+gates:
+  documentation: false
+  compatibility: false
+  performance: false
+  installation: false
+  migration: false
+  baseline: false

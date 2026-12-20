@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "1.0",
+  "evidenceId": "EV-DEV-005-67628480ad34",
+  "testCaseId": "TC-DEV-005",
+  "testRevision": 1,
+  "requirements": {
+    "TR-DEV-005": 1
+  },
+  "criteria": [
+    "AC-TR-DEV-005-01"
+  ],
+  "environment": "host",
+  "environmentDetails": {
+    "platform": "macOS arm64",
+    "python": "3.11",
+    "runner": "local",
+    "remoteActions": "NOT_RUN"
+  },
+  "version": "1.0.0-dev",
+  "gitCommit": "67628480ad34340eae8f4bc3716d0fad131c6a11",
+  "artifactDigest": "git-tree:f655cc37bd5eb98ba734a2a0ce73163136b7c3e0",
+  "method": "review",
+  "result": "PASSED",
+  "executedAt": "2026-12-19T15:37:07.938392+00:00",
+  "expected": "按版本隔离治理进度",
+  "actual": "DEV 进度 5 项 DONE，产品版本与治理分开统计",
+  "reportPath": "specs/reports/governance/TASK-DEV-005.md"
+}

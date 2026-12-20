@@ -1,0 +1,242 @@
+[
+  {
+    "pair": 1,
+    "state": "NO_STABLE_REGRESSION",
+    "tables": {
+      "narrow": {
+        "control": [
+          357819.76,
+          299216.98,
+          284310.8
+        ],
+        "candidate": [
+          168637.65,
+          432394.49,
+          180806.26
+        ],
+        "median_change_pct": -39.57,
+        "ratios": [
+          0.47129,
+          1.44509,
+          0.63595
+        ]
+      },
+      "skewed": {
+        "control": [
+          52616.46,
+          98125.66,
+          79944.22
+        ],
+        "candidate": [
+          99844.48,
+          67849.1,
+          111715.9
+        ],
+        "median_change_pct": 24.89,
+        "ratios": [
+          1.89759,
+          0.69145,
+          1.39742
+        ]
+      }
+    },
+    "control": {
+      "postgres_cpu": {
+        "usage_usec": 35391186,
+        "nr_throttled": 8,
+        "throttled_usec": 746817
+      },
+      "pauses": 407,
+      "pause_ms": 3301.139
+    },
+    "candidate": {
+      "postgres_cpu": {
+        "usage_usec": 33719502,
+        "nr_throttled": 16,
+        "throttled_usec": 2023753
+      },
+      "pauses": 448,
+      "pause_ms": 3293.685
+    }
+  },
+  {
+    "pair": 2,
+    "state": "INVESTIGATE",
+    "tables": {
+      "narrow": {
+        "control": [
+          318019.35,
+          325923.5,
+          445288.13
+        ],
+        "candidate": [
+          245397.14,
+          271488.91,
+          250305.43
+        ],
+        "median_change_pct": -23.2,
+        "ratios": [
+          0.77164,
+          0.83298,
+          0.56212
+        ]
+      },
+      "skewed": {
+        "control": [
+          148217.02,
+          145115.0,
+          95262.57
+        ],
+        "candidate": [
+          123001.98,
+          131828.63,
+          114457.71
+        ],
+        "median_change_pct": -15.24,
+        "ratios": [
+          0.82988,
+          0.90844,
+          1.2015
+        ]
+      }
+    },
+    "control": {
+      "postgres_cpu": {
+        "usage_usec": 22246240,
+        "nr_throttled": 11,
+        "throttled_usec": 439927
+      },
+      "pauses": 501,
+      "pause_ms": 2439.593
+    },
+    "candidate": {
+      "postgres_cpu": {
+        "usage_usec": 31190038,
+        "nr_throttled": 15,
+        "throttled_usec": 1084020
+      },
+      "pauses": 448,
+      "pause_ms": 4195.302
+    }
+  },
+  {
+    "pair": 3,
+    "state": "INVESTIGATE",
+    "tables": {
+      "narrow": {
+        "control": [
+          280389.32,
+          247026.66,
+          279438.37
+        ],
+        "candidate": [
+          105185.5,
+          175340.96,
+          163880.19
+        ],
+        "median_change_pct": -41.35,
+        "ratios": [
+          0.37514,
+          0.70981,
+          0.58646
+        ]
+      },
+      "skewed": {
+        "control": [
+          116225.72,
+          154820.85,
+          161254.56
+        ],
+        "candidate": [
+          91291.09,
+          97394.11,
+          87299.8
+        ],
+        "median_change_pct": -41.03,
+        "ratios": [
+          0.78546,
+          0.62908,
+          0.54138
+        ]
+      }
+    },
+    "control": {
+      "postgres_cpu": {
+        "usage_usec": 29270000,
+        "nr_throttled": 15,
+        "throttled_usec": 1204902
+      },
+      "pauses": 471,
+      "pause_ms": 2897.057
+    },
+    "candidate": {
+      "postgres_cpu": {
+        "usage_usec": 45244797,
+        "nr_throttled": 17,
+        "throttled_usec": 1104390
+      },
+      "pauses": 489,
+      "pause_ms": 4903.039
+    }
+  },
+  {
+    "pair": 4,
+    "state": "NO_STABLE_REGRESSION",
+    "tables": {
+      "narrow": {
+        "control": [
+          370530.81,
+          305992.72,
+          219126.73
+        ],
+        "candidate": [
+          270721.03,
+          290037.81,
+          276533.4
+        ],
+        "median_change_pct": -9.63,
+        "ratios": [
+          0.73063,
+          0.94786,
+          1.26198
+        ]
+      },
+      "skewed": {
+        "control": [
+          153345.36,
+          107079.81,
+          81607.51
+        ],
+        "candidate": [
+          97064.2,
+          141829.07,
+          154886.64
+        ],
+        "median_change_pct": 32.45,
+        "ratios": [
+          0.63298,
+          1.32452,
+          1.89795
+        ]
+      }
+    },
+    "control": {
+      "postgres_cpu": {
+        "usage_usec": 24760302,
+        "nr_throttled": 13,
+        "throttled_usec": 953760
+      },
+      "pauses": 478,
+      "pause_ms": 3185.272
+    },
+    "candidate": {
+      "postgres_cpu": {
+        "usage_usec": 22464642,
+        "nr_throttled": 7,
+        "throttled_usec": 529842
+      },
+      "pauses": 354,
+      "pause_ms": 2441.393
+    }
+  }
+]

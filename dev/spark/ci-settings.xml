@@ -1,0 +1,18 @@
+<settings xmlns="http://maven.apache.org/SETTINGS/1.2.0">
+  <!-- Try Central before vendor repositories, retaining vendor-only artifacts. -->
+  <profiles>
+    <profile>
+      <id>ci-central-first</id>
+      <repositories>
+        <repository>
+          <id>central</id>
+          <url>https://repo.maven.apache.org/maven2</url>
+          <snapshots><enabled>false</enabled></snapshots>
+        </repository>
+      </repositories>
+    </profile>
+  </profiles>
+  <activeProfiles>
+    <activeProfile>ci-central-first</activeProfile>
+  </activeProfiles>
+</settings>

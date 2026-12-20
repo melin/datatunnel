@@ -29,11 +29,11 @@
 
 ## 构建验证方案
 
-以下为 M1 目标命令。当前仓库尚未提供此 Wrapper 和两条构建链。
+M1 已提供 Maven Wrapper。下面的命令使用 JDK 17，在两个独立检出目录分别构建发布程序集及其依赖。4.1 的连接器范围限 Hive、Log 和 JDBC。详见[四组合回放](../../dev/spark/README.md)。
 
 ```bash
-./mvnw clean verify -Pspark-3.5
-./mvnw clean verify -Pspark-4.1
+./mvnw -pl assembly -am clean verify -Pspark-3.5
+./mvnw -pl assembly -am clean verify -Pspark-4.1
 ```
 
 1. 使用隔离工作目录及空的 Maven 本地仓库，验证父工程和依赖均可解析。两个 Profile 同开或选择未知组合时应失败。

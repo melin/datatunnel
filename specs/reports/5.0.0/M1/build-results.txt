@@ -1,0 +1,18 @@
+final 3.5
+Spark 3.5, Scala 2.12, Java 11, classes=162911
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+final 4.1
+Spark 4.1, Scala 2.13, Java 17, classes=156677
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+serial 3.5
+Spark 3.5, Scala 2.12, Java 11, classes=162911
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+serial 4.1
+Spark 4.1, Scala 2.13, Java 17, classes=156677
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+conflict 3.5 exit 1
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-antrun-plugin:3.2.0:run (spark-profile-guard) on project datatunnel: An Ant BuildException has occurred: Conflicting profiles: spark-3.5 and spark-4.1

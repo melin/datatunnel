@@ -1,0 +1,106 @@
+[
+  {
+    "spark": "3.5.8",
+    "scala": "2.12.18",
+    "jdk": "11",
+    "manifestSha256": "d37f1b27901fb20cb83afb1e54b1c0c1e2435117e43e75e0821ad73267b0f7ab",
+    "database": "SQLSERVER",
+    "exitCode": 0,
+    "assertions": [
+      "PASS SQLSERVER read/write 13.2.0.0",
+      "PASS precision rejected"
+    ],
+    "logSha256": "1563e3bffefaf9c6c7de14e059a8c25cceb439de2f4eecc0ca5e16664eebfbd1"
+  },
+  {
+    "spark": "3.5.8",
+    "scala": "2.12.18",
+    "jdk": "11",
+    "manifestSha256": "d37f1b27901fb20cb83afb1e54b1c0c1e2435117e43e75e0821ad73267b0f7ab",
+    "database": "ORACLE",
+    "exitCode": 0,
+    "assertions": [
+      "PASS ORACLE read/write 23.9.0.25.07",
+      "PASS precision rejected"
+    ],
+    "logSha256": "36297b1bd462f387437232fb1d4994b9f18dbe5d2cc1d5b3ae1f1deabb8f98c2"
+  },
+  {
+    "spark": "3.5.8",
+    "scala": "2.12.18",
+    "jdk": "17",
+    "manifestSha256": "d37f1b27901fb20cb83afb1e54b1c0c1e2435117e43e75e0821ad73267b0f7ab",
+    "database": "SQLSERVER",
+    "exitCode": 0,
+    "assertions": [
+      "PASS SQLSERVER read/write 13.2.0.0",
+      "PASS precision rejected"
+    ],
+    "logSha256": "df80fb841ebd1bce8af34ff28e2d1130199a91e4f6050b8fa921288e0f6965a6"
+  },
+  {
+    "spark": "3.5.8",
+    "scala": "2.12.18",
+    "jdk": "17",
+    "manifestSha256": "d37f1b27901fb20cb83afb1e54b1c0c1e2435117e43e75e0821ad73267b0f7ab",
+    "database": "ORACLE",
+    "exitCode": 0,
+    "assertions": [
+      "PASS ORACLE read/write 23.9.0.25.07",
+      "PASS precision rejected"
+    ],
+    "logSha256": "bd68113bcf76abeead9cb1aac04963a7c5e4695e15466dd334330c6221280607"
+  },
+  {
+    "spark": "4.1.2",
+    "scala": "2.13.17",
+    "jdk": "17",
+    "manifestSha256": "19a05eec75a5c528cd955ebb778733e7f19d9f85c015218a3021ebb5fd741f63",
+    "database": "SQLSERVER",
+    "exitCode": 0,
+    "assertions": [
+      "PASS SQLSERVER read/write 13.2.0.0",
+      "PASS precision rejected"
+    ],
+    "logSha256": "377e387d5f1813f37674b65f7d29d5d252e37ee2e15ebbd7ce788aa22bcad9e6"
+  },
+  {
+    "spark": "4.1.2",
+    "scala": "2.13.17",
+    "jdk": "17",
+    "manifestSha256": "19a05eec75a5c528cd955ebb778733e7f19d9f85c015218a3021ebb5fd741f63",
+    "database": "ORACLE",
+    "exitCode": 0,
+    "assertions": [
+      "PASS ORACLE read/write 23.9.0.25.07",
+      "PASS precision rejected"
+    ],
+    "logSha256": "3768470365a92cf485b0d0a52a27ed86e6dc6483f08dae8f31544718afdd2992"
+  },
+  {
+    "spark": "4.1.2",
+    "scala": "2.13.17",
+    "jdk": "21",
+    "manifestSha256": "19a05eec75a5c528cd955ebb778733e7f19d9f85c015218a3021ebb5fd741f63",
+    "database": "SQLSERVER",
+    "exitCode": 0,
+    "assertions": [
+      "PASS SQLSERVER read/write 13.2.0.0",
+      "PASS precision rejected"
+    ],
+    "logSha256": "e779d4013af177321b6dbbcb46464e202af2337e9464b9359ff2973f938bc7a1"
+  },
+  {
+    "spark": "4.1.2",
+    "scala": "2.13.17",
+    "jdk": "21",
+    "manifestSha256": "19a05eec75a5c528cd955ebb778733e7f19d9f85c015218a3021ebb5fd741f63",
+    "database": "ORACLE",
+    "exitCode": 0,
+    "assertions": [
+      "PASS ORACLE read/write 23.9.0.25.07",
+      "PASS precision rejected"
+    ],
+    "logSha256": "c47757963508c782da3322349df9a634164e8a07f3794818a08285a3f838306a"
+  }
+]

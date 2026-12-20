@@ -22,8 +22,6 @@ import org.apache.spark.sql.jdbc.JdbcDialects;
 import org.glassfish.jersey.internal.guava.Sets;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import scala.collection.immutable.Map$;
-import scala.jdk.javaapi.CollectionConverters;
 
 /**
  * @author melin 2021/7/27 11:06 上午
@@ -106,6 +104,14 @@ public class JdbcDataTunnelSink implements DataTunnelSink {
 
             String[] preActions = sinkOption.getPreActions();
             String[] postActions = sinkOption.getPostActions();
+            if ((writeMode == WriteMode.BULKINSERT && sinkOption.isTruncate())
+                    || (writeMode == WriteMode.OVERWRITE
+                            && (dataSourceType != POSTGRESQL
+                                    || !jdbcUrl.startsWith("jdbc:postgresql:")
+                                    || !sinkOption.isTruncate()
+                                    || (preActions != null && preActions.length > 0)))) {
+                throw new DataTunnelException("Unsafe JDBC overwrite refused before preActions");
+            }
 
             String fullTableName = JdbcDialectUtils.quoteIdentifier(dataSourceType, schemaName) + "."
                     + JdbcDialectUtils.quoteIdentifier(dataSourceType, tableName);
@@ -174,8 +180,7 @@ public class JdbcDataTunnelSink implements DataTunnelSink {
         try {
             Map<String, String> params = sinkOption.getParams();
             params.put("user", sinkOption.getUsername());
-            JDBCOptions options =
-                    new JDBCOptions(url, dbtable, Map$.MODULE$.from(CollectionConverters.asScala(params)));
+            JDBCOptions options = new JDBCOptions(url, dbtable, JdbcDataTunnelSource.javaMapToScala(params));
 
             JdbcDialect dialect = JdbcDialects.get(url);
             return dialect.createConnectionFactory(options).apply(-1);

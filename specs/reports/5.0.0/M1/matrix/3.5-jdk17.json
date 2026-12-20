@@ -1,0 +1,8 @@
+{
+  "line": "3.5",
+  "spark": "3.5.8",
+  "java": "17",
+  "hadoop": "3.3.4",
+  "scala": "2.12.18",
+  "manifest": "7e3bed708cbc5c348209cfb0509e907402e6bc8550b4f263bd4029b23a41f62b"
+}

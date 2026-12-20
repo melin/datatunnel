@@ -3,7 +3,7 @@ package org.apache.spark.sql.datatunnel.sql
 import com.gitee.melin.bee.util.{JsonUtils, PasswordUtils}
 import com.superior.datatunnel.api._
 import com.superior.datatunnel.api.model.{DataTunnelSinkOption, DataTunnelSourceOption}
-import com.superior.datatunnel.common.util.{CommonUtils, DatatunnelUtils}
+import com.superior.datatunnel.common.util.{CommonUtils, ConnectorRegistry}
 import com.superior.datatunnel.core.DataTunnelUtils
 import com.superior.datatunnel.api.DataSourceType._
 import com.superior.datatunnel.core.DataTunnelUtils._
@@ -21,7 +21,9 @@ import scala.collection.JavaConverters._
 /** @author
   *   melin 2021/6/28 2:23 下午
   */
-case class DataTunnelExprCommand(sqlText: String, ctx: DatatunnelExprContext) extends LeafRunnableCommand with Logging {
+case class DataTunnelExprCommand(sqlText: String, ctx: DatatunnelExprContext, @transient registry: ConnectorRegistry)
+    extends LeafRunnableCommand
+    with Logging {
 
   override def run(sparkSession: SparkSession): Seq[Row] = {
     val sourceName = CommonUtils.cleanQuote(ctx.sourceName.getText)
@@ -33,15 +35,17 @@ case class DataTunnelExprCommand(sqlText: String, ctx: DatatunnelExprContext) ex
         CommonUtils.cleanQuote(ctx.transfromSql.getText)
       else null
 
-    val sourceType = DataSourceType.valueOf(sourceName.toUpperCase)
-    val sinkType = DataSourceType.valueOf(sinkName.toUpperCase)
+    val sourceType = registry.legacyType(sourceName)
+    val sinkType = registry.legacyType(sinkName)
 
     if (KAFKA == sourceType && !SUPPORT_STREAMING_SINKS.contains(sinkType)) {
       throw new DataTunnelException("kafka 数据源, 不支持写入: " + sinkType)
     }
 
-    val sourceConnector = DatatunnelUtils.getSourceConnector(sourceType)
-    val sinkConnector = DatatunnelUtils.getSinkConnector(sinkType)
+    val sourceConnector =
+      Option(registry.source(sourceName)).getOrElse(throw new DataTunnelException(s"Missing source: $sourceName"))
+    val sinkConnector =
+      Option(registry.sink(sinkName)).getOrElse(throw new DataTunnelException(s"Missing sink: $sinkName"))
 
     var errorMsg = s"source $sourceName not have parameter: "
     val sourceOption: DataTunnelSourceOption = CommonUtils.toJavaBean(
@@ -57,10 +61,9 @@ case class DataTunnelExprCommand(sqlText: String, ctx: DatatunnelExprContext) ex
 
     sourceOption.setDataSourceType(sourceType)
     if (ctx.ctes() != null) {
-      val cteSql = StringUtils.substring(
-        sqlText,
-        ctx.ctes().start.getStartIndex,
-        ctx.ctes().stop.getStopIndex + 1
+      val cte = ctx.ctes()
+      val cteSql = cte.start.getInputStream.getText(
+        new org.antlr.v4.runtime.misc.Interval(cte.start.getStartIndex, cte.stop.getStopIndex)
       )
       sourceOption.setCteSql(cteSql)
     }
@@ -74,6 +77,9 @@ case class DataTunnelExprCommand(sqlText: String, ctx: DatatunnelExprContext) ex
       val maskSql = PasswordUtils.mask(properties)
       logInfo(s"sink: $sinkName, properties: " + maskSql)
     }
+
+    DataTunnelUtils.validateFields(sourceConnector, "Source", sourceOpts, sourceOption)
+    DataTunnelUtils.validateFields(sinkConnector, "Sink", sinkOpts, sinkOption)
 
     // 校验 Option
     val sourceViolations = CommonUtils.VALIDATOR.validate(sourceOption)
@@ -100,6 +106,12 @@ case class DataTunnelExprCommand(sqlText: String, ctx: DatatunnelExprContext) ex
       sinkOption
     )
 
+    val transform = StringUtils.isNotBlank(transfromSql)
+    val view = sourceOption.getSourceTempView
+    if (transform && StringUtils.isBlank(view)) {
+      throw new IllegalArgumentException("TRANSFORM requires source.options.sourceTempView")
+    }
+
     val context = new DataTunnelContext
     context.setSql(sqlText)
     context.setSourceOption(sourceOption)
@@ -108,14 +120,16 @@ case class DataTunnelExprCommand(sqlText: String, ctx: DatatunnelExprContext) ex
     context.setSourceType(sourceType)
     context.setSinkType(sinkType)
 
+    var cteView: Option[String] = None
     if (sourceOption.getCteSql != null) {
       if (sourceConnector.supportCte()) {
         val tableName = FieldUtils
           .readField(sourceOption, "tableName", true)
           .asInstanceOf[String]
         val sql = sourceOption.getCteSql + " select * from " + tableName;
-        val tdlName = "tdl_datatunnel_cte_" + System.currentTimeMillis
+        val tdlName = "tdl_datatunnel_cte_" + java.util.UUID.randomUUID().toString.replace("-", "")
         sparkSession.sql(sql).createTempView(tdlName)
+        cteView = Some(tdlName)
         FieldUtils.writeField(sourceOption, "tableName", tdlName, true)
       } else {
         throw new DataTunnelException(
@@ -123,9 +137,21 @@ case class DataTunnelExprCommand(sqlText: String, ctx: DatatunnelExprContext) ex
         )
       }
     }
-    var df = sourceConnector.read(context)
+    // Kafka runs the sink and awaits termination inside read. Failures propagate to the caller.
+    var df =
+      try sourceConnector.read(context)
+      finally cteView.foreach(name => sparkSession.catalog.dropTempView(name))
+    if (sourceType == KAFKA) {
+      return Seq.empty[Row]
+    }
 
-    if (StringUtils.isBlank(transfromSql)) {
+    if (transform) {
+      df.createTempView(view)
+      try {
+        df = sparkSession.sql(transfromSql)
+        df.schema // Resolve the input before removing the temporary view.
+      } finally sparkSession.catalog.dropTempView(view)
+    } else {
       val sql = CommonUtils.genOutputSql(
         df,
         sourceOption.getColumns,
@@ -136,29 +162,12 @@ case class DataTunnelExprCommand(sqlText: String, ctx: DatatunnelExprContext) ex
       df = context.getSparkSession.sql(sql)
     }
 
-    if (
-      StringUtils.isBlank(sourceOption.getSourceTempView)
-      && StringUtils.isNotBlank(transfromSql)
-    ) {
-      throw new IllegalArgumentException(
-        "transfrom 存在，source options 必须指定 sourceTempView"
-      )
-    } else if (StringUtils.isNotBlank(transfromSql)) {
-      if (KAFKA != sourceType) {
-        df.createTempView(sourceOption.getSourceTempView)
-        logInfo("transfrom sql: " + transfromSql)
-        df = sparkSession.sql(transfromSql)
-      }
-    }
-
     val schemaInfo = df.schema.treeString(Int.MaxValue)
     LogUtils.info("source schema: \n" + schemaInfo)
 
-    if (KAFKA != sourceType) {
-      sinkConnector.createTable(df, context)
-      sinkConnector.sink(df, context)
-      printMetrics(sparkSession);
-    }
+    sinkConnector.createTable(df, context)
+    sinkConnector.sink(df, context)
+    printMetrics(sparkSession)
     Seq.empty[Row]
   }
 

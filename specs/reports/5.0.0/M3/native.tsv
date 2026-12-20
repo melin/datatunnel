@@ -1,0 +1,7 @@
+select	parsePlan	struct<label:string,n:int>	[[DATATUNNEL,5]]	absent
+with	parsePlan	struct<x:int>	[[5]]	absent
+create	parsePlan	struct<>	[]	[]
+insert	parsePlan	struct<>	[]	[[1,A], [1,A], [2,B]]
+overwrite	parsePlan	struct<>	[]	[[3,C]]
+drop	parsePlan	struct<>	[]	absent
+invalid	parsePlan	2:22

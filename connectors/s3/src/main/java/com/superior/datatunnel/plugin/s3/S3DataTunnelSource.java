@@ -23,15 +23,18 @@ public class S3DataTunnelSource implements DataTunnelSource {
     public Dataset<Row> read(DataTunnelContext context) throws IOException {
         S3DataTunnelSourceOption sourceOption = (S3DataTunnelSourceOption) context.getSourceOption();
 
-        // 在aws 运行环境，不需要指定 reigon 和 endpoint, 如果本地调试需要指定 region。
-        if (context.getSourceType() != DataSourceType.S3) {
-            if (StringUtils.isBlank(sourceOption.getRegion()) && StringUtils.isBlank(sourceOption.getEndpoint())) {
-                throw new DataTunnelException("region 和 endpoint 不能同时为空");
-            }
+        DataSourceType type = context.getSourceType();
+        if ((type == DataSourceType.MINIO || type == DataSourceType.OSS)
+                && StringUtils.isBlank(sourceOption.getEndpoint())) {
+            throw new DataTunnelException(type + " requires an explicit endpoint");
         }
-
+        if (type != DataSourceType.S3
+                && StringUtils.isBlank(sourceOption.getRegion())
+                && StringUtils.isBlank(sourceOption.getEndpoint())) {
+            throw new DataTunnelException("region 和 endpoint 不能同时为空");
+        }
         SparkSession sparkSession = context.getSparkSession();
-        Configuration hadoopConf = sparkSession.sparkContext().hadoopConfiguration();
+        Configuration hadoopConf = new Configuration(false);
         sourceOption.getProperties().forEach((key, value) -> {
             if (key.startsWith("fs.")) {
                 hadoopConf.set(key, value);
@@ -50,7 +53,12 @@ public class S3DataTunnelSource implements DataTunnelSource {
             }
         });
 
-        setObjConfig(context.getSourceType(), sourceOption, hadoopConf);
+        setObjConfig(type, sourceOption, hadoopConf);
+        if (type == DataSourceType.MINIO || type == DataSourceType.OSS || type == DataSourceType.S3) {
+            String scheme = type == DataSourceType.OSS ? "oss" : "s3a";
+            hadoopConf.setBoolean("fs." + scheme + ".impl.disable.cache", true);
+        }
+        hadoopConf.forEach(entry -> reader.option(entry.getKey(), entry.getValue()));
 
         if ("csv".equalsIgnoreCase(format)) {
             reader.option("sep", sourceOption.getSep());
