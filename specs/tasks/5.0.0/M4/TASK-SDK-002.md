@@ -5,7 +5,7 @@ type: task
 title: 参数元数据导出
 domain: SDK
 revision: 1
-status: IN_REVIEW
+status: DONE
 size: M
 targetVersion: 5.0.0
 milestone: M4
@@ -23,6 +23,11 @@ components:
 - api
 verification:
 - unit
+completion:
+  commit: 104ff9afb8e899908427ed6f171c9a786baf8430
+  report: specs/reports/5.0.0/M4/TASK-SDK-002.md
+  expected: 生成 HELP、JSON Schema、中文参数表，核对类型、默认值、约束和方向一致且敏感值不展示。提交非法枚举项，核对校验结果与公开元数据一致
+  actual: OptionChecks 验证方向、枚举、条件、默认值和敏感默认值隐藏，PluginChecks 对照 SQL HELP 并拒绝非法 mode 或缺少条件 start 的配置
 ---
 
 # TASK-SDK-002 · 参数元数据导出

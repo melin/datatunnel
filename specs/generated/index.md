@@ -46,7 +46,7 @@
 | [FR-REC-001](../requirements/functional/recovery/FR-REC-001.md) | 已发布结果恢复 | 5.1.0 | NEW | REVIEWING | NOT_READY |
 | [FR-REC-002](../requirements/functional/recovery/FR-REC-002.md) | 分区恢复 | 5.2.0 | NEW | DRAFT | NOT_READY |
 | [FR-SCHEMA-001](../requirements/functional/schema/FR-SCHEMA-001.md) | 安全建表与结构演进 | 5.2.0 | NEW | DRAFT | NOT_READY |
-| [FR-SDK-001](../requirements/functional/sdk/FR-SDK-001.md) | 参数元数据导出 | 5.0.0 | NEW | APPROVED | IN_PROGRESS |
+| [FR-SDK-001](../requirements/functional/sdk/FR-SDK-001.md) | 参数元数据导出 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [FR-SDK-002](../requirements/functional/sdk/FR-SDK-002.md) | 第三方模板和自助认证 | 5.5.0 | NEW | DRAFT | NOT_READY |
 | [FR-SQL-001](../requirements/functional/sql/FR-SQL-001.md) | 旧语法解析 | 5.0.0 | EXISTING | APPROVED | IMPLEMENTED |
 | [FR-SQL-002](../requirements/functional/sql/FR-SQL-002.md) | 字符串变换 | 5.0.0 | EXISTING | APPROVED | IMPLEMENTED |
