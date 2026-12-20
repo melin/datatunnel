@@ -5,7 +5,7 @@ type: task
 title: 只读预检与计划
 domain: SQL
 revision: 1
-status: IN_REVIEW
+status: DONE
 size: M
 targetVersion: 5.0.0
 milestone: M3
@@ -25,6 +25,11 @@ components:
 - common
 verification:
 - integration
+completion:
+  commit: 8c14f33c855e7856164c17cfec0ae0bbd82f3dd6
+  report: specs/reports/5.0.0/M3/TASK-SQL-003.md
+  expected: 执行 VALIDATE 和 EXPLAIN，核对报告能力、列差异和计划，目标和位点均未变。插件缺失或无法探测权限，核对缺失插件时报错，未知权限不伪报通过
+  actual: BindingChecks 的 VALIDATE 与 EXPLAIN 均报告 FULL、AT_LEAST_ONCE、两列缺失或不可见、权限 UNKNOWN。缺失目标仍不存在，空表零行，位点 81 未改。无驱动时在业务读取前拒绝
 ---
 
 # TASK-SQL-003 · 只读预检与计划
