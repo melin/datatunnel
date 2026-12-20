@@ -21,6 +21,15 @@ public final class BatchCli {
         String content = request.path("input").asText();
         var spec = request.path("sql").asBoolean() ? JobSql.parse(content) : JobJson.read(content);
         SparkJobs.plan(spec);
+        if (request.hasNonNull("profile")) {
+            for (Object name : new Object[] {
+                spec.source.options.get("datasource"), spec.sinks.get(0).options.get("datasource")
+            }) {
+                if (String.valueOf(name).startsWith("${param.")) {
+                    throw new IllegalArgumentException("Profile binding cannot come from a parameter");
+                }
+            }
+        }
         var endpoints = new HashMap<String, SparkJobs.Endpoint>();
         request.path("connections").fields().forEachRemaining(entry -> {
             var node = entry.getValue();

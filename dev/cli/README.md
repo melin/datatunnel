@@ -34,3 +34,17 @@ bin/datatunnel run --config orders.json --bindings connections.json --param biz_
 使用 `python3.11 dev/cli/check.py BUNDLE` 校验含 H2 的隔离开发包。包内需含 bin/datatunnel、lib 和 spark，测试在临时目录分别读取 SQL 和 JSON、核对目标行集，并删除测试源表模拟执行失败。
 
 调度器参考入口为 `python3.11 dev/cli/scheduler.py bin/datatunnel run --config orders.json --bindings connections.json`。只在退出码、命令和报告状态均符合成功协议时返回零。标准输出混入日志、重复对象或字段、缺少执行身份时返回 PROTOCOL_ERROR。计数明确不一致时返回 PARTIAL。两种情况均暂停人工核对，不自动重试。
+
+## 独立环境
+
+显式使用 `--profile test --bindings conf/common.json` 时，公共文件和同目录的 test.json 都采用下面的分层格式。只读取所选文件，dev、test 和 prod 互不继承。重复键、未知环境和缺失引用退出 2。未选择环境时仍按原连接映射解析。
+
+```json
+{
+  "connections": {"crm": {"type": "postgresql", "url": "jdbc:postgresql://localhost:5432/test"}},
+  "param": {"table": "orders"},
+  "conf": {"target": "orders_stage"}
+}
+```
+
+同名连接整体替换，避免混用账号和端点。param 与 conf 分别按键覆盖。`--param table=orders_new` 仅覆盖 param，不能作为分环境连接名。报告 configOrigins 标记键来自 common、环境名或 cli。`python3.11 dev/cli/profiles.py BUNDLE` 检查覆盖顺序、跨环境隔离、异常拒绝和唯一目标行。

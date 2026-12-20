@@ -41,12 +41,35 @@ def request(argv):
     files.add_argument("--config", type=Path)
     files.add_argument("--sql-file", type=Path)
     parser.add_argument("--bindings", type=Path, required=True)
+    parser.add_argument("--profile", choices=("dev", "test", "prod"))
     parser.add_argument("--param", action="append", default=[])
     args = parser.parse_args(argv)
     params = unique(p.split("=", 1) for p in args.param)
     if "" in params:
         raise ValueError("empty key")
     connections = read(args.bindings)
+    config, origins = {}, {}
+    if args.profile:
+        base = connections
+        selected = args.bindings.with_name(args.profile + ".json")
+        if selected.resolve() == args.bindings.resolve() or selected.is_symlink():
+            raise ValueError("invalid profile")
+        overlay = read(selected)
+        connections, defaults = {}, {}
+        for name, layer in (("common", base), (args.profile, overlay)):
+            if set(layer) - {"connections", "param", "conf"}:
+                raise ValueError("unknown layer")
+            for key, output in (("connections", connections), ("param", defaults), ("conf", config)):
+                values = layer.get(key, {})
+                if not isinstance(values, dict):
+                    raise ValueError("invalid layer")
+                for field, value in values.items():
+                    if key != "connections" and not isinstance(value, str):
+                        raise ValueError("non-string setting")
+                    output[field] = value
+                    origins[key + "." + field] = name
+        origins.update({"param." + key: "cli" for key in params})
+        params = {**defaults, **params}
     for endpoint in connections.values():
         if not isinstance(endpoint, dict) or set(endpoint) - {"type", "url", "user", "password", "readLimit"}:
             raise ValueError("invalid endpoint")
@@ -60,8 +83,9 @@ def request(argv):
                 ref = endpoint[key]
                 if not isinstance(ref, str) or not ref.startswith("${env.") or not ref.endswith("}") or ref[6:-1] not in os.environ:
                     raise ValueError("missing credential reference")
-    return dict(command=args.command, input=(args.sql_file or args.config).read_text(encoding="utf8"),
-                sql=bool(args.sql_file), connections=connections, param=params)
+    content = (args.sql_file or args.config).read_text(encoding="utf8")
+    return dict(command=args.command, input=content, profile=args.profile, origins=origins,
+                sql=bool(args.sql_file), connections=connections, param=params, conf=config)
 
 
 def submit(data):
@@ -106,6 +130,8 @@ def main(argv):
         except (OSError, ValueError, subprocess.SubprocessError):
             result = {"state": "FAILED"}
         result.update(command=data["command"], inputDigest=digest)
+        if data["profile"]:
+            result.update(profile=data["profile"], configOrigins=data["origins"])
     print(json.dumps(result, ensure_ascii=True))
     return EXIT[result["state"]]
 
