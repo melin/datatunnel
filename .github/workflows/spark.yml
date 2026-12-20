@@ -1,9 +1,11 @@
 name: Spark core
 on:
-  pull_request:
-  push:
-    branches: [master]
   workflow_dispatch:
+  workflow_call:
+    outputs:
+      verified:
+        description: Terminal job result
+        value: ${{ jobs.matrix-check.outputs.verified }}
 permissions:
   contents: read
 jobs:
@@ -80,6 +82,8 @@ jobs:
             results/*.json
           retention-days: 7
   matrix-check:
+    outputs:
+      verified: ${{ steps.proof.outputs.verified }}
     needs: [build, runtime]
     if: always()
     runs-on: ubuntu-latest
@@ -100,3 +104,5 @@ jobs:
           test '${{ needs.build.result }}' = success
           test '${{ needs.runtime.result }}' = success
           python3.11 dev/spark/matrix.py collected/results
+      - id: proof
+        run: echo "verified=success" >> "$GITHUB_OUTPUT"
