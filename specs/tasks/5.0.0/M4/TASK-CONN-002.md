@@ -5,7 +5,7 @@ type: task
 title: 动态标识注册
 domain: CONN
 revision: 1
-status: IN_REVIEW
+status: DONE
 size: M
 targetVersion: 5.0.0
 milestone: M4
@@ -23,6 +23,11 @@ components:
 - common
 verification:
 - integration
+completion:
+  commit: 9f1825c1ad18f49d5fd05b70681e45e8915e6736
+  report: specs/reports/5.0.0/M4/TASK-CONN-002.md
+  expected: 用主名称和别名分别执行 HELP 与读取，核对两次解析同一提供者且不需修改 Core。另一实现声明相同别名，核对拒绝并报告双方来源
+  actual: PluginChecks 使用独立 sample.jar，sample 与 demo-read 命中同一实例，HELP 返回 columns，Log 两次收到 41 和 42。重复别名报告两个类及来源并拒绝注册
 ---
 
 # TASK-CONN-002 · 动态标识注册
