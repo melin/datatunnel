@@ -6,7 +6,7 @@ title: 方言注册与驱动分发
 domain: JDBC
 revision: 1
 feature: FEAT-JDBC
-approvalStatus: REVIEWING
+approvalStatus: APPROVED
 priority: P0
 targetVersion: 5.0.0
 origin: NEW

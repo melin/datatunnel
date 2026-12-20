@@ -6,7 +6,7 @@ title: 外部插件认证
 domain: SDK
 revision: 1
 feature: FEAT-SDK
-approvalStatus: REVIEWING
+approvalStatus: APPROVED
 priority: P0
 targetVersion: 5.0.0
 origin: NEW

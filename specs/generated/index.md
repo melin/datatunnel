@@ -7,8 +7,8 @@
 | [FR-CLI-001](../requirements/functional/cli/FR-CLI-001.md) | CLI 运行与退出状态 | 5.0.0 | NEW | REVIEWING | NOT_READY |
 | [FR-COMMIT-001](../requirements/functional/commit/FR-COMMIT-001.md) | 安全覆盖发布 | 5.1.0 | ENHANCED | REVIEWING | NOT_READY |
 | [FR-COMMIT-002](../requirements/functional/commit/FR-COMMIT-002.md) | 首版覆盖保护 | 5.0.0 | ENHANCED | APPROVED | IN_PROGRESS |
-| [FR-CONN-001](../requirements/functional/connector/FR-CONN-001.md) | 动态标识注册 | 5.0.0 | NEW | REVIEWING | NOT_READY |
-| [FR-CONN-002](../requirements/functional/connector/FR-CONN-002.md) | 条件能力校验 | 5.0.0 | NEW | REVIEWING | NOT_READY |
+| [FR-CONN-001](../requirements/functional/connector/FR-CONN-001.md) | 动态标识注册 | 5.0.0 | NEW | APPROVED | READY |
+| [FR-CONN-002](../requirements/functional/connector/FR-CONN-002.md) | 条件能力校验 | 5.0.0 | NEW | APPROVED | READY |
 | [FR-CONN-003](../requirements/functional/connector/FR-CONN-003.md) | 长尾连接器扩展认证 | 5.5.0 | NEW | DRAFT | NOT_READY |
 | [FR-CORE-001](../requirements/functional/core/FR-CORE-001.md) | 运行身份隔离 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [FR-CORE-002](../requirements/functional/core/FR-CORE-002.md) | 参数与逻辑数据源 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
@@ -25,7 +25,7 @@
 | [FR-INC-002](../requirements/functional/incremental/FR-INC-002.md) | 自增与复合位点 | 5.1.0 | NEW | REVIEWING | NOT_READY |
 | [FR-INC-003](../requirements/functional/incremental/FR-INC-003.md) | 回溯与历史补数 | 5.1.0 | NEW | REVIEWING | NOT_READY |
 | [FR-JDBC-001](../requirements/functional/jdbc/FR-JDBC-001.md) | Oracle 分片边界 | 5.0.0 | EXISTING | APPROVED | IMPLEMENTED |
-| [FR-JDBC-002](../requirements/functional/jdbc/FR-JDBC-002.md) | JDBC 查询与范围分片 | 5.0.0 | EXISTING | REVIEWING | NOT_READY |
+| [FR-JDBC-002](../requirements/functional/jdbc/FR-JDBC-002.md) | JDBC 查询与范围分片 | 5.0.0 | EXISTING | APPROVED | READY |
 | [FR-JDBC-003](../requirements/functional/jdbc/FR-JDBC-003.md) | MySQL 批量写入 | 5.0.0 | EXISTING | REVIEWING | NOT_READY |
 | [FR-JDBC-004](../requirements/functional/jdbc/FR-JDBC-004.md) | PostgreSQL 批量写入 | 5.0.0 | EXISTING | REVIEWING | NOT_READY |
 | [FR-JDBC-005](../requirements/functional/jdbc/FR-JDBC-005.md) | Oracle 与 SQL Server 认证 | 5.0.0 | EXISTING | REVIEWING | NOT_READY |
@@ -46,7 +46,7 @@
 | [FR-REC-001](../requirements/functional/recovery/FR-REC-001.md) | 已发布结果恢复 | 5.1.0 | NEW | REVIEWING | NOT_READY |
 | [FR-REC-002](../requirements/functional/recovery/FR-REC-002.md) | 分区恢复 | 5.2.0 | NEW | DRAFT | NOT_READY |
 | [FR-SCHEMA-001](../requirements/functional/schema/FR-SCHEMA-001.md) | 安全建表与结构演进 | 5.2.0 | NEW | DRAFT | NOT_READY |
-| [FR-SDK-001](../requirements/functional/sdk/FR-SDK-001.md) | 参数元数据导出 | 5.0.0 | NEW | REVIEWING | NOT_READY |
+| [FR-SDK-001](../requirements/functional/sdk/FR-SDK-001.md) | 参数元数据导出 | 5.0.0 | NEW | APPROVED | READY |
 | [FR-SDK-002](../requirements/functional/sdk/FR-SDK-002.md) | 第三方模板和自助认证 | 5.5.0 | NEW | DRAFT | NOT_READY |
 | [FR-SQL-001](../requirements/functional/sql/FR-SQL-001.md) | 旧语法解析 | 5.0.0 | EXISTING | APPROVED | IMPLEMENTED |
 | [FR-SQL-002](../requirements/functional/sql/FR-SQL-002.md) | 字符串变换 | 5.0.0 | EXISTING | APPROVED | IMPLEMENTED |
@@ -69,17 +69,17 @@
 | [TR-BUILD-002](../requirements/technical/build/TR-BUILD-002.md) | 构建插件基线 | 5.0.0 | NEW | APPROVED | VERIFIED |
 | [TR-BUILD-003](../requirements/technical/build/TR-BUILD-003.md) | 统一 Wrapper 与 BOM | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [TR-CONN-001](../requirements/technical/connector/TR-CONN-001.md) | 发行能力盘点 | 5.0.0 | NEW | APPROVED | VERIFIED |
-| [TR-CONN-002](../requirements/technical/connector/TR-CONN-002.md) | 旧 SPI 过渡适配 | 5.0.0 | NEW | REVIEWING | NOT_READY |
+| [TR-CONN-002](../requirements/technical/connector/TR-CONN-002.md) | 旧 SPI 过渡适配 | 5.0.0 | NEW | APPROVED | READY |
 | [TR-DEV-001](../requirements/technical/dev/TR-DEV-001.md) | FRS 任务流转与追溯 | 1.0.0-dev | NEW | APPROVED | VERIFIED |
 | [TR-DEV-002](../requirements/technical/dev/TR-DEV-002.md) | Git 提交关联需求 | 1.0.0-dev | NEW | APPROVED | VERIFIED |
 | [TR-DEV-003](../requirements/technical/dev/TR-DEV-003.md) | Codex 需求驱动研发 | 1.0.0-dev | NEW | APPROVED | VERIFIED |
 | [TR-DEV-004](../requirements/technical/dev/TR-DEV-004.md) | 研发质量门禁 | 1.0.0-dev | NEW | APPROVED | VERIFIED |
 | [TR-DEV-005](../requirements/technical/dev/TR-DEV-005.md) | 规格与研发报告一致性 | 1.0.0-dev | NEW | APPROVED | VERIFIED |
-| [TR-JDBC-001](../requirements/technical/jdbc/TR-JDBC-001.md) | 方言注册与驱动分发 | 5.0.0 | NEW | REVIEWING | NOT_READY |
+| [TR-JDBC-001](../requirements/technical/jdbc/TR-JDBC-001.md) | 方言注册与驱动分发 | 5.0.0 | NEW | APPROVED | READY |
 | [TR-MIGRATION-001](../requirements/technical/migration/TR-MIGRATION-001.md) | 存量任务回退演练 | 5.0.0 | NEW | REVIEWING | NOT_READY |
 | [TR-RELEASE-001](../requirements/technical/release/TR-RELEASE-001.md) | 三类发行物 | 5.0.0 | NEW | REVIEWING | NOT_READY |
 | [TR-RELEASE-002](../requirements/technical/release/TR-RELEASE-002.md) | 版本交付清单 | 5.0.0 | NEW | REVIEWING | NOT_READY |
-| [TR-SDK-001](../requirements/technical/sdk/TR-SDK-001.md) | 外部插件认证 | 5.0.0 | NEW | REVIEWING | NOT_READY |
+| [TR-SDK-001](../requirements/technical/sdk/TR-SDK-001.md) | 外部插件认证 | 5.0.0 | NEW | APPROVED | READY |
 | [TR-SPARK-001](../requirements/technical/spark/TR-SPARK-001.md) | ParserInterface 版本隔离 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [TR-SPARK-002](../requirements/technical/spark/TR-SPARK-002.md) | 命令与 Catalog 适配 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [TR-SPARK-003](../requirements/technical/spark/TR-SPARK-003.md) | JDBC 异常签名适配 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |

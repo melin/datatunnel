@@ -31,11 +31,11 @@
     },
     "FR-CONN-001": {
       "revision": 1,
-      "digest": "ecb2868b986e5da9aed4338858583ae1a573a350c41ded68925ddbe6b46f0fc7"
+      "digest": "748a9227b63d3fb0d6f17d0e5d964eef77291bb6b8cc5ae908828a88c923f24f"
     },
     "FR-CONN-002": {
       "revision": 1,
-      "digest": "4d47e98eb592c2f5cfaa598d1033897ce25befad146a8fba669eff57424e4cb1"
+      "digest": "03c5e3cf37a835f986604c0c46490009930614a086350f9ba45bd81655e07ce0"
     },
     "FR-CORE-001": {
       "revision": 1,
@@ -71,7 +71,7 @@
     },
     "FR-JDBC-002": {
       "revision": 1,
-      "digest": "7ead83767ad8a343c8c902222c8dcee95732363e82edb5d51f590f286fc4f9e2"
+      "digest": "9f0753149acf569bac78ef2052c1e1b239bb1e294a448f5183d036ecc88eecaa"
     },
     "FR-JDBC-003": {
       "revision": 1,
@@ -127,7 +127,7 @@
     },
     "FR-SDK-001": {
       "revision": 1,
-      "digest": "ee83d06dd0866594f384774db16076ac2b1178d081d57a1b339eac540985852a"
+      "digest": "638a51e4782221ec23449127dd3e29eff4e3dbc7c3a86b3a26bdd3b1d0b7e3ee"
     },
     "FR-SQL-001": {
       "revision": 1,
@@ -903,7 +903,7 @@
     },
     "TDS-CONN-001": {
       "revision": 1,
-      "digest": "22814f46a10bc811a85362f7b681f4caa2acfaa8a7ee1ffd816c83c8e66d0683"
+      "digest": "96c558b7449646e804f0b06f99cf02a3282b77004c9ab9b3cc84b199ddcedc45"
     },
     "TDS-CONN-002": {
       "revision": 1,
@@ -915,7 +915,7 @@
     },
     "TDS-JDBC-001": {
       "revision": 1,
-      "digest": "b83f33fb860aff26b2ab8f948183db85ee627793eb8bb480dd0a65fbeb381a15"
+      "digest": "7bd321298afc380a45d9db3a8af37e214ce3cdd1e0786d705afe89e183c91ed8"
     },
     "TDS-JDBC-002": {
       "revision": 1,
@@ -951,7 +951,7 @@
     },
     "TDS-SDK-001": {
       "revision": 1,
-      "digest": "718f888e4980f009c2c3575e9ff5d37fcd210571483053eae08b3b940226c489"
+      "digest": "bbbf5dc16483d5207f969db7a21d7b47f2a17552e2ac48ec0718354026fae4f6"
     },
     "TDS-SPARK-001": {
       "revision": 1,
@@ -995,11 +995,11 @@
     },
     "TR-CONN-002": {
       "revision": 1,
-      "digest": "8c7811ed021576709e8e8d05137a5f8a9531c9c2993873f958c57bc59edd96a3"
+      "digest": "0f62e96118ea085dc9d7d9dfaccd1dc82ec8ab48dfe914edb9c0d3f04cf36a65"
     },
     "TR-JDBC-001": {
       "revision": 1,
-      "digest": "3d277ccc2bc9773aa2509ce0863800b27bc4f83412f4c0ca69b5eef77bac28a5"
+      "digest": "39b9489eedd78b3b1848e38ce0161a8a557ba7c77f27e58555345acab6172b70"
     },
     "TR-MIGRATION-001": {
       "revision": 1,
@@ -1015,7 +1015,7 @@
     },
     "TR-SDK-001": {
       "revision": 1,
-      "digest": "167096569c07106346bce23eb40f070eda21824519dd12a30e80bc4d54b1a38a"
+      "digest": "13da2e64de6f750f1a67b2ad5215b6e9a8f35ee432a263878b9006ee011b4bfc"
     },
     "TR-SPARK-001": {
       "revision": 1,

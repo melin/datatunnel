@@ -5,7 +5,7 @@ type: design
 title: 方言与驱动
 domain: JDBC
 revision: 1
-status: REVIEWING
+status: APPROVED
 requirements:
 - FR-JDBC-002
 - TR-JDBC-001

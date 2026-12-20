@@ -5,7 +5,7 @@ type: design
 title: 描述与认证
 domain: SDK
 revision: 1
-status: REVIEWING
+status: APPROVED
 requirements:
 - FR-SDK-001
 - TR-SDK-001

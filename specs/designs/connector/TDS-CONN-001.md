@@ -5,7 +5,7 @@ type: design
 title: 注册和能力
 domain: CONN
 revision: 1
-status: REVIEWING
+status: APPROVED
 requirements:
 - FR-CONN-001
 - FR-CONN-002
