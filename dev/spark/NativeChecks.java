@@ -6,6 +6,26 @@ import org.apache.spark.sql.SparkSession;
 import org.apache.spark.sql.catalyst.parser.ParseException;
 
 public class NativeChecks {
+    // Probe the delegate boundary separately from executing each real statement.
+    static String route(SparkSession spark, String sql) throws Exception {
+        var called = new IllegalStateException("native delegate");
+        var type = org.apache.spark.sql.catalyst.parser.ParserInterface.class;
+        var delegate = (org.apache.spark.sql.catalyst.parser.ParserInterface)
+                java.lang.reflect.Proxy.newProxyInstance(type.getClassLoader(), new Class<?>[]{type},
+                    (proxy,method,params) -> {
+                        if (!method.getName().equals("parsePlan") || !sql.equals(params[0]))
+                            throw new AssertionError("changed native entry or SQL");
+                        throw called;
+                    });
+        try {
+            new DataTunnelSqlParser(spark,delegate).parsePlan(sql);
+            return "extension";
+        } catch (IllegalStateException error) {
+            if (error != called) throw error;
+            return "parsePlan";
+        }
+    }
+
     static List<String> execute(boolean extended) throws Exception {
         Path dir = Files.createTempDirectory(Path.of("."), "warehouse").toAbsolutePath();
         List<String> facts = new ArrayList<>();
@@ -27,6 +47,7 @@ public class NativeChecks {
             cases.put("invalid","WITH q AS (SELECT 1)\nSELECT * FROM q WHERE )");
             for (var entry : cases.entrySet()) {
                 String label = entry.getKey(), sql = entry.getValue();
+                String prefix = label + "\t" + (extended ? route(spark,sql) : "parsePlan");
                 try {
                     var data = spark.sql(sql);
                     var rows = data.collectAsList();
@@ -34,11 +55,11 @@ public class NativeChecks {
                     String state = spark.catalog().tableExists("native_table")
                             ? spark.sql("SELECT * FROM native_table ORDER BY id,name").collectAsList().toString()
                             : "absent";
-                    facts.add(label+"\t"+data.schema().simpleString()+"\t"+rows+"\t"+state);
+                    facts.add(prefix+"\t"+data.schema().simpleString()+"\t"+rows+"\t"+state);
                 } catch (Exception failed) {
                     if (!label.equals("invalid") || !(failed instanceof ParseException)) throw failed;
                     ParseException error = (ParseException) failed;
-                    facts.add(label+"\t"+error.start().line().get()+":"+error.start().startPosition().get());
+                    facts.add(prefix+"\t"+error.start().line().get()+":"+error.start().startPosition().get());
                 }
             }
         } finally {
@@ -53,7 +74,7 @@ public class NativeChecks {
         var extended = execute(true);
         Files.write(Path.of("native.tsv"),nativeFacts);
         Files.write(Path.of("extended.tsv"),extended);
-        if (!nativeFacts.equals(extended)) throw new AssertionError(nativeFacts + " vs " + extended);
+        if (!nativeFacts.equals(extended)) System.err.println("Native SQL differences detected");
         System.out.println("NATIVE " + extended);
     }
 }

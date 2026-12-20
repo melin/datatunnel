@@ -16,6 +16,7 @@ java=("$JAVA_HOME/bin/java" --add-opens=java.base/sun.nio.ch=ALL-UNNAMED --add-o
 "${java[@]}" ReportChecks
 "${java[@]}" BindingChecks
 "${java[@]}" NativeChecks
+python3.11 "$here/../compat/compare.py" native.tsv extended.tsv
 "${java[@]}" JobChecks
 "${java[@]}" CatalogChecks
 "${java[@]}" Replay "$here/../compat/cases.tsv"

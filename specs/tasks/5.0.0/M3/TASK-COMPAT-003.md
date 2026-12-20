@@ -5,7 +5,7 @@ type: task
 title: 原生语法差异白名单审查
 domain: COMPAT
 revision: 1
-status: IN_PROGRESS
+status: IN_REVIEW
 size: S
 targetVersion: 5.0.0
 milestone: M3
