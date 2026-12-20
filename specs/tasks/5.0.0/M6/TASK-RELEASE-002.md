@@ -5,7 +5,7 @@ type: task
 title: 版本交付清单
 domain: RELEASE
 revision: 1
-status: IN_REVIEW
+status: DONE
 size: M
 targetVersion: 5.0.0
 milestone: M6
@@ -24,6 +24,11 @@ components:
 - assembly
 verification:
 - review
+completion:
+  commit: 8d81b462266695b816d6316cd47bce7fd0c84240
+  report: specs/reports/5.0.0/M6/TASK-RELEASE-002.md
+  expected: 按声明能力逐项核对构件身份，核对支持范围与已验证组合相同，例外附批准依据。任一核心组合缺失或摘要不匹配，核对发布结论阻断并列出缺口
+  actual: 锁定提交与双包清单匹配，四组环境缺失、摘要或提交不符、两份日志变更共 14 项均阻断。正式检查退出 3
 ---
 
 # TASK-RELEASE-002 · 版本交付清单
