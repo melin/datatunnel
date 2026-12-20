@@ -75,7 +75,7 @@
 | [TR-DEV-003](../requirements/technical/dev/TR-DEV-003.md) | Codex 需求驱动研发 | 1.0.0-dev | NEW | APPROVED | VERIFIED |
 | [TR-DEV-004](../requirements/technical/dev/TR-DEV-004.md) | 研发质量门禁 | 1.0.0-dev | NEW | APPROVED | VERIFIED |
 | [TR-DEV-005](../requirements/technical/dev/TR-DEV-005.md) | 规格与研发报告一致性 | 1.0.0-dev | NEW | APPROVED | VERIFIED |
-| [TR-JDBC-001](../requirements/technical/jdbc/TR-JDBC-001.md) | 方言注册与驱动分发 | 5.0.0 | NEW | APPROVED | IN_PROGRESS |
+| [TR-JDBC-001](../requirements/technical/jdbc/TR-JDBC-001.md) | 方言注册与驱动分发 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [TR-MIGRATION-001](../requirements/technical/migration/TR-MIGRATION-001.md) | 存量任务回退演练 | 5.0.0 | NEW | REVIEWING | NOT_READY |
 | [TR-RELEASE-001](../requirements/technical/release/TR-RELEASE-001.md) | 三类发行物 | 5.0.0 | NEW | REVIEWING | NOT_READY |
 | [TR-RELEASE-002](../requirements/technical/release/TR-RELEASE-002.md) | 版本交付清单 | 5.0.0 | NEW | REVIEWING | NOT_READY |

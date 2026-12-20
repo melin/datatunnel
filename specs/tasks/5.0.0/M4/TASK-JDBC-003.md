@@ -5,7 +5,7 @@ type: task
 title: 方言注册与驱动分发
 domain: JDBC
 revision: 1
-status: IN_REVIEW
+status: DONE
 size: M
 targetVersion: 5.0.0
 milestone: M4
@@ -24,6 +24,12 @@ components:
 - common
 verification:
 - integration
+completion:
+  commit: 493815e8734b935e96e540b48512cf9e6666e034
+  report: specs/reports/5.0.0/M4/TASK-JDBC-003.md
+  expected: 通过 Dialect SPI 查询元数据并读写，核对两端驱动一致，标识符正确引用。驱动缺失或 Scala 构件冲突，核对预检报告缺失组件，不部分启动
+  actual: DriverChecks 在每组 local-cluster 两个独立 executor JVM 完成八次外部驱动读写，H2 2.3.232 版本一致，保留字 select 通过引用和元数据核对。缺失文件、缺少驱动类、Scala
+    冲突在 addFile 前拒绝
 ---
 
 # TASK-JDBC-003 · 方言注册与驱动分发
