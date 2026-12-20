@@ -8,7 +8,7 @@
 | [FR-CLI-002](../requirements/functional/cli/FR-CLI-002.md) | 运行环境诊断 | 5.0.0 | NEW | APPROVED | READY |
 | [FR-CLI-003](../requirements/functional/cli/FR-CLI-003.md) | 插件能力清单 | 5.0.0 | NEW | APPROVED | IN_PROGRESS |
 | [FR-CLI-004](../requirements/functional/cli/FR-CLI-004.md) | 发行版本识别 | 5.0.0 | NEW | APPROVED | READY |
-| [FR-CLI-005](../requirements/functional/cli/FR-CLI-005.md) | 分环境配置 | 5.0.0 | NEW | APPROVED | IN_PROGRESS |
+| [FR-CLI-005](../requirements/functional/cli/FR-CLI-005.md) | 分环境配置 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [FR-COMMIT-001](../requirements/functional/commit/FR-COMMIT-001.md) | 安全覆盖发布 | 5.1.0 | ENHANCED | REVIEWING | NOT_READY |
 | [FR-COMMIT-002](../requirements/functional/commit/FR-COMMIT-002.md) | 首版覆盖保护 | 5.0.0 | ENHANCED | APPROVED | IMPLEMENTED |
 | [FR-CONN-001](../requirements/functional/connector/FR-CONN-001.md) | 动态标识注册 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
