@@ -5,7 +5,7 @@ type: task
 title: 调度器消费 CLI 结果
 domain: CLI
 revision: 1
-status: IN_PROGRESS
+status: IN_REVIEW
 size: S
 targetVersion: 5.0.0
 milestone: M6

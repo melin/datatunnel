@@ -32,3 +32,5 @@ bin/datatunnel run --config orders.json --bindings connections.json --param biz_
 | 5 | CANCELLED | 确认外部副作用后再决定恢复 |
 
 使用 `python3.11 dev/cli/check.py BUNDLE` 校验含 H2 的隔离开发包。包内需含 bin/datatunnel、lib 和 spark，测试在临时目录分别读取 SQL 和 JSON、核对目标行集，并删除测试源表模拟执行失败。
+
+调度器参考入口为 `python3.11 dev/cli/scheduler.py bin/datatunnel run --config orders.json --bindings connections.json`。只在退出码、命令和报告状态均符合成功协议时返回零。标准输出混入日志、重复对象或字段、缺少执行身份时返回 PROTOCOL_ERROR。计数明确不一致时返回 PARTIAL。两种情况均暂停人工核对，不自动重试。

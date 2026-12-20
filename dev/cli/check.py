@@ -6,6 +6,8 @@ import subprocess
 import sys
 import tempfile
 
+from scheduler import classify
+
 
 def check(bundle, work):
     java = Path(os.environ["JAVA_HOME"]) / "bin/java"
@@ -44,6 +46,16 @@ def check(bundle, work):
         assert "DO_NOT_PRINT" not in run.stdout + run.stderr
         result = json.loads(run.stdout)
         assert result["state"] == {0: "SUCCEEDED", 2: "INVALID", 3: "FAILED"}[code]
+        assert classify(action, code, run.stdout) == result["state"]
+        if not code:
+            for broken in ("", "log " + run.stdout, run.stdout * 2, '{}', '{"state":"SUCCEEDED","state":"FAILED"}'):
+                assert classify(action, code, broken) == "PROTOCOL_ERROR"
+            assert classify(action, 3, run.stdout) == "PROTOCOL_ERROR"
+            assert classify(action, 4, '{"state":"PARTIAL"}') == "PARTIAL"
+            if action == "run":
+                partial = json.loads(run.stdout)
+                partial["report"]["committedRows"] = 1
+                assert classify(action, 0, json.dumps(partial)) == "PARTIAL"
         print(action, filename, result["state"], flush=True)
         return result
 
