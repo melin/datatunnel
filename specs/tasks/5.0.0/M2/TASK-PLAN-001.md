@@ -5,7 +5,7 @@ type: task
 title: 基础执行计划
 domain: PLAN
 revision: 1
-status: IN_REVIEW
+status: DONE
 size: M
 targetVersion: 5.0.0
 milestone: M2
@@ -23,6 +23,11 @@ components:
 - core
 verification:
 - unit
+completion:
+  commit: f3f1b4e20045b397b7f5eb2ccd7377cd05ad6817
+  report: specs/reports/5.0.0/M2/TASK-PLAN-001.md
+  expected: 请求可满足的读取与写入组合，核对计划说明策略来源、上限和目标保证。请求无法满足的幂等保障，核对列出能力缺口且不静默降级
+  actual: 请求 20 路并发时源 8、资源 6、目标 4 得出上限 4。仅支持 AT_LEAST_ONCE 时明确拒绝 IDEMPOTENT
 ---
 
 # TASK-PLAN-001 · 基础执行计划
