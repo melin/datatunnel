@@ -12,7 +12,7 @@
 | 参数与字段 | Option Bean 和校验注解已使用。等长显式 columns 按位置改名，星号另有分支。TRANSFORM 依赖 sourceTempView | [映射](../../common/src/main/java/com/superior/datatunnel/common/util/CommonUtils.java#L121)、[执行命令](../../core/src/main/scala/org/apache/spark/sql/datatunnel/sql/DataTunnelExprCommand.scala#L128) |
 | JDBC | 支持自定义 query、条件过滤、分片、多表合并、批量导入。多表匹配后 unionAll，适用于同构分表合并，无法据此承诺逐表整库复制 | [读取](../../connectors/jdbc/src/main/java/com/superior/datatunnel/plugin/jdbc/JdbcDataTunnelSource.java#L207)、[写入分派](../../connectors/jdbc/src/main/scala/com/superior/datatunnel/plugin/jdbc/support/DataTunnelJdbcRelationProvider.scala#L47) |
 | 文件与导出 | S3 写入可按 fileCount 合并分区，Export 输出文件，DistCp 提供过滤和限速。限速器在各 Executor JVM 初始化 | [S3](../../connectors/s3/src/main/java/com/superior/datatunnel/plugin/s3/S3DataTunnelSink.java#L46)、[Export](../../core/src/main/scala/org/apache/spark/sql/datatunnel/sql/ExportTableCommand.scala)、[DistCp](../../distcp/src/main/scala/com/superior/datatunnel/distcp/HdfsDistCpAction.scala#L105) |
-| Kafka | JSON、Text 普通消息可分派到湖表、Kafka、Log 和部分 OLAP。存在 checkpoint。文档列出的 Hudi 未出现在当前写入分派中 | [Reader](../../connectors/kafka/src/main/scala/com/superior/datatunnel/plugin/kafka/reader/KafkaDataTunnelSource.scala#L30)、[文档](../../doc/kafka.md) |
+| Kafka | JSON、Text 普通消息可分派到湖表、Kafka、Log 和部分 OLAP。存在 checkpoint。文档列出的 Hudi 未出现在当前写入分派中 | [Reader](../../connectors/kafka/src/main/scala/com/superior/datatunnel/plugin/kafka/reader/KafkaDataTunnelSource.scala#L30)、[文档](https://github.com/melin/datatunnel/blob/17b95d36290e47250f773a0cea7c3714e197cd62/doc/kafka.md) |
 | 插件 | Bee ExtensionLoader 按名称查找实现。命令先执行枚举转换，第三方名称仅注册 JAR 仍可能失败 | [发现](../../common/src/main/java/com/superior/datatunnel/common/util/DatatunnelUtils.java#L11)、[枚举](../../api/src/main/java/com/superior/datatunnel/api/DataSourceType.java)、[帮助](../../core/src/main/scala/org/apache/spark/sql/datatunnel/sql/DataTunnelHelpCommand.scala#L51) |
 
 ## 需建立回归用例的风险
@@ -30,7 +30,7 @@
 
 [根 POM](../../pom.xml#L8) 为 3.5.0，Spark 属性为 3.5.8。[子模块](../../core/pom.xml#L8) 引用 4.2.0 父工程。此前离线校验读取了本地缓存父 POM，停在 Spotless 插件 API 兼容错误。该结果不能证明干净环境可构建，也没有证明所有环境都会失败。
 
-[连接器聚合](../../connectors/pom.xml) 启用 17 个模块，[发行配置](../../assembly/pom.xml) 直接启用 9 个连接器依赖。数量差异不能直接推导最终可用插件清单。需从实际安装包验证 SPI、读写方向、缺失依赖和样例。现有 [构建指引](../../build.md#L6) 跳过测试，Git 跟踪的测试主要集中于 DistCp 和 MaxCompute，未发现常见仓库内 CI 定义，外部流水线情况未知。
+[连接器聚合](../../connectors/pom.xml) 启用 17 个模块，[发行配置](../../assembly/pom.xml) 直接启用 9 个连接器依赖。数量差异不能直接推导最终可用插件清单。需从实际安装包验证 SPI、读写方向、缺失依赖和样例。现有 [构建指引](https://github.com/melin/datatunnel/blob/17b95d36290e47250f773a0cea7c3714e197cd62/build.md#L6) 跳过测试，Git 跟踪的测试主要集中于 DistCp 和 MaxCompute，未发现常见仓库内 CI 定义，外部流水线情况未知。
 
 本仓库未发现完整的托管增量位点、统一安全发布协议、表级恢复或独立可视化产品实现。平台侧已有能力不据此推断。先执行 [M0](15-development-plan.md) 冻结基线，再修改实现。
 
