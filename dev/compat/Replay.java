@@ -64,6 +64,14 @@ public class Replay {
             } catch (IllegalArgumentException e) {
                 if (!e.getMessage().contains("sourceTempView") || !output.isEmpty()) throw e;
             }
+            try {
+                spark.sql("WITH q AS (SELECT * FROM fixture) DATATUNNEL SOURCE('hive') "
+                        + "OPTIONS(tableName='q',columns=['id','name']) SINK('log') OPTIONS(columns=['one'])").collect();
+                throw new AssertionError("mismatched columns accepted");
+            } catch (UnsupportedOperationException e) {
+                if (!e.getMessage().contains("source columns: id,name") ||
+                        !e.getMessage().contains("sink columns: one") || !output.isEmpty()) throw e;
+            }
             String broken = "/* comment */\nDATATUNNEL SOURCE('hive') OPTIONS(tableName='fixture')\nSINK('log') OPTIONS(numRows=10";
             try {
                 spark.sessionState().sqlParser().parsePlan(broken);

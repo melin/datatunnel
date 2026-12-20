@@ -219,7 +219,7 @@
     },
     "TASK-COMPAT-003": {
       "revision": 1,
-      "digest": "aafcf3d09ad77835e42e515605e1cf6cca515c2e782afd7c87a9a660e6f88b25"
+      "digest": "77259dc1038e3122da1986553c2562ee3d9f1e1315a0e9eb9e2d7d12d9f9813c"
     },
     "TASK-CONN-001": {
       "revision": 1,
@@ -415,7 +415,7 @@
     },
     "TASK-SQL-004": {
       "revision": 1,
-      "digest": "6111e28f31b920831e98339dd56ff24d7b084aac6cf4a0dac0bf874dadfe9da9"
+      "digest": "91fb6b7bb730a87aaf8b865203f76c89cd27db9983cb0a0da03e7e4d1c4f3e33"
     },
     "TASK-SYNC-001": {
       "revision": 1,
