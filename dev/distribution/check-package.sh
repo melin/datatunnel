@@ -25,3 +25,5 @@ diff <(find . -type f ! -name SHA256SUMS | sed 's,^./,,' | LC_ALL=C sort) \
      <(cut -c67- SHA256SUMS | LC_ALL=C sort)
 if find . -type f | grep -E '/(spark-|scala-|junit-|h2-|mysql-connector-|ojdbc|mssql-jdbc-|postgresql-|jacoco)|\.py$'; then exit 1; fi
 if grep -i python bin/datatunnel; then exit 1; fi
+test "$(find . -type f -name 'datatunnel-core-*.jar' | wc -l)" -eq 1
+if find . -type f | grep -Ei '/(python|pyspark|py4j-)|\.pyc$'; then exit 1; fi
