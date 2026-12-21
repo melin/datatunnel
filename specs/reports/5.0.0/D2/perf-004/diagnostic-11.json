@@ -1,0 +1,500 @@
+{
+  "sha256": "c11bab0d3b90eb46ea622ae1c1dd5afa3df490c214da85d8f24715083be6193f",
+  "environment": {
+    "schema": 2,
+    "host": "37e55f0bf514e2532aa945dbcbd6ff11f4c3877c7d0d4d62e30a92028c4f75ad",
+    "system": "macOS-26.3-arm64-arm-64bit",
+    "cpu": 8,
+    "java": [
+      "java version \"11.0.23\" 2024-04-16 LTS",
+      "Java(TM) SE Runtime Environment 18.9 (build 11.0.23+7-LTS-222)",
+      "Java HotSpot(TM) 64-Bit Server VM 18.9 (build 11.0.23+7-LTS-222, mixed mode)"
+    ],
+    "spark": "3.5.8",
+    "runtime_sha256": "25f616fef750a7b38c97bea814d304f8e08728bb387b997d214f7ee3f2504e7d",
+    "samples": 20,
+    "builds": false,
+    "resources": "2 cpu, tier1",
+    "settings": null,
+    "java_options_sha256": "59667623749492f6687e54459964c38685e30c03d4160ffb997ddcfefb778f29",
+    "profiles": {
+      "clean": [
+        "clean",
+        "package"
+      ],
+      "cached": [
+        "package"
+      ],
+      "skip": [
+        "clean",
+        "package",
+        "-DskipTests"
+      ],
+      "module": [
+        "-pl",
+        "cli",
+        "-am",
+        "clean",
+        "package"
+      ],
+      "offline": [
+        "clean",
+        "verify"
+      ],
+      "switch": [
+        "clean",
+        "package"
+      ]
+    },
+    "commands": {
+      "help": [
+        500,
+        "help"
+      ],
+      "version": [
+        1000,
+        "version"
+      ],
+      "plugins": [
+        2000,
+        "plugins",
+        "list"
+      ]
+    }
+  },
+  "samples": [
+    {
+      "name": "help",
+      "round": 1,
+      "load1": 51.42724609375,
+      "wall_ms": 1022.580792,
+      "cpu_ms": 350.01099999999997
+    },
+    {
+      "name": "version",
+      "round": 1,
+      "load1": 49.87109375,
+      "wall_ms": 867.815833,
+      "cpu_ms": 967.7000000000002
+    },
+    {
+      "name": "plugins",
+      "round": 1,
+      "load1": 49.87109375,
+      "wall_ms": 957.099875,
+      "cpu_ms": 1098.3459999999998
+    },
+    {
+      "name": "version",
+      "round": 2,
+      "load1": 49.87109375,
+      "wall_ms": 962.3305,
+      "cpu_ms": 1027.926
+    },
+    {
+      "name": "plugins",
+      "round": 2,
+      "load1": 49.87109375,
+      "wall_ms": 1011.039625,
+      "cpu_ms": 1152.08
+    },
+    {
+      "name": "help",
+      "round": 2,
+      "load1": 49.87109375,
+      "wall_ms": 344.676583,
+      "cpu_ms": 359.1599999999996
+    },
+    {
+      "name": "plugins",
+      "round": 3,
+      "load1": 49.87109375,
+      "wall_ms": 1013.728084,
+      "cpu_ms": 1189.0880000000004
+    },
+    {
+      "name": "help",
+      "round": 3,
+      "load1": 47.39892578125,
+      "wall_ms": 327.9175,
+      "cpu_ms": 336.71700000000016
+    },
+    {
+      "name": "version",
+      "round": 3,
+      "load1": 47.39892578125,
+      "wall_ms": 856.982625,
+      "cpu_ms": 991.6489999999993
+    },
+    {
+      "name": "help",
+      "round": 4,
+      "load1": 47.39892578125,
+      "wall_ms": 337.297625,
+      "cpu_ms": 353.8780000000004
+    },
+    {
+      "name": "version",
+      "round": 4,
+      "load1": 47.39892578125,
+      "wall_ms": 1021.198583,
+      "cpu_ms": 1027.466
+    },
+    {
+      "name": "plugins",
+      "round": 4,
+      "load1": 47.39892578125,
+      "wall_ms": 976.140209,
+      "cpu_ms": 1123.5749999999998
+    },
+    {
+      "name": "version",
+      "round": 5,
+      "load1": 47.39892578125,
+      "wall_ms": 913.477459,
+      "cpu_ms": 995.7460000000007
+    },
+    {
+      "name": "plugins",
+      "round": 5,
+      "load1": 47.39892578125,
+      "wall_ms": 1018.683292,
+      "cpu_ms": 1101.5469999999991
+    },
+    {
+      "name": "help",
+      "round": 5,
+      "load1": 45.04443359375,
+      "wall_ms": 432.471125,
+      "cpu_ms": 399.01200000000017
+    },
+    {
+      "name": "plugins",
+      "round": 6,
+      "load1": 45.04443359375,
+      "wall_ms": 1118.783792,
+      "cpu_ms": 1196.57
+    },
+    {
+      "name": "help",
+      "round": 6,
+      "load1": 45.04443359375,
+      "wall_ms": 331.958042,
+      "cpu_ms": 349.64900000000034
+    },
+    {
+      "name": "version",
+      "round": 6,
+      "load1": 45.04443359375,
+      "wall_ms": 974.587208,
+      "cpu_ms": 1041.4409999999996
+    },
+    {
+      "name": "help",
+      "round": 7,
+      "load1": 45.04443359375,
+      "wall_ms": 334.857958,
+      "cpu_ms": 355.62499999999966
+    },
+    {
+      "name": "version",
+      "round": 7,
+      "load1": 45.04443359375,
+      "wall_ms": 861.135292,
+      "cpu_ms": 963.4090000000009
+    },
+    {
+      "name": "plugins",
+      "round": 7,
+      "load1": 43.75927734375,
+      "wall_ms": 1020.3345,
+      "cpu_ms": 1140.8819999999998
+    },
+    {
+      "name": "version",
+      "round": 8,
+      "load1": 43.75927734375,
+      "wall_ms": 862.915583,
+      "cpu_ms": 986.6979999999987
+    },
+    {
+      "name": "plugins",
+      "round": 8,
+      "load1": 43.75927734375,
+      "wall_ms": 986.028791,
+      "cpu_ms": 1108.369
+    },
+    {
+      "name": "help",
+      "round": 8,
+      "load1": 43.75927734375,
+      "wall_ms": 330.359125,
+      "cpu_ms": 334.3270000000023
+    },
+    {
+      "name": "plugins",
+      "round": 9,
+      "load1": 43.75927734375,
+      "wall_ms": 1024.153333,
+      "cpu_ms": 1129.964999999998
+    },
+    {
+      "name": "help",
+      "round": 9,
+      "load1": 43.75927734375,
+      "wall_ms": 404.541,
+      "cpu_ms": 375.2540000000031
+    },
+    {
+      "name": "version",
+      "round": 9,
+      "load1": 43.75927734375,
+      "wall_ms": 920.028416,
+      "cpu_ms": 988.1729999999998
+    },
+    {
+      "name": "help",
+      "round": 10,
+      "load1": 42.7373046875,
+      "wall_ms": 450.289833,
+      "cpu_ms": 388.09299999999735
+    },
+    {
+      "name": "version",
+      "round": 10,
+      "load1": 42.7373046875,
+      "wall_ms": 905.846084,
+      "cpu_ms": 978.8379999999992
+    },
+    {
+      "name": "plugins",
+      "round": 10,
+      "load1": 42.7373046875,
+      "wall_ms": 1029.127916,
+      "cpu_ms": 1148.6030000000032
+    },
+    {
+      "name": "version",
+      "round": 11,
+      "load1": 42.7373046875,
+      "wall_ms": 1018.199542,
+      "cpu_ms": 994.3139999999988
+    },
+    {
+      "name": "plugins",
+      "round": 11,
+      "load1": 42.7373046875,
+      "wall_ms": 846.28225,
+      "cpu_ms": 1008.2699999999986
+    },
+    {
+      "name": "help",
+      "round": 11,
+      "load1": 42.7373046875,
+      "wall_ms": 335.691083,
+      "cpu_ms": 344.2070000000017
+    },
+    {
+      "name": "plugins",
+      "round": 12,
+      "load1": 42.59814453125,
+      "wall_ms": 961.782333,
+      "cpu_ms": 1061.9109999999998
+    },
+    {
+      "name": "help",
+      "round": 12,
+      "load1": 42.59814453125,
+      "wall_ms": 390.35725,
+      "cpu_ms": 385.3129999999996
+    },
+    {
+      "name": "version",
+      "round": 12,
+      "load1": 42.59814453125,
+      "wall_ms": 851.356875,
+      "cpu_ms": 934.9000000000012
+    },
+    {
+      "name": "help",
+      "round": 13,
+      "load1": 42.59814453125,
+      "wall_ms": 325.403,
+      "cpu_ms": 326.80899999999815
+    },
+    {
+      "name": "version",
+      "round": 13,
+      "load1": 42.59814453125,
+      "wall_ms": 801.523625,
+      "cpu_ms": 946.0539999999997
+    },
+    {
+      "name": "plugins",
+      "round": 13,
+      "load1": 42.59814453125,
+      "wall_ms": 1026.858875,
+      "cpu_ms": 1151.7230000000009
+    },
+    {
+      "name": "version",
+      "round": 14,
+      "load1": 42.59814453125,
+      "wall_ms": 862.000125,
+      "cpu_ms": 939.4150000000012
+    },
+    {
+      "name": "plugins",
+      "round": 14,
+      "load1": 41.5087890625,
+      "wall_ms": 1115.503416,
+      "cpu_ms": 1185.568
+    },
+    {
+      "name": "help",
+      "round": 14,
+      "load1": 41.5087890625,
+      "wall_ms": 327.636333,
+      "cpu_ms": 351.7939999999977
+    },
+    {
+      "name": "plugins",
+      "round": 15,
+      "load1": 41.5087890625,
+      "wall_ms": 961.889792,
+      "cpu_ms": 1128.1990000000003
+    },
+    {
+      "name": "help",
+      "round": 15,
+      "load1": 41.5087890625,
+      "wall_ms": 330.97675,
+      "cpu_ms": 350.3720000000006
+    },
+    {
+      "name": "version",
+      "round": 15,
+      "load1": 41.5087890625,
+      "wall_ms": 855.012042,
+      "cpu_ms": 954.3590000000006
+    },
+    {
+      "name": "help",
+      "round": 16,
+      "load1": 41.5087890625,
+      "wall_ms": 332.686083,
+      "cpu_ms": 348.7840000000029
+    },
+    {
+      "name": "version",
+      "round": 16,
+      "load1": 41.5087890625,
+      "wall_ms": 961.637125,
+      "cpu_ms": 987.3959999999951
+    },
+    {
+      "name": "plugins",
+      "round": 16,
+      "load1": 40.9873046875,
+      "wall_ms": 920.691208,
+      "cpu_ms": 1067.4530000000004
+    },
+    {
+      "name": "version",
+      "round": 17,
+      "load1": 40.9873046875,
+      "wall_ms": 968.795917,
+      "cpu_ms": 1024.983999999998
+    },
+    {
+      "name": "plugins",
+      "round": 17,
+      "load1": 40.9873046875,
+      "wall_ms": 1161.098917,
+      "cpu_ms": 1219.2650000000026
+    },
+    {
+      "name": "help",
+      "round": 17,
+      "load1": 40.9873046875,
+      "wall_ms": 390.162,
+      "cpu_ms": 362.22000000000156
+    },
+    {
+      "name": "plugins",
+      "round": 18,
+      "load1": 40.9873046875,
+      "wall_ms": 1173.877459,
+      "cpu_ms": 1161.8589999999954
+    },
+    {
+      "name": "help",
+      "round": 18,
+      "load1": 40.9873046875,
+      "wall_ms": 343.610708,
+      "cpu_ms": 340.704000000005
+    },
+    {
+      "name": "version",
+      "round": 18,
+      "load1": 40.107421875,
+      "wall_ms": 919.955583,
+      "cpu_ms": 977.6199999999999
+    },
+    {
+      "name": "help",
+      "round": 19,
+      "load1": 40.107421875,
+      "wall_ms": 436.811875,
+      "cpu_ms": 361.64899999999636
+    },
+    {
+      "name": "version",
+      "round": 19,
+      "load1": 40.107421875,
+      "wall_ms": 1034.325208,
+      "cpu_ms": 1029.3090000000013
+    },
+    {
+      "name": "plugins",
+      "round": 19,
+      "load1": 40.107421875,
+      "wall_ms": 1297.058417,
+      "cpu_ms": 1196.606
+    },
+    {
+      "name": "version",
+      "round": 20,
+      "load1": 40.107421875,
+      "wall_ms": 965.340584,
+      "cpu_ms": 1005.2390000000013
+    },
+    {
+      "name": "plugins",
+      "round": 20,
+      "load1": 40.107421875,
+      "wall_ms": 1070.006291,
+      "cpu_ms": 1174.8929999999964
+    },
+    {
+      "name": "help",
+      "round": 20,
+      "load1": 38.3369140625,
+      "wall_ms": 381.225083,
+      "cpu_ms": 390.97400000000613
+    }
+  ],
+  "p95": {
+    "plugins": 1173.877459,
+    "help": 450.289833,
+    "version": 1021.198583
+  },
+  "median": {
+    "plugins": 1019.508896,
+    "help": 340.4541665,
+    "version": 916.7165210000001
+  },
+  "warnings": [
+    "version"
+  ]
+}
