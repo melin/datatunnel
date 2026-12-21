@@ -76,7 +76,7 @@
 | 5.0.0 | BLOCKED | [TR-BUILD-004](../requirements/technical/build/TR-BUILD-004.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [TR-BUILD-005](../requirements/technical/build/TR-BUILD-005.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [TR-CONN-002](../requirements/technical/connector/TR-CONN-002.md) | 缺少匹配的通过证据 |
-| 5.0.0 | BLOCKED | [TR-CONN-003](../requirements/technical/connector/TR-CONN-003.md) | 任务未完成 TASK-CONN-006、缺少匹配的通过证据 |
+| 5.0.0 | BLOCKED | [TR-CONN-003](../requirements/technical/connector/TR-CONN-003.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [TR-DOC-001](../requirements/technical/documentation/TR-DOC-001.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [TR-DOC-002](../requirements/technical/documentation/TR-DOC-002.md) | 未决变更 CR-RELEASE-001、缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [TR-DOC-003](../requirements/technical/documentation/TR-DOC-003.md) | 缺少匹配的通过证据 |
@@ -111,7 +111,6 @@
 | 5.0.0 | BLOCKED | 发行物 | 尚未冻结或规格已偏离基线 |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-CLI-009](../tasks/5.0.0/D2/TASK-CLI-009.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-CLI-010](../tasks/5.0.0/D2/TASK-CLI-010.md) |
-| 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-CONN-006](../tasks/5.0.0/D2/TASK-CONN-006.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-DOC-010](../tasks/5.0.0/D2/TASK-DOC-010.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-PERF-003](../tasks/5.0.0/D2/TASK-PERF-003.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-SPARK-007](../tasks/5.0.0/D2/TASK-SPARK-007.md) |
