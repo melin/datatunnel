@@ -46,9 +46,13 @@ jobs:
     needs: trace
     if: needs.trace.outputs.mode == 'full'
     uses: ./.github/workflows/candidate.yml
+  distribution:
+    needs: trace
+    if: needs.trace.outputs.mode == 'full'
+    uses: ./.github/workflows/distribution.yml
   merge-gate:
     if: always()
-    needs: [trace, spark, candidate]
+    needs: [trace, spark, candidate, distribution]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -63,5 +67,7 @@ jobs:
           SPARK: ${{ needs.spark.result }}
           CANDIDATE: ${{ needs.candidate.result }}
           MATRIX: ${{ needs.spark.outputs.verified }}
+          DISTRIBUTION: ${{ needs.distribution.result }}
+          DISTRIBUTED: ${{ needs.distribution.outputs.verified }}
           COLLECTED: ${{ needs.candidate.outputs.verified }}
         run: python3 tools/requirements/gate.py check

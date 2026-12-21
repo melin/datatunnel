@@ -1,0 +1,121 @@
+name: Standard distribution
+on:
+  workflow_dispatch:
+  workflow_call:
+    outputs:
+      verified:
+        description: Two checked archives and four isolated runtime proofs
+        value: ${{ jobs.verify.outputs.verified }}
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        line: ['3.5', '4.1']
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - run: docker build -t dt-builder dev/distribution
+      - name: Package with JDK 17 without Python
+        run: |
+          docker run --rm -v "$PWD:/src" -w /src dt-builder build '${{ matrix.line }}'
+          mkdir payload
+          cp assembly/target/datatunnel-*.tar.gz{,.sha256} payload/
+          cp README.md dev/distribution/{first-run,smoke}.sh payload/
+          git rev-parse HEAD > payload/revision
+      - uses: actions/upload-artifact@v7
+        with:
+          name: standard-${{ matrix.line }}
+          path: payload/
+          if-no-files-found: error
+          retention-days: 1
+      - if: failure()
+        env:
+          REVISION: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: printf '%s %s %s\n' "$REVISION" "build" "${{ matrix.line }}" > failure.txt
+      - if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: failed-distribution-build-${{ matrix.line }}
+          path: failure.txt
+          retention-days: 7
+  smoke:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {line: '3.5', jdk: '11'}
+          - {line: '3.5', jdk: '17'}
+          - {line: '4.1', jdk: '17'}
+          - {line: '4.1', jdk: '21'}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/download-artifact@v8
+        with:
+          name: standard-${{ matrix.line }}
+          path: payload
+      - name: Replay with no network, checkout or Maven cache inside the container
+        shell: bash
+        run: |
+          test "$(cat payload/revision)" = "$(git rev-parse HEAD)"
+          bash dev/distribution/runtime.sh '${{ matrix.line }}' "$RUNNER_TEMP/spark" payload
+          docker build --build-arg JDK=${{ matrix.jdk }} -t dt-runner dev/distribution
+          docker run --rm --network none -v "$PWD/payload:/input:ro" \
+            -v "$RUNNER_TEMP/spark:/spark:ro" dt-runner runtime
+          mkdir proof
+          (cd payload && sha256sum datatunnel-*.tar.gz) > proof/${{ matrix.line }}-${{ matrix.jdk }}
+          cat payload/revision >> proof/${{ matrix.line }}-${{ matrix.jdk }}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: distribution-proof-${{ matrix.line }}-${{ matrix.jdk }}
+          path: proof/
+          retention-days: 7
+          if-no-files-found: error
+      - if: failure()
+        env:
+          REVISION: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: printf '%s %s %s\n' "$REVISION" "smoke" "${{ matrix.line }}-${{ matrix.jdk }}" > failure.txt
+      - if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: failed-distribution-smoke-${{ matrix.line }}-${{ matrix.jdk }}
+          path: failure.txt
+          retention-days: 7
+  verify:
+    needs: [build, smoke]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      verified: ${{ steps.proof.outputs.verified }}
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: distribution-proof-*
+          path: proofs
+          merge-multiple: true
+      - id: proof
+        env:
+          REVISION: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          test '${{ needs.build.result }}' = success
+          test '${{ needs.smoke.result }}' = success
+          for item in 3.5-11 3.5-17 4.1-17 4.1-21; do
+            test "$(tail -1 proofs/$item)" = "$REVISION"
+            grep -Eq '^[0-9a-f]{64}  datatunnel-.*\.tar\.gz$' proofs/$item
+          done
+          cmp proofs/3.5-11 proofs/3.5-17
+          cmp proofs/4.1-17 proofs/4.1-21
+          echo 'verified=success' >> "$GITHUB_OUTPUT"

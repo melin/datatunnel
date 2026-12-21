@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Executed inside a fresh Linux container. Never copy build caches to runtime.
+set -euo pipefail
+for name in python python2 python3 python3.11 pypy pypy3; do
+  if command -v "$name" >/dev/null; then echo "Unexpected interpreter $name"; exit 1; fi
+done
+if find /usr /opt -type f -executable \( -name python -o -name 'python[23]' -o -name 'python[23].[0-9]*' \) | grep .; then exit 1; fi
+export SPARK_LOCAL_IP=127.0.0.1
+case "$1" in
+  build)
+    git config --global --add safe.directory "$PWD"
+    ./mvnw -B -ntp clean package "-Pspark-$2" -s dev/spark/ci-settings.xml
+    bash dev/distribution/check-package.sh "$2"
+    grep -F "\"commit\":\"$(git rev-parse HEAD)\"" assembly/target/stage/release.json
+    ;;
+  runtime)
+    test ! -e /src && test ! -e "$HOME/.m2"
+    test ! -e /input/pom.xml
+    cd /input
+    sha256sum -c datatunnel-*.tar.gz.sha256
+    export SPARK_HOME=/spark
+    bash first-run.sh /input README.md
+    bash smoke.sh /input/datatunnel-*.tar.gz /input/h2.jar
+    ;;
+  *) exit 2 ;;
+esac

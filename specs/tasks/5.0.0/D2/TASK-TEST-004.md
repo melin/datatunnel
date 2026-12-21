@@ -6,7 +6,7 @@ title: 无 Python 发行验证
 domain: TEST
 revision: 1
 targetVersion: 5.0.0
-status: TODO
+status: IN_REVIEW
 size: M
 requirements:
 - TR-TEST-004
