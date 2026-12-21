@@ -6,7 +6,7 @@ title: 复测冷启动并校验可比基线与中断恢复
 domain: PERF
 revision: 1
 targetVersion: 5.0.0
-status: IN_REVIEW
+status: DONE
 size: M
 requirements:
 - NFR-PERF-004
@@ -22,6 +22,11 @@ components:
 - dev/release
 verification:
 - benchmark
+completion:
+  commit: bf70f0831ca738ab06bea22d47cc222ee4c0ec8c
+  report: specs/reports/5.0.0/D2/TASK-PERF-004.md
+  expected: 样本可恢复，跨环境比较受控，四组启动观测可追溯
+  actual: 800 个样本复算一致，9 组告警，追加 60 次诊断，A22 完整可比基线仍阻塞
 ---
 
 # TASK-PERF-004 · 发行性能基线专项治理
