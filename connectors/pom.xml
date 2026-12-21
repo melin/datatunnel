@@ -21,6 +21,10 @@
         <module>hdfs</module>
     </modules>
 
+    <properties>
+        <connector.version>${project.version}</connector.version>
+    </properties>
+
     <dependencies>
         <dependency>
             <groupId>com.superior.datatunnel</groupId>
@@ -28,6 +32,40 @@
             <version>${project.version}</version>
         </dependency>
     </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <artifactId>maven-antrun-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>offline-connector</id>
+                        <goals>
+                            <goal>run</goal>
+                        </goals>
+                        <phase>package</phase>
+                        <configuration>
+                            <target>
+                                <exec executable="${java.home}/bin/java" failonerror="true">
+                                    <arg value="${maven.multiModuleProjectDirectory}/connectors/PluginArchive.java" />
+                                    <arg value="${project.packaging}" />
+                                    <arg value="${project.artifactId}" />
+                                    <arg value="${project.build.directory}/${project.build.finalName}.jar" />
+                                    <arg value="${connector.version}" />
+                                    <arg value="${project.version}" />
+                                    <arg value="${spark.line}" />
+                                    <arg value="${scala.bin.version}" />
+                                    <arg value="${maven.multiModuleProjectDirectory}/LICENSE" />
+                                    <arg value="${org.apache.kafka:kafka-clients:jar}" />
+                                    <arg value="${kafka.version}" />
+                                </exec>
+                            </target>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
 
     <profiles>
         <profile>

@@ -6,7 +6,7 @@ title: 离线插件与单活版本
 domain: CONN
 revision: 1
 targetVersion: 5.0.0
-status: TODO
+status: IN_PROGRESS
 size: M
 requirements:
 - FR-CONN-004

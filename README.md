@@ -22,7 +22,7 @@ DataTunnel 基于 Apache Spark 批量搬运和转换数据。可以用一条 SQL
 
 ## 跑通第一笔订单
 
-准备 Linux 或 macOS、Bash、匹配的 JDK、外置 Spark 和一份 DataTunnel 标准包。设置 JAVA_HOME 和 SPARK_HOME。若从源码开始，在仓库根使用 JDK 17 执行 `./mvnw clean package -Pspark-3.5` 或 `./mvnw clean package -Pspark-4.1`，然后进入 `assembly/target`。详见[构建步骤](docs/getting-started/build.md)。
+准备 Linux 或 macOS、Bash、匹配的 JDK、外置 Spark 和一份 DataTunnel 标准包。设置 JAVA_HOME 和 SPARK_HOME。若从源码开始，在仓库根使用 JDK 17 执行 `./mvnw clean package -Pspark-3.5` 或 `./mvnw clean package -Pspark-4.1`，然后进入 `assembly/target`。详见[构建步骤](docs/getting-started/build.md)。需要单独打包连接器时，参阅[插件 ZIP 构建示例](docs/getting-started/build.md#单独构建插件)。
 
 在只含一个标准包和对应摘要的目录执行。下载时间单列，准备好上述文件后可在五分钟内核对第一行输出。
 
