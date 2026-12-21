@@ -1,0 +1,4 @@
+DataTunnel
+Project sources are licensed under the Apache License, Version 2.0.
+Third-party components retain their licenses and notices in the respective JARs.
+Spark and database drivers are supplied separately.

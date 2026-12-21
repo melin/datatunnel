@@ -4,7 +4,7 @@
 
 Spark 扩展接受 DATATUNNEL SOURCE、DATATUNNEL HELP、EXPORT TABLE 和 DISTCP OPTIONS。DATATUNNEL OPTIONS 开始 Job SQL。普通查询转给原生解析器。
 
-CLI 接受 validate、explain、run 和一个 SQL 或 JSON 文件。参见[逐项语法](../sql/README.md)和[CLI](../user-guide/cli.md)。
+单条 Spark SQL 或 Connector SQL 使用 `sql -f`。Job SQL 或作业 JSON 使用 validate、explain、run。参见[逐项语法](../sql/README.md)和[CLI](../user-guide/cli.md)。
 
 ---
 

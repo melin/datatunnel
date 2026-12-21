@@ -19,7 +19,7 @@ SINK('log') OPTIONS(numRows=10)
 
 ## 运行与验收
 
-已核对。运行 bash dev/docs/run.sh "$OUT/3.5/bundle"。检查输出 id=1、cents=1020.00，脚本自动清理。
+在展开目录运行 `bin/datatunnel sql -f examples/sql/data-transform.sql`，核对 id=1、cents=1020.00。
 
 ---
 

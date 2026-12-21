@@ -10,11 +10,17 @@ def plan(event, paths):
         event == "pull_request"
         and paths
         and all(
-            p == b"README.md"
-            or (
-                p.startswith(b"docs/")
-                and p.endswith(b".md")
-                and not p.startswith((b"docs/examples/", b"docs/sql/", b"docs/connectors/"))
+            p.startswith(b"docs/")
+            and p.endswith(b".md")
+            and not p.startswith(
+                (
+                    b"docs/examples/",
+                    b"docs/sql/",
+                    b"docs/connectors/",
+                    b"docs/getting-started/",
+                    b"docs/deployment/",
+                    b"docs/user-guide/",
+                )
             )
             for p in paths
         )
@@ -23,17 +29,14 @@ def plan(event, paths):
     return "full"
 
 
-def passed(mode, trace, spark, candidate, matrix, collected):
+def passed(mode, trace, spark, candidate, matrix, collected, distribution, distributed):
     if trace != "success":
         return False
+    jobs = (spark, candidate, distribution)
+    proofs = (matrix, collected, distributed)
     if mode == "docs":
-        return (spark, candidate, matrix, collected) == ("skipped", "skipped", "", "")
-    return mode == "full" and (spark, candidate, matrix, collected) == (
-        "success",
-        "success",
-        "success",
-        "success",
-    )
+        return jobs == ("skipped",) * 3 and proofs == ("",) * 3
+    return mode == "full" and jobs + proofs == ("success",) * 6
 
 
 if __name__ == "__main__":
@@ -55,9 +58,21 @@ if __name__ == "__main__":
     elif sys.argv[1:] == ["check"]:
         results = [
             os.environ[k]
-            for k in ("MODE", "TRACE", "SPARK", "CANDIDATE", "MATRIX", "COLLECTED")
+            for k in (
+                "MODE",
+                "TRACE",
+                "SPARK",
+                "CANDIDATE",
+                "MATRIX",
+                "COLLECTED",
+                "DISTRIBUTION",
+                "DISTRIBUTED",
+            )
         ]
-        print("plan, trace, spark, candidate, matrix, collect", results)
+        print(
+            "plan, trace, spark, candidate, matrix, collect, distribution, distributed",
+            results,
+        )
         sys.exit(0 if passed(*results) else 1)
     else:
         sys.exit("expected plan or check")

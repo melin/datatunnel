@@ -13,9 +13,11 @@ import gate
 
 class Gate(unittest.TestCase):
     def test_plan(self):
-        docs = [b"README.md", b"docs/planning/guide.md"]
+        docs = [b"docs/planning/guide.md"]
         self.assertEqual(gate.plan("pull_request", docs), "docs")
         for path in (
+            b"README.md",
+            b"docs/getting-started/installation.md",
             b"pom.xml",
             b"specs/new.md",
             b".github/workflows/a.yml",
@@ -33,8 +35,8 @@ class Gate(unittest.TestCase):
 
     def test_results(self):
         for valid in (
-            ["docs", "success", "skipped", "skipped", "", ""],
-            ["full"] + ["success"] * 5,
+            ["docs", "success", "skipped", "skipped", "", "", "skipped", ""],
+            ["full"] + ["success"] * 7,
         ):
             self.assertTrue(gate.passed(*valid))
             for i in range(len(valid)):
@@ -60,9 +62,15 @@ class Gate(unittest.TestCase):
         self.assertIn("master", main["on"]["push"]["branches"])
         self.assertIn("edited", main["on"]["pull_request"]["types"])
         jobs = main["jobs"]
-        self.assertEqual(jobs["merge-gate"]["needs"], ["trace", "spark", "candidate"])
+        self.assertEqual(
+            jobs["merge-gate"]["needs"], ["trace", "spark", "candidate", "distribution"]
+        )
         self.assertEqual(jobs["merge-gate"]["if"], "always()")
-        for name, terminal in (("spark", "matrix-check"), ("candidate", "collect")):
+        for name, terminal in (
+            ("spark", "matrix-check"),
+            ("candidate", "collect"),
+            ("distribution", "verify"),
+        ):
             self.assertEqual(jobs[name]["uses"], f"./.github/workflows/{name}.yml")
             self.assertEqual(jobs[name]["needs"], "trace")
             child = workflow(name)

@@ -2,7 +2,7 @@
 
 [DataTunnel](../../README.md) › [手册](../README.md) › Java SDK
 
-在 dist/maven 中取得 com.superior.datatunnel:datatunnel-sdk:5.0.0-SNAPSHOT 及同目录 POM。未发布到公共 Maven 仓库。宿主另需匹配的 core、Spark 和 JDBC 驱动。
+在源码根目录运行 `./mvnw -pl sdk -am clean install`，将 `com.superior.datatunnel:datatunnel-sdk:5.0.0-SNAPSHOT` 和 POM 安装到本地 Maven 仓库。未发布到公共 Maven 仓库。宿主另需匹配的 core、Spark 和 JDBC 驱动。
 
 ```java
 var job = com.superior.datatunnel.sdk.JobSql.parse(sql);

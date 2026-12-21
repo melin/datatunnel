@@ -9,7 +9,7 @@
 ## 合并步骤
 
 1. 对照两端 SHA 和提交列表，保留干净工作树。在隔离工作树以目标 SHA 为起点执行 `git merge --no-ff --no-commit HEAD_SHA`，使用合规消息显式提交。执行 `tools/requirements/dt-req commit-check --range BASE_SHA..HEAD` 和 `tools/requirements/ci.sh quality`。冲突或引用变化时保留诊断，重新规划。
-2. 校验最新 PR 的 merge-gate。根 README.md 与 docs 下的普通 Markdown 仅执行 FRS，包含文档静态检查。docs/examples、docs/sql 和 docs/connectors 下的页面、示例文件与生成器修改触发完整矩阵。其他变化保守执行完整矩阵，含候选上传和下载。外部 fork 不能在本仓库生成候选，需维护者核实后在同仓短分支验证。真实 Connector、性能、安装按影响和发行要求另查报告，禁止用门禁代替发行验收。
+2. 校验最新 PR 的 merge-gate。仅修改 docs 下不涉及运行入口的普通 Markdown 时执行 FRS 和文档静态检查。根 README.md、docs/getting-started、docs/deployment、docs/user-guide、docs/examples、docs/sql 和 docs/connectors 下的页面、示例文件与生成器修改触发完整矩阵。完整矩阵包含 Spark、候选构建和无 Python 发行回放，三项均须成功并提供终态证据。其他变化保守执行完整矩阵，含候选上传和下载。外部 fork 不能在本仓库生成候选，需维护者核实后在同仓短分支验证。真实 Connector、性能、安装按影响和发行要求另查报告，禁止用门禁代替发行验收。
 3. 仅在专项授权下使用 Merge Commit。master 和未来 branch-5.x 要求 PR、解决讨论、分支最新、merge-gate，禁止删除和强推，不强制其他人评审或线性历史。历史归档仅保护删除和强推。先验证检查名再启用强制规则。
 4. 复核主干实际合并提交和 CI。失败暂停清理及后续合并，开最小修复 PR。整体回退可能移除治理工具，须先预演保留治理的回退方案并另获批准，禁止重写历史。
 

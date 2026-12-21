@@ -138,4 +138,108 @@
 | [DOC6](../../docs/planning/documentation-decisions.md#L12) | 管理决策 | 可验证示例 | [TR-DOC-006](../requirements/technical/documentation/TR-DOC-006.md) |
 | [DOC7](../../docs/planning/documentation-decisions.md#L13) | 管理决策 | 文档质量门禁 | [TR-DOC-007](../requirements/technical/documentation/TR-DOC-007.md) |
 | [DOC8](../../docs/planning/documentation-decisions.md#L14) | 管理决策 | 研发文档同步 | [TR-DOC-008](../requirements/technical/documentation/TR-DOC-008.md) |
+| [D2R1Q01](../../docs/planning/distribution-decisions.md#L7) | 管理决策 | 用户源码构建、安装、使用、诊断全过程无直接或间接 Python 依赖 | [TR-TEST-004](../requirements/technical/test/TR-TEST-004.md) |
+| [D2R1Q02](../../docs/planning/distribution-decisions.md#L8) | 管理决策 | 内部 FRS、钩子、CI、文档生成与发布审计可用 Python 3.11 | [TR-TEST-004](../requirements/technical/test/TR-TEST-004.md) |
+| [D2R1Q03](../../docs/planning/distribution-decisions.md#L9) | 管理决策 | 推荐 ./mvnw clean package -Pspark-3.5 或 -Pspark-4.1 | [TR-BUILD-004](../requirements/technical/build/TR-BUILD-004.md) |
+| [D2R1Q04](../../docs/planning/distribution-decisions.md#L10) | 管理决策 | tar.gz 解压即用，外置 Spark 与受许可限制依赖，无 install.py | [TR-BUILD-004](../requirements/technical/build/TR-BUILD-004.md) |
+| [D2R1Q05](../../docs/planning/distribution-decisions.md#L11) | 管理决策 | 薄 Shell 启动 Java CLI，保留 version、doctor、plugins list、validate、explain、run | [FR-CLI-006](../requirements/functional/cli/FR-CLI-006.md) |
+| [D2R1Q06](../../docs/planning/distribution-decisions.md#L12) | 管理决策 | 文档优先级为 Spark SQL、CLI、spark-submit、SDK | [TR-DOC-009](../requirements/technical/documentation/TR-DOC-009.md) |
+| [D2R1Q07](../../docs/planning/distribution-decisions.md#L13) | 管理决策 | Linux/macOS 仅要求 JDK、Spark、Bash、Wrapper，无需预装 Maven、Scala、Node、Docker、jq 或 Python | [TR-DOC-009](../requirements/technical/documentation/TR-DOC-009.md) |
+| [D2R1Q08](../../docs/planning/distribution-decisions.md#L14) | 管理决策 | 用户路径与开发规划分离，不要求执行研发治理及文档测试 | [TR-DOC-009](../requirements/technical/documentation/TR-DOC-009.md) |
+| [D2R1Q09](../../docs/planning/distribution-decisions.md#L15) | 管理决策 | 独立无 Python 门禁覆盖双线构建、CLI、插件、SQL、H2，失败阻止合并 | [TR-TEST-004](../requirements/technical/test/TR-TEST-004.md) |
+| [D2R1Q10](../../docs/planning/distribution-decisions.md#L16) | 管理决策 | 需求正式登记，早期代号 D1.1 由 D2 取代 | [TR-DOC-009](../requirements/technical/documentation/TR-DOC-009.md) |
+| [D2R2Q01](../../docs/planning/distribution-decisions.md#L17) | 管理决策 | 标准 Maven package 直接生成运行包，无额外打包脚本 | [TR-BUILD-004](../requirements/technical/build/TR-BUILD-004.md) |
+| [D2R2Q02](../../docs/planning/distribution-decisions.md#L18) | 管理决策 | 默认 spark-3.5 | [TR-BUILD-004](../requirements/technical/build/TR-BUILD-004.md) |
+| [D2R2Q03](../../docs/planning/distribution-decisions.md#L19) | 管理决策 | 支持合规系统 Maven，Enforcer 拒绝错误工具版本 | [TR-BUILD-004](../requirements/technical/build/TR-BUILD-004.md) |
+| [D2R2Q04](../../docs/planning/distribution-decisions.md#L20) | 管理决策 | package -DskipTests 可用，verify 全量，install 支持 SDK，不依赖 Surefire 报告 | [TR-BUILD-005](../requirements/technical/build/TR-BUILD-005.md) |
+| [D2R2Q05](../../docs/planning/distribution-decisions.md#L21) | 管理决策 | 复用 assembly，新增独立 Java cli 模块 | [TR-BUILD-004](../requirements/technical/build/TR-BUILD-004.md) |
+| [D2R2Q06](../../docs/planning/distribution-decisions.md#L22) | 管理决策 | datatunnel-5.0.0-SNAPSHOT-spark-3.5_2.12.tar.gz 和 4.1_2.13 同构命名，清单写补丁版本 | [TR-BUILD-004](../requirements/technical/build/TR-BUILD-004.md) |
+| [D2R2Q07](../../docs/planning/distribution-decisions.md#L23) | 管理决策 | 外置 SPARK_HOME、Spark、Scala、Hadoop 与 JDK，识别 JAVA_HOME、DATATUNNEL_HOME 和 PATH | [TR-SPARK-005](../requirements/technical/spark/TR-SPARK-005.md) |
+| [D2R2Q08](../../docs/planning/distribution-decisions.md#L24) | 管理决策 | 每线一个标准包，另有插件和 SDK JAR/POM，不分 full/lite，无 Docker 前置 | [TR-BUILD-004](../requirements/technical/build/TR-BUILD-004.md) |
+| [D2R2Q09](../../docs/planning/distribution-decisions.md#L25) | 管理决策 | 包含 bin/datatunnel、环境模板、conf、lib、connectors、drivers、examples、LICENSE、NOTICE、README、release.json、SHA256SUMS，支持只读安装和外部日志临时目录 | [TR-BUILD-004](../requirements/technical/build/TR-BUILD-004.md) |
+| [D2R2Q10](../../docs/planning/distribution-decisions.md#L26) | 管理决策 | 按物理模块隔离私有 lib，别名共享 | [FR-CONN-004](../requirements/functional/connector/FR-CONN-004.md) |
+| [D2R2Q11](../../docs/planning/distribution-decisions.md#L27) | 管理决策 | 基础 JDBC、Hive/Spark、Log、HDFS、S3，Kafka、FTP、MongoDB、Redshift、湖仓、OLAP 等可选，按实测保留历史覆盖 | [FR-CONN-004](../requirements/functional/connector/FR-CONN-004.md) |
+| [D2R2Q12](../../docs/planning/distribution-decisions.md#L28) | 管理决策 | -pl connectors/kafka -am 独立 ZIP，带许可允许的私有依赖、描述、版本、校验值，排除 Core/Spark/Scala | [FR-CONN-004](../requirements/functional/connector/FR-CONN-004.md) |
+| [D2R2Q13](../../docs/planning/distribution-decisions.md#L29) | 管理决策 | 外置驱动缺失或重复给出诊断，禁止自动下载 | [FR-CLI-007](../requirements/functional/cli/FR-CLI-007.md) |
+| [D2R2Q14](../../docs/planning/distribution-decisions.md#L30) | 管理决策 | SPI 发现，保留默认 JSON，显式人读格式，发现不等于 AVAILABLE | [FR-CLI-006](../requirements/functional/cli/FR-CLI-006.md) |
+| [D2R2Q15](../../docs/planning/distribution-decisions.md#L31) | 管理决策 | Java 11 独立 CLI，复用 SDK 和 BatchCli | [FR-CLI-006](../requirements/functional/cli/FR-CLI-006.md) |
+| [D2R2Q16](../../docs/planning/distribution-decisions.md#L32) | 管理决策 | 使用 Picocli | [FR-CLI-006](../requirements/functional/cli/FR-CLI-006.md) |
+| [D2R2Q17](../../docs/planning/distribution-decisions.md#L33) | 管理决策 | Shell 到 Java 再到 Spark 子进程，保护标准输入、凭据和报告 | [FR-CLI-006](../requirements/functional/cli/FR-CLI-006.md) |
+| [D2R2Q18](../../docs/planning/distribution-decisions.md#L34) | 管理决策 | version、doctor、help、plugins list 不启动 SparkSession | [FR-CLI-006](../requirements/functional/cli/FR-CLI-006.md) |
+| [D2R2Q19](../../docs/planning/distribution-decisions.md#L35) | 管理决策 | 保持 --sql-file/--config、--bindings、--profile、--param、JSON、退出码 0/2/3/4/5、inputDigest 的 Python json.dumps(sort_keys=True) 转义与空格，未知提交不重试 | [FR-CLI-006](../requirements/functional/cli/FR-CLI-006.md) |
+| [D2R2Q20](../../docs/planning/distribution-decisions.md#L36) | 管理决策 | 解压后 doctor 与 sql -f examples/sql/quick-start.sql 验证 id=1、金额 10.20 | [FR-CLI-007](../requirements/functional/cli/FR-CLI-007.md) |
+| [D2R2Q21](../../docs/planning/distribution-decisions.md#L37) | 管理决策 | sql -f/-e 覆盖原生、Connector、DistCp、Export，run 独立接受 JobSQL/JSON | [FR-SQL-006](../requirements/functional/sql/FR-SQL-006.md) |
+| [D2R2Q22](../../docs/planning/distribution-decisions.md#L38) | 管理决策 | 示例顺序为 SQL→Log、转换、H2→H2、MySQL→Hive、Hive→S3 | [TR-DOC-009](../requirements/technical/documentation/TR-DOC-009.md) |
+| [D2R2Q23](../../docs/planning/distribution-decisions.md#L39) | 管理决策 | 用户包排除测试库和研发脚本，内部验证包独立 | [TR-BUILD-004](../requirements/technical/build/TR-BUILD-004.md) |
+| [D2R3Q01](../../docs/planning/distribution-decisions.md#L40) | 管理决策 | sql 支持文件、表达式及交互 | [FR-CLI-009](../requirements/functional/cli/FR-CLI-009.md) |
+| [D2R3Q02](../../docs/planning/distribution-decisions.md#L41) | 管理决策 | 同会话多语句，正确识别引号与注释内分号，首错停止，无全局回滚 | [FR-SQL-006](../requirements/functional/sql/FR-SQL-006.md) |
+| [D2R3Q03](../../docs/planning/distribution-decisions.md#L42) | 管理决策 | 原生 SQL 委托 Spark | [FR-SQL-006](../requirements/functional/sql/FR-SQL-006.md) |
+| [D2R3Q04](../../docs/planning/distribution-decisions.md#L43) | 管理决策 | 参数、配置和环境变量分命名空间，缺失拒绝，敏感值仅走绑定 | [FR-CLI-008](../requirements/functional/cli/FR-CLI-008.md) |
+| [D2R3Q05](../../docs/planning/distribution-decisions.md#L44) | 管理决策 | table/json/csv/vertical、默认展示 100 行与截断 50 字符，--quiet 仅影响显示 | [FR-SQL-006](../requirements/functional/sql/FR-SQL-006.md) |
+| [D2R3Q06](../../docs/planning/distribution-decisions.md#L45) | 管理决策 | 使用官方 spark-submit | [TR-SPARK-005](../requirements/technical/spark/TR-SPARK-005.md) |
+| [D2R3Q07](../../docs/planning/distribution-decisions.md#L46) | 管理决策 | local 优先，Standalone、YARN client P1，Kubernetes 参考 P2 | [FR-SPARK-001](../requirements/functional/spark/FR-SPARK-001.md) |
+| [D2R3Q08](../../docs/planning/distribution-decisions.md#L47) | 管理决策 | 支持 master、deploy-mode、queue、name、driver-memory、executor-memory、executor-cores、num-executors、conf、jars、files，保护入口类 | [TR-SPARK-005](../requirements/technical/spark/TR-SPARK-005.md) |
+| [D2R3Q09](../../docs/planning/distribution-decisions.md#L48) | 管理决策 | 默认 local[2] | [TR-SPARK-005](../requirements/technical/spark/TR-SPARK-005.md) |
+| [D2R3Q10](../../docs/planning/distribution-decisions.md#L49) | 管理决策 | 支持直接 spark-submit、CLI、SDK 入口 | [TR-SPARK-005](../requirements/technical/spark/TR-SPARK-005.md) |
+| [D2R3Q11](../../docs/planning/distribution-decisions.md#L50) | 管理决策 | 独立插件加载与旧适配桥接，覆盖 Driver 和 Executor | [TR-CONN-003](../requirements/technical/connector/TR-CONN-003.md) |
+| [D2R3Q12](../../docs/planning/distribution-decisions.md#L51) | 管理决策 | Java/Spark/Scala/Hadoop/API/SDK/日志父优先，私有依赖子优先，JDBC 驱动独立 | [TR-CONN-003](../requirements/technical/connector/TR-CONN-003.md) |
+| [D2R3Q13](../../docs/planning/distribution-decisions.md#L52) | 管理决策 | 生成 connector.json 并比对 SPI | [FR-CONN-004](../requirements/functional/connector/FR-CONN-004.md) |
+| [D2R3Q14](../../docs/planning/distribution-decisions.md#L53) | 管理决策 | 离线 plugins list/info/install/verify/remove，安全解压、失败回退、不热替换 | [FR-CONN-004](../requirements/functional/connector/FR-CONN-004.md) |
+| [D2R3Q15](../../docs/planning/distribution-decisions.md#L54) | 管理决策 | 按需加载插件 | [TR-CONN-003](../requirements/technical/connector/TR-CONN-003.md) |
+| [D2R3Q16](../../docs/planning/distribution-decisions.md#L55) | 管理决策 | datatunnel-defaults.conf 使用 Java Properties，另有 env.sh、log4j2.properties、connections.json、dev/test/prod.json | [FR-CLI-008](../requirements/functional/cli/FR-CLI-008.md) |
+| [D2R3Q17](../../docs/planning/distribution-decisions.md#L56) | 管理决策 | CLI 优先于指定属性文件、默认文件和内置值，--param 优先于 profile 与公共值，端点整体替换，同层重复拒绝 | [FR-CLI-008](../requirements/functional/cli/FR-CLI-008.md) |
+| [D2R3Q18](../../docs/planning/distribution-decisions.md#L57) | 管理决策 | --conf-dir 优先于 DATATUNNEL_CONF_DIR 和 conf，只读安装、日志和临时目录分离 | [FR-CLI-008](../requirements/functional/cli/FR-CLI-008.md) |
+| [D2R3Q19](../../docs/planning/distribution-decisions.md#L58) | 管理决策 | ${env.} 引用凭据，日志、UI、计划、argv 和 Executor 不泄露明文 | [FR-CLI-008](../requirements/functional/cli/FR-CLI-008.md) |
+| [D2R3Q20](../../docs/planning/distribution-decisions.md#L59) | 管理决策 | stdout 仅结果或 JSON，进度与日志走 stderr | [FR-CLI-006](../requirements/functional/cli/FR-CLI-006.md) |
+| [D2R3Q21](../../docs/planning/distribution-decisions.md#L60) | 管理决策 | doctor --verbose --format json/table --connector 不连库，指定驱动缺失失败，其余可选项告警 | [FR-CLI-007](../requirements/functional/cli/FR-CLI-007.md) |
+| [D2R3Q22](../../docs/planning/distribution-decisions.md#L61) | 管理决策 | 保留 DT-ARG、DEP、RUN、COMMIT-UNKNOWN、UNKNOWN 分类并补充排查指引 | [FR-CLI-006](../requirements/functional/cli/FR-CLI-006.md) |
+| [D2R3Q23](../../docs/planning/distribution-decisions.md#L62) | 管理决策 | distribution.yml 隔离验证无 Python | [TR-TEST-004](../requirements/technical/test/TR-TEST-004.md) |
+| [D2R3Q24](../../docs/planning/distribution-decisions.md#L63) | 管理决策 | JDK 17 每线构建一次，3.5.8/2.12.18 跑 JDK 11/17，4.1.2/2.13.17 跑 17/21 | [TR-TEST-004](../requirements/technical/test/TR-TEST-004.md) |
+| [D2R3Q25](../../docs/planning/distribution-decisions.md#L64) | 管理决策 | 全新环境回放文档，无源码研发工具和 Maven 缓存 | [TR-TEST-004](../requirements/technical/test/TR-TEST-004.md) |
+| [D2R3Q26](../../docs/planning/distribution-decisions.md#L65) | 管理决策 | merge-gate 验证发行证据，缺失、跳过、取消、失败均阻断，README 命令变更触发全量 | [TR-TEST-005](../requirements/technical/test/TR-TEST-005.md) |
+| [D2R4Q01](../../docs/planning/distribution-decisions.md#L66) | 管理决策 | 统一里程碑 D2，替代 D1.1 展示名 | [TR-DOC-009](../requirements/technical/documentation/TR-DOC-009.md) |
+| [D2R4Q02](../../docs/planning/distribution-decisions.md#L67) | 管理决策 | 同线补丁经检查允许，未认证组合警告 | [TR-SPARK-005](../requirements/technical/spark/TR-SPARK-005.md) |
+| [D2R4Q03](../../docs/planning/distribution-decisions.md#L68) | 管理决策 | 默认 compatible，生产推荐 strict 精确版本；运行线、Scala 二进制、JDK、API、重复或变更的核心 ABI 不符拒绝 | [TR-SPARK-005](../requirements/technical/spark/TR-SPARK-005.md) |
+| [D2R4Q04](../../docs/planning/distribution-decisions.md#L69) | 管理决策 | 继承 HADOOP_CONF_DIR 与 YARN_CONF_DIR，Apache、CDH/CDP、EMR 不笼统承诺 | [FR-SPARK-001](../requirements/functional/spark/FR-SPARK-001.md) |
+| [D2R4Q05](../../docs/planning/distribution-decisions.md#L70) | 管理决策 | 官方组件锁定 SHA，用户驱动记录来源、版本、冲突并可选锁定 | [FR-CLI-007](../requirements/functional/cli/FR-CLI-007.md) |
+| [D2R4Q06](../../docs/planning/distribution-decisions.md#L71) | 管理决策 | JLine 3 历史与补全，非交互无横幅 | [FR-CLI-009](../requirements/functional/cli/FR-CLI-009.md) |
+| [D2R4Q07](../../docs/planning/distribution-decisions.md#L72) | 管理决策 | 多行和 HELP、EXIT、QUIT、CLEAR、HISTORY、SOURCE file.sql、SHOW CONNECTORS 仅限终端元命令 | [FR-CLI-009](../requirements/functional/cli/FR-CLI-009.md) |
+| [D2R4Q08](../../docs/planning/distribution-decisions.md#L73) | 管理决策 | 首期补全关键字、名称、连接器参数，后续元数据补全须超时与缓存 | [FR-CLI-009](../requirements/functional/cli/FR-CLI-009.md) |
+| [D2R4Q09](../../docs/planning/distribution-decisions.md#L74) | 管理决策 | 默认内存历史，显式启用 ~/.datatunnel/history，最多 1000 条，过滤敏感输入 | [FR-CLI-009](../requirements/functional/cli/FR-CLI-009.md) |
+| [D2R4Q10](../../docs/planning/distribution-decisions.md#L75) | 管理决策 | Ctrl+C 清空或取消 JobGroup，不回滚，Ctrl+D 退出 | [FR-CLI-009](../requirements/functional/cli/FR-CLI-009.md) |
+| [D2R4Q11](../../docs/planning/distribution-decisions.md#L76) | 管理决策 | 插件独立版本与兼容范围 | [FR-CONN-004](../requirements/functional/connector/FR-CONN-004.md) |
+| [D2R4Q12](../../docs/planning/distribution-decisions.md#L77) | 管理决策 | 多版本共存，active.json 单活，plugins activate/rollback/versions，运行任务固化快照 | [FR-CONN-004](../requirements/functional/connector/FR-CONN-004.md) |
+| [D2R4Q13](../../docs/planning/distribution-decisions.md#L78) | 管理决策 | 离线暂存、校验、加锁、原子切换，失败保留旧版本 | [FR-CONN-004](../requirements/functional/connector/FR-CONN-004.md) |
+| [D2R4Q14](../../docs/planning/distribution-decisions.md#L79) | 管理决策 | 兼容 Bee 与 ConnectorProvider SPI | [TR-CONN-003](../requirements/technical/connector/TR-CONN-003.md) |
+| [D2R4Q15](../../docs/planning/distribution-decisions.md#L80) | 管理决策 | DATATUNNEL_CONNECTORS_DIR、DATATUNNEL_DRIVERS_DIR 和属性配置，重复拒绝 | [TR-CONN-003](../requirements/technical/connector/TR-CONN-003.md) |
+| [D2R4Q16](../../docs/planning/distribution-decisions.md#L81) | 管理决策 | 区分 Client 和 Cluster，提交成功不代表执行成功 | [FR-SPARK-001](../requirements/functional/spark/FR-SPARK-001.md) |
+| [D2R4Q17](../../docs/planning/distribution-decisions.md#L82) | 管理决策 | 资源清单配合 --jars、--files，双端核验 | [FR-SPARK-001](../requirements/functional/spark/FR-SPARK-001.md) |
+| [D2R4Q18](../../docs/planning/distribution-decisions.md#L83) | 管理决策 | status/cancel --application-id 仅开放可靠后端 | [FR-SPARK-001](../requirements/functional/spark/FR-SPARK-001.md) |
+| [D2R4Q19](../../docs/planning/distribution-decisions.md#L84) | 管理决策 | 不建设 Server、数据库或调度器 | [FR-SPARK-001](../requirements/functional/spark/FR-SPARK-001.md) |
+| [D2R4Q20](../../docs/planning/distribution-decisions.md#L85) | 管理决策 | Python CLI 仅保留旧协议测试夹具 | [FR-CLI-006](../requirements/functional/cli/FR-CLI-006.md) |
+| [D2R4Q21](../../docs/planning/distribution-decisions.md#L86) | 管理决策 | 新旧差分用独立数据库，仅屏蔽易变标识 | [FR-CLI-006](../requirements/functional/cli/FR-CLI-006.md) |
+| [D2R4Q22](../../docs/planning/distribution-decisions.md#L87) | 管理决策 | 并排安装，切换 current，核对提交和数据后回退 | [TR-DOC-010](../requirements/technical/documentation/TR-DOC-010.md) |
+| [D2R4Q23](../../docs/planning/distribution-decisions.md#L88) | 管理决策 | D2.1 构建、.2 CLI、.3 Spark、.4 插件、.5 SQL、.6 配置、.7 集群、.8 门禁、.9 文档 | [TR-TEST-005](../requirements/technical/test/TR-TEST-005.md) |
+| [D2R4Q24](../../docs/planning/distribution-decisions.md#L89) | 管理决策 | A 完成 .1/.2/.3 与部分 .6/.8/.9，B 完成 .4/.5/.6，C 收尾 .7/.8/.9 | [TR-TEST-005](../requirements/technical/test/TR-TEST-005.md) |
+| [D2R4Q25](../../docs/planning/distribution-decisions.md#L90) | 管理决策 | 保持历史 SQL、JDBC、覆盖、提交重试、Kafka 普通消息、SDK 语义，不增加 CDC | [FR-CLI-006](../requirements/functional/cli/FR-CLI-006.md) |
+| [D2R5Q01](../../docs/planning/distribution-decisions.md#L91) | 管理决策 | 构建命令指明 assembly/target/ 与 SHA 核验 | [TR-BUILD-004](../requirements/technical/build/TR-BUILD-004.md) |
+| [D2R5Q02](../../docs/planning/distribution-decisions.md#L92) | 管理决策 | Central 优先，厂商仓库限定范围，支持 Nexus/Artifactory settings，固定版本 | [TR-BUILD-005](../requirements/technical/build/TR-BUILD-005.md) |
+| [D2R5Q03](../../docs/planning/distribution-decisions.md#L93) | 管理决策 | 预热 Wrapper 与依赖后同镜像 -o 离线，不引入动态依赖 | [TR-BUILD-005](../requirements/technical/build/TR-BUILD-005.md) |
+| [D2R5Q04](../../docs/planning/distribution-decisions.md#L94) | 管理决策 | 同树 3.5→4.1→3.5 清洁切换检查残留，CI 另有隔离构建 | [TR-BUILD-005](../requirements/technical/build/TR-BUILD-005.md) |
+| [D2R5Q05](../../docs/planning/distribution-decisions.md#L95) | 管理决策 | Java 11 CLI 编译不依赖 Spark、Scala 或 Core，用 SDK 与进程边界 | [FR-CLI-006](../requirements/functional/cli/FR-CLI-006.md) |
+| [D2R5Q06](../../docs/planning/distribution-decisions.md#L96) | 管理决策 | Picocli、JLine 3、Jackson、SLF4J、Log4j2、Properties、NIO、ProcessBuilder、MessageDigest、ZIP，不引入 Spring/Guice | [FR-CLI-006](../requirements/functional/cli/FR-CLI-006.md) |
+| [D2R5Q07](../../docs/planning/distribution-decisions.md#L97) | 管理决策 | Core 内 SqlApplication、JobApplication、PluginApplication、SparkSessionFactory、SqlScriptExecutor、ExecutionReporter 复用 BatchCli | [FR-CLI-006](../requirements/functional/cli/FR-CLI-006.md) |
+| [D2R5Q08](../../docs/planning/distribution-decisions.md#L98) | 管理决策 | L1 按需目录，L2 实际冲突独立加载，L3 需独立进程的危险组合直接阻断 | [TR-CONN-003](../requirements/technical/connector/TR-CONN-003.md) |
+| [D2R5Q09](../../docs/planning/distribution-decisions.md#L99) | 管理决策 | CLI 私有依赖 ≤15 MB、标准包 ≤150 MB 初期超限告警，禁止重复 Core 或夹带 Spark、Scala、Python | [NFR-PERF-004](../requirements/non-functional/perf/NFR-PERF-004.md) |
+| [D2R5Q10](../../docs/planning/distribution-decisions.md#L100) | 管理决策 | 固定环境冷暖 P95 参考 help 500ms、version 1s、plugins list 2s、doctor 3s、sql SELECT 1 15s，待基线 | [NFR-PERF-004](../requirements/non-functional/perf/NFR-PERF-004.md) |
+| [D2R5Q11](../../docs/planning/distribution-decisions.md#L101) | 管理决策 | 冷构建、缓存、跳测、模块、离线和切换分别建基线，排除网络后回退超过 20% 告警 | [NFR-PERF-004](../requirements/non-functional/perf/NFR-PERF-004.md) |
+| [D2R5Q12](../../docs/planning/distribution-decisions.md#L102) | 管理决策 | README 仅首次使用 | [TR-DOC-009](../requirements/technical/documentation/TR-DOC-009.md) |
+| [D2R5Q13](../../docs/planning/distribution-decisions.md#L103) | 管理决策 | 备好 JDK、Spark 和压缩包后五分钟跑通，下载耗时单列 | [TR-DOC-009](../requirements/technical/documentation/TR-DOC-009.md) |
+| [D2R5Q14](../../docs/planning/distribution-decisions.md#L104) | 管理决策 | 38 页各含简介、版本、方向、安装、依赖、驱动、Source、Sink、类型、示例、性能、安全、FAQ、验证 | [TR-DOC-010](../requirements/technical/documentation/TR-DOC-010.md) |
+| [D2R5Q15](../../docs/planning/distribution-decisions.md#L105) | 管理决策 | 复用 FRS 领域，保留历史记录 | [TR-TEST-005](../requirements/technical/test/TR-TEST-005.md) |
+| [D2R5Q16](../../docs/planning/distribution-decisions.md#L106) | 管理决策 | distribution-decisions.md 逐条追溯 | [TR-TEST-005](../requirements/technical/test/TR-TEST-005.md) |
+| [D2R5Q17](../../docs/planning/distribution-decisions.md#L107) | 管理决策 | A01～18 为 P0，A19/20/22 为 P1，A21 为 P2 | [TR-TEST-005](../requirements/technical/test/TR-TEST-005.md) |
+| [D2R5Q18](../../docs/planning/distribution-decisions.md#L108) | 管理决策 | 三个顺序 PR，均基于上一阶段合并且全绿的最新 master | [TR-TEST-005](../requirements/technical/test/TR-TEST-005.md) |
+| [D2R5Q19](../../docs/planning/distribution-decisions.md#L109) | 管理决策 | 各阶段本地验证、评审、推送草稿 PR，Spark、候选包与发行证据完整，合并单独授权 | [TR-TEST-005](../requirements/technical/test/TR-TEST-005.md) |
+| [D2R5Q20](../../docs/planning/distribution-decisions.md#L110) | 管理决策 | A 优先交付 Java CLI、外置 Spark、JDBC H2 和无 Python 文档，B 扩展 SQL 和插件，C 集群 | [FR-CLI-007](../requirements/functional/cli/FR-CLI-007.md) |
 | [PROPOSAL](../../specs/README.md) | 提案 | 未归入既有决策的新提案 | 保留原约束或决策 |

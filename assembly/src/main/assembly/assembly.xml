@@ -3,25 +3,9 @@
           xsi:schemaLocation="http://maven.apache.org/ASSEMBLY/2.1.0 http://maven.apache.org/xsd/assembly-2.1.0.xsd">
     <id>package</id>
     <formats>
-        <!-- docker add 支持zip -->
-        <format>tar.gz</format>
+        <format>dir</format>
     </formats>
-    <includeBaseDirectory>true</includeBaseDirectory>
-
-    <fileSets>
-        <fileSet>
-            <directory>src/main/bin</directory>
-            <outputDirectory>bin</outputDirectory>
-            <fileMode>0755</fileMode>
-        </fileSet>
-        <fileSet>
-            <directory>../dev/cli</directory>
-            <outputDirectory>/</outputDirectory>
-            <includes>
-                <include>troubleshooting.md</include>
-            </includes>
-        </fileSet>
-    </fileSets>
+    <includeBaseDirectory>false</includeBaseDirectory>
 
     <dependencySets>
         <dependencySet>
