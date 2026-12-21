@@ -53,7 +53,7 @@ final class SparkRuntime {
         return matches.get(0);
     }
 
-    SparkRuntime(Path root, Path spark, boolean strict) throws Exception {
+    SparkRuntime(Path root, Path spark, boolean strict, Configuration settings) throws Exception {
         home = root.toRealPath();
         submit = spark.toRealPath().resolve("bin/spark-submit");
         require(Files.isExecutable(submit), "spark-submit");
@@ -96,11 +96,7 @@ final class SparkRuntime {
         }
         require(expected.contains(home.resolve("release.json")) && expected.containsAll(libraries), "dependencies");
         libraries.remove(core);
-        drivers = Path.of(System.getenv()
-                        .getOrDefault(
-                                "DATATUNNEL_DRIVERS_DIR",
-                                home.resolve("drivers").toString()))
-                .toRealPath();
+        drivers = settings.dir("drivers", home.resolve("drivers")).toRealPath();
         libraries.addAll(jars(drivers));
     }
 

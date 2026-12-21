@@ -6,7 +6,7 @@ title: 配置覆盖与凭据引用
 domain: CLI
 revision: 1
 targetVersion: 5.0.0
-status: TODO
+status: IN_REVIEW
 size: M
 requirements:
 - FR-CLI-008

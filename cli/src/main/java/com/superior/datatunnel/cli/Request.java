@@ -36,6 +36,9 @@ final class Request {
         keys(node, "type", "url", "user", "password", "readLimit");
         for (String key : List.of("type", "url"))
             check(node.path(key).isTextual() && !node.path(key).asText().isEmpty());
+        check(!node.path("url")
+                .asText()
+                .matches("(?is).*(://[^/]*@|(?:password|passwd|user|token|secret|init)\\s*=).*"));
         if (node.has("readLimit"))
             check(node.get("readLimit").isInt() && node.get("readLimit").intValue() > 0);
         for (String key : List.of("user", "password"))
@@ -59,20 +62,23 @@ final class Request {
         data.putObject("conf");
         var params = data.putObject("param");
         var common = read(args.bindings);
-        if (args.profile == null) data.set("connections", common);
+        if (args.profile == null && !common.has("connections") && !common.has("param") && !common.has("conf"))
+            data.set("connections", common);
         else {
-            check(Set.of("dev", "test", "prod").contains(args.profile));
+            if (args.profile != null) check(Set.of("dev", "test", "prod").contains(args.profile));
             Path overlay = args.bindings.resolveSibling(args.profile + ".json");
-            check(!Files.isSymbolicLink(overlay) && !Files.isSameFile(args.bindings, overlay));
+            if (args.profile != null)
+                check(!Files.isSymbolicLink(overlay) && !Files.isSameFile(args.bindings, overlay));
             data.putObject("connections");
-            for (String layer : List.of("common", args.profile)) {
+            for (String layer : args.profile == null ? List.of("common") : List.of("common", args.profile)) {
                 var values = layer.equals("common") ? common : read(overlay);
                 keys(values, "param", "conf", "connections");
                 values.fields().forEachRemaining(group -> object(group.getValue())
                         .fields()
                         .forEachRemaining(entry -> {
                             String key = group.getKey();
-                            check(key.equals("connections") || entry.getValue().isTextual());
+                            if (key.equals("connections")) endpoint(entry.getValue());
+                            else check(entry.getValue().isTextual() && !Configuration.sensitive(entry.getKey()));
                             object(data.get(key)).set(entry.getKey(), entry.getValue());
                             origins.put(key + "." + entry.getKey(), layer);
                         }));
@@ -82,7 +88,7 @@ final class Request {
         Set<String> seen = new HashSet<>();
         for (String pair : args.params) {
             String[] kv = pair.split("=", 2);
-            check(kv.length == 2 && !kv[0].isEmpty() && seen.add(kv[0]));
+            check(kv.length == 2 && !kv[0].isEmpty() && !Configuration.sensitive(kv[0]) && seen.add(kv[0]));
             params.put(kv[0], kv[1]);
             if (args.profile != null) origins.put("param." + kv[0], "cli");
         }

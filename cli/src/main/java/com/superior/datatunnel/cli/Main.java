@@ -34,6 +34,14 @@ public final class Main {
     @Option(names = "--bindings")
     Path bindings;
 
+    @Option(names = "--conf-dir")
+    Path confDir;
+
+    @Option(names = "--properties-file")
+    Path properties;
+
+    final Configuration settings = new Configuration();
+
     @Option(names = "--profile")
     String profile;
 
@@ -52,7 +60,7 @@ public final class Main {
     boolean help;
 
     final List<String> flags = new ArrayList<>();
-    final Path home = Path.of(System.getenv("DATATUNNEL_HOME"));
+    final Path home = Path.of(System.getenv().getOrDefault("DATATUNNEL_HOME", "."));
     String command;
 
     @Option(names = {"-f", "--file"})
@@ -145,6 +153,7 @@ public final class Main {
                         && params.isEmpty()
                         && profile == null
                         && (!light || flags.isEmpty()));
+            settings.apply(this);
             if (script != null) {
                 String text = Files.readString(script);
                 Request.check(!text.isBlank());
@@ -155,11 +164,11 @@ public final class Main {
         }
         ObjectNode result;
         try {
-            var runtime = new SparkRuntime(home, Path.of(System.getenv("SPARK_HOME")), compatibility.equals("strict"));
+            var runtime = new SparkRuntime(
+                    home, Path.of(System.getenv("SPARK_HOME")), compatibility.equals("strict"), settings);
             var drivers = new Drivers(runtime.drivers);
-            Path base = Path.of(System.getenv()
-                    .getOrDefault(
-                            "DATATUNNEL_CONNECTORS_DIR", System.getProperty("user.home") + "/.datatunnel/connectors"));
+            Path base =
+                    settings.dir("connectors", Path.of(System.getProperty("user.home"), ".datatunnel", "connectors"));
             try (var store = new PluginStore(base, runtime.release)) {
                 if (command.equals("plugins") && !words.equals(List.of("plugins", "list")))
                     return store.access(words.subList(1, words.size()));
@@ -180,6 +189,7 @@ public final class Main {
                                         .put("status", "PASS")
                                         .put("expected", check)
                                         .put("fix", "");
+                            result.set("propertySources", Request.JSON.valueToTree(settings.sources));
                             drivers.diagnose(result, connector, verbose, runtime);
                         }
                     } else if (light) result = Inventory.list(runtime);
