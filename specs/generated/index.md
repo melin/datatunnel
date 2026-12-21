@@ -64,7 +64,7 @@
 | [FR-SQL-003](../requirements/functional/sql/FR-SQL-003.md) | 只读预检与计划 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [FR-SQL-004](../requirements/functional/sql/FR-SQL-004.md) | 历史字段映射 | 5.0.0 | EXISTING | APPROVED | IMPLEMENTED |
 | [FR-SQL-005](../requirements/functional/sql/FR-SQL-005.md) | 显式映射与查询变换 | 5.4.0 | NEW | DRAFT | NOT_READY |
-| [FR-SQL-006](../requirements/functional/sql/FR-SQL-006.md) | 同会话脚本与展示 | 5.0.0 | NEW | APPROVED | IN_PROGRESS |
+| [FR-SQL-006](../requirements/functional/sql/FR-SQL-006.md) | 同会话脚本与展示 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [FR-STATE-001](../requirements/functional/state/FR-STATE-001.md) | 持久化位点互斥 | 5.1.0 | NEW | REVIEWING | NOT_READY |
 | [FR-SYNC-001](../requirements/functional/sync/FR-SYNC-001.md) | 全量同步与历史分表合并 | 5.0.0 | EXISTING | APPROVED | IMPLEMENTED |
 | [FR-SYNC-002](../requirements/functional/sync/FR-SYNC-002.md) | 条件分流和目标恢复 | 5.4.0 | NEW | DRAFT | NOT_READY |

@@ -62,7 +62,7 @@
 | 5.0.0 | BLOCKED | [FR-SQL-002](../requirements/functional/sql/FR-SQL-002.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [FR-SQL-003](../requirements/functional/sql/FR-SQL-003.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [FR-SQL-004](../requirements/functional/sql/FR-SQL-004.md) | 缺少匹配的通过证据 |
-| 5.0.0 | BLOCKED | [FR-SQL-006](../requirements/functional/sql/FR-SQL-006.md) | 任务未完成 TASK-SQL-005、缺少匹配的通过证据 |
+| 5.0.0 | BLOCKED | [FR-SQL-006](../requirements/functional/sql/FR-SQL-006.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [FR-SYNC-001](../requirements/functional/sync/FR-SYNC-001.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [NFR-COMPAT-001](../requirements/non-functional/compat/NFR-COMPAT-001.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [NFR-COMPAT-002](../requirements/non-functional/compat/NFR-COMPAT-002.md) | 缺少匹配的通过证据 |
@@ -113,7 +113,6 @@
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-DOC-010](../tasks/5.0.0/D2/TASK-DOC-010.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-PERF-003](../tasks/5.0.0/D2/TASK-PERF-003.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-SPARK-007](../tasks/5.0.0/D2/TASK-SPARK-007.md) |
-| 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-SQL-005](../tasks/5.0.0/D2/TASK-SQL-005.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-TEST-005](../tasks/5.0.0/D2/TASK-TEST-005.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-FILE-002](../tasks/5.0.0/M5/TASK-FILE-002.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-OLAP-001](../tasks/5.0.0/M5/TASK-OLAP-001.md) |
