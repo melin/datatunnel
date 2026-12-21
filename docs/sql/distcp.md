@@ -7,14 +7,22 @@
 ## 语法
 
 ```text
-DISTCP OPTIONS(srcPaths=['源目录'],destPath='目标目录',overwrite=false)
+DISTCP OPTIONS (
+    srcPaths = ['源目录'],
+    destPath = '目标目录',
+    overwrite = false
+)
 ```
 
 ## [示例](../../examples/sql/distcp.sql)
 
 <!-- GENERATED:examples/sql/distcp.sql:BEGIN -->
 ```sql
-DISTCP OPTIONS(srcPaths=['hdfs:///demo/orders/'],destPath='s3a://demo-bucket/dt/new-run/',overwrite=false)
+DISTCP OPTIONS (
+    srcPaths = ['hdfs:///demo/orders/'],
+    destPath = 's3a://demo-bucket/dt/new-run/',
+    overwrite = false
+)
 ```
 <!-- GENERATED:examples/sql/distcp.sql:END -->
 

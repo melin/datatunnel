@@ -7,16 +7,35 @@
 ## 语法
 
 ```text
-VALIDATE DATATUNNEL OPTIONS(...) SOURCE(...) OPTIONS(...) SINK(...) OPTIONS(...)
+VALIDATE DATATUNNEL OPTIONS (...)
+
+SOURCE(...) OPTIONS (...)
+
+SINK(...) OPTIONS (...)
 ```
 
 ## [示例](../../examples/sql/validate.sql)
 
 <!-- GENERATED:examples/sql/validate.sql:BEGIN -->
 ```sql
-VALIDATE DATATUNNEL OPTIONS(jobId='orders',maxRetries=0)
-SOURCE('h2') OPTIONS(datasource='crm',tableName='orders',syncMode='FULL',columns=['id','amount'])
-SINK('h2') OPTIONS(datasource='crm',tableName='orders_stage',writeMode='APPEND',columns=['id','amount']);
+VALIDATE DATATUNNEL OPTIONS (
+    jobId = 'orders',
+    maxRetries = 0
+)
+
+SOURCE('h2') OPTIONS (
+    datasource = 'crm',
+    tableName = 'orders',
+    syncMode = 'FULL',
+    columns = ['id', 'amount']
+)
+
+SINK('h2') OPTIONS (
+    datasource = 'crm',
+    tableName = 'orders_stage',
+    writeMode = 'APPEND',
+    columns = ['id', 'amount']
+);
 ```
 <!-- GENERATED:examples/sql/validate.sql:END -->
 

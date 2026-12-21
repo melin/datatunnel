@@ -10,8 +10,19 @@
 
 <!-- GENERATED:examples/sql/kafka-to-hive.sql:BEGIN -->
 ```sql
-DATATUNNEL SOURCE('kafka') OPTIONS(servers='broker.invalid:9092',subscribe='demo',format='text',checkpointLocation='hdfs:///demo/checkpoint/')
-SINK('hive') OPTIONS(databaseName='demo',tableName='orders_stage',writeMode='APPEND')
+DATATUNNEL
+SOURCE('kafka') OPTIONS (
+    servers = 'broker.invalid:9092',
+    subscribe = 'demo',
+    format = 'text',
+    checkpointLocation = 'hdfs:///demo/checkpoint/'
+)
+
+SINK('hive') OPTIONS (
+    databaseName = 'demo',
+    tableName = 'orders_stage',
+    writeMode = 'APPEND'
+)
 ```
 <!-- GENERATED:examples/sql/kafka-to-hive.sql:END -->
 

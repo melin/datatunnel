@@ -16,8 +16,13 @@
 
 <!-- GENERATED:examples/sql/opensearch/source.sql:BEGIN -->
 ```sql
-DATATUNNEL SOURCE('opensearch') OPTIONS(nodes='os.invalid',index='orders')
-SINK('log') OPTIONS(numRows=10)
+DATATUNNEL
+SOURCE('opensearch') OPTIONS (
+    nodes = 'os.invalid',
+    index = 'orders'
+)
+
+SINK('log') OPTIONS (numRows = 10)
 ```
 <!-- GENERATED:examples/sql/opensearch/source.sql:END -->
 
@@ -25,9 +30,21 @@ SINK('log') OPTIONS(numRows=10)
 
 <!-- GENERATED:examples/sql/opensearch/sink.sql:BEGIN -->
 ```sql
-WITH orders AS (SELECT 1 AS id, 10.20 AS amount)
-DATATUNNEL SOURCE('spark') OPTIONS(tableName='orders',columns=['*'])
-SINK('opensearch') OPTIONS(nodes='os.invalid',index='orders_stage')
+WITH orders AS (
+    SELECT
+        1 AS id,
+        10.20 AS amount
+)
+DATATUNNEL
+SOURCE('spark') OPTIONS (
+    tableName = 'orders',
+    columns = ['*']
+)
+
+SINK('opensearch') OPTIONS (
+    nodes = 'os.invalid',
+    index = 'orders_stage'
+)
 ```
 <!-- GENERATED:examples/sql/opensearch/sink.sql:END -->
 

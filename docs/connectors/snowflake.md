@@ -16,8 +16,18 @@
 
 <!-- GENERATED:examples/sql/snowflake/source.sql:BEGIN -->
 ```sql
-DATATUNNEL SOURCE('snowflake') OPTIONS(host='db.invalid',username='${DT_USER}',password='${DT_PASSWORD}',schemaName='PUBLIC',warehouse='DEMO',databaseName='demo',tableName='orders')
-SINK('log') OPTIONS(numRows=10)
+DATATUNNEL
+SOURCE('snowflake') OPTIONS (
+    host = 'db.invalid',
+    username = '${DT_USER}',
+    password = '${DT_PASSWORD}',
+    schemaName = 'PUBLIC',
+    warehouse = 'DEMO',
+    databaseName = 'demo',
+    tableName = 'orders'
+)
+
+SINK('log') OPTIONS (numRows = 10)
 ```
 <!-- GENERATED:examples/sql/snowflake/source.sql:END -->
 
@@ -25,9 +35,26 @@ SINK('log') OPTIONS(numRows=10)
 
 <!-- GENERATED:examples/sql/snowflake/sink.sql:BEGIN -->
 ```sql
-WITH orders AS (SELECT 1 AS id, 10.20 AS amount)
-DATATUNNEL SOURCE('spark') OPTIONS(tableName='orders',columns=['*'])
-SINK('snowflake') OPTIONS(host='db.invalid',username='${DT_USER}',password='${DT_PASSWORD}',schemaName='PUBLIC',warehouse='DEMO',databaseName='demo',tableName='orders_stage')
+WITH orders AS (
+    SELECT
+        1 AS id,
+        10.20 AS amount
+)
+DATATUNNEL
+SOURCE('spark') OPTIONS (
+    tableName = 'orders',
+    columns = ['*']
+)
+
+SINK('snowflake') OPTIONS (
+    host = 'db.invalid',
+    username = '${DT_USER}',
+    password = '${DT_PASSWORD}',
+    schemaName = 'PUBLIC',
+    warehouse = 'DEMO',
+    databaseName = 'demo',
+    tableName = 'orders_stage'
+)
 ```
 <!-- GENERATED:examples/sql/snowflake/sink.sql:END -->
 

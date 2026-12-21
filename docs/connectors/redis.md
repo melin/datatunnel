@@ -16,9 +16,23 @@
 
 <!-- GENERATED:examples/sql/redis/sink.sql:BEGIN -->
 ```sql
-WITH orders AS (SELECT 1 AS id, 10.20 AS amount)
-DATATUNNEL SOURCE('spark') OPTIONS(tableName='orders',columns=['*'])
-SINK('redis') OPTIONS(host='redis.invalid',table='orders_stage',keyColumn='id',valueColumn='amount')
+WITH orders AS (
+    SELECT
+        1 AS id,
+        10.20 AS amount
+)
+DATATUNNEL
+SOURCE('spark') OPTIONS (
+    tableName = 'orders',
+    columns = ['*']
+)
+
+SINK('redis') OPTIONS (
+    host = 'redis.invalid',
+    table = 'orders_stage',
+    keyColumn = 'id',
+    valueColumn = 'amount'
+)
 ```
 <!-- GENERATED:examples/sql/redis/sink.sql:END -->
 

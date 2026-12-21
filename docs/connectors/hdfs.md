@@ -16,8 +16,13 @@
 
 <!-- GENERATED:examples/sql/hdfs/source.sql:BEGIN -->
 ```sql
-DATATUNNEL SOURCE('hdfs') OPTIONS(format='PARQUET',paths=['hdfs:///demo/orders/'])
-SINK('log') OPTIONS(numRows=10)
+DATATUNNEL
+SOURCE('hdfs') OPTIONS (
+    format = 'PARQUET',
+    paths = ['hdfs:///demo/orders/']
+)
+
+SINK('log') OPTIONS (numRows = 10)
 ```
 <!-- GENERATED:examples/sql/hdfs/source.sql:END -->
 
@@ -25,9 +30,23 @@ SINK('log') OPTIONS(numRows=10)
 
 <!-- GENERATED:examples/sql/hdfs/sink.sql:BEGIN -->
 ```sql
-WITH orders AS (SELECT 1 AS id, 10.20 AS amount)
-DATATUNNEL SOURCE('spark') OPTIONS(tableName='orders',columns=['*'])
-SINK('hdfs') OPTIONS(format='PARQUET',path='hdfs:///demo/new-run/',compression='ZSTD',writeMode='APPEND')
+WITH orders AS (
+    SELECT
+        1 AS id,
+        10.20 AS amount
+)
+DATATUNNEL
+SOURCE('spark') OPTIONS (
+    tableName = 'orders',
+    columns = ['*']
+)
+
+SINK('hdfs') OPTIONS (
+    format = 'PARQUET',
+    path = 'hdfs:///demo/new-run/',
+    compression = 'ZSTD',
+    writeMode = 'APPEND'
+)
 ```
 <!-- GENERATED:examples/sql/hdfs/sink.sql:END -->
 

@@ -16,8 +16,18 @@ Kafka 目标与独立 LakeCatalog.PAIMON 分开部署。独立会话启动前加
 
 <!-- GENERATED:examples/sql/paimon/sink.sql:BEGIN -->
 ```sql
-DATATUNNEL SOURCE('kafka') OPTIONS(servers='broker.invalid:9092',subscribe='demo',format='text',checkpointLocation='hdfs:///demo/checkpoint/')
-SINK('paimon') OPTIONS(databaseName='demo',tableName='orders')
+DATATUNNEL
+SOURCE('kafka') OPTIONS (
+    servers = 'broker.invalid:9092',
+    subscribe = 'demo',
+    format = 'text',
+    checkpointLocation = 'hdfs:///demo/checkpoint/'
+)
+
+SINK('paimon') OPTIONS (
+    databaseName = 'demo',
+    tableName = 'orders'
+)
 ```
 <!-- GENERATED:examples/sql/paimon/sink.sql:END -->
 

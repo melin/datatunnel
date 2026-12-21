@@ -16,8 +16,18 @@
 
 <!-- GENERATED:examples/sql/ftp/source.sql:BEGIN -->
 ```sql
-DATATUNNEL SOURCE('ftp') OPTIONS(host='db.invalid',username='${DT_USER}',password='${DT_PASSWORD}',port=22,protocol='SFTP',format='PARQUET',paths=['/demo/orders/'])
-SINK('log') OPTIONS(numRows=10)
+DATATUNNEL
+SOURCE('ftp') OPTIONS (
+    host = 'db.invalid',
+    username = '${DT_USER}',
+    password = '${DT_PASSWORD}',
+    port = 22,
+    protocol = 'SFTP',
+    format = 'PARQUET',
+    paths = ['/demo/orders/']
+)
+
+SINK('log') OPTIONS (numRows = 10)
 ```
 <!-- GENERATED:examples/sql/ftp/source.sql:END -->
 
@@ -25,9 +35,28 @@ SINK('log') OPTIONS(numRows=10)
 
 <!-- GENERATED:examples/sql/ftp/sink.sql:BEGIN -->
 ```sql
-WITH orders AS (SELECT 1 AS id, 10.20 AS amount)
-DATATUNNEL SOURCE('spark') OPTIONS(tableName='orders',columns=['*'])
-SINK('ftp') OPTIONS(host='db.invalid',username='${DT_USER}',password='${DT_PASSWORD}',port=22,protocol='SFTP',format='PARQUET',path='/demo/new-run/',compression='ZSTD',writeMode='APPEND')
+WITH orders AS (
+    SELECT
+        1 AS id,
+        10.20 AS amount
+)
+DATATUNNEL
+SOURCE('spark') OPTIONS (
+    tableName = 'orders',
+    columns = ['*']
+)
+
+SINK('ftp') OPTIONS (
+    host = 'db.invalid',
+    username = '${DT_USER}',
+    password = '${DT_PASSWORD}',
+    port = 22,
+    protocol = 'SFTP',
+    format = 'PARQUET',
+    path = '/demo/new-run/',
+    compression = 'ZSTD',
+    writeMode = 'APPEND'
+)
 ```
 <!-- GENERATED:examples/sql/ftp/sink.sql:END -->
 

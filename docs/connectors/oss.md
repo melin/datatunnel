@@ -16,8 +16,18 @@
 
 <!-- GENERATED:examples/sql/oss/source.sql:BEGIN -->
 ```sql
-DATATUNNEL SOURCE('oss') OPTIONS(endpoint='${DT_ENDPOINT}',region='${DT_REGION}',accessKey='${DT_ACCESS_KEY}',secretKey='${DT_SECRET_KEY}',sslEnabled=true,format='PARQUET',paths=['oss://demo-bucket/demo/orders/'])
-SINK('log') OPTIONS(numRows=10)
+DATATUNNEL
+SOURCE('oss') OPTIONS (
+    endpoint = '${DT_ENDPOINT}',
+    region = '${DT_REGION}',
+    accessKey = '${DT_ACCESS_KEY}',
+    secretKey = '${DT_SECRET_KEY}',
+    sslEnabled = true,
+    format = 'PARQUET',
+    paths = ['oss://demo-bucket/demo/orders/']
+)
+
+SINK('log') OPTIONS (numRows = 10)
 ```
 <!-- GENERATED:examples/sql/oss/source.sql:END -->
 
@@ -25,9 +35,28 @@ SINK('log') OPTIONS(numRows=10)
 
 <!-- GENERATED:examples/sql/oss/sink.sql:BEGIN -->
 ```sql
-WITH orders AS (SELECT 1 AS id, 10.20 AS amount)
-DATATUNNEL SOURCE('spark') OPTIONS(tableName='orders',columns=['*'])
-SINK('oss') OPTIONS(endpoint='${DT_ENDPOINT}',region='${DT_REGION}',accessKey='${DT_ACCESS_KEY}',secretKey='${DT_SECRET_KEY}',sslEnabled=true,format='PARQUET',path='oss://demo-bucket/demo/new-run/',compression='ZSTD',writeMode='APPEND')
+WITH orders AS (
+    SELECT
+        1 AS id,
+        10.20 AS amount
+)
+DATATUNNEL
+SOURCE('spark') OPTIONS (
+    tableName = 'orders',
+    columns = ['*']
+)
+
+SINK('oss') OPTIONS (
+    endpoint = '${DT_ENDPOINT}',
+    region = '${DT_REGION}',
+    accessKey = '${DT_ACCESS_KEY}',
+    secretKey = '${DT_SECRET_KEY}',
+    sslEnabled = true,
+    format = 'PARQUET',
+    path = 'oss://demo-bucket/demo/new-run/',
+    compression = 'ZSTD',
+    writeMode = 'APPEND'
+)
 ```
 <!-- GENERATED:examples/sql/oss/sink.sql:END -->
 

@@ -6,7 +6,11 @@ DistCp 复制原文件。要改变格式或列，使用 [HDFS → S3](../example
 
 <!-- GENERATED:examples/sql/distcp.sql:BEGIN -->
 ```sql
-DISTCP OPTIONS(srcPaths=['hdfs:///demo/orders/'],destPath='s3a://demo-bucket/dt/new-run/',overwrite=false)
+DISTCP OPTIONS (
+    srcPaths = ['hdfs:///demo/orders/'],
+    destPath = 's3a://demo-bucket/dt/new-run/',
+    overwrite = false
+)
 ```
 <!-- GENERATED:examples/sql/distcp.sql:END -->
 

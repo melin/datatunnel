@@ -7,16 +7,38 @@
 ## 语法
 
 ```text
-DATATUNNEL OPTIONS(jobId='名称',maxRetries=0) SOURCE(...) OPTIONS(...) SINK(...) OPTIONS(...)
+DATATUNNEL OPTIONS (
+    jobId = '名称',
+    maxRetries = 0
+)
+
+SOURCE(...) OPTIONS (...)
+
+SINK(...) OPTIONS (...)
 ```
 
 ## [示例](../../examples/sql/orders.sql)
 
 <!-- GENERATED:examples/sql/orders.sql:BEGIN -->
 ```sql
-DATATUNNEL OPTIONS(jobId='orders',maxRetries=0)
-SOURCE('h2') OPTIONS(datasource='crm',tableName='orders',syncMode='FULL',columns=['id','amount'])
-SINK('h2') OPTIONS(datasource='crm',tableName='orders_stage',writeMode='APPEND',columns=['id','amount']);
+DATATUNNEL OPTIONS (
+    jobId = 'orders',
+    maxRetries = 0
+)
+
+SOURCE('h2') OPTIONS (
+    datasource = 'crm',
+    tableName = 'orders',
+    syncMode = 'FULL',
+    columns = ['id', 'amount']
+)
+
+SINK('h2') OPTIONS (
+    datasource = 'crm',
+    tableName = 'orders_stage',
+    writeMode = 'APPEND',
+    columns = ['id', 'amount']
+);
 ```
 <!-- GENERATED:examples/sql/orders.sql:END -->
 

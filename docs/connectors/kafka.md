@@ -16,8 +16,15 @@
 
 <!-- GENERATED:examples/sql/kafka/source.sql:BEGIN -->
 ```sql
-DATATUNNEL SOURCE('kafka') OPTIONS(servers='broker.invalid:9092',subscribe='demo',format='text',checkpointLocation='hdfs:///demo/checkpoint/')
-SINK('log') OPTIONS(numRows=10)
+DATATUNNEL
+SOURCE('kafka') OPTIONS (
+    servers = 'broker.invalid:9092',
+    subscribe = 'demo',
+    format = 'text',
+    checkpointLocation = 'hdfs:///demo/checkpoint/'
+)
+
+SINK('log') OPTIONS (numRows = 10)
 ```
 <!-- GENERATED:examples/sql/kafka/source.sql:END -->
 
@@ -25,9 +32,21 @@ SINK('log') OPTIONS(numRows=10)
 
 <!-- GENERATED:examples/sql/kafka/sink.sql:BEGIN -->
 ```sql
-WITH orders AS (SELECT 1 AS id, 10.20 AS amount)
-DATATUNNEL SOURCE('spark') OPTIONS(tableName='orders',columns=['*'])
-SINK('kafka') OPTIONS(servers='broker.invalid:9092',topic='demo_out')
+WITH orders AS (
+    SELECT
+        1 AS id,
+        10.20 AS amount
+)
+DATATUNNEL
+SOURCE('spark') OPTIONS (
+    tableName = 'orders',
+    columns = ['*']
+)
+
+SINK('kafka') OPTIONS (
+    servers = 'broker.invalid:9092',
+    topic = 'demo_out'
+)
 ```
 <!-- GENERATED:examples/sql/kafka/sink.sql:END -->
 

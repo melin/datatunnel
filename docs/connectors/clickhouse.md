@@ -16,8 +16,17 @@
 
 <!-- GENERATED:examples/sql/clickhouse/source.sql:BEGIN -->
 ```sql
-DATATUNNEL SOURCE('clickhouse') OPTIONS(host='db.invalid',username='${DT_USER}',password='${DT_PASSWORD}',port=8123,databaseName='demo',tableName='orders')
-SINK('log') OPTIONS(numRows=10)
+DATATUNNEL
+SOURCE('clickhouse') OPTIONS (
+    host = 'db.invalid',
+    username = '${DT_USER}',
+    password = '${DT_PASSWORD}',
+    port = 8123,
+    databaseName = 'demo',
+    tableName = 'orders'
+)
+
+SINK('log') OPTIONS (numRows = 10)
 ```
 <!-- GENERATED:examples/sql/clickhouse/source.sql:END -->
 
@@ -25,9 +34,25 @@ SINK('log') OPTIONS(numRows=10)
 
 <!-- GENERATED:examples/sql/clickhouse/sink.sql:BEGIN -->
 ```sql
-WITH orders AS (SELECT 1 AS id, 10.20 AS amount)
-DATATUNNEL SOURCE('spark') OPTIONS(tableName='orders',columns=['*'])
-SINK('clickhouse') OPTIONS(host='db.invalid',username='${DT_USER}',password='${DT_PASSWORD}',port=8123,databaseName='demo',tableName='orders_stage')
+WITH orders AS (
+    SELECT
+        1 AS id,
+        10.20 AS amount
+)
+DATATUNNEL
+SOURCE('spark') OPTIONS (
+    tableName = 'orders',
+    columns = ['*']
+)
+
+SINK('clickhouse') OPTIONS (
+    host = 'db.invalid',
+    username = '${DT_USER}',
+    password = '${DT_PASSWORD}',
+    port = 8123,
+    databaseName = 'demo',
+    tableName = 'orders_stage'
+)
 ```
 <!-- GENERATED:examples/sql/clickhouse/sink.sql:END -->
 

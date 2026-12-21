@@ -16,8 +16,13 @@
 
 <!-- GENERATED:examples/sql/hbase/source.sql:BEGIN -->
 ```sql
-DATATUNNEL SOURCE('hbase') OPTIONS(tableName='orders',zookeeperQuorum='zk.invalid')
-SINK('log') OPTIONS(numRows=10)
+DATATUNNEL
+SOURCE('hbase') OPTIONS (
+    tableName = 'orders',
+    zookeeperQuorum = 'zk.invalid'
+)
+
+SINK('log') OPTIONS (numRows = 10)
 ```
 <!-- GENERATED:examples/sql/hbase/source.sql:END -->
 

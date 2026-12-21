@@ -16,8 +16,16 @@
 
 <!-- GENERATED:examples/sql/doris/source.sql:BEGIN -->
 ```sql
-DATATUNNEL SOURCE('doris') OPTIONS(username='${DT_USER}',password='${DT_PASSWORD}',feEnpoints='fe.invalid:8030',databaseName='demo',tableName='orders')
-SINK('log') OPTIONS(numRows=10)
+DATATUNNEL
+SOURCE('doris') OPTIONS (
+    username = '${DT_USER}',
+    password = '${DT_PASSWORD}',
+    feEnpoints = 'fe.invalid:8030',
+    databaseName = 'demo',
+    tableName = 'orders'
+)
+
+SINK('log') OPTIONS (numRows = 10)
 ```
 <!-- GENERATED:examples/sql/doris/source.sql:END -->
 
@@ -25,9 +33,24 @@ SINK('log') OPTIONS(numRows=10)
 
 <!-- GENERATED:examples/sql/doris/sink.sql:BEGIN -->
 ```sql
-WITH orders AS (SELECT 1 AS id, 10.20 AS amount)
-DATATUNNEL SOURCE('spark') OPTIONS(tableName='orders',columns=['*'])
-SINK('doris') OPTIONS(username='${DT_USER}',password='${DT_PASSWORD}',feEnpoints='fe.invalid:8030',databaseName='demo',tableName='orders_stage')
+WITH orders AS (
+    SELECT
+        1 AS id,
+        10.20 AS amount
+)
+DATATUNNEL
+SOURCE('spark') OPTIONS (
+    tableName = 'orders',
+    columns = ['*']
+)
+
+SINK('doris') OPTIONS (
+    username = '${DT_USER}',
+    password = '${DT_PASSWORD}',
+    feEnpoints = 'fe.invalid:8030',
+    databaseName = 'demo',
+    tableName = 'orders_stage'
+)
 ```
 <!-- GENERATED:examples/sql/doris/sink.sql:END -->
 

@@ -16,8 +16,13 @@
 
 <!-- GENERATED:examples/sql/elasticsearch/source.sql:BEGIN -->
 ```sql
-DATATUNNEL SOURCE('elasticsearch') OPTIONS(nodes='es.invalid',resource='orders')
-SINK('log') OPTIONS(numRows=10)
+DATATUNNEL
+SOURCE('elasticsearch') OPTIONS (
+    nodes = 'es.invalid',
+    resource = 'orders'
+)
+
+SINK('log') OPTIONS (numRows = 10)
 ```
 <!-- GENERATED:examples/sql/elasticsearch/source.sql:END -->
 
@@ -25,9 +30,21 @@ SINK('log') OPTIONS(numRows=10)
 
 <!-- GENERATED:examples/sql/elasticsearch/sink.sql:BEGIN -->
 ```sql
-WITH orders AS (SELECT 1 AS id, 10.20 AS amount)
-DATATUNNEL SOURCE('spark') OPTIONS(tableName='orders',columns=['*'])
-SINK('elasticsearch') OPTIONS(nodes='es.invalid',resource='orders_stage')
+WITH orders AS (
+    SELECT
+        1 AS id,
+        10.20 AS amount
+)
+DATATUNNEL
+SOURCE('spark') OPTIONS (
+    tableName = 'orders',
+    columns = ['*']
+)
+
+SINK('elasticsearch') OPTIONS (
+    nodes = 'es.invalid',
+    resource = 'orders_stage'
+)
 ```
 <!-- GENERATED:examples/sql/elasticsearch/sink.sql:END -->
 

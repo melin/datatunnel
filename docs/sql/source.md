@@ -7,15 +7,24 @@
 ## 语法
 
 ```text
-SOURCE('服务') OPTIONS(键=值,...)
+SOURCE('服务') OPTIONS (键 = 值,...)
 ```
 
 ## [示例](../../examples/sql/mysql/source.sql)
 
 <!-- GENERATED:examples/sql/mysql/source.sql:BEGIN -->
 ```sql
-DATATUNNEL SOURCE('mysql') OPTIONS(jdbcUrl='${DT_JDBC_URL}',username='${DT_USER}',password='${DT_PASSWORD}',databaseName='demo',tableName='orders',columns=['id','amount'])
-SINK('log') OPTIONS(numRows=10)
+DATATUNNEL
+SOURCE('mysql') OPTIONS (
+    jdbcUrl = '${DT_JDBC_URL}',
+    username = '${DT_USER}',
+    password = '${DT_PASSWORD}',
+    databaseName = 'demo',
+    tableName = 'orders',
+    columns = ['id', 'amount']
+)
+
+SINK('log') OPTIONS (numRows = 10)
 ```
 <!-- GENERATED:examples/sql/mysql/source.sql:END -->
 

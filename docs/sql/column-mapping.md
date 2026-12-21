@@ -7,15 +7,32 @@ Connector SQL 两端显式列表按位置映射，源星号加目标显式列时
 ## 语法
 
 ```text
-OPTIONS(columns=['id','amount'])
+OPTIONS (columns = ['id', 'amount'])
 ```
 
 ## [示例](../../examples/sql/mysql-to-postgresql.sql)
 
 <!-- GENERATED:examples/sql/mysql-to-postgresql.sql:BEGIN -->
 ```sql
-DATATUNNEL SOURCE('mysql') OPTIONS(jdbcUrl='${DT_JDBC_URL}',username='${DT_USER}',password='${DT_PASSWORD}',databaseName='demo',tableName='orders',columns=['id','amount'])
-SINK('postgresql') OPTIONS(jdbcUrl='${DT_JDBC_URL}',username='${DT_USER}',password='${DT_PASSWORD}',databaseName='demo',tableName='orders_stage',columns=['id','amount'],writeMode='APPEND')
+DATATUNNEL
+SOURCE('mysql') OPTIONS (
+    jdbcUrl = '${DT_JDBC_URL}',
+    username = '${DT_USER}',
+    password = '${DT_PASSWORD}',
+    databaseName = 'demo',
+    tableName = 'orders',
+    columns = ['id', 'amount']
+)
+
+SINK('postgresql') OPTIONS (
+    jdbcUrl = '${DT_JDBC_URL}',
+    username = '${DT_USER}',
+    password = '${DT_PASSWORD}',
+    databaseName = 'demo',
+    tableName = 'orders_stage',
+    columns = ['id', 'amount'],
+    writeMode = 'APPEND'
+)
 ```
 <!-- GENERATED:examples/sql/mysql-to-postgresql.sql:END -->
 

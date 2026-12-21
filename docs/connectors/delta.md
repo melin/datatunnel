@@ -16,8 +16,18 @@
 
 <!-- GENERATED:examples/sql/delta/sink.sql:BEGIN -->
 ```sql
-DATATUNNEL SOURCE('kafka') OPTIONS(servers='broker.invalid:9092',subscribe='demo',format='text',checkpointLocation='hdfs:///demo/checkpoint/')
-SINK('delta') OPTIONS(databaseName='demo',tableName='orders')
+DATATUNNEL
+SOURCE('kafka') OPTIONS (
+    servers = 'broker.invalid:9092',
+    subscribe = 'demo',
+    format = 'text',
+    checkpointLocation = 'hdfs:///demo/checkpoint/'
+)
+
+SINK('delta') OPTIONS (
+    databaseName = 'demo',
+    tableName = 'orders'
+)
 ```
 <!-- GENERATED:examples/sql/delta/sink.sql:END -->
 

@@ -16,8 +16,17 @@
 
 <!-- GENERATED:examples/sql/oracle/source.sql:BEGIN -->
 ```sql
-DATATUNNEL SOURCE('oracle') OPTIONS(jdbcUrl='${DT_JDBC_URL}',username='${DT_USER}',password='${DT_PASSWORD}',schemaName='DEMO',tableName='ORDERS',columns=['id','amount'])
-SINK('log') OPTIONS(numRows=10)
+DATATUNNEL
+SOURCE('oracle') OPTIONS (
+    jdbcUrl = '${DT_JDBC_URL}',
+    username = '${DT_USER}',
+    password = '${DT_PASSWORD}',
+    schemaName = 'DEMO',
+    tableName = 'ORDERS',
+    columns = ['id', 'amount']
+)
+
+SINK('log') OPTIONS (numRows = 10)
 ```
 <!-- GENERATED:examples/sql/oracle/source.sql:END -->
 
@@ -25,9 +34,26 @@ SINK('log') OPTIONS(numRows=10)
 
 <!-- GENERATED:examples/sql/oracle/sink.sql:BEGIN -->
 ```sql
-WITH orders AS (SELECT 1 AS id, 10.20 AS amount)
-DATATUNNEL SOURCE('spark') OPTIONS(tableName='orders',columns=['*'])
-SINK('oracle') OPTIONS(jdbcUrl='${DT_JDBC_URL}',username='${DT_USER}',password='${DT_PASSWORD}',schemaName='DEMO',tableName='ORDERS_STAGE',columns=['id','amount'],writeMode='APPEND')
+WITH orders AS (
+    SELECT
+        1 AS id,
+        10.20 AS amount
+)
+DATATUNNEL
+SOURCE('spark') OPTIONS (
+    tableName = 'orders',
+    columns = ['*']
+)
+
+SINK('oracle') OPTIONS (
+    jdbcUrl = '${DT_JDBC_URL}',
+    username = '${DT_USER}',
+    password = '${DT_PASSWORD}',
+    schemaName = 'DEMO',
+    tableName = 'ORDERS_STAGE',
+    columns = ['id', 'amount'],
+    writeMode = 'APPEND'
+)
 ```
 <!-- GENERATED:examples/sql/oracle/sink.sql:END -->
 

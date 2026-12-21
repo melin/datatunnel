@@ -16,8 +16,17 @@
 
 <!-- GENERATED:examples/sql/hana/source.sql:BEGIN -->
 ```sql
-DATATUNNEL SOURCE('hana') OPTIONS(jdbcUrl='${DT_JDBC_URL}',username='${DT_USER}',password='${DT_PASSWORD}',databaseName='demo',tableName='orders',columns=['id','amount'])
-SINK('log') OPTIONS(numRows=10)
+DATATUNNEL
+SOURCE('hana') OPTIONS (
+    jdbcUrl = '${DT_JDBC_URL}',
+    username = '${DT_USER}',
+    password = '${DT_PASSWORD}',
+    databaseName = 'demo',
+    tableName = 'orders',
+    columns = ['id', 'amount']
+)
+
+SINK('log') OPTIONS (numRows = 10)
 ```
 <!-- GENERATED:examples/sql/hana/source.sql:END -->
 
@@ -25,9 +34,26 @@ SINK('log') OPTIONS(numRows=10)
 
 <!-- GENERATED:examples/sql/hana/sink.sql:BEGIN -->
 ```sql
-WITH orders AS (SELECT 1 AS id, 10.20 AS amount)
-DATATUNNEL SOURCE('spark') OPTIONS(tableName='orders',columns=['*'])
-SINK('hana') OPTIONS(jdbcUrl='${DT_JDBC_URL}',username='${DT_USER}',password='${DT_PASSWORD}',databaseName='demo',tableName='orders_stage',columns=['id','amount'],writeMode='APPEND')
+WITH orders AS (
+    SELECT
+        1 AS id,
+        10.20 AS amount
+)
+DATATUNNEL
+SOURCE('spark') OPTIONS (
+    tableName = 'orders',
+    columns = ['*']
+)
+
+SINK('hana') OPTIONS (
+    jdbcUrl = '${DT_JDBC_URL}',
+    username = '${DT_USER}',
+    password = '${DT_PASSWORD}',
+    databaseName = 'demo',
+    tableName = 'orders_stage',
+    columns = ['id', 'amount'],
+    writeMode = 'APPEND'
+)
 ```
 <!-- GENERATED:examples/sql/hana/sink.sql:END -->
 

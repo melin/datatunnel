@@ -7,16 +7,29 @@
 ## 语法
 
 ```text
-SINK('服务') OPTIONS(键=值,...)
+SINK('服务') OPTIONS (键 = 值,...)
 ```
 
 ## [示例](../../examples/sql/hive/sink.sql)
 
 <!-- GENERATED:examples/sql/hive/sink.sql:BEGIN -->
 ```sql
-WITH orders AS (SELECT 1 AS id, 10.20 AS amount)
-DATATUNNEL SOURCE('spark') OPTIONS(tableName='orders',columns=['*'])
-SINK('hive') OPTIONS(databaseName='demo',tableName='orders_stage',writeMode='APPEND')
+WITH orders AS (
+    SELECT
+        1 AS id,
+        10.20 AS amount
+)
+DATATUNNEL
+SOURCE('spark') OPTIONS (
+    tableName = 'orders',
+    columns = ['*']
+)
+
+SINK('hive') OPTIONS (
+    databaseName = 'demo',
+    tableName = 'orders_stage',
+    writeMode = 'APPEND'
+)
 ```
 <!-- GENERATED:examples/sql/hive/sink.sql:END -->
 

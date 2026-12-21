@@ -16,8 +16,13 @@
 
 <!-- GENERATED:examples/sql/hive/source.sql:BEGIN -->
 ```sql
-DATATUNNEL SOURCE('hive') OPTIONS(databaseName='demo',tableName='orders')
-SINK('log') OPTIONS(numRows=10)
+DATATUNNEL
+SOURCE('hive') OPTIONS (
+    databaseName = 'demo',
+    tableName = 'orders'
+)
+
+SINK('log') OPTIONS (numRows = 10)
 ```
 <!-- GENERATED:examples/sql/hive/source.sql:END -->
 
@@ -25,9 +30,22 @@ SINK('log') OPTIONS(numRows=10)
 
 <!-- GENERATED:examples/sql/hive/sink.sql:BEGIN -->
 ```sql
-WITH orders AS (SELECT 1 AS id, 10.20 AS amount)
-DATATUNNEL SOURCE('spark') OPTIONS(tableName='orders',columns=['*'])
-SINK('hive') OPTIONS(databaseName='demo',tableName='orders_stage',writeMode='APPEND')
+WITH orders AS (
+    SELECT
+        1 AS id,
+        10.20 AS amount
+)
+DATATUNNEL
+SOURCE('spark') OPTIONS (
+    tableName = 'orders',
+    columns = ['*']
+)
+
+SINK('hive') OPTIONS (
+    databaseName = 'demo',
+    tableName = 'orders_stage',
+    writeMode = 'APPEND'
+)
 ```
 <!-- GENERATED:examples/sql/hive/sink.sql:END -->
 

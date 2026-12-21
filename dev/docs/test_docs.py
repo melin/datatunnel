@@ -1,9 +1,10 @@
 import json
+import re
 import unittest
 
 from check import links, safe, unique, validate
 from extract import fields, sources
-from generate import ROOT, replace, snippet
+from generate import ROOT, replace, services, snapshot, snippet
 
 
 class Documentation(unittest.TestCase):
@@ -62,16 +63,38 @@ class Documentation(unittest.TestCase):
         build = (guide / "getting-started/build.md").read_text()
         for line in ("3.5", "4.1"):
             self.assertIn(f"./mvnw clean package -Pspark-{line}", build)
-        self.assertIn("SHA256SUMS", build)
+        self.assertIn("tar -xzf datatunnel-*.tar.gz", build)
+        self.assertIn("cat release.json", build)
         self.assertNotIn("dev/release/", build)
-        self.assertIn("maxRetries=0", (guide / "sql/job-sql.md").read_text())
+        job = (guide / "sql/job-sql.md").read_text()
+        self.assertIn(snippet(ROOT / "examples/sql/orders.sql"), job)
+        self.assertRegex(job, r"\bmaxRetries\s*=\s*0\b")
         self.assertIn("CLI 不接受", (guide / "sql/connector-sql.md").read_text())
 
+    def test_readme_connectors(self):
+        readme = (ROOT / "README.md").read_text()
+        linked = set(re.findall(r"\]\(docs/connectors/([a-z0-9_-]+)\.md\)", readme))
+        self.assertEqual(linked - {"jdbc"}, set(services()))
+        # Compare service directions independently of driver installation status.
+        rows = {}
+        for line in readme.splitlines():
+            if not line.startswith("| ") or "docs/connectors/" not in line:
+                continue
+            for name in re.findall(r"\]\(docs/connectors/([a-z0-9_-]+)\.md\)", line):
+                self.assertNotIn(name, rows)
+                rows[name] = [v.strip() for v in line.strip("|").split("|")[-2:]]
+        labels = {(True, True): "读写", (True, False): "仅读", (False, True): "仅写", (False, False): "—"}
+        expected = {name: [labels["READ" in v, "WRITE" in v] for v in versions]
+                    for name, versions in snapshot().items()}
+        self.assertEqual(rows, expected)
+
     def test_distribution_entry(self):
-        for path in [ROOT / "README.md", *(ROOT / "docs").rglob("*.md")]:
+        for path in [ROOT / "README.md", ROOT / "assembly/src/main/distribution/README.md",
+                     *(ROOT / "docs").rglob("*.md")]:
             if {"development", "planning"}.intersection(path.relative_to(ROOT).parts):
                 continue
             text = path.read_text()
+            self.assertNotRegex(text, r"(?i)\b(?:shasum|sha256sum|check_sha256)\b", path)
             self.assertNotRegex(text, r"(?i)\bpython(?:[0-9.]+)?\b|install\.py|bash dev/|unset SPARK_HOME", path)
         readme = (ROOT / "README.md").read_text()
         for command in ["doctor", "sql -f examples/sql/quick-start.sql"]:

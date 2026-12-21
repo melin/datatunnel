@@ -9,16 +9,32 @@
 使用[订单样本](../../examples/datasets/orders.csv)。关系库建表模板如下，目标表改名 orders_stage 并保持为空。按上面的方言说明调整；Oracle 使用三条独立 INSERT，文件场景可在 Spark 会话中用临时表准备数据。
 
 ```sql
-CREATE TABLE orders (id INT, amount DECIMAL(12,2));
-INSERT INTO orders VALUES (2,10.20),(4,3.45),(9,0.00);
+CREATE TABLE orders (
+    id INT,
+    amount DECIMAL(12, 2)
+);
+
+INSERT INTO orders VALUES
+    (2, 10.20),
+    (4, 3.45),
+    (9, 0.00);
 ```
 
 ## [作业文件](../../examples/sql/multi-table-sync.sql)
 
 <!-- GENERATED:examples/sql/multi-table-sync.sql:BEGIN -->
 ```sql
-DATATUNNEL SOURCE('mysql') OPTIONS(jdbcUrl='${DT_JDBC_URL}',username='${DT_USER}',password='${DT_PASSWORD}',databaseName='demo',tableName='orders,orders_archive',columns=['id','amount'])
-SINK('log') OPTIONS(numRows=10)
+DATATUNNEL
+SOURCE('mysql') OPTIONS (
+    jdbcUrl = '${DT_JDBC_URL}',
+    username = '${DT_USER}',
+    password = '${DT_PASSWORD}',
+    databaseName = 'demo',
+    tableName = 'orders,orders_archive',
+    columns = ['id', 'amount']
+)
+
+SINK('log') OPTIONS (numRows = 10)
 ```
 <!-- GENERATED:examples/sql/multi-table-sync.sql:END -->
 
