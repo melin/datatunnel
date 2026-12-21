@@ -6,7 +6,7 @@ title: 双线标准发行包
 domain: BUILD
 revision: 1
 targetVersion: 5.0.0
-status: IN_REVIEW
+status: DONE
 size: M
 requirements:
 - TR-BUILD-004
@@ -23,6 +23,11 @@ components:
 - assembly
 verification:
 - build
+completion:
+  commit: bcafdfe58e47bd8686550ec9c67969fffd0648ee
+  report: specs/reports/5.0.0/D2/TASK-BUILD-005.md
+  expected: 预期双线各产生一份标准包，拒绝混合 Profile 和不支持的 Maven。
+  actual: 实测 JDK 17 默认全量 package、显式 3.5 跳测打包、独立检出 4.1 的 Wrapper 与系统 Maven 打包通过，反例均被拒绝。
 ---
 
 # TASK-BUILD-005 · 双线标准发行包

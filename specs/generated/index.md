@@ -81,7 +81,7 @@
 | [TR-BUILD-001](../requirements/technical/build/TR-BUILD-001.md) | 父工程解析 | 5.0.0 | NEW | APPROVED | VERIFIED |
 | [TR-BUILD-002](../requirements/technical/build/TR-BUILD-002.md) | 构建插件基线 | 5.0.0 | NEW | APPROVED | VERIFIED |
 | [TR-BUILD-003](../requirements/technical/build/TR-BUILD-003.md) | 统一 Wrapper 与 BOM | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
-| [TR-BUILD-004](../requirements/technical/build/TR-BUILD-004.md) | 双线标准发行包 | 5.0.0 | NEW | APPROVED | IN_PROGRESS |
+| [TR-BUILD-004](../requirements/technical/build/TR-BUILD-004.md) | 双线标准发行包 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [TR-BUILD-005](../requirements/technical/build/TR-BUILD-005.md) | 可复现构建与离线切换 | 5.0.0 | NEW | APPROVED | READY |
 | [TR-CONN-001](../requirements/technical/connector/TR-CONN-001.md) | 发行能力盘点 | 5.0.0 | NEW | APPROVED | VERIFIED |
 | [TR-CONN-002](../requirements/technical/connector/TR-CONN-002.md) | 旧 SPI 过渡适配 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
