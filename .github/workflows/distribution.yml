@@ -72,15 +72,13 @@ jobs:
           test "$(cat payload/revision)" = "$(git rev-parse HEAD)"
           bash dev/distribution/runtime.sh '${{ matrix.line }}' "$RUNNER_TEMP/spark" payload
           docker build --build-arg JDK=${{ matrix.jdk }} -t dt-runner dev/distribution
-          docker run --rm --network none -v "$PWD/payload:/input:ro" \
-            -v "$RUNNER_TEMP/spark:/spark:ro" dt-runner runtime
           mkdir proof
-          (cd payload && sha256sum datatunnel-*.tar.gz) > proof/${{ matrix.line }}-${{ matrix.jdk }}
-          cat payload/revision >> proof/${{ matrix.line }}-${{ matrix.jdk }}
+          docker run --rm --network none -v "$PWD/payload:/input:ro" \
+            -v "$PWD/proof:/proof" -v "$RUNNER_TEMP/spark:/spark:ro" dt-runner runtime '${{ matrix.line }}'
       - uses: actions/upload-artifact@v7
         with:
           name: distribution-proof-${{ matrix.line }}-${{ matrix.jdk }}
-          path: proof/
+          path: proof/cases
           retention-days: 7
           if-no-files-found: error
       - if: failure()
@@ -101,21 +99,27 @@ jobs:
     outputs:
       verified: ${{ steps.proof.outputs.verified }}
     steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - uses: actions/download-artifact@v8
         with:
           pattern: distribution-proof-*
-          path: proofs
-          merge-multiple: true
+          path: evidence/proofs
+          merge-multiple: false
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: standard-*
+          path: evidence/builds
+          merge-multiple: false
       - id: proof
         env:
           REVISION: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
           test '${{ needs.build.result }}' = success
           test '${{ needs.smoke.result }}' = success
-          for item in 3.5-11 3.5-17 4.1-17 4.1-21; do
-            test "$(tail -1 proofs/$item)" = "$REVISION"
-            grep -Eq '^[0-9a-f]{64}  datatunnel-.*\.tar\.gz$' proofs/$item
-          done
-          cmp proofs/3.5-11 proofs/3.5-17
-          cmp proofs/4.1-17 proofs/4.1-21
+          python3 -B -m unittest discover dev/release -p test_distribution_proof.py
+          python3 -B -m unittest discover dev/release -p test_baseline.py
+          python3 -B dev/release/distribution_proof.py evidence "$REVISION"
           echo 'verified=success' >> "$GITHUB_OUTPUT"

@@ -7,16 +7,35 @@
 ## 语法
 
 ```text
-EXPLAIN DATATUNNEL OPTIONS(...) SOURCE(...) OPTIONS(...) SINK(...) OPTIONS(...)
+EXPLAIN DATATUNNEL OPTIONS (...)
+
+SOURCE(...) OPTIONS (...)
+
+SINK(...) OPTIONS (...)
 ```
 
 ## [示例](../../examples/sql/explain.sql)
 
 <!-- GENERATED:examples/sql/explain.sql:BEGIN -->
 ```sql
-EXPLAIN DATATUNNEL OPTIONS(jobId='orders',maxRetries=0)
-SOURCE('h2') OPTIONS(datasource='crm',tableName='orders',syncMode='FULL',columns=['id','amount'])
-SINK('h2') OPTIONS(datasource='crm',tableName='orders_stage',writeMode='APPEND',columns=['id','amount']);
+EXPLAIN DATATUNNEL OPTIONS (
+    jobId = 'orders',
+    maxRetries = 0
+)
+
+SOURCE('h2') OPTIONS (
+    datasource = 'crm',
+    tableName = 'orders',
+    syncMode = 'FULL',
+    columns = ['id', 'amount']
+)
+
+SINK('h2') OPTIONS (
+    datasource = 'crm',
+    tableName = 'orders_stage',
+    writeMode = 'APPEND',
+    columns = ['id', 'amount']
+);
 ```
 <!-- GENERATED:examples/sql/explain.sql:END -->
 

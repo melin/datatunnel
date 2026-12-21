@@ -1,2 +1,9 @@
-DATATUNNEL SOURCE('kafka') OPTIONS(servers='broker.invalid:9092',subscribe='demo',format='text',checkpointLocation='hdfs:///demo/checkpoint/')
-SINK('log') OPTIONS(numRows=10)
+DATATUNNEL
+SOURCE('kafka') OPTIONS (
+    servers = 'broker.invalid:9092',
+    subscribe = 'demo',
+    format = 'text',
+    checkpointLocation = 'hdfs:///demo/checkpoint/'
+)
+
+SINK('log') OPTIONS (numRows = 10)

@@ -5,7 +5,7 @@ import java.util.List;
 
 public final class SparkProbe {
     public static void main(String[] args) throws Exception {
-        var runtime = new SparkRuntime(Path.of(args[0]),Path.of(System.getenv("SPARK_HOME")),args[1].equals("strict"));
+        var runtime = new SparkRuntime(Path.of(args[0]),Path.of(System.getenv("SPARK_HOME")),args[1].equals("strict"),new Configuration());
         if (args.length == 2) return;
         var result = Path.of(args[2]);
         var cmd = runtime.command(List.of(),false,result);

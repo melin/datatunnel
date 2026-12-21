@@ -6,7 +6,7 @@ title: 连接器指南与迁移演练
 domain: DOC
 revision: 1
 targetVersion: 5.0.0
-status: TODO
+status: DONE
 size: M
 requirements:
 - TR-DOC-010
@@ -26,6 +26,11 @@ components:
 verification:
 - end-to-end
 - review
+completion:
+  commit: e0be5c58215248280ca0eb5ca658c2b5eecf36d0
+  report: specs/reports/5.0.0/D2/TASK-DOC-010.md
+  expected: 逐页核对方向与示例并阻止未知批次回退
+  actual: 38 页结构、链接和示例检查通过，双包切换与回退演练通过
 ---
 
 # TASK-DOC-010 · 连接器指南与迁移演练

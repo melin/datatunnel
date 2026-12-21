@@ -13,13 +13,22 @@ bin/datatunnel sql -f examples/sql/data-transform.sql
 
 <!-- GENERATED:examples/sql/quick-start.sql:BEGIN -->
 ```sql
-WITH orders AS (SELECT 1 AS id, 10.20 AS amount)
-DATATUNNEL SOURCE('spark') OPTIONS(tableName='orders',columns=['*'])
-SINK('log') OPTIONS(numRows=10)
+WITH orders AS (
+    SELECT
+        1 AS id,
+        10.20 AS amount
+)
+DATATUNNEL
+SOURCE('spark') OPTIONS (
+    tableName = 'orders',
+    columns = ['*']
+)
+
+SINK('log') OPTIONS (numRows = 10)
 ```
 <!-- GENERATED:examples/sql/quick-start.sql:END -->
 
-第一个结果含 id 为 1、amount 为 10.20 的一行，第二个把金额转换为 1020.00 分。若缺少扩展，请核对运行线和 SHA256SUMS。
+第一个结果含 id 为 1、amount 为 10.20 的一行，第二个把金额转换为 1020.00 分。若缺少扩展，请检查 Spark 版本及插件是否匹配。
 
 ## 用 CLI 追加三笔订单
 
@@ -41,7 +50,7 @@ query_orders "$(cat examples/datasets/h2.sql)"
 "$DT_HOME/bin/datatunnel" validate --sql-file examples/sql/orders.sql --bindings "$WORK/bindings.json"
 "$DT_HOME/bin/datatunnel" explain --config examples/json/orders.json --bindings "$WORK/bindings.json"
 "$DT_HOME/bin/datatunnel" run --config examples/json/orders.json --bindings "$WORK/bindings.json"
-query_orders "SELECT id,amount FROM orders_stage ORDER BY id"
+query_orders "SELECT id, amount FROM orders_stage ORDER BY id"
 ```
 
 预期 validate 与 explain 不写数据。run 成功后应得到 (2,10.20)、(4,3.45)、(9,0.00)。对照[订单数据](../../examples/datasets/orders.csv)。停止进程后只清理本次 WORK 目录。

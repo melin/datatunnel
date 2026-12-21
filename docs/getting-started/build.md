@@ -15,17 +15,16 @@
 
 ## 核对构建结果
 
-在仓库根执行以下命令。Linux 也可以用 `sha256sum -c`。对外传输时应从可信渠道另外核对摘要。
+构建成功后，在仓库根目录解压标准包，查看 `release.json` 中的版本信息。
 
 ```bash
 cd assembly/target
-shasum -a 256 -c datatunnel-*.tar.gz.sha256
 tar -xzf datatunnel-*.tar.gz
 cd datatunnel-*-spark-*/
-shasum -a 256 -c SHA256SUMS
+cat release.json
 ```
 
-release.json 记录 Spark 和 Scala 版本。外置 Spark、JDK 与数据库驱动单独准备。target/runtime 仅用于内部回归，部署时只复制标准包。
+外置 Spark、JDK 与数据库驱动单独准备。target/runtime 仅用于内部回归，部署时只复制标准包。
 
 ## 单独构建插件
 
@@ -45,12 +44,11 @@ release.json 记录 Spark 和 Scala 版本。外置 Spark、JDK 与数据库驱�
   set -e
   cd "$(mktemp -d)"
   unzip -q "$KAFKA_ZIP"
-  shasum -a 256 -c SHA256SUMS
   cat connector.json
 )
 ```
 
-connector.json 列出物理模块、版本、运行线和各读写服务的实现类。connector.jar 是模块本身，Kafka 的 lib 目录另含客户端。包内摘要用于检查文件完整性，不能证明来源可信。请勿直接覆盖安装目录，使用[离线版本管理命令](../deployment/connector-installation.md)。
+connector.json 列出物理模块、版本、运行线和各读写服务的实现类。connector.jar 是模块本身，Kafka 的 lib 目录另含客户端。请勿直接覆盖安装目录，使用[离线版本管理命令](../deployment/connector-installation.md)。
 
 ## 其他构建方式
 

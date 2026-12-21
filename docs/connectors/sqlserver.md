@@ -2,49 +2,38 @@
 
 [DataTunnel](../../README.md) › [手册](../README.md) › SQL Server
 
+## 简介
+
 确认实例和 dbo 模式。先将 numPartitions 设为 1，再按连接池余量提升。
 
-## 安装与能力
+<!-- GENERATED:service:BEGIN -->
+## 版本
 
-服务名 `sqlserver`，模块 [jdbc](../../connectors/jdbc/pom.xml)。先按[插件安装](../deployment/connector-installation.md)核对运行线与方向。模块声明的依赖包括 `com.microsoft.sqlserver:mssql-jdbc:13.2.0.jre8`。 参见 [JDBC 分片、模式与写入限制](jdbc.md)。
+Spark 3.5 / Scala 2.12 · READ (DISCOVERED) / WRITE (DISCOVERED)
 
-## 最小示例
+Spark 4.1 / Scala 2.13 · READ (DISCOVERED) / WRITE (DISCOVERED)
 
-使用 [Connector SQL](../sql/connector-sql.md)。下列语句已解析，外部资源需自行配置。先在隔离环境替换占位符，禁止记录展开后的密钥。
+## 方向
 
-### [读取示例](../../examples/sql/sqlserver/source.sql)
+source / sink
+<!-- GENERATED:service:END -->
 
-<!-- GENERATED:examples/sql/sqlserver/source.sql:BEGIN -->
-```sql
-DATATUNNEL SOURCE('sqlserver') OPTIONS(jdbcUrl='${DT_JDBC_URL}',username='${DT_USER}',password='${DT_PASSWORD}',databaseName='demo',tableName='orders',columns=['id','amount'])
-SINK('log') OPTIONS(numRows=10)
-```
-<!-- GENERATED:examples/sql/sqlserver/source.sql:END -->
+## 安装
 
-### [写入示例](../../examples/sql/sqlserver/sink.sql)
+服务名 `sqlserver`，模块 [jdbc](../../connectors/jdbc/pom.xml)。先按[插件安装](../deployment/connector-installation.md)核对运行线与方向。
 
-<!-- GENERATED:examples/sql/sqlserver/sink.sql:BEGIN -->
-```sql
-WITH orders AS (SELECT 1 AS id, 10.20 AS amount)
-DATATUNNEL SOURCE('spark') OPTIONS(tableName='orders',columns=['*'])
-SINK('sqlserver') OPTIONS(jdbcUrl='${DT_JDBC_URL}',username='${DT_USER}',password='${DT_PASSWORD}',databaseName='demo',tableName='orders_stage',columns=['id','amount'],writeMode='APPEND')
-```
-<!-- GENERATED:examples/sql/sqlserver/sink.sql:END -->
+## 依赖
 
-## 数据核对与常见问题
+模块声明的依赖包括 `com.microsoft.sqlserver:mssql-jdbc:13.2.0.jre8`。 参见 [JDBC 分片、模式与写入限制](jdbc.md)。
 
-用 NVARCHAR 核对中文，DATETIME2 核对小数秒。批量写前检查标识列和约束。
+## 驱动
 
-出现超时或部分成功时先冻结调度，按[恢复步骤](../user-guide/synchronization.md)对账。 找不到服务时按[矩阵](README.md)检查方向和依赖。
-
-## 方向与参数
-
-以下为[包发现快照与字段约定](README.md)，校验列反映字段注解，初值取自声明。
+先核对 JDBC 驱动版本和授权。若报告 MISSING_DRIVER，按[驱动安装说明](../deployment/connector-installation.md)补齐后重新检查，避免同时加载多个版本。
 
 <!-- GENERATED:options:BEGIN -->
-**3.5**　READ (DISCOVERED) / WRITE (DISCOVERED)
+## Source
 
-**4.1**　READ (DISCOVERED) / WRITE (DISCOVERED)
+校验列取自字段注解，初值取自声明。
 
 ### SOURCE · jdbc
 
@@ -77,6 +66,10 @@ SINK('sqlserver') OPTIONS(jdbcUrl='${DT_JDBC_URL}',username='${DT_USER}',passwor
 | `pushDownLimit` | `boolean` | 按场景 | `true` | 尝试下推行数限制 |
 | `customSchema` | `String` | 按场景 | `—` | The custom schema to use for reading data from JDBC connectors. For example, \"id DECIMAL(38, 0), name STRING\" |
 
+## Sink
+
+校验列取自字段注解，初值取自声明。
+
 ### SINK · jdbc
 
 [JdbcDataTunnelSinkOption](../../connectors/jdbc/src/main/java/com/superior/datatunnel/plugin/jdbc/JdbcDataTunnelSinkOption.java)
@@ -103,6 +96,77 @@ SINK('sqlserver') OPTIONS(jdbcUrl='${DT_JDBC_URL}',username='${DT_USER}',passwor
 | `isolationLevel` | `String` | 按场景 | `"READ_UNCOMMITTED"` | 连接事务隔离级别，需驱动支持 |
 <!-- GENERATED:options:END -->
 
+## 类型
+
+对照数据库元数据核实 DECIMAL 精度、时间戳时区和可空列，抽查最大及最小值。
+
+## 示例
+
+使用 [Connector SQL](../sql/connector-sql.md)。下列语句已解析，外部资源需自行配置。先在隔离环境替换占位符，禁止记录展开后的密钥。
+
+### [读取示例](../../examples/sql/sqlserver/source.sql)
+
+<!-- GENERATED:examples/sql/sqlserver/source.sql:BEGIN -->
+```sql
+DATATUNNEL
+SOURCE('sqlserver') OPTIONS (
+    jdbcUrl = '${DT_JDBC_URL}',
+    username = '${DT_USER}',
+    password = '${DT_PASSWORD}',
+    databaseName = 'demo',
+    tableName = 'orders',
+    columns = ['id', 'amount']
+)
+
+SINK('log') OPTIONS (numRows = 10)
+```
+<!-- GENERATED:examples/sql/sqlserver/source.sql:END -->
+
+### [写入示例](../../examples/sql/sqlserver/sink.sql)
+
+<!-- GENERATED:examples/sql/sqlserver/sink.sql:BEGIN -->
+```sql
+WITH orders AS (
+    SELECT
+        1 AS id,
+        10.20 AS amount
+)
+DATATUNNEL
+SOURCE('spark') OPTIONS (
+    tableName = 'orders',
+    columns = ['*']
+)
+
+SINK('sqlserver') OPTIONS (
+    jdbcUrl = '${DT_JDBC_URL}',
+    username = '${DT_USER}',
+    password = '${DT_PASSWORD}',
+    databaseName = 'demo',
+    tableName = 'orders_stage',
+    columns = ['id', 'amount'],
+    writeMode = 'APPEND'
+)
+```
+<!-- GENERATED:examples/sql/sqlserver/sink.sql:END -->
+
+## 性能
+
+先看执行计划与索引。逐步增加分片并发，给业务连接池保留余量。
+
+## 安全
+
+只授予所需方向的最小权限。使用凭据引用，日志和样本结果须脱敏。
+
+## FAQ
+
+用 NVARCHAR 核对中文，DATETIME2 核对小数秒。批量写前检查标识列和约束。
+
+出现超时或部分成功时先冻结调度，按[恢复步骤](../user-guide/synchronization.md)对账。 找不到服务时按[矩阵](README.md)检查方向和依赖。
+
+## 验证
+
+对照[连接器矩阵](README.md)和本机 `bin/datatunnel plugins list` 的方向及状态。上方版本信息来自构件发现快照，未实测的版本与环境组合均未认证。先用隔离样本核对行数、空值和关键字段，再扩大范围。
+
 ---
 
-[连接器](../connectors/README.md) · [故障排查](../user-guide/troubleshooting.md)
+[连接器](README.md) · [故障排查](../user-guide/troubleshooting.md)

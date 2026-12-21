@@ -1,2 +1,11 @@
-DATATUNNEL SOURCE('db2') OPTIONS(jdbcUrl='${DT_JDBC_URL}',username='${DT_USER}',password='${DT_PASSWORD}',databaseName='demo',tableName='orders',columns=['id','amount'])
-SINK('log') OPTIONS(numRows=10)
+DATATUNNEL
+SOURCE('db2') OPTIONS (
+    jdbcUrl = '${DT_JDBC_URL}',
+    username = '${DT_USER}',
+    password = '${DT_PASSWORD}',
+    databaseName = 'demo',
+    tableName = 'orders',
+    columns = ['id', 'amount']
+)
+
+SINK('log') OPTIONS (numRows = 10)

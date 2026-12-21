@@ -6,7 +6,7 @@ title: 发行体积与启动基准
 domain: PERF
 revision: 1
 targetVersion: 5.0.0
-status: TODO
+status: DONE
 size: M
 requirements:
 - NFR-PERF-004
@@ -24,6 +24,11 @@ components:
 - cli
 verification:
 - benchmark
+completion:
+  commit: bc9674b0b5c16b748baddfe0c434416d47a0f07d
+  report: specs/reports/5.0.0/D2/TASK-PERF-003.md
+  expected: 记录体积、原始耗时、分组 P95 与告警，拒绝禁用依赖
+  actual: 两线包检查通过，3.5 JDK 11 首测两项冷启动告警，完整可比基线阻塞
 ---
 
 # TASK-PERF-003 · 发行体积与启动基准

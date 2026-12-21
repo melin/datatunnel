@@ -25,6 +25,7 @@ public final class SqlApplication {
                         .getOrCreate();
                 var modules = com.superior.datatunnel.common.util.ModuleSpace.open(
                         session.sparkContext().getConf().get("spark.datatunnel.modules", ""))) {
+            ClusterResources.check(session, report.toPath());
             session.sparkContext().addSparkListener(new SparkListener() {
                 @Override
                 public void onOtherEvent(SparkListenerEvent event) {

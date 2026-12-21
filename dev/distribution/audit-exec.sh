@@ -10,3 +10,6 @@ if grep -Eiq 'execve(at)?\((AT_FDCWD, )?"([^"]*/)?(python|pypy)([0-9.]+)?"' "$lo
   exit 1
 fi
 echo 'No Python invocation detected'
+if [[ ${2:-} == runtime ]]; then
+  printf '%s no-python success\n' "$(cat /proof/identity)" >> /proof/cases
+fi

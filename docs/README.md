@@ -29,12 +29,14 @@
 [目录](deployment/README.md)
 
 - [部署配置核对](deployment/configuration.md)
+- [并排升级与回退](deployment/upgrade.md)
 - [安装与发现插件](deployment/connector-installation.md)
 - [离线依赖准备](deployment/dependencies.md)
 - [Kubernetes 部署参考](deployment/kubernetes.md)
 - [本地模式](deployment/local.md)
 - [Spark SQL 会话](deployment/spark-sql.md)
 - [spark-submit 集成](deployment/spark-submit.md)
+- [Spark Standalone 提交](deployment/standalone.md)
 - [YARN 部署参考](deployment/yarn.md)
 
 ## SQL

@@ -57,7 +57,7 @@
 | 5.0.0 | BLOCKED | [FR-OLAP-001](../requirements/functional/olap/FR-OLAP-001.md) | 任务未完成 TASK-OLAP-001、缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [FR-PLAN-001](../requirements/functional/plan/FR-PLAN-001.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [FR-SDK-001](../requirements/functional/sdk/FR-SDK-001.md) | 缺少匹配的通过证据 |
-| 5.0.0 | BLOCKED | [FR-SPARK-001](../requirements/functional/spark/FR-SPARK-001.md) | 任务未完成 TASK-SPARK-007、缺少匹配的通过证据 |
+| 5.0.0 | BLOCKED | [FR-SPARK-001](../requirements/functional/spark/FR-SPARK-001.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [FR-SQL-001](../requirements/functional/sql/FR-SQL-001.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [FR-SQL-002](../requirements/functional/sql/FR-SQL-002.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [FR-SQL-003](../requirements/functional/sql/FR-SQL-003.md) | 缺少匹配的通过证据 |
@@ -68,7 +68,7 @@
 | 5.0.0 | BLOCKED | [NFR-COMPAT-002](../requirements/non-functional/compat/NFR-COMPAT-002.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [NFR-PERF-001](../requirements/non-functional/perf/NFR-PERF-001.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [NFR-PERF-002](../requirements/non-functional/perf/NFR-PERF-002.md) | 缺少匹配的通过证据 |
-| 5.0.0 | BLOCKED | [NFR-PERF-004](../requirements/non-functional/perf/NFR-PERF-004.md) | 任务未完成 TASK-PERF-003、缺少匹配的通过证据 |
+| 5.0.0 | BLOCKED | [NFR-PERF-004](../requirements/non-functional/perf/NFR-PERF-004.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [NFR-REC-001](../requirements/non-functional/recovery/NFR-REC-001.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [NFR-SDK-001](../requirements/non-functional/sdk/NFR-SDK-001.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [NFR-SPARK-001](../requirements/non-functional/spark/NFR-SPARK-001.md) | 缺少匹配的通过证据 |
@@ -86,7 +86,7 @@
 | 5.0.0 | BLOCKED | [TR-DOC-007](../requirements/technical/documentation/TR-DOC-007.md) | 未决变更 CR-RELEASE-001、缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [TR-DOC-008](../requirements/technical/documentation/TR-DOC-008.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [TR-DOC-009](../requirements/technical/documentation/TR-DOC-009.md) | 缺少匹配的通过证据 |
-| 5.0.0 | BLOCKED | [TR-DOC-010](../requirements/technical/documentation/TR-DOC-010.md) | 任务未完成 TASK-DOC-010、缺少匹配的通过证据 |
+| 5.0.0 | BLOCKED | [TR-DOC-010](../requirements/technical/documentation/TR-DOC-010.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [TR-JDBC-001](../requirements/technical/jdbc/TR-JDBC-001.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [TR-MIGRATION-001](../requirements/technical/migration/TR-MIGRATION-001.md) | 前置里程碑未完成 M5 |
 | 5.0.0 | BLOCKED | [TR-RELEASE-001](../requirements/technical/release/TR-RELEASE-001.md) | 前置里程碑未完成 M5、未决变更 [CR-RELEASE-001](../changes/release/CR-RELEASE-001.md) |
@@ -101,7 +101,7 @@
 | 5.0.0 | BLOCKED | [TR-TEST-002](../requirements/technical/test/TR-TEST-002.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [TR-TEST-003](../requirements/technical/test/TR-TEST-003.md) | 未决变更 CR-RELEASE-001、缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [TR-TEST-004](../requirements/technical/test/TR-TEST-004.md) | 缺少匹配的通过证据 |
-| 5.0.0 | BLOCKED | [TR-TEST-005](../requirements/technical/test/TR-TEST-005.md) | 任务未完成 TASK-TEST-005、缺少匹配的通过证据 |
+| 5.0.0 | BLOCKED | [TR-TEST-005](../requirements/technical/test/TR-TEST-005.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | 发行物 | 未满足发布条件 documentation |
 | 5.0.0 | BLOCKED | 发行物 | 未满足发布条件 compatibility |
 | 5.0.0 | BLOCKED | 发行物 | 未满足发布条件 performance |
@@ -109,10 +109,6 @@
 | 5.0.0 | BLOCKED | 发行物 | 未满足发布条件 migration |
 | 5.0.0 | BLOCKED | 发行物 | 未满足发布条件 baseline |
 | 5.0.0 | BLOCKED | 发行物 | 尚未冻结或规格已偏离基线 |
-| 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-DOC-010](../tasks/5.0.0/D2/TASK-DOC-010.md) |
-| 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-PERF-003](../tasks/5.0.0/D2/TASK-PERF-003.md) |
-| 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-SPARK-007](../tasks/5.0.0/D2/TASK-SPARK-007.md) |
-| 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-TEST-005](../tasks/5.0.0/D2/TASK-TEST-005.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-FILE-002](../tasks/5.0.0/M5/TASK-FILE-002.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-OLAP-001](../tasks/5.0.0/M5/TASK-OLAP-001.md) |
 | 5.0.0 | BLOCKED | 发行物 | 未关闭阻断缺陷 [BUG-COMMIT-001](../bugs/commit/BUG-COMMIT-001.md) |

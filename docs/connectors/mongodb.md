@@ -2,49 +2,38 @@
 
 [DataTunnel](../../README.md) › [手册](../README.md) › MongoDB
 
+## 简介
+
 限定 database 和 collection，按 sampleSize 核对稀疏字段。读取前检查分区器能否处理当前集合。
 
-## 安装与能力
+<!-- GENERATED:service:BEGIN -->
+## 版本
 
-服务名 `mongodb`，模块 [mongodb](../../connectors/mongodb/pom.xml)。先按[插件安装](../deployment/connector-installation.md)核对运行线与方向。模块声明的依赖包括 `org.mongodb.spark:mongo-spark-connector_${scala.bin.version}:${mongo-connector.version}`。
+Spark 3.5 / Scala 2.12 · READ (DISCOVERED) / WRITE (DISCOVERED)
 
-## 最小示例
+Spark 4.1 / Scala 2.13 · —
 
-使用 [Connector SQL](../sql/connector-sql.md)。下列语句已解析，外部资源需自行配置。先在隔离环境替换占位符，禁止记录展开后的密钥。
+## 方向
 
-### [读取示例](../../examples/sql/mongodb/source.sql)
+source / sink
+<!-- GENERATED:service:END -->
 
-<!-- GENERATED:examples/sql/mongodb/source.sql:BEGIN -->
-```sql
-DATATUNNEL SOURCE('mongodb') OPTIONS(connectionUri='mongodb://db.invalid:27017/',database='demo',collection='orders')
-SINK('log') OPTIONS(numRows=10)
-```
-<!-- GENERATED:examples/sql/mongodb/source.sql:END -->
+## 安装
 
-### [写入示例](../../examples/sql/mongodb/sink.sql)
+服务名 `mongodb`，模块 [mongodb](../../connectors/mongodb/pom.xml)。先按[插件安装](../deployment/connector-installation.md)核对运行线与方向。
 
-<!-- GENERATED:examples/sql/mongodb/sink.sql:BEGIN -->
-```sql
-WITH orders AS (SELECT 1 AS id, 10.20 AS amount)
-DATATUNNEL SOURCE('spark') OPTIONS(tableName='orders',columns=['*'])
-SINK('mongodb') OPTIONS(connectionUri='mongodb://db.invalid:27017/',database='demo',collection='orders_stage')
-```
-<!-- GENERATED:examples/sql/mongodb/sink.sql:END -->
+## 依赖
 
-## 数据核对与常见问题
+模块声明的依赖包括 `org.mongodb.spark:mongo-spark-connector_${scala.bin.version}:${mongo-connector.version}`。
 
-默认 replace 和 upsertDocument=true，缺失字段可能被替换。检查 _id、Decimal128 与 null，先小批核对。
+## 驱动
 
-出现超时或部分成功时先冻结调度，按[恢复步骤](../user-guide/synchronization.md)对账。 找不到服务时按[矩阵](README.md)检查方向和依赖。
-
-## 方向与参数
-
-以下为[包发现快照与字段约定](README.md)，校验列反映字段注解，初值取自声明。
+检查插件私有依赖。缺类时先核对模块版本，避免向 Spark 全局目录复制依赖。
 
 <!-- GENERATED:options:BEGIN -->
-**3.5**　READ (DISCOVERED) / WRITE (DISCOVERED)
+## Source
 
-**4.1**　—
+校验列取自字段注解，初值取自声明。
 
 ### SOURCE · mongodb
 
@@ -63,6 +52,10 @@ SINK('mongodb') OPTIONS(connectionUri='mongodb://db.invalid:27017/',database='de
 | `partitioner` | `String` | 按场景 | `PARTITIONER_DEFAULT` | The partitioner full class name. Default: com.mongodb.spark.sql.connector.read.partitioner.SamplePartitioner |
 | `sampleSize` | `Integer` | 按场景 | `1000` | The number of documents to sample from the collection when inferring the schema. Default: 1000 |
 | `condition` | `String` | 按场景 | `—` | 过滤表达式，如 id > 0 |
+
+## Sink
+
+校验列取自字段注解，初值取自声明。
 
 ### SINK · mongodb
 
@@ -87,6 +80,70 @@ SINK('mongodb') OPTIONS(connectionUri='mongodb://db.invalid:27017/',database='de
 | `upsertDocument` | `boolean` | 按场景 | `true` | When true, replace and update operations will insert the data if no match exists.\nFor time series collections, you must set upsertDocument to false.. |
 <!-- GENERATED:options:END -->
 
+## 类型
+
+用缺失键、空值和混合类型样本检查字段映射，注意键的编码。
+
+## 示例
+
+使用 [Connector SQL](../sql/connector-sql.md)。下列语句已解析，外部资源需自行配置。先在隔离环境替换占位符，禁止记录展开后的密钥。
+
+### [读取示例](../../examples/sql/mongodb/source.sql)
+
+<!-- GENERATED:examples/sql/mongodb/source.sql:BEGIN -->
+```sql
+DATATUNNEL
+SOURCE('mongodb') OPTIONS (
+    connectionUri = 'mongodb://db.invalid:27017/',
+    database = 'demo',
+    collection = 'orders'
+)
+
+SINK('log') OPTIONS (numRows = 10)
+```
+<!-- GENERATED:examples/sql/mongodb/source.sql:END -->
+
+### [写入示例](../../examples/sql/mongodb/sink.sql)
+
+<!-- GENERATED:examples/sql/mongodb/sink.sql:BEGIN -->
+```sql
+WITH orders AS (
+    SELECT
+        1 AS id,
+        10.20 AS amount
+)
+DATATUNNEL
+SOURCE('spark') OPTIONS (
+    tableName = 'orders',
+    columns = ['*']
+)
+
+SINK('mongodb') OPTIONS (
+    connectionUri = 'mongodb://db.invalid:27017/',
+    database = 'demo',
+    collection = 'orders_stage'
+)
+```
+<!-- GENERATED:examples/sql/mongodb/sink.sql:END -->
+
+## 性能
+
+按分片或键统计耗时，避免热点键压垮单个节点。
+
+## 安全
+
+只授予所需方向的最小权限。使用凭据引用，日志和样本结果须脱敏。
+
+## FAQ
+
+默认 replace 和 upsertDocument=true，缺失字段可能被替换。检查 _id、Decimal128 与 null，先小批核对。
+
+出现超时或部分成功时先冻结调度，按[恢复步骤](../user-guide/synchronization.md)对账。 找不到服务时按[矩阵](README.md)检查方向和依赖。
+
+## 验证
+
+对照[连接器矩阵](README.md)和本机 `bin/datatunnel plugins list` 的方向及状态。上方版本信息来自构件发现快照，未实测的版本与环境组合均未认证。先用隔离样本核对行数、空值和关键字段，再扩大范围。
+
 ---
 
-[连接器](../connectors/README.md) · [故障排查](../user-guide/troubleshooting.md)
+[连接器](README.md) · [故障排查](../user-guide/troubleshooting.md)

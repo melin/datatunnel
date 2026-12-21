@@ -6,7 +6,7 @@ title: 集群提交与可观察状态
 domain: SPARK
 revision: 1
 targetVersion: 5.0.0
-status: TODO
+status: DONE
 size: M
 requirements:
 - FR-SPARK-001
@@ -27,6 +27,11 @@ components:
 verification:
 - end-to-end
 - review
+completion:
+  commit: ced02defad7988390ac6c1a4ac4555e368acd894
+  report: specs/reports/5.0.0/D2/TASK-SPARK-007.md
+  expected: 集群在执行前核对资源，状态不明时不误报成功
+  actual: 四组 Standalone 通过，YARN 控制契约通过，真实队列阻塞，Kubernetes 仅参考
 ---
 
 # TASK-SPARK-007 · 集群提交与可观察状态

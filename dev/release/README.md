@@ -44,3 +44,16 @@ OLD_JAVA_HOME=/path/to/jdk17 python3.11 -B dev/release/migration.py BUILD OTHER 
 ## 对照插件文档
 
 使用 JDK 17 执行 `python3.11 -B dev/release/catalog.py BUILD35 BUILD41`，从两套已锁定的安装包分别执行 version 和 plugins list，对照 [服务名和方向](plugins.md)。仅在审核新的安装包和锁定清单后添加 `--write` 重建页面。没有实测证据的组合不得由发现结果推断为已认证。
+
+## D2 发行基准
+
+研发机固定硬件、JDK、Spark、CPU 和内存配额，停止并发负载，预热两线 Maven 依赖。使用受信任的本地构建，在仓库根执行。为每组选择新输出文件，设置 JAVA_HOME 与 SPARK_HOME。
+
+```bash
+python3.11 -B dev/release/baseline.py "$ARCHIVE" "$RESULT" --resources "$LIMITS" --samples 20
+python3.11 -B dev/release/baseline.py "$ARCHIVE" "$BUILD_RESULT" --resources "$LIMITS" --samples 20 --builds
+```
+
+启动按 3.5 + JDK 11/17 与 4.1 + JDK 17/21 分别记录。冷组每次使用新工作目录和用户目录，暖组预跑一次并复用目录，均启动新 JVM，不清系统页缓存。原始单位为毫秒。少于 20 个样本不计算 P95。体积按十进制 MB，CLI 私有库统计解压后文件，标准包统计压缩文件。超限记录 warnings，禁用依赖或命令失败直接退出。
+
+构建仅用 JDK 17，在本地克隆检出包中记录的提交。所有构建使用离线依赖，排除下载时间。分别测 clean package、预构建后增量、跳测、CLI 模块、离线 clean verify、另一线预构建后切回。预构建时间不计。可用 --settings 指定本地全局配置。--previous 只比较环境和采样参数一致的完整记录，超过 20% 告警。complete 为 false 时只作为局部观测。归档前复核主机标识，禁止向 JVM 选项传入凭据。

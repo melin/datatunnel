@@ -13,9 +13,16 @@ bin/datatunnel sql -e "SELECT 42 AS answer" --format json
 
 <!-- GENERATED:examples/sql/session.sql:BEGIN -->
 ```sql
-CREATE TEMPORARY VIEW demo AS SELECT 'one;two' AS label, 42 AS answer;
+CREATE TEMPORARY VIEW demo AS
+SELECT
+    'one;two' AS label,
+    42 AS answer;
+
 -- Semicolons here do not split the script ;
-SELECT label, answer FROM demo;
+SELECT
+    label,
+    answer
+FROM demo;
 ```
 <!-- GENERATED:examples/sql/session.sql:END -->
 

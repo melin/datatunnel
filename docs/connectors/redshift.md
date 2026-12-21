@@ -2,49 +2,38 @@
 
 [DataTunnel](../../README.md) › [手册](../README.md) › Amazon Redshift
 
+## 简介
+
 检查数据库和 S3 中转目录两侧权限，单次任务使用唯一 tempdir，核实 IAM 角色和区域。
 
-## 安装与能力
+<!-- GENERATED:service:BEGIN -->
+## 版本
 
-服务名 `redshift`，模块 [redshift](../../connectors/redshift/pom.xml)。先按[插件安装](../deployment/connector-installation.md)核对运行线与方向。模块声明的依赖包括 `org.apache.spark:spark-avro_${scala.bin.version}:${spark.version}`、`io.github.spark-redshift-community:spark-redshift_${scala.bin.version}:6.5.0-spark_3.5`、`org.apache.hadoop:hadoop-aws:${hadoop.version}`、`software.amazon.awssdk:sts:${awssdk.v2.version}`、`software.amazon.awssdk:url-connection-client:${awssdk.v2.version}`、`com.amazonaws:aws-java-sdk-s3:${awssdk.v1.version}`、`com.amazonaws:aws-java-sdk-dynamodb:${awssdk.v1.version}`、`com.amazon.redshift:redshift-jdbc42:2.2.7`。
+Spark 3.5 / Scala 2.12 · READ (DISCOVERED) / WRITE (DISCOVERED)
 
-## 最小示例
+Spark 4.1 / Scala 2.13 · —
 
-使用 [Connector SQL](../sql/connector-sql.md)。下列语句已解析，外部资源需自行配置。先在隔离环境替换占位符，禁止记录展开后的密钥。
+## 方向
 
-### [读取示例](../../examples/sql/redshift/source.sql)
+source / sink
+<!-- GENERATED:service:END -->
 
-<!-- GENERATED:examples/sql/redshift/source.sql:BEGIN -->
-```sql
-DATATUNNEL SOURCE('redshift') OPTIONS(host='db.invalid',username='${DT_USER}',password='${DT_PASSWORD}',schemaName='public',region='${DT_REGION}',tempdir='s3a://demo-bucket/temp/',accessKeyId='${DT_ACCESS_KEY}',secretAccessKey='${DT_SECRET_KEY}',iamRole='${DT_ROLE}',databaseName='demo',tableName='orders')
-SINK('log') OPTIONS(numRows=10)
-```
-<!-- GENERATED:examples/sql/redshift/source.sql:END -->
+## 安装
 
-### [写入示例](../../examples/sql/redshift/sink.sql)
+服务名 `redshift`，模块 [redshift](../../connectors/redshift/pom.xml)。先按[插件安装](../deployment/connector-installation.md)核对运行线与方向。
 
-<!-- GENERATED:examples/sql/redshift/sink.sql:BEGIN -->
-```sql
-WITH orders AS (SELECT 1 AS id, 10.20 AS amount)
-DATATUNNEL SOURCE('spark') OPTIONS(tableName='orders',columns=['*'])
-SINK('redshift') OPTIONS(host='db.invalid',username='${DT_USER}',password='${DT_PASSWORD}',schemaName='public',region='${DT_REGION}',tempdir='s3a://demo-bucket/temp/',accessKeyId='${DT_ACCESS_KEY}',secretAccessKey='${DT_SECRET_KEY}',iamRole='${DT_ROLE}',databaseName='demo',tableName='orders_stage')
-```
-<!-- GENERATED:examples/sql/redshift/sink.sql:END -->
+## 依赖
 
-## 数据核对与常见问题
+模块声明的依赖包括 `org.apache.spark:spark-avro_${scala.bin.version}:${spark.version}`、`io.github.spark-redshift-community:spark-redshift_${scala.bin.version}:6.5.0-spark_3.5`、`org.apache.hadoop:hadoop-aws:${hadoop.version}`、`software.amazon.awssdk:sts:${awssdk.v2.version}`、`software.amazon.awssdk:url-connection-client:${awssdk.v2.version}`、`com.amazonaws:aws-java-sdk-s3:${awssdk.v1.version}`、`com.amazonaws:aws-java-sdk-dynamodb:${awssdk.v1.version}`、`com.amazon.redshift:redshift-jdbc42:2.2.7`。
 
-核对 COPY 装载错误、列顺序和数值精度。提交确认后再按保留策略清理中转文件。
+## 驱动
 
-出现超时或部分成功时先冻结调度，按[恢复步骤](../user-guide/synchronization.md)对账。 找不到服务时按[矩阵](README.md)检查方向和依赖。
-
-## 方向与参数
-
-以下为[包发现快照与字段约定](README.md)，校验列反映字段注解，初值取自声明。
+检查插件私有依赖。缺类时先核对模块版本，避免向 Spark 全局目录复制依赖。
 
 <!-- GENERATED:options:BEGIN -->
-**3.5**　READ (DISCOVERED) / WRITE (DISCOVERED)
+## Source
 
-**4.1**　—
+校验列取自字段注解，初值取自声明。
 
 ### SOURCE · redshift
 
@@ -69,6 +58,10 @@ SINK('redshift') OPTIONS(host='db.invalid',username='${DT_USER}',password='${DT_
 | `accessKeyId` | `String` | 非空 | `—` | AWS access key, must have write permissions to the S3 bucket |
 | `secretAccessKey` | `String` | 非空 | `—` | AWS secret access key corresponding to provided access key |
 | `iamRole` | `String` | 按场景 | `—` | Redshift 关联的 IAM 角色, 需要给该角色添加AK/CK用户ARN sts:AssumeRole 信任, 用于生成临时ak/ck |
+
+## Sink
+
+校验列取自字段注解，初值取自声明。
 
 ### SINK · redshift
 
@@ -98,6 +91,86 @@ SINK('redshift') OPTIONS(host='db.invalid',username='${DT_USER}',password='${DT_
 | `includeColumnList` | `boolean` | 按场景 | `false` | 是否显式包含列名 |
 <!-- GENERATED:options:END -->
 
+## 类型
+
+用空值、长字符串和时间戳核对字段类型与时区。
+
+## 示例
+
+使用 [Connector SQL](../sql/connector-sql.md)。下列语句已解析，外部资源需自行配置。先在隔离环境替换占位符，禁止记录展开后的密钥。
+
+### [读取示例](../../examples/sql/redshift/source.sql)
+
+<!-- GENERATED:examples/sql/redshift/source.sql:BEGIN -->
+```sql
+DATATUNNEL
+SOURCE('redshift') OPTIONS (
+    host = 'db.invalid',
+    username = '${DT_USER}',
+    password = '${DT_PASSWORD}',
+    schemaName = 'public',
+    region = '${DT_REGION}',
+    tempdir = 's3a://demo-bucket/temp/',
+    accessKeyId = '${DT_ACCESS_KEY}',
+    secretAccessKey = '${DT_SECRET_KEY}',
+    iamRole = '${DT_ROLE}',
+    databaseName = 'demo',
+    tableName = 'orders'
+)
+
+SINK('log') OPTIONS (numRows = 10)
+```
+<!-- GENERATED:examples/sql/redshift/source.sql:END -->
+
+### [写入示例](../../examples/sql/redshift/sink.sql)
+
+<!-- GENERATED:examples/sql/redshift/sink.sql:BEGIN -->
+```sql
+WITH orders AS (
+    SELECT
+        1 AS id,
+        10.20 AS amount
+)
+DATATUNNEL
+SOURCE('spark') OPTIONS (
+    tableName = 'orders',
+    columns = ['*']
+)
+
+SINK('redshift') OPTIONS (
+    host = 'db.invalid',
+    username = '${DT_USER}',
+    password = '${DT_PASSWORD}',
+    schemaName = 'public',
+    region = '${DT_REGION}',
+    tempdir = 's3a://demo-bucket/temp/',
+    accessKeyId = '${DT_ACCESS_KEY}',
+    secretAccessKey = '${DT_SECRET_KEY}',
+    iamRole = '${DT_ROLE}',
+    databaseName = 'demo',
+    tableName = 'orders_stage'
+)
+```
+<!-- GENERATED:examples/sql/redshift/sink.sql:END -->
+
+## 性能
+
+从单分区小样本开始，对照任务耗时和服务端限流逐步增加并发。
+
+## 安全
+
+只授予所需方向的最小权限。使用凭据引用，日志和样本结果须脱敏。
+
+## FAQ
+
+核对 COPY 装载错误、列顺序和数值精度。提交确认后再按保留策略清理中转文件。
+
+出现超时或部分成功时先冻结调度，按[恢复步骤](../user-guide/synchronization.md)对账。 找不到服务时按[矩阵](README.md)检查方向和依赖。
+
+## 验证
+
+对照[连接器矩阵](README.md)和本机 `bin/datatunnel plugins list` 的方向及状态。上方版本信息来自构件发现快照，未实测的版本与环境组合均未认证。先用隔离样本核对行数、空值和关键字段，再扩大范围。
+
 ---
 
-[连接器](../connectors/README.md) · [故障排查](../user-guide/troubleshooting.md)
+[连接器](README.md) · [故障排查](../user-guide/troubleshooting.md)
