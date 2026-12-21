@@ -132,7 +132,7 @@
                                 <delete dir="${stage}" />
                                 <copy todir="${stage}">
                                     <fileset dir="src/main/distribution" />
-                                    <fileset dir=".." includes="LICENSE,examples/sql/quick-start.sql,examples/sql/data-transform.sql" />
+                                    <fileset dir=".." includes="LICENSE,examples/sql/quick-start.sql,examples/sql/data-transform.sql,examples/sql/orders.sql,examples/json/orders.json,examples/datasets/h2.sql,examples/datasets/orders.csv,examples/conf/bindings.json" />
                                 </copy>
                                 <copy file="../dev/cli/troubleshooting.md" todir="${stage}" />
                                 <copy todir="${stage}/lib/cli">

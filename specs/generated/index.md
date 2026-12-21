@@ -10,7 +10,7 @@
 | [FR-CLI-004](../requirements/functional/cli/FR-CLI-004.md) | 发行版本识别 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [FR-CLI-005](../requirements/functional/cli/FR-CLI-005.md) | 分环境配置 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [FR-CLI-006](../requirements/functional/cli/FR-CLI-006.md) | Java CLI 与历史调度协议 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
-| [FR-CLI-007](../requirements/functional/cli/FR-CLI-007.md) | 本地首跑、驱动诊断与凭据保护 | 5.0.0 | NEW | APPROVED | READY |
+| [FR-CLI-007](../requirements/functional/cli/FR-CLI-007.md) | 本地首跑、驱动诊断与凭据保护 | 5.0.0 | NEW | APPROVED | IN_PROGRESS |
 | [FR-CLI-008](../requirements/functional/cli/FR-CLI-008.md) | 配置覆盖与凭据引用 | 5.0.0 | NEW | APPROVED | READY |
 | [FR-CLI-009](../requirements/functional/cli/FR-CLI-009.md) | 交互终端 | 5.0.0 | NEW | APPROVED | READY |
 | [FR-COMMIT-001](../requirements/functional/commit/FR-COMMIT-001.md) | 安全覆盖发布 | 5.1.0 | ENHANCED | REVIEWING | NOT_READY |

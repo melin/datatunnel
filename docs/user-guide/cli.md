@@ -2,7 +2,9 @@
 
 [DataTunnel](../../README.md) › [手册](../README.md) › 本地命令行
 
-在[快速开始](../getting-started/quick-start.md)创建的隔离环境中，从仓库根目录选择一个输入。
+在[快速开始](../getting-started/quick-start.md)创建的隔离环境中，从展开目录选择一个输入。
+
+单条原生 SQL 或 Connector SQL 文件使用 `bin/datatunnel sql -f examples/sql/quick-start.sql`。作业调度使用以下独立命令。
 
 ```bash
 

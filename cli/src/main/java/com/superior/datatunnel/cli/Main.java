@@ -6,7 +6,7 @@ import java.util.*;
 import picocli.CommandLine;
 import picocli.CommandLine.*;
 
-@Command(name = "datatunnel", description = "version | doctor | plugins list | validate | explain | run")
+@Command(name = "datatunnel", description = "sql -f FILE | version | doctor | plugins list | validate | explain | run")
 public final class Main {
     static final Map<String, Integer> EXIT =
             Map.of("SUCCEEDED", 0, "INVALID", 2, "FAILED", 3, "PARTIAL", 4, "CANCELLED", 5);
@@ -55,6 +55,15 @@ public final class Main {
     final Path home = Path.of(System.getenv("DATATUNNEL_HOME"));
     String command;
 
+    @Option(names = {"-f", "--file"})
+    Path script;
+
+    @Option(names = "--connector")
+    String connector;
+
+    @Option(names = "--verbose")
+    boolean verbose;
+
     static ObjectNode error(String state, String code) {
         if (!STAGES.containsKey(code)) code = "DT-UNKNOWN";
         return Request.JSON
@@ -88,7 +97,7 @@ public final class Main {
         Path dir = Files.createTempDirectory("datatunnel-");
         Path report = dir.resolve("result.json");
         try {
-            var cmd = runtime.command(flags, false, report);
+            var cmd = runtime.command(flags, command.equals("sql"), report);
             var job = new ProcessBuilder(cmd)
                     .directory(dir.toFile())
                     .redirectOutput(ProcessBuilder.Redirect.DISCARD)
@@ -127,25 +136,33 @@ public final class Main {
             Request.check(command.equals("plugins") ? words.equals(List.of("plugins", "list")) : words.size() == 1);
             Request.check(Set.of("compatible", "strict").contains(compatibility));
             Request.check(format.equals("json") || (light && format.equals("table")));
-            if (light)
+            Request.check(command.equals("doctor") || (connector == null && !verbose));
+            Request.check(command.equals("sql") == (script != null));
+            if (light || script != null)
                 Request.check(sqlFile == null
                         && config == null
                         && bindings == null
                         && params.isEmpty()
                         && profile == null
-                        && flags.isEmpty());
-            data = light && !command.equals("plugins") ? null : Request.build(this);
+                        && (!light || flags.isEmpty()));
+            if (script != null) {
+                String text = Files.readString(script);
+                Request.check(!text.isBlank());
+                data = Request.JSON.createObjectNode().put("command", "sql").put("input", text);
+            } else data = light && !command.equals("plugins") ? null : Request.build(this);
         } catch (Exception invalid) {
             return error("INVALID", "DT-ARG");
         }
         ObjectNode result;
         try {
             var runtime = new SparkRuntime(home, Path.of(System.getenv("SPARK_HOME")), compatibility.equals("strict"));
+            var drivers = new Drivers(runtime.home.resolve("drivers"));
             if (data == null) {
                 result = Request.object(runtime.release.deepCopy());
                 result.remove("line");
                 result.put("java", System.getProperty("java.version")).put("state", "SUCCEEDED");
                 if (command.equals("doctor")) {
+                    SparkRuntime.require(Files.isWritable(Path.of(System.getProperty("java.io.tmpdir"))), "tmp");
                     var checks = result.putObject("checks");
                     for (String check :
                             List.of("manifest", "core", "spark", "scala", "java", "dependencies", "permissions"))
@@ -153,6 +170,7 @@ public final class Main {
                                 .put("status", "PASS")
                                 .put("expected", check)
                                 .put("fix", "");
+                    drivers.diagnose(result, connector, verbose, runtime);
                 }
             } else if (light) result = Inventory.list(runtime);
             else result = execute(runtime, data);
@@ -222,7 +240,22 @@ public final class Main {
         } catch (ParameterException invalid) {
             result = error("INVALID", "DT-ARG");
         }
-        if (main.format.equals("table"))
+        if ("sql".equals(main.command) && result.has("output"))
+            System.out.println(result.get("output").asText());
+        else if ("table".equals(main.format) && result.has("plugins")) {
+            System.out.println("NAME\tDIRECTION\tSTATUS\tVERSION\tSOURCE");
+            for (var plugin : result.get("plugins"))
+                plugin.get("directions").fields().forEachRemaining(entry -> {
+                    var info = entry.getValue();
+                    System.out.println(String.join(
+                            "\t",
+                            plugin.get("name").asText(),
+                            entry.getKey(),
+                            info.get("status").asText(),
+                            info.get("version").asText(),
+                            info.get("source").asText()));
+                });
+        } else if ("table".equals(main.format))
             result.fields().forEachRemaining(e -> System.out.println(e.getKey() + "\t" + e.getValue()));
         else System.out.println(result);
         System.exit(EXIT.get(result.get("state").asText()));
