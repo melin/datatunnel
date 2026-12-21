@@ -6,7 +6,7 @@ title: 发行证据与合并门禁
 domain: TEST
 revision: 1
 targetVersion: 5.0.0
-status: REVIEWING
+status: APPROVED
 requirements:
 - TR-TEST-005
 references:

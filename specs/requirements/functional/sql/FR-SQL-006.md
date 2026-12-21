@@ -7,7 +7,7 @@ domain: SQL
 revision: 1
 targetVersion: 5.0.0
 feature: FEAT-SQL
-approvalStatus: REVIEWING
+approvalStatus: APPROVED
 priority: P0
 origin: NEW
 sources:

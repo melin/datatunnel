@@ -6,7 +6,7 @@ title: 插件加载与双端隔离
 domain: CONN
 revision: 1
 targetVersion: 5.0.0
-status: REVIEWING
+status: APPROVED
 requirements:
 - TR-CONN-003
 references:

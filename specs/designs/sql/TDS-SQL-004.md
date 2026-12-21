@@ -6,7 +6,7 @@ title: 同会话脚本与展示
 domain: SQL
 revision: 1
 targetVersion: 5.0.0
-status: REVIEWING
+status: APPROVED
 requirements:
 - FR-SQL-006
 references:

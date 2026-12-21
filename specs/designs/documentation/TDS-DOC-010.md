@@ -6,7 +6,7 @@ title: 连接器指南与迁移演练
 domain: DOC
 revision: 1
 targetVersion: 5.0.0
-status: REVIEWING
+status: APPROVED
 requirements:
 - TR-DOC-010
 references:

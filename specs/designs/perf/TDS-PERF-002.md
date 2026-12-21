@@ -6,7 +6,7 @@ title: 发行体积与启动基准
 domain: PERF
 revision: 1
 targetVersion: 5.0.0
-status: REVIEWING
+status: APPROVED
 requirements:
 - NFR-PERF-004
 references:

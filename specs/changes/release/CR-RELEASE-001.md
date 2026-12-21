@@ -6,7 +6,7 @@ title: 用户发行包布局与启动协议迁移
 domain: RELEASE
 revision: 1
 targetVersion: 5.0.0
-status: REVIEWING
+status: APPROVED
 level: L3
 affects:
 - TR-RELEASE-001
@@ -44,4 +44,4 @@ affects:
 
 ## 评审记录
 
-五轮产品方向已采纳，L3 实施与新增设计待评审。
+五轮产品方向已采纳，产品已明确批准全部 D2 需求、技术设计、验收标准及本变更单。先实施 D2-A，后续阶段按合并与验证顺序推进。

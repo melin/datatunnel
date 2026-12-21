@@ -7,7 +7,7 @@ domain: SPARK
 revision: 1
 targetVersion: 5.0.0
 feature: FEAT-SPARK
-approvalStatus: REVIEWING
+approvalStatus: APPROVED
 priority: P0
 origin: NEW
 sources:

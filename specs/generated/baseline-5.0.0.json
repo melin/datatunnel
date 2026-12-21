@@ -23,7 +23,7 @@
     },
     "CR-RELEASE-001": {
       "revision": 1,
-      "digest": "ffad84dae918b879dd4a0998357019788fb1181a9cdfd36d8ee74e628e566fc7"
+      "digest": "cb42d8944efef9b10c3bf5bec3fc911a22597d013be59545ad25bbeceff72ee8"
     },
     "FR-CLI-001": {
       "revision": 1,
@@ -47,19 +47,19 @@
     },
     "FR-CLI-006": {
       "revision": 1,
-      "digest": "13110ad1c8870af269d5cc5287bf9e1dca6424dc4786ee2160ae34ae8473ad15"
+      "digest": "52c0170cd97a7c924f53e8ea83856d5002fabd15041feba3ce7bafc1577c620a"
     },
     "FR-CLI-007": {
       "revision": 1,
-      "digest": "5ac7e3ebdbb6642271be9475761349d62ac25f8c45a1f6532bfb4edc9e487be0"
+      "digest": "ebad1b9a2ca929c871cccc72b988d90918640c8a2409016a05d807cb274939b4"
     },
     "FR-CLI-008": {
       "revision": 1,
-      "digest": "4b058ead3f1605c573ad29b1b4d6d43c15ecc88a7318e0510e3184f4fa6c6eab"
+      "digest": "f1df9fbe752d2da4b488e0d20d1f85b8a89665b1cef09a4866a734feecd7d728"
     },
     "FR-CLI-009": {
       "revision": 1,
-      "digest": "dc3f17d1629c50f906ce1f923e3dd028c43cebf5b3592a28b1b2bc7e215f0e2b"
+      "digest": "0f9814c5b05cee496588d9988736ba255aa254036f8ed478ec634597a6a79f8b"
     },
     "FR-COMMIT-002": {
       "revision": 1,
@@ -75,7 +75,7 @@
     },
     "FR-CONN-004": {
       "revision": 1,
-      "digest": "00e8bcfaad028e190a5c2ab8c3ee37eb84212b5514a992fbcf64b485b4dee0f1"
+      "digest": "bf8a3e191bc248168bd450905003dda5662903971ce74ce8834c2d30217144b2"
     },
     "FR-CORE-001": {
       "revision": 1,
@@ -175,7 +175,7 @@
     },
     "FR-SPARK-001": {
       "revision": 1,
-      "digest": "b0a64d0fdf3332e82d59fe9449aa92584980643fc086198fe625d86a9272e09b"
+      "digest": "3806cd2e41c795ebdb6d3e39aa4fc732f493cfae25af63d75dc14dee539a4e5a"
     },
     "FR-SQL-001": {
       "revision": 1,
@@ -195,7 +195,7 @@
     },
     "FR-SQL-006": {
       "revision": 1,
-      "digest": "ca52736858657df98978924f93e38a03566750d3fd796035c7b3be0ea8890479"
+      "digest": "93219f00c3f7c0f649850af776b0980a531f90fcc62145739be86f8be51a0e87"
     },
     "FR-SYNC-001": {
       "revision": 1,
@@ -219,7 +219,7 @@
     },
     "NFR-PERF-004": {
       "revision": 1,
-      "digest": "6ccf17d68cd4d8c04686c5905bb1c8e27166e981a964107aed09f47ed53f0cfb"
+      "digest": "68a1ae54b20c25156d1c6fd13f167e41ee124f4c4669e35cbb04830e1843a143"
     },
     "NFR-REC-001": {
       "revision": 1,
@@ -1223,11 +1223,11 @@
     },
     "TDS-BUILD-003": {
       "revision": 1,
-      "digest": "5f4081736e7ae970c165e741581fa52bffbff914ef93701d05ceeb17e6947661"
+      "digest": "201661e97bed387b96e54c9c19ac4784b377d7a797bbc913228d41a5700f6e52"
     },
     "TDS-BUILD-004": {
       "revision": 1,
-      "digest": "4d3af207c2554bd9089db7994d1486d3a5bc6e5ac8ee03ca9604379ce89af3c0"
+      "digest": "02968a03883c3d64c6ee3be2d36256ffadf2cf206bce6d4c587240b6d9662053"
     },
     "TDS-CLI-001": {
       "revision": 1,
@@ -1251,19 +1251,19 @@
     },
     "TDS-CLI-006": {
       "revision": 1,
-      "digest": "baafe9f224022b34fd8e1a32e9200b1b9bb9c568caba34b55a4455c16f2547ca"
+      "digest": "22cc5e115d2f9dffe84ab4bf0e72227972b33d4e3625e6d9bdcb02e0c5f3fc0a"
     },
     "TDS-CLI-007": {
       "revision": 1,
-      "digest": "4a5fa9a12d1f9c5bb27239259cc1a2288ced7e55c45a09746c7b367fb12fd1db"
+      "digest": "854473a852ee6371ccbef5784a04d203a58a2179e91a692d101b125d07d54242"
     },
     "TDS-CLI-008": {
       "revision": 1,
-      "digest": "5d6151d8c7a56a79984a349db943ef2110f25845014a0123e1de602eff6a7ad8"
+      "digest": "9f2f0cf1b86c45e192a96f6b1b983c50960312a33f6f98a7b1b02868f7bfb958"
     },
     "TDS-CLI-009": {
       "revision": 1,
-      "digest": "3ae09de53966d917f4bc9928c1bc9d5fcdfe7f9664170a9ca3a2172517154d1d"
+      "digest": "f972d24526a0205f5b2095c3cc7eddf99707478fcc91951ebfe0cd6257947025"
     },
     "TDS-COMMIT-001": {
       "revision": 1,
@@ -1283,11 +1283,11 @@
     },
     "TDS-CONN-003": {
       "revision": 1,
-      "digest": "eb4587e539a8bd1ece47c45412745686487d51d4c33b198ea39329af7a05c752"
+      "digest": "f9d77403cd135519a117f566d5656a0d63528ae953ceaf8880242b3f8f711096"
     },
     "TDS-CONN-004": {
       "revision": 1,
-      "digest": "c20899f2388a1771612badda9ba8f3117944243edc625b65ab3dd2ef72b3e0c3"
+      "digest": "b1007db1d7cd9469147c9084d6932c7b44f7b157127600eef6beb0cdb74c0a72"
     },
     "TDS-CORE-001": {
       "revision": 1,
@@ -1327,11 +1327,11 @@
     },
     "TDS-DOC-009": {
       "revision": 1,
-      "digest": "51c5451c9092782644ad083b7aaf7270a8c359a3652be2f5bc76e0618f44e754"
+      "digest": "edd73b9a11ef471f9744a23cf6916c327bc41497863fa869df67ff0a9979a3ee"
     },
     "TDS-DOC-010": {
       "revision": 1,
-      "digest": "c52d36d275b304751ba03040901f5c1d54813733a98da2b30c6df9e0edd7c34d"
+      "digest": "5c9efbeb9626ceccd4760f923b046c3a7ab929f981feabe24960dae10f8694ff"
     },
     "TDS-JDBC-001": {
       "revision": 1,
@@ -1367,7 +1367,7 @@
     },
     "TDS-PERF-002": {
       "revision": 1,
-      "digest": "e7c21393f79b172d71812033b6edf51055165a71987ad2dbe2fda4fc83aa3d48"
+      "digest": "74264c048df1f96299975528c0aada8c7af0baa70511b5a1fde2deb5319951fa"
     },
     "TDS-RELEASE-001": {
       "revision": 1,
@@ -1395,11 +1395,11 @@
     },
     "TDS-SPARK-003": {
       "revision": 1,
-      "digest": "dbf5f8d542d61f65f92158fbcb7bddec2f09bad7c3d86075c3a3a7163b9e926e"
+      "digest": "f915f310a52361e5461dbc979a32b3c7f3991f27010a1e1a7ee246446779e3a7"
     },
     "TDS-SPARK-004": {
       "revision": 1,
-      "digest": "2b48964fe385b68f24cf9ea59f566d62f579267e94cfebb22c380de1642c4fc6"
+      "digest": "dd8f61ad8c57213d4638ddf09e7bce433a49b1937d24de3f54386db7cd09cbf2"
     },
     "TDS-SQL-001": {
       "revision": 1,
@@ -1415,7 +1415,7 @@
     },
     "TDS-SQL-004": {
       "revision": 1,
-      "digest": "a4849259c1a60d5569f52d7135995c67a24487a99c0d8ed20d3dd91be3fcbc89"
+      "digest": "5f55d24a8ba4401bf7c4d4227083adaf8b0196ecc06839816eed3ad8ce0c72d1"
     },
     "TDS-TEST-001": {
       "revision": 1,
@@ -1423,11 +1423,11 @@
     },
     "TDS-TEST-002": {
       "revision": 1,
-      "digest": "e140db3ef61168d5d329509ec76e24b11840190533366368b088fb010b28d8ef"
+      "digest": "3183ca04b3b081008fe2fc1bf8f1e0473dcd33aeb84bbec2d0fa897d8bb73fe7"
     },
     "TDS-TEST-003": {
       "revision": 1,
-      "digest": "04245ba23ab204909f3262f35171a7a898148dbf75fc32286a4b3d0b03afc32f"
+      "digest": "8db3e89081697de573110cc59b5ae5e508e2e806a0f15be318880c8fc25820ce"
     },
     "TR-BUILD-001": {
       "revision": 1,
@@ -1443,11 +1443,11 @@
     },
     "TR-BUILD-004": {
       "revision": 1,
-      "digest": "8cdbc55be50603ecfb438322ac0d76423083405d6831439943c1f9153772a1ce"
+      "digest": "14e2b9676e0693176fc3e3cc852df11e2ee6e9072bafdf0142f6701fc56afe2d"
     },
     "TR-BUILD-005": {
       "revision": 1,
-      "digest": "81fe2864087642343014e4a32ffd48de9b8f4558f1bcccff9d9bb08b0a8150ff"
+      "digest": "22ef4f9ea0a59278453aa7351eb41898152d69617e90b496f8e5b4968f0406e1"
     },
     "TR-CONN-001": {
       "revision": 1,
@@ -1459,7 +1459,7 @@
     },
     "TR-CONN-003": {
       "revision": 1,
-      "digest": "45f1828be95e9de383879d569f67375efeaae2d625e5f10d9bad6caacdec0d8a"
+      "digest": "cd7db7d64f5af027fc393e32d37d16a5405c9f11f9fa8d19e10eed28b61284b1"
     },
     "TR-DOC-001": {
       "revision": 1,
@@ -1495,11 +1495,11 @@
     },
     "TR-DOC-009": {
       "revision": 1,
-      "digest": "744d7642a7b6389797cc07b2ac1302066e059ecd2abae791a8aec53691bce6dd"
+      "digest": "68ea99db33eae011af24c91415d8fc5d42e47b94a743bec564e32374a752292b"
     },
     "TR-DOC-010": {
       "revision": 1,
-      "digest": "885973a958b4fe1d8b1a4f5ad492e2e542630926195eea49596aa9aebfaf84af"
+      "digest": "805296798a80d3c3654f45a0f1c51a3ae2d49abf7b8f7511656df53967934494"
     },
     "TR-JDBC-001": {
       "revision": 1,
@@ -1543,7 +1543,7 @@
     },
     "TR-SPARK-005": {
       "revision": 1,
-      "digest": "b8b21b2777136ba55599c10f816536e504f007b1190a79fa029bc437abb02de3"
+      "digest": "ca989cc4ef8a55babd202ba41c1b96de9abe7d955b8f79119460843897b02196"
     },
     "TR-TEST-001": {
       "revision": 1,
@@ -1559,11 +1559,11 @@
     },
     "TR-TEST-004": {
       "revision": 1,
-      "digest": "c3f7b68325beff092d1c4b49e91cb181e1bc631b6b6f2eb84e9a627ad18568e4"
+      "digest": "fcfbcb05d58be69d689674cb7b44d4f1480adbe76e0373623629798412e7a7bc"
     },
     "TR-TEST-005": {
       "revision": 1,
-      "digest": "c5ade15876ee2f05e950a6f1373d4d4f48b3a6931ced7902df9a15977c049ca4"
+      "digest": "c900e6eb704af3788808884333d1f21e6bcfe384e98cd51ba2a3a09260f42b02"
     }
   }
 }

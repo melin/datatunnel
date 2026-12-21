@@ -6,7 +6,7 @@ title: Java CLI 与历史调度协议
 domain: CLI
 revision: 1
 targetVersion: 5.0.0
-status: REVIEWING
+status: APPROVED
 requirements:
 - FR-CLI-006
 references:

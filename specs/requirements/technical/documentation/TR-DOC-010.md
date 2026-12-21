@@ -7,7 +7,7 @@ domain: DOC
 revision: 1
 targetVersion: 5.0.0
 feature: FEAT-DOC
-approvalStatus: REVIEWING
+approvalStatus: APPROVED
 priority: P0
 origin: NEW
 sources:

@@ -6,7 +6,7 @@ title: 外置 Spark 校验与提交
 domain: SPARK
 revision: 1
 targetVersion: 5.0.0
-status: REVIEWING
+status: APPROVED
 requirements:
 - TR-SPARK-005
 references:

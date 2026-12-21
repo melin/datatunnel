@@ -6,7 +6,7 @@ title: 五分钟用户入口
 domain: DOC
 revision: 1
 targetVersion: 5.0.0
-status: REVIEWING
+status: APPROVED
 requirements:
 - TR-DOC-009
 references:
