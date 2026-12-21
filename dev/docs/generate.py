@@ -153,12 +153,20 @@ def pages():
         status = packages.get(name, ["—", "—"])
         label = " / ".join(sorted(directions, reverse=True)) if name != "feishu" else "注册异常"
         matrix.append(f"| [{name}]({name}.md) | {label} | {status[0]} | {status[1]} |")
-        blocks = [f"**3.5**　{status[0]}\n\n**4.1**　{status[1]}"]
-        for direction in sorted(directions, reverse=True):
+        facts = (f"## 版本\n\nSpark 3.5 / Scala 2.12 · {status[0]}\n\n"
+                 f"Spark 4.1 / Scala 2.13 · {status[1]}\n\n## 方向\n\n{label}")
+        page = replace(path.read_text(), "service", facts)
+        blocks = []
+        for direction in ("source", "sink"):
+            blocks.append("## " + direction.title())
+            if direction not in directions or name == "feishu":
+                blocks.append("注册异常，当前阻塞。" if name == "feishu" else "此服务未注册该方向。")
+                continue
+            blocks.append("校验列取自字段注解，初值取自声明。")
             for module, impl in directions[direction]:
                 bean = option_class(index, impl)
                 blocks += [f"### {direction.upper()} · {module}", table(index, bean)]
-        output[path] = replace(path.read_text(), "options", "\n\n".join(blocks))
+        output[path] = replace(page, "options", "\n\n".join(blocks))
     path = PAGES / "README.md"
     output[path] = replace(path.read_text(), "matrix", "\n".join(matrix))
     for path in [ROOT / "README.md", *sorted(DOCS.rglob("*.md"))]:

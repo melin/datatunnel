@@ -29,6 +29,7 @@
 [目录](deployment/README.md)
 
 - [部署配置核对](deployment/configuration.md)
+- [并排升级与回退](deployment/upgrade.md)
 - [安装与发现插件](deployment/connector-installation.md)
 - [离线依赖准备](deployment/dependencies.md)
 - [Kubernetes 部署参考](deployment/kubernetes.md)

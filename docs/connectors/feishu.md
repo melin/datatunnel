@@ -2,46 +2,70 @@
 
 [DataTunnel](../../README.md) › [手册](../README.md) › 飞书
 
+## 简介
+
 http 模块在 SINK 文件中登记了 Source 类，当前不提供可执行读写示例。请勿向此组合注入应用凭据。
 
-## 安装与能力
+<!-- GENERATED:service:BEGIN -->
+## 版本
 
-服务名 `feishu`，模块 [http](../../connectors/http/pom.xml)。先按[插件安装](../deployment/connector-installation.md)核对运行线与方向。模块声明的依赖包括 `com.larksuite.oapi:oapi-sdk:2.7.2`、`com.aliyun:dingtalk:2.2.53`。
+Spark 3.5 / Scala 2.12 · —
 
-## 最小示例
+Spark 4.1 / Scala 2.13 · —
+
+## 方向
+
+注册异常
+<!-- GENERATED:service:END -->
+
+## 安装
+
+服务名 `feishu`，模块 [http](../../connectors/http/pom.xml)。先按[插件安装](../deployment/connector-installation.md)核对运行线与方向。
+
+## 依赖
+
+模块声明的依赖包括 `com.larksuite.oapi:oapi-sdk:2.7.2`、`com.aliyun:dingtalk:2.2.53`。
+
+## 驱动
+
+检查插件私有依赖。缺类时先核对模块版本，避免向 Spark 全局目录复制依赖。
+
+<!-- GENERATED:options:BEGIN -->
+## Source
+
+注册异常，当前阻塞。
+
+## Sink
+
+注册异常，当前阻塞。
+<!-- GENERATED:options:END -->
+
+## 类型
+
+注册异常修复前暂停实测。
+
+## 示例
 
 当前阻塞。仅运行 `bin/datatunnel plugins list` 核实安装状态。
 
-## 数据核对与常见问题
+## 性能
+
+注册异常修复前暂停实测。
+
+## 安全
+
+只授予所需方向的最小权限。使用凭据引用，日志和样本结果须脱敏。
+
+## FAQ
 
 下列字段只用于定位源码。恢复前需修正注册方向、核实表格权限并验证分页和限流。
 
 先在隔离环境核对输出。 找不到服务时按[矩阵](README.md)检查方向和依赖。
 
-## 方向与参数
+## 验证
 
-以下为[包发现快照与字段约定](README.md)，校验列反映字段注解，初值取自声明。
-
-<!-- GENERATED:options:BEGIN -->
-**3.5**　—
-
-**4.1**　—
-
-### SINK · http
-
-[FeiShuDataTunnelSourceOption](../../connectors/http/src/main/java/com/superior/datatunnel/plugin/http/feishu/FeiShuDataTunnelSourceOption.java)
-
-| 参数 | 类型 | 校验 | 初值 | 取值与用途 |
-| --- | --- | --- | --- | --- |
-| `sourceTempView` | `String` | 按场景 | `—` | 供 TRANSFORM 查询的临时视图，如 raw_orders |
-| `columns` | `String[]` | 非空 | `new String[] {"*"}` | 有序列名数组，例如 ['id','amount']。星号选择全部列 |
-| `properties` | `Map<String, String>` | 按场景 | `Maps.newHashMap()` | properties. 前缀的扩展配置，按驱动核实 |
-| `appId` | `String` | 按场景 | `—` | 应用标识引用 |
-| `appSecret` | `String` | 按场景 | `—` | 应用密钥引用 |
-| `spreadsheetToken` | `String` | 按场景 | `—` | 真实的表格 Token |
-| `sheetId` | `String` | 按场景 | `—` | 工作表 ID |
-<!-- GENERATED:options:END -->
+对照[连接器矩阵](README.md)和本机 `bin/datatunnel plugins list` 的方向及状态。上方版本信息来自构件发现快照，未实测的版本与环境组合均未认证。当前注册阻塞，禁止提交。
 
 ---
 
-[连接器](../connectors/README.md) · [故障排查](../user-guide/troubleshooting.md)
+[连接器](README.md) · [故障排查](../user-guide/troubleshooting.md)

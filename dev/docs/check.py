@@ -11,6 +11,12 @@ SECRET = re.compile(
 LINK = re.compile(r"!?\[[^\]\n]*\]\(([^)\s]+)(?:\s+[^)]*)?\)")
 
 
+def sections(name, text):
+    expected = "简介 版本 方向 安装 依赖 驱动 Source Sink 类型 示例 性能 安全 FAQ 验证".split()
+    if re.findall(r"^## (.+)$", text, re.M) != expected:
+        raise ValueError(f"invalid service sections {name}")
+
+
 def safe(text):
     for value in SECRET.findall(text):
         if not re.fullmatch(r"\$\{[\w.]+\}", value):
@@ -76,6 +82,7 @@ def check():
         raise ValueError("service pages differ from SPI")
     for name, directions in registered.items():
         body = files[PAGES / (name + ".md")]
+        sections(name, body)
         for direction in directions:
             if name == "feishu" and "注册" in body and "阻塞" in body:
                 continue

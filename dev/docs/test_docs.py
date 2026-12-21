@@ -2,12 +2,19 @@ import json
 import re
 import unittest
 
-from check import links, safe, unique, validate
+from check import sections, links, safe, unique, validate
 from extract import fields, sources
 from generate import ROOT, replace, services, snapshot, snippet
 
 
 class Documentation(unittest.TestCase):
+    def test_sections(self):
+        for name in services():
+            text = (ROOT / f"docs/connectors/{name}.md").read_text()
+            sections(name, text)
+            with self.assertRaises(ValueError):
+                sections(name, text.replace("## 验证", "## 示例"))
+
     def test_links(self):
         path = ROOT / "README.md"
         self.assertEqual(links(path, "[a](#datatunnel)"), 1)

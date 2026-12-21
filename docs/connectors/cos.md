@@ -2,13 +2,100 @@
 
 [DataTunnel](../../README.md) › [手册](../README.md) › 腾讯云 COS
 
+## 简介
+
 本服务走 S3 兼容入口，先核对兼容端点、地域和完整桶名，使用 s3a 路径。
 
-## 安装与能力
+<!-- GENERATED:service:BEGIN -->
+## 版本
 
-服务名 `cos`，模块 [s3](../../connectors/s3/pom.xml)。先按[插件安装](../deployment/connector-installation.md)核对运行线与方向。外部运行库按模块 POM 和安装清单核对。
+Spark 3.5 / Scala 2.12 · READ (DISCOVERED) / WRITE (DISCOVERED)
 
-## 最小示例
+Spark 4.1 / Scala 2.13 · READ (DISCOVERED) / WRITE (DISCOVERED)
+
+## 方向
+
+source / sink
+<!-- GENERATED:service:END -->
+
+## 安装
+
+服务名 `cos`，模块 [s3](../../connectors/s3/pom.xml)。先按[插件安装](../deployment/connector-installation.md)核对运行线与方向。
+
+## 依赖
+
+外部运行库按模块 POM 和安装清单核对。
+
+## 驱动
+
+检查插件私有依赖。缺类时先核对模块版本，避免向 Spark 全局目录复制依赖。
+
+<!-- GENERATED:options:BEGIN -->
+## Source
+
+校验列取自字段注解，初值取自声明。
+
+### SOURCE · s3
+
+[S3DataTunnelSourceOption](../../connectors/s3/src/main/java/com/superior/datatunnel/plugin/s3/S3DataTunnelSourceOption.java)
+
+| 参数 | 类型 | 校验 | 初值 | 取值与用途 |
+| --- | --- | --- | --- | --- |
+| `sourceTempView` | `String` | 按场景 | `—` | 供 TRANSFORM 查询的临时视图，如 raw_orders |
+| `properties` | `Map<String, String>` | 按场景 | `Maps.newHashMap()` | properties. 前缀的扩展配置，按驱动核实 |
+| `endpoint` | `String` | 按场景 | `—` | 服务端点，包含正确协议与区域 |
+| `region` | `String` | 按场景 | `—` | 服务区域标识 |
+| `accessKey` | `String` | 按场景 | `—` | 访问标识引用 |
+| `secretKey` | `String` | 按场景 | `—` | 访问密钥引用 |
+| `fsClientImpl` | `String` | 按场景 | `—` | 文件系统客户端实现类全名 |
+| `sslEnabled` | `boolean` | 按场景 | `false` | 是否启用 TLS |
+| `connectionTimeout` | `int` | 按场景 | `600000` | 连接超时时间，核对客户端单位 |
+| `format` | `FileFormat` | 非空 | `—` | 文件格式，例如 PARQUET。Kafka 使用 text 或 json |
+| `sep` | `String` | 按场景 | `","` | csv 字段分隔符 |
+| `encoding` | `String` | 按场景 | `"UTF-8"` | csv 文件编码 |
+| `header` | `boolean` | 按场景 | `true` | csv 文件，第一行是否为字段名 |
+| `lineSep` | `String` | 按场景 | `—` | text 文件，行分隔符 |
+| `timestampFormat` | `String` | 按场景 | `"yyyy-MM-dd HH:mm:ss[.SSS]"` | 时间戳解析或格式化模式 |
+| `columns` | `String[]` | 非空 | `new String[] {"*"}` | 有序列名数组，例如 ['id','amount']。星号选择全部列 |
+| `paths` | `String[]` | 非空 | `—` | 输入路径数组，至少一个有效路径 |
+
+## Sink
+
+校验列取自字段注解，初值取自声明。
+
+### SINK · s3
+
+[S3DataTunnelSinkOption](../../connectors/s3/src/main/java/com/superior/datatunnel/plugin/s3/S3DataTunnelSinkOption.java)
+
+| 参数 | 类型 | 校验 | 初值 | 取值与用途 |
+| --- | --- | --- | --- | --- |
+| `sourceTempView` | `String` | 按场景 | `—` | 供 TRANSFORM 查询的临时视图，如 raw_orders |
+| `properties` | `Map<String, String>` | 按场景 | `Maps.newHashMap()` | properties. 前缀的扩展配置，按驱动核实 |
+| `endpoint` | `String` | 按场景 | `—` | 服务端点，包含正确协议与区域 |
+| `region` | `String` | 按场景 | `—` | 服务区域标识 |
+| `accessKey` | `String` | 按场景 | `—` | 访问标识引用 |
+| `secretKey` | `String` | 按场景 | `—` | 访问密钥引用 |
+| `fsClientImpl` | `String` | 按场景 | `—` | 文件系统客户端实现类全名 |
+| `sslEnabled` | `boolean` | 按场景 | `false` | 是否启用 TLS |
+| `connectionTimeout` | `int` | 按场景 | `600000` | 连接超时时间，核对客户端单位 |
+| `format` | `FileFormat` | 非空 | `—` | 文件格式，例如 PARQUET。Kafka 使用 text 或 json |
+| `sep` | `String` | 按场景 | `","` | csv 字段分隔符 |
+| `encoding` | `String` | 按场景 | `"UTF-8"` | csv 文件编码 |
+| `header` | `boolean` | 按场景 | `true` | csv 文件，第一行是否为字段名 |
+| `lineSep` | `String` | 按场景 | `—` | text 文件，行分隔符 |
+| `timestampFormat` | `String` | 按场景 | `"yyyy-MM-dd HH:mm:ss[.SSS]"` | 时间戳解析或格式化模式 |
+| `columns` | `String[]` | 非空 | `new String[] {"*"}` | 有序列名数组，例如 ['id','amount']。星号选择全部列 |
+| `compression` | `Compression` | 按场景 | `—` | 文件压缩，不同文件格式, 支持压缩算法有差异，请参考spark 官方文档 |
+| `writeMode` | `WriteMode` | 非空 | `WriteMode.APPEND` | 数据写入模式 |
+| `path` | `String` | 非空 | `—` | 隔离输出路径 |
+| `fileCount` | `Integer` | 按场景 | `—` | 输出文件数量 |
+<!-- GENERATED:options:END -->
+
+## 类型
+
+用同一份样本检查文件编码、空字段、分隔符及日期解析，列式文件另核对物理类型。
+
+## 示例
 
 使用 [Connector SQL](../sql/connector-sql.md)。下列语句已解析，外部资源需自行配置。先在隔离环境替换占位符，禁止记录展开后的密钥。
 
@@ -60,73 +147,24 @@ SINK('cos') OPTIONS (
 ```
 <!-- GENERATED:examples/sql/cos/sink.sql:END -->
 
-## 数据核对与常见问题
+## 性能
+
+记录文件数、平均文件大小和列表耗时，先排查小文件再增加并发。
+
+## 安全
+
+只授予所需方向的最小权限。使用凭据引用，日志和样本结果须脱敏。
+
+## FAQ
 
 控制并行上传，按对象清单回读核对小数精度。请求被拒时先核对区域与签名配置。
 
 出现超时或部分成功时先冻结调度，按[恢复步骤](../user-guide/synchronization.md)对账。 找不到服务时按[矩阵](README.md)检查方向和依赖。
 
-## 方向与参数
+## 验证
 
-以下为[包发现快照与字段约定](README.md)，校验列反映字段注解，初值取自声明。
-
-<!-- GENERATED:options:BEGIN -->
-**3.5**　READ (DISCOVERED) / WRITE (DISCOVERED)
-
-**4.1**　READ (DISCOVERED) / WRITE (DISCOVERED)
-
-### SOURCE · s3
-
-[S3DataTunnelSourceOption](../../connectors/s3/src/main/java/com/superior/datatunnel/plugin/s3/S3DataTunnelSourceOption.java)
-
-| 参数 | 类型 | 校验 | 初值 | 取值与用途 |
-| --- | --- | --- | --- | --- |
-| `sourceTempView` | `String` | 按场景 | `—` | 供 TRANSFORM 查询的临时视图，如 raw_orders |
-| `properties` | `Map<String, String>` | 按场景 | `Maps.newHashMap()` | properties. 前缀的扩展配置，按驱动核实 |
-| `endpoint` | `String` | 按场景 | `—` | 服务端点，包含正确协议与区域 |
-| `region` | `String` | 按场景 | `—` | 服务区域标识 |
-| `accessKey` | `String` | 按场景 | `—` | 访问标识引用 |
-| `secretKey` | `String` | 按场景 | `—` | 访问密钥引用 |
-| `fsClientImpl` | `String` | 按场景 | `—` | 文件系统客户端实现类全名 |
-| `sslEnabled` | `boolean` | 按场景 | `false` | 是否启用 TLS |
-| `connectionTimeout` | `int` | 按场景 | `600000` | 连接超时时间，核对客户端单位 |
-| `format` | `FileFormat` | 非空 | `—` | 文件格式，例如 PARQUET。Kafka 使用 text 或 json |
-| `sep` | `String` | 按场景 | `","` | csv 字段分隔符 |
-| `encoding` | `String` | 按场景 | `"UTF-8"` | csv 文件编码 |
-| `header` | `boolean` | 按场景 | `true` | csv 文件，第一行是否为字段名 |
-| `lineSep` | `String` | 按场景 | `—` | text 文件，行分隔符 |
-| `timestampFormat` | `String` | 按场景 | `"yyyy-MM-dd HH:mm:ss[.SSS]"` | 时间戳解析或格式化模式 |
-| `columns` | `String[]` | 非空 | `new String[] {"*"}` | 有序列名数组，例如 ['id','amount']。星号选择全部列 |
-| `paths` | `String[]` | 非空 | `—` | 输入路径数组，至少一个有效路径 |
-
-### SINK · s3
-
-[S3DataTunnelSinkOption](../../connectors/s3/src/main/java/com/superior/datatunnel/plugin/s3/S3DataTunnelSinkOption.java)
-
-| 参数 | 类型 | 校验 | 初值 | 取值与用途 |
-| --- | --- | --- | --- | --- |
-| `sourceTempView` | `String` | 按场景 | `—` | 供 TRANSFORM 查询的临时视图，如 raw_orders |
-| `properties` | `Map<String, String>` | 按场景 | `Maps.newHashMap()` | properties. 前缀的扩展配置，按驱动核实 |
-| `endpoint` | `String` | 按场景 | `—` | 服务端点，包含正确协议与区域 |
-| `region` | `String` | 按场景 | `—` | 服务区域标识 |
-| `accessKey` | `String` | 按场景 | `—` | 访问标识引用 |
-| `secretKey` | `String` | 按场景 | `—` | 访问密钥引用 |
-| `fsClientImpl` | `String` | 按场景 | `—` | 文件系统客户端实现类全名 |
-| `sslEnabled` | `boolean` | 按场景 | `false` | 是否启用 TLS |
-| `connectionTimeout` | `int` | 按场景 | `600000` | 连接超时时间，核对客户端单位 |
-| `format` | `FileFormat` | 非空 | `—` | 文件格式，例如 PARQUET。Kafka 使用 text 或 json |
-| `sep` | `String` | 按场景 | `","` | csv 字段分隔符 |
-| `encoding` | `String` | 按场景 | `"UTF-8"` | csv 文件编码 |
-| `header` | `boolean` | 按场景 | `true` | csv 文件，第一行是否为字段名 |
-| `lineSep` | `String` | 按场景 | `—` | text 文件，行分隔符 |
-| `timestampFormat` | `String` | 按场景 | `"yyyy-MM-dd HH:mm:ss[.SSS]"` | 时间戳解析或格式化模式 |
-| `columns` | `String[]` | 非空 | `new String[] {"*"}` | 有序列名数组，例如 ['id','amount']。星号选择全部列 |
-| `compression` | `Compression` | 按场景 | `—` | 文件压缩，不同文件格式, 支持压缩算法有差异，请参考spark 官方文档 |
-| `writeMode` | `WriteMode` | 非空 | `WriteMode.APPEND` | 数据写入模式 |
-| `path` | `String` | 非空 | `—` | 隔离输出路径 |
-| `fileCount` | `Integer` | 按场景 | `—` | 输出文件数量 |
-<!-- GENERATED:options:END -->
+对照[连接器矩阵](README.md)和本机 `bin/datatunnel plugins list` 的方向及状态。上方版本信息来自构件发现快照，未实测的版本与环境组合均未认证。先用隔离样本核对行数、空值和关键字段，再扩大范围。
 
 ---
 
-[连接器](../connectors/README.md) · [故障排查](../user-guide/troubleshooting.md)
+[连接器](README.md) · [故障排查](../user-guide/troubleshooting.md)
