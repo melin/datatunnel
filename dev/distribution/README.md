@@ -27,3 +27,9 @@ bash dev/distribution/spark-probe.sh "$NEW"
 ```
 
 使用另一个已预热两线依赖的临时检出运行 `bash dev/distribution/offline.sh`，核对原地切线。上述检查只提供研发验证，不授权发布或宣称集群、外部数据库已通过。
+
+## D2-C 证据
+
+运行容器在每个检查成功后写入独立记录。最后一项由 strace 审计通过后写入。每条记录绑定 revision、Spark 线、实际 JDK 主版本、标准包 SHA256、用例和状态。汇总端独立下载两份构建包，核对包内版本、实际字节和四组各七条记录。缺失、重复、额外、失败、陈旧或错配均不输出 verified。README 变动走完整矩阵，merge-gate 同时要求 Spark、候选和标准包各自的任务与证据成功。
+
+本机可用 `bash dev/distribution/standalone.sh HOME HIVE_ZIP VERSION` 启动临时 Master 与 Worker，使用 SPARK_HOME 和 JAVA_HOME 选择运行线。YARN 控制测试使用替身，真实队列、外部连接器和性能基准独立验收。汇总脚本只在开发机和 CI 宿主运行，使用者不需安装解释器。

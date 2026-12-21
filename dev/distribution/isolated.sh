@@ -18,14 +18,25 @@ case "$1" in
     test ! -e /src && test ! -e "$HOME/.m2"
     test ! -e /input/pom.xml
     cd /input
+    jdk=$(java -XshowSettings:properties -version 2>&1 | awk '/java.specification.version =/ {print $3}')
+    digest=$(sha256sum datatunnel-*.tar.gz | cut -d' ' -f1)
+    printf '%s %s %s %s' "$(cat revision)" "$2" "$jdk" "$digest" > /proof/identity
+    record() { printf '%s %s success\n' "$(cat /proof/identity)" "$1" >> /proof/cases; }
     sha256sum -c datatunnel-*.tar.gz.sha256
+    record checksum
     export SPARK_HOME=/spark
     bash first-run.sh /input README.md
+    record first-run
     bash smoke.sh /input/datatunnel-*.tar.gz /input/h2.jar
+    record smoke
     tmp=$(mktemp -d)
     tar -xzf /input/datatunnel-*.tar.gz -C "$tmp"
     bash /checks/isolation.sh "$tmp"/datatunnel-*
+    record isolation
     bash /checks/sql-check.sh "$tmp"/datatunnel-*/bin/datatunnel
+    record sql-check
+    bash /checks/yarn-control.sh "$tmp"/datatunnel-*/bin/datatunnel
+    record yarn-control
     ;;
   *) exit 2 ;;
 esac
