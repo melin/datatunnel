@@ -540,3 +540,424 @@ DOC8:
   kind: 管理决策
   reference: docs/planning/documentation-decisions.md#L14
   title: 研发文档同步
+D2R1Q01:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L7
+  title: 用户源码构建、安装、使用、诊断全过程无直接或间接 Python 依赖
+D2R1Q02:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L8
+  title: 内部 FRS、钩子、CI、文档生成与发布审计可用 Python 3.11
+D2R1Q03:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L9
+  title: 推荐 ./mvnw clean package -Pspark-3.5 或 -Pspark-4.1
+D2R1Q04:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L10
+  title: tar.gz 解压即用，外置 Spark 与受许可限制依赖，无 install.py
+D2R1Q05:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L11
+  title: 薄 Shell 启动 Java CLI，保留 version、doctor、plugins list、validate、explain、run
+D2R1Q06:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L12
+  title: 文档优先级为 Spark SQL、CLI、spark-submit、SDK
+D2R1Q07:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L13
+  title: Linux/macOS 仅要求 JDK、Spark、Bash、Wrapper，无需预装 Maven、Scala、Node、Docker、jq 或
+    Python
+D2R1Q08:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L14
+  title: 用户路径与开发规划分离，不要求执行研发治理及文档测试
+D2R1Q09:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L15
+  title: 独立无 Python 门禁覆盖双线构建、CLI、插件、SQL、H2，失败阻止合并
+D2R1Q10:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L16
+  title: 需求正式登记，早期代号 D1.1 由 D2 取代
+D2R2Q01:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L17
+  title: 标准 Maven package 直接生成运行包，无额外打包脚本
+D2R2Q02:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L18
+  title: 默认 spark-3.5
+D2R2Q03:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L19
+  title: 支持合规系统 Maven，Enforcer 拒绝错误工具版本
+D2R2Q04:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L20
+  title: package -DskipTests 可用，verify 全量，install 支持 SDK，不依赖 Surefire 报告
+D2R2Q05:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L21
+  title: 复用 assembly，新增独立 Java cli 模块
+D2R2Q06:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L22
+  title: datatunnel-5.0.0-SNAPSHOT-spark-3.5_2.12.tar.gz 和 4.1_2.13 同构命名，清单写补丁版本
+D2R2Q07:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L23
+  title: 外置 SPARK_HOME、Spark、Scala、Hadoop 与 JDK，识别 JAVA_HOME、DATATUNNEL_HOME 和 PATH
+D2R2Q08:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L24
+  title: 每线一个标准包，另有插件和 SDK JAR/POM，不分 full/lite，无 Docker 前置
+D2R2Q09:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L25
+  title: 包含 bin/datatunnel、环境模板、conf、lib、connectors、drivers、examples、LICENSE、NOTICE、README、release.json、SHA256SUMS，支持只读安装和外部日志临时目录
+D2R2Q10:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L26
+  title: 按物理模块隔离私有 lib，别名共享
+D2R2Q11:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L27
+  title: 基础 JDBC、Hive/Spark、Log、HDFS、S3，Kafka、FTP、MongoDB、Redshift、湖仓、OLAP 等可选，按实测保留历史覆盖
+D2R2Q12:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L28
+  title: -pl connectors/kafka -am 独立 ZIP，带许可允许的私有依赖、描述、版本、校验值，排除 Core/Spark/Scala
+D2R2Q13:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L29
+  title: 外置驱动缺失或重复给出诊断，禁止自动下载
+D2R2Q14:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L30
+  title: SPI 发现，保留默认 JSON，显式人读格式，发现不等于 AVAILABLE
+D2R2Q15:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L31
+  title: Java 11 独立 CLI，复用 SDK 和 BatchCli
+D2R2Q16:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L32
+  title: 使用 Picocli
+D2R2Q17:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L33
+  title: Shell 到 Java 再到 Spark 子进程，保护标准输入、凭据和报告
+D2R2Q18:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L34
+  title: version、doctor、help、plugins list 不启动 SparkSession
+D2R2Q19:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L35
+  title: 保持 --sql-file/--config、--bindings、--profile、--param、JSON、退出码 0/2/3/4/5、inputDigest
+    的 Python json.dumps(sort_keys=True) 转义与空格，未知提交不重试
+D2R2Q20:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L36
+  title: 解压后 doctor 与 sql -f examples/sql/quick-start.sql 验证 id=1、金额 10.20
+D2R2Q21:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L37
+  title: sql -f/-e 覆盖原生、Connector、DistCp、Export，run 独立接受 JobSQL/JSON
+D2R2Q22:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L38
+  title: 示例顺序为 SQL→Log、转换、H2→H2、MySQL→Hive、Hive→S3
+D2R2Q23:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L39
+  title: 用户包排除测试库和研发脚本，内部验证包独立
+D2R3Q01:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L40
+  title: sql 支持文件、表达式及交互
+D2R3Q02:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L41
+  title: 同会话多语句，正确识别引号与注释内分号，首错停止，无全局回滚
+D2R3Q03:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L42
+  title: 原生 SQL 委托 Spark
+D2R3Q04:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L43
+  title: 参数、配置和环境变量分命名空间，缺失拒绝，敏感值仅走绑定
+D2R3Q05:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L44
+  title: table/json/csv/vertical、默认展示 100 行与截断 50 字符，--quiet 仅影响显示
+D2R3Q06:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L45
+  title: 使用官方 spark-submit
+D2R3Q07:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L46
+  title: local 优先，Standalone、YARN client P1，Kubernetes 参考 P2
+D2R3Q08:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L47
+  title: 支持 master、deploy-mode、queue、name、driver-memory、executor-memory、executor-cores、num-executors、conf、jars、files，保护入口类
+D2R3Q09:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L48
+  title: 默认 local[2]
+D2R3Q10:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L49
+  title: 支持直接 spark-submit、CLI、SDK 入口
+D2R3Q11:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L50
+  title: 独立插件加载与旧适配桥接，覆盖 Driver 和 Executor
+D2R3Q12:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L51
+  title: Java/Spark/Scala/Hadoop/API/SDK/日志父优先，私有依赖子优先，JDBC 驱动独立
+D2R3Q13:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L52
+  title: 生成 connector.json 并比对 SPI
+D2R3Q14:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L53
+  title: 离线 plugins list/info/install/verify/remove，安全解压、失败回退、不热替换
+D2R3Q15:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L54
+  title: 按需加载插件
+D2R3Q16:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L55
+  title: datatunnel-defaults.conf 使用 Java Properties，另有 env.sh、log4j2.properties、connections.json、dev/test/prod.json
+D2R3Q17:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L56
+  title: CLI 优先于指定属性文件、默认文件和内置值，--param 优先于 profile 与公共值，端点整体替换，同层重复拒绝
+D2R3Q18:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L57
+  title: --conf-dir 优先于 DATATUNNEL_CONF_DIR 和 conf，只读安装、日志和临时目录分离
+D2R3Q19:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L58
+  title: ${env.} 引用凭据，日志、UI、计划、argv 和 Executor 不泄露明文
+D2R3Q20:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L59
+  title: stdout 仅结果或 JSON，进度与日志走 stderr
+D2R3Q21:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L60
+  title: doctor --verbose --format json/table --connector 不连库，指定驱动缺失失败，其余可选项告警
+D2R3Q22:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L61
+  title: 保留 DT-ARG、DEP、RUN、COMMIT-UNKNOWN、UNKNOWN 分类并补充排查指引
+D2R3Q23:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L62
+  title: distribution.yml 隔离验证无 Python
+D2R3Q24:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L63
+  title: JDK 17 每线构建一次，3.5.8/2.12.18 跑 JDK 11/17，4.1.2/2.13.17 跑 17/21
+D2R3Q25:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L64
+  title: 全新环境回放文档，无源码研发工具和 Maven 缓存
+D2R3Q26:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L65
+  title: merge-gate 验证发行证据，缺失、跳过、取消、失败均阻断，README 命令变更触发全量
+D2R4Q01:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L66
+  title: 统一里程碑 D2，替代 D1.1 展示名
+D2R4Q02:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L67
+  title: 同线补丁经检查允许，未认证组合警告
+D2R4Q03:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L68
+  title: 默认 compatible，生产推荐 strict 精确版本；运行线、Scala 二进制、JDK、API、重复或变更的核心 ABI 不符拒绝
+D2R4Q04:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L69
+  title: 继承 HADOOP_CONF_DIR 与 YARN_CONF_DIR，Apache、CDH/CDP、EMR 不笼统承诺
+D2R4Q05:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L70
+  title: 官方组件锁定 SHA，用户驱动记录来源、版本、冲突并可选锁定
+D2R4Q06:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L71
+  title: JLine 3 历史与补全，非交互无横幅
+D2R4Q07:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L72
+  title: 多行和 HELP、EXIT、QUIT、CLEAR、HISTORY、SOURCE file.sql、SHOW CONNECTORS 仅限终端元命令
+D2R4Q08:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L73
+  title: 首期补全关键字、名称、连接器参数，后续元数据补全须超时与缓存
+D2R4Q09:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L74
+  title: 默认内存历史，显式启用 ~/.datatunnel/history，最多 1000 条，过滤敏感输入
+D2R4Q10:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L75
+  title: Ctrl+C 清空或取消 JobGroup，不回滚，Ctrl+D 退出
+D2R4Q11:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L76
+  title: 插件独立版本与兼容范围
+D2R4Q12:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L77
+  title: 多版本共存，active.json 单活，plugins activate/rollback/versions，运行任务固化快照
+D2R4Q13:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L78
+  title: 离线暂存、校验、加锁、原子切换，失败保留旧版本
+D2R4Q14:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L79
+  title: 兼容 Bee 与 ConnectorProvider SPI
+D2R4Q15:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L80
+  title: DATATUNNEL_CONNECTORS_DIR、DATATUNNEL_DRIVERS_DIR 和属性配置，重复拒绝
+D2R4Q16:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L81
+  title: 区分 Client 和 Cluster，提交成功不代表执行成功
+D2R4Q17:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L82
+  title: 资源清单配合 --jars、--files，双端核验
+D2R4Q18:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L83
+  title: status/cancel --application-id 仅开放可靠后端
+D2R4Q19:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L84
+  title: 不建设 Server、数据库或调度器
+D2R4Q20:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L85
+  title: Python CLI 仅保留旧协议测试夹具
+D2R4Q21:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L86
+  title: 新旧差分用独立数据库，仅屏蔽易变标识
+D2R4Q22:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L87
+  title: 并排安装，切换 current，核对提交和数据后回退
+D2R4Q23:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L88
+  title: D2.1 构建、.2 CLI、.3 Spark、.4 插件、.5 SQL、.6 配置、.7 集群、.8 门禁、.9 文档
+D2R4Q24:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L89
+  title: A 完成 .1/.2/.3 与部分 .6/.8/.9，B 完成 .4/.5/.6，C 收尾 .7/.8/.9
+D2R4Q25:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L90
+  title: 保持历史 SQL、JDBC、覆盖、提交重试、Kafka 普通消息、SDK 语义，不增加 CDC
+D2R5Q01:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L91
+  title: 构建命令指明 assembly/target/ 与 SHA 核验
+D2R5Q02:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L92
+  title: Central 优先，厂商仓库限定范围，支持 Nexus/Artifactory settings，固定版本
+D2R5Q03:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L93
+  title: 预热 Wrapper 与依赖后同镜像 -o 离线，不引入动态依赖
+D2R5Q04:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L94
+  title: 同树 3.5→4.1→3.5 清洁切换检查残留，CI 另有隔离构建
+D2R5Q05:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L95
+  title: Java 11 CLI 编译不依赖 Spark、Scala 或 Core，用 SDK 与进程边界
+D2R5Q06:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L96
+  title: Picocli、JLine 3、Jackson、SLF4J、Log4j2、Properties、NIO、ProcessBuilder、MessageDigest、ZIP，不引入
+    Spring/Guice
+D2R5Q07:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L97
+  title: Core 内 SqlApplication、JobApplication、PluginApplication、SparkSessionFactory、SqlScriptExecutor、ExecutionReporter
+    复用 BatchCli
+D2R5Q08:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L98
+  title: L1 按需目录，L2 实际冲突独立加载，L3 需独立进程的危险组合直接阻断
+D2R5Q09:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L99
+  title: CLI 私有依赖 ≤15 MB、标准包 ≤150 MB 初期超限告警，禁止重复 Core 或夹带 Spark、Scala、Python
+D2R5Q10:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L100
+  title: 固定环境冷暖 P95 参考 help 500ms、version 1s、plugins list 2s、doctor 3s、sql SELECT
+    1 15s，待基线
+D2R5Q11:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L101
+  title: 冷构建、缓存、跳测、模块、离线和切换分别建基线，排除网络后回退超过 20% 告警
+D2R5Q12:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L102
+  title: README 仅首次使用
+D2R5Q13:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L103
+  title: 备好 JDK、Spark 和压缩包后五分钟跑通，下载耗时单列
+D2R5Q14:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L104
+  title: 38 页各含简介、版本、方向、安装、依赖、驱动、Source、Sink、类型、示例、性能、安全、FAQ、验证
+D2R5Q15:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L105
+  title: 复用 FRS 领域，保留历史记录
+D2R5Q16:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L106
+  title: distribution-decisions.md 逐条追溯
+D2R5Q17:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L107
+  title: A01～18 为 P0，A19/20/22 为 P1，A21 为 P2
+D2R5Q18:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L108
+  title: 三个顺序 PR，均基于上一阶段合并且全绿的最新 master
+D2R5Q19:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L109
+  title: 各阶段本地验证、评审、推送草稿 PR，Spark、候选包与发行证据完整，合并单独授权
+D2R5Q20:
+  kind: 管理决策
+  reference: docs/planning/distribution-decisions.md#L110
+  title: A 优先交付 Java CLI、外置 Spark、JDBC H2 和无 Python 文档，B 扩展 SQL 和插件，C 集群
