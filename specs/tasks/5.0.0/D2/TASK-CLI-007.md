@@ -6,7 +6,7 @@ title: Java CLI 与历史调度协议
 domain: CLI
 revision: 1
 targetVersion: 5.0.0
-status: IN_REVIEW
+status: DONE
 size: M
 requirements:
 - FR-CLI-006
@@ -25,6 +25,11 @@ components:
 - dev/cli
 verification:
 - integration
+completion:
+  commit: 6156c4ba3a4c95eef42fdb9b0fbe1148131d291c
+  report: specs/reports/5.0.0/D2/TASK-CLI-007.md
+  expected: 预期保留版本、诊断、插件、作业命令和失败分类，未确认提交不得重放。
+  actual: Spark 3.5.8 的 JDK 11/17、4.1.2 的 JDK 17/21 均以本地 Spark 和独立 H2 库对照 SQL、JSON，核对表内容、输入摘要和作业报告。故障注入覆盖退出码 2/3/4/5，成功为 0。
 ---
 
 # TASK-CLI-007 · Java CLI 与历史调度协议
