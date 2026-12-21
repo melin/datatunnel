@@ -1,0 +1,33 @@
+{
+  "specVersion": "1.0",
+  "jobId": "orders",
+  "options": {
+    "maxRetries": 0
+  },
+  "source": {
+    "type": "h2",
+    "options": {
+      "datasource": "crm",
+      "columns": [
+        "id",
+        "amount"
+      ],
+      "tableName": "orders",
+      "syncMode": "FULL"
+    }
+  },
+  "sinks": [
+    {
+      "type": "h2",
+      "options": {
+        "datasource": "crm",
+        "columns": [
+          "id",
+          "amount"
+        ],
+        "tableName": "orders_stage",
+        "writeMode": "APPEND"
+      }
+    }
+  ]
+}

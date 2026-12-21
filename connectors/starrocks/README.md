@@ -1,1 +1,5 @@
-1. https://docs.starrocks.io/zh-cn/latest/loading/Spark-connector-starrocks#batch
+# starrocks 模块
+
+使用说明见 [starrocks](../../docs/connectors/starrocks.md)。依赖与编译范围见 [POM](pom.xml)。
+
+修改 SPI 或参数后按[开发指南](../../docs/development/connector-development.md)回归。

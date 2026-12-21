@@ -94,3 +94,6 @@ MIGRATION:
 DEV:
   name: 研发治理
   path: dev
+DOC:
+  name: 用户文档
+  path: documentation

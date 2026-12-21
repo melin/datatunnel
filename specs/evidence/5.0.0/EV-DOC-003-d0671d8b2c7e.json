@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1.0",
+  "evidenceId": "EV-DOC-003-d0671d8b2c7e",
+  "testCaseId": "TC-DOC-003",
+  "testRevision": 1,
+  "requirements": {
+    "TR-DOC-003": 1
+  },
+  "criteria": [
+    "AC-TR-DOC-003-01"
+  ],
+  "environment": "host",
+  "environmentDetails": {
+    "platform": "Darwin",
+    "python": "3.11.11",
+    "runner": "local"
+  },
+  "version": "5.0.0",
+  "gitCommit": "d0671d8b2c7e0480e84baabec5e5eca072e3612c",
+  "artifactDigest": "git-tree:90619d18fe8340bc8c97a151cc5ea3c69dc48c72",
+  "method": "unit",
+  "result": "PASSED",
+  "executedAt": "2026-12-20T13:10:33.427356+00:00",
+  "expected": "分开说明两类 SQL、JSON、CLI 和 SDK",
+  "actual": "检查用户指南与命令页，四环境解析及自包含查询通过。已记录 CTE 限制，未将集群部署列为已验证。",
+  "reportPath": "specs/reports/5.0.0/D1/TASK-DOC-003.md"
+}

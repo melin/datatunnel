@@ -1,215 +1,86 @@
 # DataTunnel
 
-5.0.0 内部验证覆盖 Spark 3.5.8 / Scala 2.12 和 Spark 4.1.2 / Scala 2.13。两条线必须分别安装。当前没有 GA 结论。
+[![FRS](https://github.com/melin/datatunnel/actions/workflows/frs.yml/badge.svg?branch=master)](https://github.com/melin/datatunnel/actions/workflows/frs.yml)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
+![Spark](https://img.shields.io/badge/Spark-3.5.8%20%7C%204.1.2-orange)
+![Scala](https://img.shields.io/badge/Scala-2.12%20%7C%202.13-red)
+![Java](https://img.shields.io/badge/Java-11%20%7C%2017%20%7C%2021-blue)
 
-- [验证包构建和安装](dev/release/README.md) · [CLI](dev/cli/README.md) · [错误处理](dev/cli/troubleshooting.md)
-- [按构件核对的插件方向](dev/release/plugins.md) · [升级与回退](docs/planning/14-migration-guide.md) · [第三方依赖](dev/release/DEPENDENCIES.md)
-- OSS、Doris 和 StarRocks 保留验证缺口。Kafka 仅覆盖普通消息，产品不扩展 CDC。
+DataTunnel 基于 Apache Spark 批量搬运和转换数据。可以用一条 SQL 把数据库表写入仓库，也可以用 CLI 或 Java SDK 提交受约束的 JDBC 作业，先检查列映射，再按业务键核对结果。
 
-## 历史版本用法
+[从源码构建](docs/getting-started/build.md) · [本地快速开始](docs/getting-started/quick-start.md) · [用户手册](docs/README.md) · [连接器矩阵](docs/connectors/README.md) · [场景示例](docs/examples/README.md)
 
-以下示例和能力表供旧任务迁移时查阅。5.0 验证包使用上方分版本安装说明，不要将两个版本的 JAR 混放。
+> [!IMPORTANT]
+> 本页跟随当前分支。5.0.0-SNAPSHOT 是开发版本，未正式发布。请用同一提交的文档、构件和依赖清单。Kafka 仅维护普通消息链路，不支持 CDC。
 
-DataTunnel 是一个基于spark引擎的超高性能的分布式数据集成软件，支持海量数据的同步。基于spark extensions 扩展的DSL语法，结合的Spark SQL，更加便捷融入数仓 ETLT 过程中，简单易用。
+## 选择运行环境
 
-DataTunnel 特性：
-1. Spark 是一个非常成熟大数据引擎，有非常成熟的connector，例如 es、mongodb、redshift、snowflake、cassandra 等产品官方维护了spark connector
-2. 插件式设计让用户可以轻松开发自己的Connector并将其集成到Datatunnel中。
-3. 支持多表或全库同步。
-4. 高吞吐量、低延迟，持并行读写，提供稳定可靠的高吞吐量、低延迟的数据同步能力。
-5. 支持两种作业开发方法：spark sql运行方式，以及向导模式。
-6. 支持bulk insert(pg, mysql, oceanbase等)
+| Spark | Scala | 运行 JDK | Maven Profile |
+| --- | --- | --- | --- |
+| 3.5.8 | 2.12.18 | 11、17 | spark-3.5 |
+| 4.1.2 | 2.13.17 | 17、21 | spark-4.1 |
 
+两条线均用 JDK 17 构建。插件集合不同，不能跨线混用。准备好 Git、Python 3.11 和 JAVA_HOME，在仓库根目录运行下列命令。首次构建需要下载 Maven Wrapper 与依赖。
 
-## Build
-[build.md](build.md)
+```bash
+export OUT="$(mktemp -d)" CACHE="$(mktemp -d)"
+bash dev/release/build.sh 3.5 "$OUT/3.5" "$CACHE/3.5"
+bash dev/docs/run.sh "$OUT/3.5/bundle"
+```
 
-## 部署
+## 第一条同步语句
 
-1. 解压 assembly/target/ 目录下生成可用包 datatunnel-[version].tar.gz。
-2. 解压datatunnel-[version].tar.gz，把解压后目录中所有jar复制到 SPARK_HOME/jars
-3. conf/spark-default.conf 添加如下配置: 
-> spark.sql.extensions com.superior.datatunnel.core.DataTunnelExtensions
+上面的脚本会执行这条自包含的 [SQL](examples/sql/quick-start.sql)，核对 Log 中的 `id=1`、`amount=10.20`。无需外部数据库。
 
-## datatunnel sql 语法
-
-启动 ./bin/spark-sql，可以直接执行如下SQL 语法
-
+<!-- GENERATED:examples/sql/quick-start.sql:BEGIN -->
 ```sql
--- 查看不同数据源 options 参数，如果指定SOURCE，只输出数据source options参数，如果指定SINK，只输出数据sink options参数。如果输出为空，说明不支持source或者sink
-datatunnel help (source | sink | all) ('数据源类型名称')
+WITH orders AS (SELECT 1 AS id, 10.20 AS amount)
+DATATUNNEL SOURCE('spark') OPTIONS(tableName='orders',columns=['*'])
+SINK('log') OPTIONS(numRows=10)
+```
+<!-- GENERATED:examples/sql/quick-start.sql:END -->
 
+## 使用路径
+
+```mermaid
+flowchart LR
+  CLI[CLI / SDK] --> Job[Job SQL / JSON]
+  Job --> Plan[绑定与预检] --> JDBC[JDBC 全量追加]
+  SQL[Spark SQL 扩展] --> Source[Source] --> Transform[可选 SQL 转换] --> Sink[Sink]
+  SQL --> Files[EXPORT / DISTCP]
+  SQL --> Job
 ```
 
+- 需要预检、退出码和机器可读报告时，从 [CLI](docs/user-guide/cli.md) 开始。
+- 需要 CTE、字段映射和多种读写插件时，使用 [Connector SQL](docs/sql/connector-sql.md)。
+- 需要复制文件时，先区分 [DistCp](docs/user-guide/distcp.md) 与 [查询结果导出](docs/user-guide/export.md)。
+
+| 数据类型 | 入口 | 注意事项 |
+| --- | --- | --- |
+| 关系数据库 | [MySQL](docs/connectors/mysql.md)、[Oracle](docs/connectors/oracle.md)、[PostgreSQL](docs/connectors/postgresql.md) | 核实驱动、并发和目标模式 |
+| 表与文件 | [Hive](docs/connectors/hive.md)、[HDFS](docs/connectors/hdfs.md)、[S3](docs/connectors/s3.md) | 先用新表或新前缀验证 |
+| 普通消息与湖表 | [Kafka](docs/connectors/kafka.md)、[Iceberg](docs/connectors/iceberg.md)、[Paimon](docs/connectors/paimon.md) | 区分 Kafka 目标与独立批处理 |
+
+### [MySQL → Hive](docs/examples/mysql-to-hive.md)
+
+<!-- GENERATED:examples/sql/mysql-to-hive.sql:BEGIN -->
 ```sql
--- spark source 支持CTE语法，方便原表数据经过处理过，写入到目标表，其他数据源不支持CTE 语法。
--- 相比 transform 更灵活
-WITH t AS (
-    WITH t2 AS (SELECT 1)
-    SELECT * FROM t2
-)
-datatunnel 
-source('数据源类型名称') options(键值对参数) 
-transform '数据加工SQL，可以对数据处理后输出'
-sink('数据源类型名称') options(键值对参数)
-
--- transform 支持select 语句，对source 输出数据进行ETL 加工处理，需要在source options 中指定 sourceTempView 参数，运行是，对source df注册 spark temp view。TRANSFORM 的 select sql 中使用该temp view
-
-DATATUNNEL SOURCE("s3") OPTIONS (
-    format = "json",
-    filePath = "s3a://datacyber/melin1204/",
-    sourceTempView='tdl_users'
-) 
-TRANSFORM = 'select id, userid, age from tdl_users'
-SINK("redshift") OPTIONS (
-    username = "admin",
-    password = "Admin2024",
-    jdbcUrl = "jdbc:redshift://redshift-cluster-1.xxxx.us-east-1.redshift.amazonaws.com:5439/dev",
-    schemaName = "public",
-    tableName = "users1",
-    writeMode = "UPSERT",
-    upsertKeyColumns = ["id"],
-    tempdir = "s3a://datacyber/redshift_temp/",
-    region = "us-east-1",
-    accessKeyId = "${accessKeyId}",
-    secretAccessKey = "${secretAccessKey}",
-    iamRole = "${iamRole}",
-    columns = ["*"]
-)
-
+DATATUNNEL SOURCE('mysql') OPTIONS(jdbcUrl='${DT_JDBC_URL}',username='${DT_USER}',password='${DT_PASSWORD}',databaseName='demo',tableName='orders',columns=['id','amount'])
+SINK('hive') OPTIONS(databaseName='demo',tableName='orders_stage',writeMode='APPEND')
 ```
+<!-- GENERATED:examples/sql/mysql-to-hive.sql:END -->
 
-## 历史数据源声明
+### [HDFS → S3](docs/examples/hdfs-to-s3.md)
 
-JDBC 写入支持Append，Overwrite, Upsert, bulkInsert。bulkInsert 支持mysql（load data），Postgresql(基于copy from，兼容pg数据库都可以)，
-
-| 数据源                           | Reader | Writer    | 文档                                                                                                                                                                              |
-|:------------------------------------------|:----------| :------      |:--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| ftp                           | √         | √            | [读写](doc/ftp.md)  支持excel, json，csv, parquet、orc、text 文件                                                                                                                        |
-| s3(alias: minio、oss、cos)    | √         | √            | [读写](doc/s3.md) 支持excel, json，csv, parquet、orc、text 文件                                                                                                                          |
-| hdfs                          | √         |              | [读](doc/hdfs.md) 支持excel, json，csv, parquet、orc、text 文件, 例如 阿里云 rds 数据导出 oss， 再通过discp 写入到本地hdfs                                                                                |
-| jdbc                          | √         | √            | [读写](doc/jdbc.md) 支持: mysql，oracle，db2，sqlserver，tidb, oceabase, hana，guassdb(dws)，postgresql, hashdata, greenplum，kingbasees                                                   |
-| hive(alias: spark)            | √         | √            | [读写](doc/hive.md)，别名：spark                                                                                                                                                      |
-| hbase                         | √         | √            | 读  [hbase spark config](https://github.com/apache/hbase-connectors/blob/master/spark/hbase-spark/src/main/scala/org/apache/hadoop/hbase/spark/datasources/HBaseSparkConf.scala) |
-| clickhouse                    | √         | √            | [读写](doc/clickhouse.md) 基于 spark-clickhouse-connector 项目                                                                                                                        |
-| cassandra                     | √         | √            | [读写](doc/cassandra.md)                                                                                                                                                          |
-| elasticsearch                 |           | √            | [读写](doc/elasticsearch.md) elasticsearch 7 版本                                                                                                                                   |
-| log                           |           | √            | [写](doc/log.md)                                                                                                                                                                 |
-| kafka                         | √         | √            | [写](doc/kafka.md) (支持流失写入delta，iceberg, paimon，hudi)                                                                                                                            |
-| doris                         | √         | √            | [读写](doc/doris.md) 基于 doris-spark-connector                                                                                                                                     |
-| starrocks                     | √         | √            | [读写](doc/starrocks.md) 基于 starrocks-spark-connector                                                                                                                             |
-| redis                         |           | √            | [写](doc/redis.md)                                                                                                                                                               |
-| aerospike                     | √         | √            | [读写](doc/aerospike.md) 相比redis 性能更好                                                                                                                                             |
-| maxcompute                    | √         | √            | [读写](doc/maxcompute.md)                                                                                                                                                         |
-| redshift                      | √         | √            | [读写](doc/redshift.md)  https://github.com/spark-redshift-community/spark-redshift                                                                                               |
-| snowflake                     | √         | √            | [读写](doc/snowflake.md)  https://github.com/snowflakedb/spark-snowflake                                                                                                          |
-| Bigquery                      | √         | √            | [读写](doc/bigquery.md)  https://github.com/GoogleCloudDataproc/spark-bigquery-connector                                                                                          |
-| Mongodb                       | √         | √            | [读写]                                                                                                                                                                            |
-
-## [example](examples%2Fsrc%2Fmain%2Fkotlin%2Fcom%2Fsuperior%2Fdatatunnel%2Fexamples)
-
-> 结合平台管理数据源，避免在sql中直接写入数据源账号信息
-
- 数据ODS层数据存储在S3, dwd,dws 层数据存储在redshift。spark 读取数据，加工处理后，直接写入redshift
-![hive-redshift.png](doc/imgs/hive-redshift.png)
-
-
-## 数据导出: Export
-
-文档: [export.md](doc%2Fexport.md)
-
-```
--- 指定导出文件目录，通过后缀信息，指定导出文件格式，目前支持：txt、csv、json、excel 四种文件
-WITH common_table_expression [ , ... ]
-export table tablename [PARTITION (part_column="value"[, ...])] TO 'export_data_dir.[txt|csv|json|xlsx]' [options(key=value)]
-```
-
-## Spark DistCp 语法
-s3、hdfs、ftp、sftp、ftps 之间直接传输文件
-
+<!-- GENERATED:examples/sql/hdfs-to-s3.sql:BEGIN -->
 ```sql
-distCp options(键值对参数)
+DATATUNNEL SOURCE('hdfs') OPTIONS(format='PARQUET',paths=['hdfs:///demo/orders/'])
+SINK('s3') OPTIONS(endpoint='${DT_ENDPOINT}',region='${DT_REGION}',accessKey='${DT_ACCESS_KEY}',secretKey='${DT_SECRET_KEY}',sslEnabled=true,format='PARQUET',path='s3a://demo-bucket/demo/new-run/',compression='ZSTD',writeMode='APPEND')
 ```
-| 参数              | 默认值                  | 描述                     |
-|-----------------|----------------------|------------------------|
-| srcPaths        |                      | 待同步文件或者目录，支持多值         |
-| destPath        |                      | 同步输出目录                 |
-| update          | false                | Overwrite if source and destination differ in size, or checksum                       |
-| overwrite       | false                | Overwrite destination, |
-| delete          | false                | Delete the files existing in the dst but not in src          |
-| ignoreErrors    |                      | 执行未做任何更改的试运行           |
-| dryrun          |                      | Perform a trial run with no changes made           |
-| maxFilesPerTask | 1000                 | Maximum number of files to copy in a single Spark task        |
-| maxBytesPerTask | 1073741824L          | Maximum number of bytes to copy in a single Spark task        |
-| numListstatusThreads  | 10   | Number of threads to use for building file listing          |
-| consistentPathBehaviour   | false | Revert the path behaviour when using overwrite or update to the path behaviour of non-overwrite/non-update          |
-| includes          |                      | |
-| excludes          |                      | |
-| excludeHiddenFile | true                | 同步排除隐藏文件和目录 |
+<!-- GENERATED:examples/sql/hdfs-to-s3.sql:END -->
 
-```sql
-set spark.hadoop.fs.oss.endpoint = oss-cn-hangzhou.aliyuncs.com;
-set spark.hadoop.fs.oss.accessKeyId = xxx;
-set spark.hadoop.fs.oss.accessKeySecret = xxx;
-set spark.hadoop.fs.oss.attempts.maximum = 3;
-set spark.hadoop.fs.oss.connection.timeout = 10000;
-set spark.hadoop.fs.oss.connection.establish.timeout = 10000;
-set spark.hadoop.fs.oss.impl = org.apache.hadoop.fs.aliyun.oss.AliyunOSSFileSystem;
--- mysql 数据导出到 oss
-DATATUNNEL SOURCE("mysql") OPTIONS (
-  username = "root",
-  password = "root2023",
-  host = '172.18.5.44',
-  port = 3306,
-  databaseName = 'demos',
-  tableName = 'orders',
-  columns = ["*"]
-) 
-SINK("hdfs") OPTIONS (
-  filePath = "oss://melin1204/users",
-  writeMode = "overwrite"
-)
+以上两条是需要替换端点和凭据引用的配置示例。解析通过不能证明已连接外部服务。
 
--- oss 复制到 hdfs
-DISTCP OPTIONS (
-  srcPaths = ['oss://melin1204/users'],
-  destPath = "hdfs://cdh1:8020/temp",
-  overwrite = true,
-  delete = true,
-  excludes = [".*/_SUCCESS"]
-)
-     
---- sftp 同步数据到 minio 对象存储
-set spark.hadoop.fs.sftp.impl = com.superior.datatunnel.hadoop.fs.sftp.SFTPFileSystem
-set spark.hadoop.fs.sftp.host = 172.24.5.213
-set spark.hadoop.fs.sftp.host.port = 22
-set spark.hadoop.fs.sftp.user.172.24.5.213 = root
-set spark.hadoop.fs.sftp.password.172.24.5.213.root = 123caoqwe
-set spark.hadoop.fs.s3a.access.key = xxxx
-set spark.hadoop.fs.s3a.secret.key = xxxxxxxxx
-set spark.hadoop.fs.s3a.endpoint = http://172.18.6.181:9330/
-set spark.hadoop.fs.s3a.path.style.access = true
-set spark.hadoop.fs.s3a.impl = org.apache.hadoop.fs.s3a.S3AFileSystem
+## 参与开发
 
-DISTCP OPTIONS (
-  srcPaths = ['sftp://root@172.24.5.213/root'],
-  destPath = "s3a://logs/",
-  overwrite = true,
-  delete = true,
-  excludeHiddenFile = true
-)
-```
-
-## 参考
-
-1. [Bucket4j 限流库](https://github.com/vladimir-bukhtoyarov/bucket4j)
-2. https://github.com/housepower/spark-clickhouse-connector
-3. https://github.com/apache/incubator-seatunnel
-4. https://www.oudeis.co/blog/2020/spark-jdbc-throttling-writes/
-5. https://sparkbyexamples.com/spark/add-multiple-jars-to-spark-submit-classpath/
-6. https://github.com/CoxAutomotiveDataSolutions/spark-distcp
-7. https://gitlab.com/lwaldmann/Hadoop-FTP-FTPS-SFTP-filesystem
-
-## 许可
-
-DataTunnel 自有代码使用 [Apache License 2.0](LICENSE)。第三方组件及其原有声明按各自许可处理。
+阅读[架构与扩展](docs/development/architecture.md)、[测试方法](docs/development/testing.md)和[贡献约定](AGENTS.md)。项目自有代码按 [Apache License 2.0](LICENSE) 授权，第三方组件见[依赖说明](docs/reference/dependencies.md)。

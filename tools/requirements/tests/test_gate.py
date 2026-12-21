@@ -21,6 +21,11 @@ class Gate(unittest.TestCase):
             b".github/workflows/a.yml",
             b"unknown",
             b"docs/tool.py",
+            b"docs/sql/source.md",
+            b"docs/examples/distcp.md",
+            b"docs/connectors/mysql.md",
+            b"examples/sql/quick-start.sql",
+            b"dev/docs/check.py",
         ):
             self.assertEqual(gate.plan("pull_request", docs + [path]), "full")
         self.assertEqual(gate.plan("push", docs), "full")

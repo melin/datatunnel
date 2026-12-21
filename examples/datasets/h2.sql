@@ -1,0 +1,3 @@
+CREATE TABLE orders(id INT PRIMARY KEY, amount DECIMAL(12,2));
+INSERT INTO orders VALUES (4,3.45),(2,10.20),(9,0.00);
+CREATE TABLE orders_stage(id INT PRIMARY KEY, amount DECIMAL(12,2));

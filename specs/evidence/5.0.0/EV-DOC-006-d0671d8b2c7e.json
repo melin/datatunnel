@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1.0",
+  "evidenceId": "EV-DOC-006-d0671d8b2c7e",
+  "testCaseId": "TC-DOC-006",
+  "testRevision": 1,
+  "requirements": {
+    "TR-DOC-006": 1
+  },
+  "criteria": [
+    "AC-TR-DOC-006-01"
+  ],
+  "environment": "host",
+  "environmentDetails": {
+    "platform": "Darwin",
+    "python": "3.11.11",
+    "runner": "local"
+  },
+  "version": "5.0.0",
+  "gitCommit": "d0671d8b2c7e0480e84baabec5e5eca072e3612c",
+  "artifactDigest": "git-tree:90619d18fe8340bc8c97a151cc5ea3c69dc48c72",
+  "method": "unit",
+  "result": "PASSED",
+  "executedAt": "2026-12-20T13:10:36.046118+00:00",
+  "expected": "交付可复现数据、SQL、JSON、核对及清理步骤",
+  "actual": "85 条 SQL 四环境解析成功，两条本地输出逐值匹配。JDK 17 两条线的 H2 双入口各三行比对通过，提交异常负例通过。",
+  "reportPath": "specs/reports/5.0.0/D1/TASK-DOC-006.md"
+}

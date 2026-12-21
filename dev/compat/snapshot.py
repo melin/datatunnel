@@ -18,7 +18,7 @@ PREFIX = "META-INF/services/com.superior.datatunnel.api.DataTunnel"
 
 
 def declarations():
-    lines = (ROOT / "README.md").read_text().splitlines()
+    lines = (HERE / "fixtures/legacy-connectors.md").read_text().splitlines()
     start = next(i for i, line in enumerate(lines) if "| Reader | Writer" in line)
     result = set()
     for line in lines[start + 2 :]:

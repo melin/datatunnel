@@ -11,7 +11,11 @@ def plan(event, paths):
         and paths
         and all(
             p == b"README.md"
-            or (p.startswith((b"docs/", b"doc/")) and p.endswith(b".md"))
+            or (
+                p.startswith(b"docs/")
+                and p.endswith(b".md")
+                and not p.startswith((b"docs/examples/", b"docs/sql/", b"docs/connectors/"))
+            )
             for p in paths
         )
     ):

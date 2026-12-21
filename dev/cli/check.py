@@ -23,21 +23,20 @@ def check(bundle, work):
     def rows():
         return sql("select id,amount from orders_stage order by id")
 
-    sql("create table orders(id int primary key, amount decimal(12,2));"
-        "insert into orders values(4,3.45),(2,10.20),(9,0.00);"
-        "create table orders_stage(id int primary key,amount decimal(12,2))")
+    examples = Path(__file__).resolve().parents[2] / "examples"
+    sql((examples / "datasets/h2.sql").read_text())
     expected = sql("select id,amount from orders order by id")
     empty = rows()
     assert len(expected) == 4 and len(empty) == 1
-    (work / "bindings").write_text(json.dumps({"crm": {"type": "h2", "url": url + ";IFEXISTS=TRUE"}}))
-    (work / "orders.sql").write_text("""DATATUNNEL OPTIONS(jobId='orders',maxRetries=0)
-      SOURCE('h2') OPTIONS(datasource='crm',tableName='orders',syncMode='FULL',columns=['id','amount'])
-      SINK('h2') OPTIONS(datasource='crm',tableName='orders_stage',writeMode='APPEND',columns=['id','amount']);""")
-    shared = dict(datasource="crm", columns=["id", "amount"])
-    job = dict(specVersion="1.0", jobId="orders", options=dict(maxRetries=0),
-               source=dict(type="h2", options=dict(**shared, tableName="orders", syncMode="FULL")),
-               sinks=[dict(type="h2", options=dict(**shared, tableName="orders_stage", writeMode="APPEND"))])
-    (work / "orders.json").write_text(json.dumps(job))
+    data = (examples / "datasets/orders.csv").read_text().splitlines()
+    assert [",".join(cell.strip() for cell in row.split("|")) for row in expected] == data
+    template = (examples / "conf/bindings.json").read_text()
+    bindings = json.loads(template)
+    assert bindings == {"crm": {"type": "h2", "url": "jdbc:h2:file:${WORK}/orders;DATABASE_TO_LOWER=TRUE;IFEXISTS=TRUE"}}
+    bindings["crm"]["url"] = url + ";IFEXISTS=TRUE"
+    (work / "bindings").write_text(json.dumps(bindings))
+    for src in ("sql/orders.sql", "json/orders.json"):
+        (work / Path(src).name).write_bytes((examples / src).read_bytes())
 
     def invoke(action, option, filename, code=0):
         run = subprocess.run([bundle / "bin/datatunnel", action, option, filename, "--bindings", "bindings"],

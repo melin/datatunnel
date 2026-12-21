@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1.0",
+  "evidenceId": "EV-DOC-002-d0671d8b2c7e",
+  "testCaseId": "TC-DOC-002",
+  "testRevision": 1,
+  "requirements": {
+    "TR-DOC-002": 1
+  },
+  "criteria": [
+    "AC-TR-DOC-002-01"
+  ],
+  "environment": "host",
+  "environmentDetails": {
+    "platform": "Darwin",
+    "python": "3.11.11",
+    "runner": "local"
+  },
+  "version": "5.0.0",
+  "gitCommit": "d0671d8b2c7e0480e84baabec5e5eca072e3612c",
+  "artifactDigest": "git-tree:90619d18fe8340bc8c97a151cc5ea3c69dc48c72",
+  "method": "unit",
+  "result": "PASSED",
+  "executedAt": "2026-12-20T13:10:32.156973+00:00",
+  "expected": "可分线构建、校验并安装",
+  "actual": "两条线使用 JDK 17 清洁构建，校验、安装、诊断与离线演练均通过。无跨线混装。",
+  "reportPath": "specs/reports/5.0.0/D1/TASK-DOC-002.md"
+}

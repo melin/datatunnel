@@ -66,6 +66,14 @@
 | 5.0.0 | BLOCKED | [NFR-SPARK-001](../requirements/non-functional/spark/NFR-SPARK-001.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [TR-BUILD-003](../requirements/technical/build/TR-BUILD-003.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [TR-CONN-002](../requirements/technical/connector/TR-CONN-002.md) | 缺少匹配的通过证据 |
+| 5.0.0 | BLOCKED | [TR-DOC-001](../requirements/technical/documentation/TR-DOC-001.md) | 缺少匹配的通过证据 |
+| 5.0.0 | BLOCKED | [TR-DOC-002](../requirements/technical/documentation/TR-DOC-002.md) | 缺少匹配的通过证据 |
+| 5.0.0 | BLOCKED | [TR-DOC-003](../requirements/technical/documentation/TR-DOC-003.md) | 缺少匹配的通过证据 |
+| 5.0.0 | BLOCKED | [TR-DOC-004](../requirements/technical/documentation/TR-DOC-004.md) | 缺少匹配的通过证据 |
+| 5.0.0 | BLOCKED | [TR-DOC-005](../requirements/technical/documentation/TR-DOC-005.md) | 缺少匹配的通过证据 |
+| 5.0.0 | BLOCKED | [TR-DOC-006](../requirements/technical/documentation/TR-DOC-006.md) | 缺少匹配的通过证据 |
+| 5.0.0 | BLOCKED | [TR-DOC-007](../requirements/technical/documentation/TR-DOC-007.md) | 缺少匹配的通过证据 |
+| 5.0.0 | BLOCKED | [TR-DOC-008](../requirements/technical/documentation/TR-DOC-008.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [TR-JDBC-001](../requirements/technical/jdbc/TR-JDBC-001.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [TR-MIGRATION-001](../requirements/technical/migration/TR-MIGRATION-001.md) | 前置里程碑未完成 M5 |
 | 5.0.0 | BLOCKED | [TR-RELEASE-001](../requirements/technical/release/TR-RELEASE-001.md) | 前置里程碑未完成 M5 |

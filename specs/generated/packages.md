@@ -4,6 +4,14 @@
 
 | 工作包 | 描述 | 任务 |
 |---|---|---|
+| D1.1 | 首页与历史迁移 | [TASK-DOC-001](../tasks/5.0.0/D1/TASK-DOC-001.md) |
+| D1.2 | 构建与安装 | [TASK-DOC-002](../tasks/5.0.0/D1/TASK-DOC-002.md) |
+| D1.3 | 作业与语法手册 | [TASK-DOC-003](../tasks/5.0.0/D1/TASK-DOC-003.md) |
+| D1.4 | 连接器指南 | [TASK-DOC-004](../tasks/5.0.0/D1/TASK-DOC-004.md) |
+| D1.5 | 连接器元数据 | [TASK-DOC-005](../tasks/5.0.0/D1/TASK-DOC-005.md) |
+| D1.6 | 可验证示例 | [TASK-DOC-006](../tasks/5.0.0/D1/TASK-DOC-006.md) |
+| D1.7 | 文档质量门禁 | [TASK-DOC-007](../tasks/5.0.0/D1/TASK-DOC-007.md) |
+| D1.8 | 研发文档同步 | [TASK-DOC-008](../tasks/5.0.0/D1/TASK-DOC-008.md) |
 | G1.1 | 分支治理增强与合并门禁 | [TASK-DEV-007](../tasks/1.1.0-dev/G1/TASK-DEV-007.md) [TASK-DEV-008](../tasks/1.1.0-dev/G1/TASK-DEV-008.md) [TASK-DEV-009](../tasks/1.1.0-dev/G1/TASK-DEV-009.md) [TASK-DEV-010](../tasks/1.1.0-dev/G1/TASK-DEV-010.md) [TASK-DEV-011](../tasks/1.1.0-dev/G1/TASK-DEV-011.md) [TASK-RELEASE-006](../tasks/1.1.0-dev/G1/TASK-RELEASE-006.md) [TASK-RELEASE-007](../tasks/1.1.0-dev/G1/TASK-RELEASE-007.md) |
 | M0.1 | 从清洁检出复现父 POM、Spotless 和本地缓存差异，确认主干目标，修正父子引用，记录构建环境和依赖来源。 | [TASK-BUILD-001](../tasks/5.0.0/M0/TASK-BUILD-001.md) [TASK-BUILD-002](../tasks/5.0.0/M0/TASK-BUILD-002.md) |
 | M0.2 | 从 README、doc、examples 和可用历史任务提取脱敏语料，覆盖正常、错误与兼容例外。盘点实际包内 SPI、读写方向和别名。 | [TASK-CONN-001](../tasks/5.0.0/M0/TASK-CONN-001.md) [TASK-TEST-001](../tasks/5.0.0/M0/TASK-TEST-001.md) |
