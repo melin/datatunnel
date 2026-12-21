@@ -9,7 +9,8 @@ export SPARK_LOCAL_IP=127.0.0.1
 case "$1" in
   build)
     git config --global --add safe.directory "$PWD"
-    ./mvnw -B -ntp clean package "-Pspark-$2" -s dev/spark/ci-settings.xml
+    # strace follows the Kotlin compiler daemon after Maven exits on the 3.5 line.
+    ./mvnw -B -ntp -Dkotlin.compiler.daemon=false clean package "-Pspark-$2" -s dev/spark/ci-settings.xml
     bash dev/distribution/check-package.sh "$2"
     grep -F "\"commit\":\"$(git rev-parse HEAD)\"" assembly/target/stage/release.json
     ;;
