@@ -2,15 +2,16 @@ import json
 import re
 import unittest
 
+from manual import BLOB, DOCS, SITE, checkout, documents, revision
 from check import sections, links, safe, unique, validate
 from extract import fields, sources
-from generate import ROOT, replace, services, snapshot, snippet
+from generate import ROOT, refresh_links, source_base, replace, services, snapshot, snippet
 
 
 class Documentation(unittest.TestCase):
     def test_sections(self):
         for name in services():
-            text = (ROOT / f"docs/connectors/{name}.md").read_text()
+            text = (DOCS / f"connectors/{name}.md").read_text()
             sections(name, text)
             with self.assertRaises(ValueError):
                 sections(name, text.replace("## 验证", "## 示例"))
@@ -21,6 +22,28 @@ class Documentation(unittest.TestCase):
         for link in ("[x](missing.md)", "[a](#absent)", "![x](missing.png)", "[x](../)"):
             with self.assertRaises(ValueError):
                 links(path, link)
+
+    def test_website(self):
+        checkout()
+        for bad in ("main", "a"*39, "0"*40+"\nextra", "../docs"):
+            with self.assertRaises(ValueError):
+                revision(bad)
+        for bad in ("missing.html", "../versions.html", "connectors/mysql.md",
+                    "connectors/mysql.html#missing"):
+            with self.assertRaises(ValueError):
+                links(ROOT / "README.md", f"[x]({SITE}{bad})")
+        with self.assertRaises(ValueError):
+            links(DOCS / "index.md", "[x](../README.md)")
+
+    def test_source_links(self):
+        old = BLOB + "a"*40 + "/README.md"
+        link = f"[project]({old})"
+        with self.assertRaises(ValueError):
+            links(DOCS / "index.md", link)
+        self.assertEqual(refresh_links(link), f"[project]({source_base()}README.md)")
+        self.assertEqual(refresh_links(old), old)
+        with self.assertRaises(ValueError):
+            links(DOCS / "index.md", f"[project]({source_base()}absent.java)")
 
     def test_secrets(self):
         safe("password='${DT_PASSWORD}'")
@@ -63,10 +86,10 @@ class Documentation(unittest.TestCase):
             self.assertIn("不能仅更新时间", text)
 
     def test_entry_points(self):
-        guide = ROOT / "docs"
+        guide = DOCS
         for name in ("getting-started/build", "getting-started/installation",
                      "getting-started/quick-start", "sql/job-sql", "sql/connector-sql"):
-            self.assertIn(name + ".md", (guide / "README.md").read_text())
+            self.assertIn(name + ".md", (guide / "index.md").read_text())
         build = (guide / "getting-started/build.md").read_text()
         for line in ("3.5", "4.1"):
             self.assertIn(f"./mvnw clean package -Pspark-{line}", build)
@@ -80,14 +103,15 @@ class Documentation(unittest.TestCase):
 
     def test_readme_connectors(self):
         readme = (ROOT / "README.md").read_text()
-        linked = set(re.findall(r"\]\(docs/connectors/([a-z0-9_-]+)\.md\)", readme))
+        pattern = re.escape("](" + SITE + "connectors/") + r"([a-z0-9_-]+)\.html\)"
+        linked = set(re.findall(pattern, readme))
         self.assertEqual(linked - {"jdbc"}, set(services()))
         # Compare service directions independently of driver installation status.
         rows = {}
         for line in readme.splitlines():
-            if not line.startswith("| ") or "docs/connectors/" not in line:
+            if not line.startswith("| ") or SITE + "connectors/" not in line:
                 continue
-            for name in re.findall(r"\]\(docs/connectors/([a-z0-9_-]+)\.md\)", line):
+            for name in re.findall(pattern, line):
                 self.assertNotIn(name, rows)
                 rows[name] = [v.strip() for v in line.strip("|").split("|")[-2:]]
         labels = {(True, True): "读写", (True, False): "仅读", (False, True): "仅写", (False, False): "—"}
@@ -97,8 +121,8 @@ class Documentation(unittest.TestCase):
 
     def test_distribution_entry(self):
         for path in [ROOT / "README.md", ROOT / "assembly/src/main/distribution/README.md",
-                     *(ROOT / "docs").rglob("*.md")]:
-            if {"development", "planning"}.intersection(path.relative_to(ROOT).parts):
+                     *documents()]:
+            if {"development", "planning"}.intersection(path.parts):
                 continue
             text = path.read_text()
             self.assertNotRegex(text, r"(?i)\b(?:shasum|sha256sum|check_sha256)\b", path)

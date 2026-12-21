@@ -77,14 +77,14 @@
 | 5.0.0 | BLOCKED | [TR-BUILD-005](../requirements/technical/build/TR-BUILD-005.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [TR-CONN-002](../requirements/technical/connector/TR-CONN-002.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [TR-CONN-003](../requirements/technical/connector/TR-CONN-003.md) | 缺少匹配的通过证据 |
-| 5.0.0 | BLOCKED | [TR-DOC-001](../requirements/technical/documentation/TR-DOC-001.md) | 缺少匹配的通过证据 |
+| 5.0.0 | BLOCKED | [TR-DOC-001](../requirements/technical/documentation/TR-DOC-001.md) | 任务未完成 TASK-DOC-011、缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [TR-DOC-002](../requirements/technical/documentation/TR-DOC-002.md) | 未决变更 CR-RELEASE-001、缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [TR-DOC-003](../requirements/technical/documentation/TR-DOC-003.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [TR-DOC-004](../requirements/technical/documentation/TR-DOC-004.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [TR-DOC-005](../requirements/technical/documentation/TR-DOC-005.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [TR-DOC-006](../requirements/technical/documentation/TR-DOC-006.md) | 未决变更 CR-RELEASE-001、缺少匹配的通过证据 |
-| 5.0.0 | BLOCKED | [TR-DOC-007](../requirements/technical/documentation/TR-DOC-007.md) | 未决变更 CR-RELEASE-001、缺少匹配的通过证据 |
-| 5.0.0 | BLOCKED | [TR-DOC-008](../requirements/technical/documentation/TR-DOC-008.md) | 缺少匹配的通过证据 |
+| 5.0.0 | BLOCKED | [TR-DOC-007](../requirements/technical/documentation/TR-DOC-007.md) | 任务未完成 TASK-DOC-011、未决变更 CR-RELEASE-001、缺少匹配的通过证据 |
+| 5.0.0 | BLOCKED | [TR-DOC-008](../requirements/technical/documentation/TR-DOC-008.md) | 任务未完成 TASK-DOC-011、缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [TR-DOC-009](../requirements/technical/documentation/TR-DOC-009.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [TR-DOC-010](../requirements/technical/documentation/TR-DOC-010.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [TR-JDBC-001](../requirements/technical/jdbc/TR-JDBC-001.md) | 缺少匹配的通过证据 |
@@ -109,6 +109,7 @@
 | 5.0.0 | BLOCKED | 发行物 | 未满足发布条件 migration |
 | 5.0.0 | BLOCKED | 发行物 | 未满足发布条件 baseline |
 | 5.0.0 | BLOCKED | 发行物 | 尚未冻结或规格已偏离基线 |
+| 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-DOC-011](../tasks/5.0.0/D2/TASK-DOC-011.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-FILE-002](../tasks/5.0.0/M5/TASK-FILE-002.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-OLAP-001](../tasks/5.0.0/M5/TASK-OLAP-001.md) |
 | 5.0.0 | BLOCKED | 发行物 | 未关闭阻断缺陷 [BUG-COMMIT-001](../bugs/commit/BUG-COMMIT-001.md) |

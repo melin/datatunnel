@@ -1,6 +1,6 @@
 # lake 模块
 
-使用说明见 [paimon](../../docs/connectors/paimon.md)、[iceberg](../../docs/connectors/iceberg.md)。依赖与编译范围见 [POM](pom.xml)。
+使用说明见 [paimon](https://melin.github.io/datatunnel-website/main/connectors/paimon.html)、[iceberg](https://melin.github.io/datatunnel-website/main/connectors/iceberg.html)。依赖与编译范围见 [POM](pom.xml)。
 
 ## 重放
 
