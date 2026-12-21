@@ -3,4 +3,4 @@ set -euo pipefail
 export DATATUNNEL_HOME="${DATATUNNEL_HOME:-$(cd "$(dirname "$0")/.." && pwd -P)}"
 conf="${DATATUNNEL_CONF_DIR:-$DATATUNNEL_HOME/conf}"
 if [[ -f "$conf/env.sh" ]]; then source "$conf/env.sh"; fi
-exec "${JAVA_HOME:+$JAVA_HOME/bin/}java" -cp "$DATATUNNEL_HOME/lib/cli/*" com.superior.datatunnel.cli.Main "$@"
+exec "${JAVA_HOME:+$JAVA_HOME/bin/}java" -cp "$DATATUNNEL_HOME/lib/cli/*:$DATATUNNEL_HOME/lib/*" com.superior.datatunnel.cli.Main "$@"
