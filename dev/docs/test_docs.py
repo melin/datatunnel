@@ -66,3 +66,13 @@ class Documentation(unittest.TestCase):
         self.assertNotIn("dev/release/", build)
         self.assertIn("maxRetries=0", (guide / "sql/job-sql.md").read_text())
         self.assertIn("CLI 不接受", (guide / "sql/connector-sql.md").read_text())
+
+    def test_distribution_entry(self):
+        for path in [ROOT / "README.md", *(ROOT / "docs").rglob("*.md")]:
+            if {"development", "planning"}.intersection(path.relative_to(ROOT).parts):
+                continue
+            text = path.read_text()
+            self.assertNotRegex(text, r"(?i)\bpython(?:[0-9.]+)?\b|install\.py|bash dev/|unset SPARK_HOME", path)
+        readme = (ROOT / "README.md").read_text()
+        for command in ["doctor", "sql -f examples/sql/quick-start.sql"]:
+            self.assertIn("bin/datatunnel " + command, readme)

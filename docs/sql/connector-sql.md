@@ -22,7 +22,7 @@ SINK('log') OPTIONS(numRows=10)
 
 ## 结果与限制
 
-一行 id 和 amount。CLI 不接受此入口，服务缺失时查插件清单。
+一行 id 和 amount。使用 `bin/datatunnel sql -f examples/sql/quick-start.sql` 执行单条语句，CLI 不接受将该文件作为 run 的作业定义，服务缺失时查插件清单。
 
 ---
 

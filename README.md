@@ -20,17 +20,29 @@ DataTunnel 基于 Apache Spark 批量搬运和转换数据。可以用一条 SQL
 | 3.5.8 | 2.12.18 | 11、17 | spark-3.5 |
 | 4.1.2 | 2.13.17 | 17、21 | spark-4.1 |
 
-两条线均用 JDK 17 构建。设置 JAVA_HOME 后在仓库根运行以下命令。Spark 4.1 用户将 Profile 改为 `-Pspark-4.1`。
+## 跑通第一笔订单
+
+准备 Linux 或 macOS、Bash、匹配的 JDK、外置 Spark 和一份 DataTunnel 标准包。设置 JAVA_HOME 和 SPARK_HOME。若从源码开始，在仓库根使用 JDK 17 执行 `./mvnw clean package -Pspark-3.5` 或 `./mvnw clean package -Pspark-4.1`，然后进入 `assembly/target`。详见[构建步骤](docs/getting-started/build.md)。
+
+在只含一个标准包和对应摘要的目录执行。下载时间单列，准备好上述文件后可在五分钟内核对第一行输出。
 
 ```bash
-./mvnw clean package -Pspark-3.5
-cd assembly/target
-shasum -a 256 -c datatunnel-*.tar.gz.sha256
+test -x "$JAVA_HOME/bin/java"
+test -x "$SPARK_HOME/bin/spark-submit"
+check_sha256() {
+  if command -v sha256sum >/dev/null; then sha256sum -c "$1"; else shasum -a 256 -c "$1"; fi
+}
+check_sha256 datatunnel-*.tar.gz.sha256
+INSTALL=$(mktemp -d)
+tar -xzf datatunnel-*.tar.gz -C "$INSTALL"
+export DATATUNNEL_HOME="$(cd "$INSTALL"/datatunnel-* && pwd -P)"
+cd "$DATATUNNEL_HOME"
+check_sha256 SHA256SUMS
+bin/datatunnel doctor
+bin/datatunnel sql -f examples/sql/quick-start.sql
 ```
 
-## 第一条同步语句
-
-在匹配的 Spark 环境中执行这条自包含的 [SQL](examples/sql/quick-start.sql)，核对 Log 中的 `id=1`、`amount=10.20`。无需外部数据库。
+核对 Log 输出中的 `id=1` 和 `amount=10.20`。这个示例从 Spark 生成一行数据，无需数据库。doctor 提示未安装可选 JDBC 驱动时仍可运行。
 
 <!-- GENERATED:examples/sql/quick-start.sql:BEGIN -->
 ```sql
@@ -40,47 +52,4 @@ SINK('log') OPTIONS(numRows=10)
 ```
 <!-- GENERATED:examples/sql/quick-start.sql:END -->
 
-## 使用路径
-
-```mermaid
-flowchart LR
-  CLI[CLI / SDK] --> Job[Job SQL / JSON]
-  Job --> Plan[绑定与预检] --> JDBC[JDBC 全量追加]
-  SQL[Spark SQL 扩展] --> Source[Source] --> Transform[可选 SQL 转换] --> Sink[Sink]
-  SQL --> Files[EXPORT / DISTCP]
-  SQL --> Job
-```
-
-- 需要预检、退出码和机器可读报告时，从 [CLI](docs/user-guide/cli.md) 开始。
-- 需要 CTE、字段映射和多种读写插件时，使用 [Connector SQL](docs/sql/connector-sql.md)。
-- 需要复制文件时，先区分 [DistCp](docs/user-guide/distcp.md) 与 [查询结果导出](docs/user-guide/export.md)。
-
-| 数据类型 | 入口 | 注意事项 |
-| --- | --- | --- |
-| 关系数据库 | [MySQL](docs/connectors/mysql.md)、[Oracle](docs/connectors/oracle.md)、[PostgreSQL](docs/connectors/postgresql.md) | 核实驱动、并发和目标模式 |
-| 表与文件 | [Hive](docs/connectors/hive.md)、[HDFS](docs/connectors/hdfs.md)、[S3](docs/connectors/s3.md) | 先用新表或新前缀验证 |
-| 普通消息与湖表 | [Kafka](docs/connectors/kafka.md)、[Iceberg](docs/connectors/iceberg.md)、[Paimon](docs/connectors/paimon.md) | 区分 Kafka 目标与独立批处理 |
-
-### [MySQL → Hive](docs/examples/mysql-to-hive.md)
-
-<!-- GENERATED:examples/sql/mysql-to-hive.sql:BEGIN -->
-```sql
-DATATUNNEL SOURCE('mysql') OPTIONS(jdbcUrl='${DT_JDBC_URL}',username='${DT_USER}',password='${DT_PASSWORD}',databaseName='demo',tableName='orders',columns=['id','amount'])
-SINK('hive') OPTIONS(databaseName='demo',tableName='orders_stage',writeMode='APPEND')
-```
-<!-- GENERATED:examples/sql/mysql-to-hive.sql:END -->
-
-### [HDFS → S3](docs/examples/hdfs-to-s3.md)
-
-<!-- GENERATED:examples/sql/hdfs-to-s3.sql:BEGIN -->
-```sql
-DATATUNNEL SOURCE('hdfs') OPTIONS(format='PARQUET',paths=['hdfs:///demo/orders/'])
-SINK('s3') OPTIONS(endpoint='${DT_ENDPOINT}',region='${DT_REGION}',accessKey='${DT_ACCESS_KEY}',secretKey='${DT_SECRET_KEY}',sslEnabled=true,format='PARQUET',path='s3a://demo-bucket/demo/new-run/',compression='ZSTD',writeMode='APPEND')
-```
-<!-- GENERATED:examples/sql/hdfs-to-s3.sql:END -->
-
-以上两条是需要替换端点和凭据引用的配置示例。解析通过不能证明已连接外部服务。
-
-## 参与开发
-
-阅读[架构与扩展](docs/development/architecture.md)、[测试方法](docs/development/testing.md)和[贡献约定](AGENTS.md)。项目自有代码按 [Apache License 2.0](LICENSE) 授权，第三方组件见[依赖说明](docs/reference/dependencies.md)。
+接下来可按[本地快速开始](docs/getting-started/quick-start.md)执行金额转换和 H2 同步。更多入口见 [Spark SQL](docs/deployment/spark-sql.md)、[CLI](docs/user-guide/cli.md)、[spark-submit](docs/deployment/spark-submit.md) 和 [Java SDK](docs/development/sdk.md)。
