@@ -58,7 +58,7 @@
 | [FR-SCHEMA-001](../requirements/functional/schema/FR-SCHEMA-001.md) | 安全建表与结构演进 | 5.2.0 | NEW | DRAFT | NOT_READY |
 | [FR-SDK-001](../requirements/functional/sdk/FR-SDK-001.md) | 参数元数据导出 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [FR-SDK-002](../requirements/functional/sdk/FR-SDK-002.md) | 第三方模板和自助认证 | 5.5.0 | NEW | DRAFT | NOT_READY |
-| [FR-SPARK-001](../requirements/functional/spark/FR-SPARK-001.md) | 集群提交与可观察状态 | 5.0.0 | NEW | APPROVED | READY |
+| [FR-SPARK-001](../requirements/functional/spark/FR-SPARK-001.md) | 集群提交与可观察状态 | 5.0.0 | NEW | APPROVED | IN_PROGRESS |
 | [FR-SQL-001](../requirements/functional/sql/FR-SQL-001.md) | 旧语法解析 | 5.0.0 | EXISTING | APPROVED | IMPLEMENTED |
 | [FR-SQL-002](../requirements/functional/sql/FR-SQL-002.md) | 字符串变换 | 5.0.0 | EXISTING | APPROVED | IMPLEMENTED |
 | [FR-SQL-003](../requirements/functional/sql/FR-SQL-003.md) | 只读预检与计划 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
@@ -73,7 +73,7 @@
 | [NFR-PERF-001](../requirements/non-functional/perf/NFR-PERF-001.md) | 规划与传输基准 | 5.0.0 | ENHANCED | APPROVED | IMPLEMENTED |
 | [NFR-PERF-002](../requirements/non-functional/perf/NFR-PERF-002.md) | 数据库资源上限 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [NFR-PERF-003](../requirements/non-functional/perf/NFR-PERF-003.md) | 自适应限流及可靠物化 | 5.3.0 | NEW | DRAFT | NOT_READY |
-| [NFR-PERF-004](../requirements/non-functional/perf/NFR-PERF-004.md) | 发行体积与启动基准 | 5.0.0 | NEW | APPROVED | READY |
+| [NFR-PERF-004](../requirements/non-functional/perf/NFR-PERF-004.md) | 发行体积与启动基准 | 5.0.0 | NEW | APPROVED | IN_PROGRESS |
 | [NFR-REC-001](../requirements/non-functional/recovery/NFR-REC-001.md) | 未知提交禁止盲重试 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [NFR-REC-002](../requirements/non-functional/recovery/NFR-REC-002.md) | 保障等级与删除边界 | 5.1.0 | NEW | REVIEWING | NOT_READY |
 | [NFR-SDK-001](../requirements/non-functional/sdk/NFR-SDK-001.md) | 纯 Java 模型 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
