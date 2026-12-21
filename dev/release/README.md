@@ -57,3 +57,17 @@ python3.11 -B dev/release/baseline.py "$ARCHIVE" "$BUILD_RESULT" --resources "$L
 启动按 3.5 + JDK 11/17 与 4.1 + JDK 17/21 分别记录。冷组每次使用新工作目录和用户目录，暖组预跑一次并复用目录，均启动新 JVM，不清系统页缓存。原始单位为毫秒。少于 20 个样本不计算 P95。体积按十进制 MB，CLI 私有库统计解压后文件，标准包统计压缩文件。超限记录 warnings，禁用依赖或命令失败直接退出。
 
 构建仅用 JDK 17，在本地克隆检出包中记录的提交。所有构建使用离线依赖，排除下载时间。分别测 clean package、预构建后增量、跳测、CLI 模块、离线 clean verify、另一线预构建后切回。预构建时间不计。可用 --settings 指定本地全局配置。--previous 只比较环境和采样参数一致的完整记录，超过 20% 告警。complete 为 false 时只作为局部观测。归档前复核主机标识，禁止向 JVM 选项传入凭据。
+
+### 中断恢复与比较
+
+每个计时样本成功后，工具在输出目录写入临时文件并原子替换 JSON。只允许一个进程写同一文件。中断后保留原包与输出，核对负载没有明显变化，在原命令后追加 `--resume`。例如恢复启动及构建采集可执行
+
+```bash
+python3.11 -B dev/release/baseline.py "$ARCHIVE" "$BUILD_RESULT" --resources "$LIMITS" --samples 20 --builds --resume
+```
+
+恢复时对照包摘要、发布元数据、主机与 JVM 参数摘要、JDK、Spark 运行文件、资源说明、采样参数和对照文件。仅补齐缺失次数，暖组重新预热，缓存和切线场景仍先做预构建。旧格式、环境变化或输出损坏时应保留原始记录并换新路径重测。手工更换资源限额时同步更新 LIMITS，工具不会替操作者隔离其他负载。
+
+- `startup_complete` 表示十组启动样本已采满，`builds_complete` 表示六组构建样本已采满。两者都成立才有 `complete=true`，不代表正式发行验收通过。
+- `comparison` 为 initial、different-environment 或 incomplete 时不计算构建回退。matched 只使用完整原始样本重新计算 P95，忽略历史汇总值。匹配环境但样本非法时直接拒绝。
+- 中断时只统计已采满的组。对照文件和运行目录不要使用密钥、令牌或个人信息。

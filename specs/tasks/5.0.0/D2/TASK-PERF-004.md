@@ -6,7 +6,7 @@ title: 复测冷启动并校验可比基线与中断恢复
 domain: PERF
 revision: 1
 targetVersion: 5.0.0
-status: IN_PROGRESS
+status: IN_REVIEW
 size: M
 requirements:
 - NFR-PERF-004
