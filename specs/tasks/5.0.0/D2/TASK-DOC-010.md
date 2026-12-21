@@ -6,7 +6,7 @@ title: 连接器指南与迁移演练
 domain: DOC
 revision: 1
 targetVersion: 5.0.0
-status: TODO
+status: IN_PROGRESS
 size: M
 requirements:
 - TR-DOC-010
