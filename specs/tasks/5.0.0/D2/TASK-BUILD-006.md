@@ -6,7 +6,7 @@ title: 可复现构建与离线切换
 domain: BUILD
 revision: 1
 targetVersion: 5.0.0
-status: IN_REVIEW
+status: DONE
 size: M
 requirements:
 - TR-BUILD-005
@@ -26,6 +26,11 @@ components:
 - .mvn
 verification:
 - build
+completion:
+  commit: 3ba58719102ba20fff4f34962f46e3ef55d9248d
+  report: specs/reports/5.0.0/D2/TASK-BUILD-006.md
+  expected: 预期 package 无须测试报告，离线切换无交叉污染，完整 verify 与独立 SDK 消费者可运行。
+  actual: JDK 17 同一隔离检出离线 3.5、4.1、3.5 往返跳测打包及校验通过，独立 SDK 离线编译成功，移除临时仓库的 SDK JAR 后报缺失坐标。
 ---
 
 # TASK-BUILD-006 · 可复现构建与离线切换
