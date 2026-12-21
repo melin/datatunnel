@@ -97,7 +97,7 @@
 | 5.0.0 | BLOCKED | [TR-SPARK-002](../requirements/technical/spark/TR-SPARK-002.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [TR-SPARK-003](../requirements/technical/spark/TR-SPARK-003.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [TR-SPARK-004](../requirements/technical/spark/TR-SPARK-004.md) | 缺少匹配的通过证据 |
-| 5.0.0 | BLOCKED | [TR-SPARK-005](../requirements/technical/spark/TR-SPARK-005.md) | 任务未完成 TASK-SPARK-006、缺少匹配的通过证据 |
+| 5.0.0 | BLOCKED | [TR-SPARK-005](../requirements/technical/spark/TR-SPARK-005.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [TR-TEST-002](../requirements/technical/test/TR-TEST-002.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [TR-TEST-003](../requirements/technical/test/TR-TEST-003.md) | 未决变更 CR-RELEASE-001、缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [TR-TEST-004](../requirements/technical/test/TR-TEST-004.md) | 任务未完成 TASK-TEST-004、缺少匹配的通过证据 |
@@ -118,7 +118,6 @@
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-DOC-009](../tasks/5.0.0/D2/TASK-DOC-009.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-DOC-010](../tasks/5.0.0/D2/TASK-DOC-010.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-PERF-003](../tasks/5.0.0/D2/TASK-PERF-003.md) |
-| 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-SPARK-006](../tasks/5.0.0/D2/TASK-SPARK-006.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-SPARK-007](../tasks/5.0.0/D2/TASK-SPARK-007.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-SQL-005](../tasks/5.0.0/D2/TASK-SQL-005.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-TEST-004](../tasks/5.0.0/D2/TASK-TEST-004.md) |
