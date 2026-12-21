@@ -11,7 +11,7 @@
 | D2.5 | SQL终端 | [TASK-CLI-010](../tasks/5.0.0/D2/TASK-CLI-010.md) [TASK-SQL-005](../tasks/5.0.0/D2/TASK-SQL-005.md) |
 | D2.6 | 配置与诊断 | [TASK-CLI-008](../tasks/5.0.0/D2/TASK-CLI-008.md) [TASK-CLI-009](../tasks/5.0.0/D2/TASK-CLI-009.md) |
 | D2.7 | 集群提交 | [TASK-SPARK-007](../tasks/5.0.0/D2/TASK-SPARK-007.md) |
-| D2.8 | 发行验证 | [TASK-PERF-003](../tasks/5.0.0/D2/TASK-PERF-003.md) [TASK-TEST-004](../tasks/5.0.0/D2/TASK-TEST-004.md) [TASK-TEST-005](../tasks/5.0.0/D2/TASK-TEST-005.md) |
+| D2.8 | 发行验证 | [TASK-PERF-003](../tasks/5.0.0/D2/TASK-PERF-003.md) [TASK-PERF-004](../tasks/5.0.0/D2/TASK-PERF-004.md) [TASK-TEST-004](../tasks/5.0.0/D2/TASK-TEST-004.md) [TASK-TEST-005](../tasks/5.0.0/D2/TASK-TEST-005.md) |
 | D2.9 | 用户指南 | [TASK-DOC-009](../tasks/5.0.0/D2/TASK-DOC-009.md) [TASK-DOC-010](../tasks/5.0.0/D2/TASK-DOC-010.md) |
 | D1.1 | 首页与历史迁移 | [TASK-DOC-001](../tasks/5.0.0/D1/TASK-DOC-001.md) |
 | D1.2 | 构建与安装 | [TASK-DOC-002](../tasks/5.0.0/D1/TASK-DOC-002.md) |
