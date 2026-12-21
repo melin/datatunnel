@@ -2,5 +2,26 @@
 set -euo pipefail
 export DATATUNNEL_HOME="${DATATUNNEL_HOME:-$(cd "$(dirname "$0")/.." && pwd -P)}"
 conf="${DATATUNNEL_CONF_DIR:-$DATATUNNEL_HOME/conf}"
+args=("$@")
+chosen=false
+for ((i=0;i<${#args[@]};i++)); do
+  case "${args[i]}" in
+    --) break ;;
+    --conf-dir|--conf-dir=*)
+      if $chosen; then exit 2; fi
+      chosen=true
+      if [[ ${args[i]} == --conf-dir ]]; then
+        i=$((i+1))
+        conf=${args[i]:-}
+      else
+        conf=${args[i]#*=}
+      fi
+      [[ -n "$conf" && -d "$conf" ]] || exit 2
+      ;;
+  esac
+done
+export DATATUNNEL_CONF_DIR="$conf"
 if [[ -f "$conf/env.sh" ]]; then source "$conf/env.sh"; fi
-exec "${JAVA_HOME:+$JAVA_HOME/bin/}java" -cp "$DATATUNNEL_HOME/lib/cli/*:$DATATUNNEL_HOME/lib/*" com.superior.datatunnel.cli.Main "$@"
+opts=()
+if [[ -f "$conf/log4j2.properties" ]]; then opts+=("-Dlog4j.configurationFile=$conf/log4j2.properties"); fi
+exec "${JAVA_HOME:+$JAVA_HOME/bin/}java" "${opts[@]+"${opts[@]}"}" -cp "$DATATUNNEL_HOME/lib/cli/*:$DATATUNNEL_HOME/lib/*" com.superior.datatunnel.cli.Main "$@"

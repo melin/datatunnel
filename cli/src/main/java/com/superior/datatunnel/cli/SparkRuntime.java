@@ -21,6 +21,8 @@ final class SparkRuntime {
     final Path home;
     final Path submit;
     final Path core;
+    Path drivers;
+    ModulePlan plan;
     final List<Path> libraries;
     final JsonNode release;
     final boolean certified;
@@ -51,7 +53,7 @@ final class SparkRuntime {
         return matches.get(0);
     }
 
-    SparkRuntime(Path root, Path spark, boolean strict) throws Exception {
+    SparkRuntime(Path root, Path spark, boolean strict, Configuration settings) throws Exception {
         home = root.toRealPath();
         submit = spark.toRealPath().resolve("bin/spark-submit");
         require(Files.isExecutable(submit), "spark-submit");
@@ -94,7 +96,8 @@ final class SparkRuntime {
         }
         require(expected.contains(home.resolve("release.json")) && expected.containsAll(libraries), "dependencies");
         libraries.remove(core);
-        libraries.addAll(jars(home.resolve("drivers")));
+        drivers = settings.dir("drivers", home.resolve("drivers")).toRealPath();
+        libraries.addAll(jars(drivers));
     }
 
     private static void verifyApi(List<Path> external) throws Exception {
@@ -171,9 +174,10 @@ final class SparkRuntime {
                 cmd.add(value);
             }
         }
+        if (plan != null) plan.stage(report.getParent(), cmd);
         // Spark's JDBC path also uses DriverManager from the parent loader.
         var drivers = libraries.stream()
-                .filter(p -> p.startsWith(home.resolve("drivers")))
+                .filter(p -> p.startsWith(this.drivers))
                 .map(Path::toString)
                 .collect(Collectors.joining(java.io.File.pathSeparator));
         if (!drivers.isEmpty()) cmd.addAll(List.of("--driver-class-path", drivers));

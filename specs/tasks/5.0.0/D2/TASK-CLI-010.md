@@ -6,7 +6,7 @@ title: 交互终端
 domain: CLI
 revision: 1
 targetVersion: 5.0.0
-status: TODO
+status: DONE
 size: M
 requirements:
 - FR-CLI-009
@@ -23,6 +23,11 @@ components:
 - core
 verification:
 - integration
+completion:
+  commit: bc4d65a24084e04e8074b240d914e21204b3e7b6
+  report: specs/reports/5.0.0/D2/TASK-CLI-010.md
+  expected: 预期仅 TTY 启用交互，取消查询后仍可继续，默认不落盘，持久化只保留最近千条过滤后历史。
+  actual: 四组本地伪终端回放通过，取消后同会话查询仍返回 817。非交互无横幅，1005 条有效历史保留最后 1000 条，敏感输入与符号链接反例通过。
 ---
 
 # TASK-CLI-010 · 交互终端

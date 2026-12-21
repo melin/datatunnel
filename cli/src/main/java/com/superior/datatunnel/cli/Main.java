@@ -22,7 +22,7 @@ public final class Main {
             "DT-UNKNOWN",
             "unknown");
 
-    @Parameters(arity = "1..2")
+    @Parameters(arity = "1..4")
     List<String> words;
 
     @Option(names = "--sql-file")
@@ -33,6 +33,14 @@ public final class Main {
 
     @Option(names = "--bindings")
     Path bindings;
+
+    @Option(names = "--conf-dir")
+    Path confDir;
+
+    @Option(names = "--properties-file")
+    Path properties;
+
+    final Configuration settings = new Configuration();
 
     @Option(names = "--profile")
     String profile;
@@ -52,11 +60,28 @@ public final class Main {
     boolean help;
 
     final List<String> flags = new ArrayList<>();
-    final Path home = Path.of(System.getenv("DATATUNNEL_HOME"));
+    final Path home = Path.of(System.getenv().getOrDefault("DATATUNNEL_HOME", "."));
     String command;
 
     @Option(names = {"-f", "--file"})
     Path script;
+
+    @Option(names = {"-e", "--execute"})
+    String expression;
+
+    @Option(names = "--limit")
+    int limit = 100;
+
+    @Option(names = "--truncate")
+    int truncate = 50;
+
+    @Option(names = "--quiet")
+    boolean quiet;
+
+    @Option(names = "--history")
+    boolean history;
+
+    boolean interactive;
 
     @Option(names = "--connector")
     String connector;
@@ -90,6 +115,9 @@ public final class Main {
                 state.equals("INVALID") ? "DT-ARG" : state.equals("PARTIAL") ? "DT-COMMIT-UNKNOWN" : "DT-UNKNOWN";
         var safe = error(state, result.path("errorCode").asText(fallback));
         if (result.has("runId")) safe.set("runId", result.get("runId"));
+        if (command.equals("sql"))
+            for (String key : List.of("output", "statement", "line"))
+                if (result.has(key)) safe.set(key, result.get(key));
         return safe;
     }
 
@@ -103,8 +131,9 @@ public final class Main {
                     .redirectOutput(ProcessBuilder.Redirect.DISCARD)
                     .redirectError(ProcessBuilder.Redirect.DISCARD)
                     .start();
-            System.err.println("DataTunnel submitting Spark job");
+            if (!quiet && !interactive) System.err.println("DataTunnel submitting Spark job");
             try {
+                if (interactive) return TerminalClient.run(job, report, data, runtime.plan.names.keySet(), history);
                 try (var out = job.getOutputStream()) {
                     Request.JSON.writeValue(out, data);
                 }
@@ -133,47 +162,79 @@ public final class Main {
         try {
             command = words.get(0);
             light = Set.of("version", "doctor", "plugins").contains(command);
-            Request.check(command.equals("plugins") ? words.equals(List.of("plugins", "list")) : words.size() == 1);
+            Request.check(command.equals("plugins") ? words.size() >= 2 : words.size() == 1);
             Request.check(Set.of("compatible", "strict").contains(compatibility));
-            Request.check(format.equals("json") || (light && format.equals("table")));
+            boolean sql = command.equals("sql");
+            Request.check(
+                    sql
+                            ? Set.of("json", "csv", "vertical", "table").contains(format)
+                            : format.equals("json") || (light && format.equals("table")));
+            interactive = sql && script == null && expression == null;
+            Request.check((!history || interactive) && (!interactive || System.console() != null));
+            Request.check(limit > 0 && limit <= 100000 && truncate >= 0);
             Request.check(command.equals("doctor") || (connector == null && !verbose));
-            Request.check(command.equals("sql") == (script != null));
-            if (light || script != null)
+            Request.check(
+                    sql
+                            ? interactive || (script != null) != (expression != null)
+                            : script == null && expression == null && !quiet && limit == 100 && truncate == 50);
+            if (light || sql)
                 Request.check(sqlFile == null
                         && config == null
                         && bindings == null
                         && params.isEmpty()
                         && profile == null
                         && (!light || flags.isEmpty()));
-            if (script != null) {
-                String text = Files.readString(script);
-                Request.check(!text.isBlank());
-                data = Request.JSON.createObjectNode().put("command", "sql").put("input", text);
+            settings.apply(this);
+            if (sql) {
+                String text = interactive ? "" : script == null ? expression : Files.readString(script);
+                Request.check(interactive || !text.isBlank());
+                data = Request.JSON
+                        .createObjectNode()
+                        .put("command", "sql")
+                        .put("interactive", interactive)
+                        .put("input", text)
+                        .put("format", format)
+                        .put("quiet", quiet)
+                        .put("limit", limit)
+                        .put("truncate", truncate);
             } else data = light && !command.equals("plugins") ? null : Request.build(this);
         } catch (Exception invalid) {
             return error("INVALID", "DT-ARG");
         }
         ObjectNode result;
         try {
-            var runtime = new SparkRuntime(home, Path.of(System.getenv("SPARK_HOME")), compatibility.equals("strict"));
-            var drivers = new Drivers(runtime.home.resolve("drivers"));
-            if (data == null) {
-                result = Request.object(runtime.release.deepCopy());
-                result.remove("line");
-                result.put("java", System.getProperty("java.version")).put("state", "SUCCEEDED");
-                if (command.equals("doctor")) {
-                    SparkRuntime.require(Files.isWritable(Path.of(System.getProperty("java.io.tmpdir"))), "tmp");
-                    var checks = result.putObject("checks");
-                    for (String check :
-                            List.of("manifest", "core", "spark", "scala", "java", "dependencies", "permissions"))
-                        checks.putObject(check)
-                                .put("status", "PASS")
-                                .put("expected", check)
-                                .put("fix", "");
-                    drivers.diagnose(result, connector, verbose, runtime);
+            var runtime = new SparkRuntime(
+                    home, Path.of(System.getenv("SPARK_HOME")), compatibility.equals("strict"), settings);
+            var drivers = new Drivers(runtime.drivers);
+            Path base =
+                    settings.dir("connectors", Path.of(System.getProperty("user.home"), ".datatunnel", "connectors"));
+            try (var store = new PluginStore(base, runtime.release)) {
+                if (command.equals("plugins") && !words.equals(List.of("plugins", "list")))
+                    return store.access(words.subList(1, words.size()));
+                store.access(List.of());
+                try (var plan = new ModulePlan(runtime, store, data)) {
+                    runtime.plan = plan;
+                    if (data == null) {
+                        result = Request.object(runtime.release.deepCopy());
+                        result.remove("line");
+                        result.put("java", System.getProperty("java.version")).put("state", "SUCCEEDED");
+                        if (command.equals("doctor")) {
+                            SparkRuntime.require(
+                                    Files.isWritable(Path.of(System.getProperty("java.io.tmpdir"))), "tmp");
+                            var checks = result.putObject("checks");
+                            for (String check : List.of(
+                                    "manifest", "core", "spark", "scala", "java", "dependencies", "permissions"))
+                                checks.putObject(check)
+                                        .put("status", "PASS")
+                                        .put("expected", check)
+                                        .put("fix", "");
+                            result.set("propertySources", Request.JSON.valueToTree(settings.sources));
+                            drivers.diagnose(result, connector, verbose, runtime);
+                        }
+                    } else if (light) result = Inventory.list(runtime);
+                    else result = execute(runtime, data);
                 }
-            } else if (light) result = Inventory.list(runtime);
-            else result = execute(runtime, data);
+            }
         } catch (IllegalArgumentException invalid) {
             return error("INVALID", "DT-ARG");
         } catch (Exception | LinkageError failure) {
@@ -224,6 +285,10 @@ public final class Main {
         ObjectNode result;
         try {
             var parsed = cli.parseArgs(argv);
+            if (main.words != null
+                    && !main.words.isEmpty()
+                    && main.words.get(0).equals("sql")
+                    && !parsed.hasMatchedOption("--format")) main.format = "table";
             if (main.help || List.of(argv).equals(List.of("help"))) {
                 cli.usage(System.out);
                 return;
@@ -240,9 +305,12 @@ public final class Main {
         } catch (ParameterException invalid) {
             result = error("INVALID", "DT-ARG");
         }
-        if ("sql".equals(main.command) && result.has("output"))
-            System.out.println(result.get("output").asText());
-        else if ("table".equals(main.format) && result.has("plugins")) {
+        if ("sql".equals(main.command)) {
+            String output = result.path("output").asText();
+            if (!output.isEmpty()) System.out.println(output);
+            result.remove("output");
+            if (!"SUCCEEDED".equals(result.path("state").asText())) System.err.println(result);
+        } else if ("table".equals(main.format) && result.has("plugins")) {
             System.out.println("NAME\tDIRECTION\tSTATUS\tVERSION\tSOURCE");
             for (var plugin : result.get("plugins"))
                 plugin.get("directions").fields().forEachRemaining(entry -> {

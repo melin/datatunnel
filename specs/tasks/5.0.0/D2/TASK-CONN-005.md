@@ -6,7 +6,7 @@ title: 离线插件与单活版本
 domain: CONN
 revision: 1
 targetVersion: 5.0.0
-status: TODO
+status: DONE
 size: M
 requirements:
 - FR-CONN-004
@@ -24,6 +24,11 @@ components:
 - assembly
 verification:
 - integration
+completion:
+  commit: eb1e4862016434635c00caf2ecb0f2ba16691a22
+  report: specs/reports/5.0.0/D2/TASK-CONN-005.md
+  expected: 离线安装时校验模块、兼容版本、逐文件摘要和 SPI，原子激活，运行快照不变。
+  actual: 双线四组 JDK 进程探针通过。竞争激活只成功一次，切换前中断保留旧指针，运行锁阻止移除，释放后能回退并移除。拒绝路径穿越、绝对路径、链接和重复文件。
 ---
 
 # TASK-CONN-005 · 离线插件与单活版本

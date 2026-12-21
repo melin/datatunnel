@@ -54,9 +54,11 @@ public final class BatchCli {
                             false));
         });
         try (var session = SparkSession.builder()
-                .appName("datatunnel-cli")
-                .config("spark.ui.enabled", "false")
-                .getOrCreate()) {
+                        .appName("datatunnel-cli")
+                        .config("spark.ui.enabled", "false")
+                        .getOrCreate();
+                var modules = com.superior.datatunnel.common.util.ModuleSpace.open(
+                        session.sparkContext().getConf().get("spark.datatunnel.modules", ""))) {
             SparkJobs.bind(
                     session,
                     endpoints::get,

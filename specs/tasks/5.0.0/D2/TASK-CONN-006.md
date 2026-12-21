@@ -6,7 +6,7 @@ title: 插件加载与双端隔离
 domain: CONN
 revision: 1
 targetVersion: 5.0.0
-status: TODO
+status: DONE
 size: M
 requirements:
 - TR-CONN-003
@@ -24,6 +24,11 @@ components:
 - cli
 verification:
 - integration
+completion:
+  commit: 6833cefd3b4cc5ccbcb9220106721fc62848b29a
+  report: specs/reports/5.0.0/D2/TASK-CONN-006.md
+  expected: 预期插件私有类按模块隔离，共享 API 和原生冲突拒绝，Driver 与 Executor 来源一致。
+  actual: 四组 local[2] 探针均返回 [hive, log]，CLI 单测通过，Spark 4.1/JDK 17 激活 Hive 后 quick-start 返回 1 和 10.20。
 ---
 
 # TASK-CONN-006 · 插件加载与双端隔离

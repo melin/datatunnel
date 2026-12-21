@@ -64,6 +64,8 @@ final class Inventory {
                                 props.load(stream);
                             }
                     }
+                    if (name.startsWith("dt-") && runtime.plan != null)
+                        props.setProperty("version", runtime.plan.versions.get(name.substring(3, name.length() - 4)));
                     field.setValue(Request.JSON
                             .createObjectNode()
                             .put("source", name)

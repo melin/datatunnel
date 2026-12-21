@@ -6,7 +6,7 @@ title: 同会话脚本与展示
 domain: SQL
 revision: 1
 targetVersion: 5.0.0
-status: TODO
+status: DONE
 size: M
 requirements:
 - FR-SQL-006
@@ -24,6 +24,11 @@ components:
 - examples
 verification:
 - end-to-end
+completion:
+  commit: f2601563b0688c608a287f5cd15f71377428cb1e
+  report: specs/reports/5.0.0/D2/TASK-SQL-005.md
+  expected: 预期脚本共享会话，四种展示与 quiet 不改变执行，首错停且保留前序结果。
+  actual: Spark 3.5.8/JDK 11、17 和 4.1.2/JDK 17、21 的本地脚本均保留前序 Parquet 与 12345，报告第 3 条第 3 行失败，无尾部写入。
 ---
 
 # TASK-SQL-005 · 同会话脚本与展示

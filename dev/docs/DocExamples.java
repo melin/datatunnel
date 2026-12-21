@@ -1,4 +1,6 @@
-import com.superior.datatunnel.core.DataTunnelExtensions;
+package com.superior.datatunnel.core;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
 import io.github.melin.jobserver.spark.api.JobServerLogEvent;
 import io.github.melin.jobserver.spark.api.LogLevel;
 import java.nio.file.Files;
@@ -9,7 +11,7 @@ import org.apache.spark.scheduler.SparkListener;
 import org.apache.spark.scheduler.SparkListenerEvent;
 import org.apache.spark.sql.SparkSession;
 
-/** Parse external jobs only. Execute the two self-contained Spark to Log examples. */
+/** Parse external jobs only. Execute the self-contained session and Spark to Log examples. */
 public class DocExamples {
     public static void main(String[] args) throws Exception {
         Path root = Path.of(args[0]);
@@ -30,7 +32,15 @@ public class DocExamples {
             for (Path file : paths.filter(p -> p.toString().endsWith(".sql")).sorted().toArray(Path[]::new)) {
                 String sql = Files.readString(file).trim();
                 try {
-                    spark.sessionState().sqlParser().parsePlan(sql);
+                    if (file.equals(root.resolve("session.sql"))) {
+                        var request = new ObjectMapper().createObjectNode().put("input", sql);
+                        var reply = SqlScriptExecutor.execute(spark, request, output);
+                        if (!"SUCCEEDED".equals(reply.path("state").asText())
+                                || !"| label | answer |\n| one;two | 42 |".equals(reply.path("output").asText()))
+                            throw new AssertionError("Unexpected session result " + reply);
+                    } else {
+                        spark.sessionState().sqlParser().parsePlan(sql);
+                    }
                 } catch (Exception e) {
                     throw new IllegalArgumentException(file.toString(), e);
                 }

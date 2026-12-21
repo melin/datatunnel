@@ -11,14 +11,14 @@
 | [FR-CLI-005](../requirements/functional/cli/FR-CLI-005.md) | 分环境配置 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [FR-CLI-006](../requirements/functional/cli/FR-CLI-006.md) | Java CLI 与历史调度协议 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [FR-CLI-007](../requirements/functional/cli/FR-CLI-007.md) | 本地首跑、驱动诊断与凭据保护 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
-| [FR-CLI-008](../requirements/functional/cli/FR-CLI-008.md) | 配置覆盖与凭据引用 | 5.0.0 | NEW | APPROVED | READY |
-| [FR-CLI-009](../requirements/functional/cli/FR-CLI-009.md) | 交互终端 | 5.0.0 | NEW | APPROVED | READY |
+| [FR-CLI-008](../requirements/functional/cli/FR-CLI-008.md) | 配置覆盖与凭据引用 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
+| [FR-CLI-009](../requirements/functional/cli/FR-CLI-009.md) | 交互终端 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [FR-COMMIT-001](../requirements/functional/commit/FR-COMMIT-001.md) | 安全覆盖发布 | 5.1.0 | ENHANCED | REVIEWING | NOT_READY |
 | [FR-COMMIT-002](../requirements/functional/commit/FR-COMMIT-002.md) | 首版覆盖保护 | 5.0.0 | ENHANCED | APPROVED | IMPLEMENTED |
 | [FR-CONN-001](../requirements/functional/connector/FR-CONN-001.md) | 动态标识注册 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [FR-CONN-002](../requirements/functional/connector/FR-CONN-002.md) | 条件能力校验 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [FR-CONN-003](../requirements/functional/connector/FR-CONN-003.md) | 长尾连接器扩展认证 | 5.5.0 | NEW | DRAFT | NOT_READY |
-| [FR-CONN-004](../requirements/functional/connector/FR-CONN-004.md) | 离线插件与单活版本 | 5.0.0 | NEW | APPROVED | READY |
+| [FR-CONN-004](../requirements/functional/connector/FR-CONN-004.md) | 离线插件与单活版本 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [FR-CORE-001](../requirements/functional/core/FR-CORE-001.md) | 运行身份隔离 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [FR-CORE-002](../requirements/functional/core/FR-CORE-002.md) | 参数与逻辑数据源 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [FR-CORE-003](../requirements/functional/core/FR-CORE-003.md) | Spark 表与调试输出 | 5.0.0 | EXISTING | APPROVED | IMPLEMENTED |
@@ -64,7 +64,7 @@
 | [FR-SQL-003](../requirements/functional/sql/FR-SQL-003.md) | 只读预检与计划 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [FR-SQL-004](../requirements/functional/sql/FR-SQL-004.md) | 历史字段映射 | 5.0.0 | EXISTING | APPROVED | IMPLEMENTED |
 | [FR-SQL-005](../requirements/functional/sql/FR-SQL-005.md) | 显式映射与查询变换 | 5.4.0 | NEW | DRAFT | NOT_READY |
-| [FR-SQL-006](../requirements/functional/sql/FR-SQL-006.md) | 同会话脚本与展示 | 5.0.0 | NEW | APPROVED | READY |
+| [FR-SQL-006](../requirements/functional/sql/FR-SQL-006.md) | 同会话脚本与展示 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [FR-STATE-001](../requirements/functional/state/FR-STATE-001.md) | 持久化位点互斥 | 5.1.0 | NEW | REVIEWING | NOT_READY |
 | [FR-SYNC-001](../requirements/functional/sync/FR-SYNC-001.md) | 全量同步与历史分表合并 | 5.0.0 | EXISTING | APPROVED | IMPLEMENTED |
 | [FR-SYNC-002](../requirements/functional/sync/FR-SYNC-002.md) | 条件分流和目标恢复 | 5.4.0 | NEW | DRAFT | NOT_READY |
@@ -85,7 +85,7 @@
 | [TR-BUILD-005](../requirements/technical/build/TR-BUILD-005.md) | 可复现构建与离线切换 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [TR-CONN-001](../requirements/technical/connector/TR-CONN-001.md) | 发行能力盘点 | 5.0.0 | NEW | APPROVED | VERIFIED |
 | [TR-CONN-002](../requirements/technical/connector/TR-CONN-002.md) | 旧 SPI 过渡适配 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
-| [TR-CONN-003](../requirements/technical/connector/TR-CONN-003.md) | 插件加载与双端隔离 | 5.0.0 | NEW | APPROVED | READY |
+| [TR-CONN-003](../requirements/technical/connector/TR-CONN-003.md) | 插件加载与双端隔离 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [TR-DEV-001](../requirements/technical/dev/TR-DEV-001.md) | FRS 任务流转与追溯 | 1.0.0-dev | NEW | APPROVED | VERIFIED |
 | [TR-DEV-002](../requirements/technical/dev/TR-DEV-002.md) | Git 提交关联需求 | 1.0.0-dev | NEW | APPROVED | VERIFIED |
 | [TR-DEV-003](../requirements/technical/dev/TR-DEV-003.md) | Codex 需求驱动研发 | 1.0.0-dev | NEW | APPROVED | VERIFIED |

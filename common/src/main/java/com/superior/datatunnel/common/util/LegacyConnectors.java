@@ -17,6 +17,7 @@ final class LegacyConnectors<T> {
 
     LegacyConnectors(Class<T> type) {
         this.type = type;
+        ModuleSpace.add(type, origins);
         try {
             var files = type.getClassLoader().getResources("META-INF/services/" + type.getName());
             while (files.hasMoreElements()) {
@@ -54,6 +55,10 @@ final class LegacyConnectors<T> {
     }
 
     T resolve(String name) {
+        T selected = ModuleSpace.instance(type, name);
+        if (selected != null) {
+            return selected;
+        }
         return origins.containsKey(name)
                 ? ExtensionLoader.getExtensionLoader(type).getExtension(name)
                 : null;
