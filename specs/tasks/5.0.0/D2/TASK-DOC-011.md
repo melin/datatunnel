@@ -6,7 +6,7 @@ title: 独立手册入口与跨仓库校验
 domain: DOC
 revision: 1
 targetVersion: 5.0.0
-status: IN_REVIEW
+status: DONE
 size: M
 requirements:
 - TR-DOC-001
@@ -36,6 +36,11 @@ components:
 - examples
 verification:
 - unit
+completion:
+  commit: 9409122a23c4db072abeb2ef28afc634a78c2ce8
+  report: specs/reports/5.0.0/D2/TASK-DOC-011.md
+  expected: 主仓库只保留规划，锁定网站检查，失效链接和生成漂移阻断
+  actual: 迁移比对 103 页一致，检查 104 页、38 个服务及 86 个 SQL。主机 13+5+37 项通过。
 ---
 
 # TASK-DOC-011 · 独立手册入口与跨仓库校验
