@@ -4,6 +4,7 @@
 
 | 工作包 | 描述 | 任务 |
 |---|---|---|
+| D3.1 | 独立手册工程化 | [TASK-DOC-012](../tasks/5.0.0/D3/TASK-DOC-012.md) |
 | D2.1 | 发行构建 | [TASK-BUILD-005](../tasks/5.0.0/D2/TASK-BUILD-005.md) [TASK-BUILD-006](../tasks/5.0.0/D2/TASK-BUILD-006.md) |
 | D2.2 | Java命令行 | [TASK-CLI-007](../tasks/5.0.0/D2/TASK-CLI-007.md) |
 | D2.3 | 外置Spark | [TASK-SPARK-006](../tasks/5.0.0/D2/TASK-SPARK-006.md) |

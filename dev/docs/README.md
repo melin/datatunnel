@@ -19,6 +19,12 @@ python3.11 -B -m unittest discover dev/docs
 
 ## 同步一个用户可见改动
 
-1. 先在产品短分支整理并提交代码和 examples。网站另建分支，保留现有手写内容。将 DT_WEBSITE 指向该工作区。更新网站 versions.json 中 main 的 revision，使用包含相关源码与示例的产品完整提交。该提交须能在产品仓库解析，先固定源码再回填网站锁，避免循环依赖。
-2. 修改网站对应页面，新增 SPI 服务要补齐独立页和示例。运行 `python3.11 -B dev/docs/generate.py --sync`，仅更新生成块和对应源码链接。检查两端差异及方向、版本、依赖、风险。网站按其说明独立构建和验证，提交后确认远端可检出。
-3. 在产品分支执行 `git -C "$DT_WEBSITE" rev-parse HEAD > dev/docs/manual.lock`，运行上面的三项检查及受影响的示例回放。PR 列出对应网站提交和实测结果。网站发布与产品合并分开授权。更新产品锁不会触发网站发布。
+1. 先提交产品短分支的代码、README 和 examples。新增 SPI 服务先在网站独立分支补齐手写页和生成标记。将 DT_WEBSITE 指向网站干净的开发分支副本。
+2. 执行 `python3.11 -B dev/docs/sync.py --payload /tmp/manual.json` 预览差异。省略 --payload 会写入副本。核对生成段、方向、默认值、风险和来源链接。versions.json 的 main.revision 记录本次产品提交，pageRevisions 保留未变页的旧来源。手工改动源码引用时也要核对该页的覆盖值。历史版归档遵循网站 README，另行授权。
+3. 网站分支通过验证后执行 `git -C "$DT_WEBSITE" rev-parse HEAD > dev/docs/manual.lock`，提交产品锁并重新运行上述检查和受影响示例。确保该网站提交长期可检出。合并、发布分别授权。
+
+## 自动创建草稿
+
+在工作流进入 master 后，由维护者在 master 手动触发 Manual draft，输入同仓、目标为 master 的开放 PR 编号。先审查输入提交。只读作业生成 JSON 构件，独立作业只从 master 读取写入脚本。启用前需单独授权配置 manual-sync 环境，限制到 master，启用审批并设置仅对网站有 Contents 和 Pull requests 写权限的 DT_WEBSITE_TOKEN。审批前检查构件和来源，禁止使用仓库级通用凭据。
+
+空差异不写入。以产品完整 SHA 去重，已有 PR（含已关闭）返回原链接。若中断后只剩分支，重试仅接受相同基线和文件树。网站 main 前移时重新生成。权限不足时检查构件，按上述本地步骤复现。撤回时关闭未合并草稿，已合并改动通过独立回退 PR 恢复，两端重新核对锁。

@@ -115,8 +115,8 @@ def replace(text, key, body):
 
 
 @cache
-def source_base():
-    return BLOB + source() + "/"
+def source_base(page=None):
+    return BLOB + source(page) + "/"
 
 
 def table(index, path):
@@ -149,8 +149,8 @@ def snippet(path):
     return f"```{path.suffix[1:]}\n{path.read_text().strip()}\n```"
 
 
-def refresh_links(text):
-    return re.sub(r"(?<=\]\()" + re.escape(BLOB) + r"[a-f0-9]{40}/", source_base(), text)
+def refresh_links(text, page=None):
+    return re.sub(r"(?<=\]\()" + re.escape(BLOB) + r"[a-f0-9]{40}/", source_base(page), text)
 
 
 def pages():
@@ -181,8 +181,11 @@ def pages():
     for path in [ROOT / "README.md", *documents()]:
         text = output.get(path) or path.read_text()
         if path != ROOT / "README.md":
-            text = refresh_links(text)
-        for key in re.findall(r"<!-- GENERATED:(examples/[^:]+):BEGIN -->", text):
+            text = refresh_links(text, path)
+        keys = re.findall(r"<!-- GENERATED:(examples/[^:]+):BEGIN -->", text)
+        if keys != re.findall(r"<!-- GENERATED:(examples/[^:]+):END -->", text):
+            raise ValueError(f"unpaired example markers in {path}")
+        for key in keys:
             text = replace(text, key, snippet(ROOT / key))
         output[path] = text
     return output

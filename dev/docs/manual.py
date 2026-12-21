@@ -28,11 +28,14 @@ def git(repo, *args):
     return subprocess.check_output(["git", "-C", repo, *args], text=True).strip()
 
 
-def source():
+def source(page=None):
     manifest = json.loads((WEBSITE / "versions.json").read_text())
     if manifest["base"] != "/datatunnel-website/":
         raise ValueError("unexpected manual base path")
     current, = [item for item in manifest["versions"] if item["id"] == "main"]
+    if page is not None and page.is_relative_to(DOCS):
+        key = page.relative_to(DOCS).as_posix()
+        return revision(current.get("pageRevisions", {}).get(key, current["revision"]))
     return revision(current["revision"])
 
 

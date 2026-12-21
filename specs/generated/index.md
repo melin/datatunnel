@@ -106,6 +106,7 @@
 | [TR-DOC-008](../requirements/technical/documentation/TR-DOC-008.md) | 研发文档同步 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [TR-DOC-009](../requirements/technical/documentation/TR-DOC-009.md) | 五分钟用户入口 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [TR-DOC-010](../requirements/technical/documentation/TR-DOC-010.md) | 连接器指南与迁移演练 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
+| [TR-DOC-011](../requirements/technical/documentation/TR-DOC-011.md) | 独立手册工程化 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [TR-JDBC-001](../requirements/technical/jdbc/TR-JDBC-001.md) | 方言注册与驱动分发 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [TR-MIGRATION-001](../requirements/technical/migration/TR-MIGRATION-001.md) | 存量任务回退演练 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [TR-RELEASE-001](../requirements/technical/release/TR-RELEASE-001.md) | 三类发行物 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
