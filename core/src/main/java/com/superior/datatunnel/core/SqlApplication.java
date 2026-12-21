@@ -19,10 +19,12 @@ public final class SqlApplication {
         var report = Path.of(args[0]).toFile();
         var lines = new ConcurrentLinkedQueue<String>();
         try (var session = SparkSession.builder()
-                .appName("datatunnel-sql")
-                .config("spark.ui.enabled", "false")
-                .config("spark.sql.extensions", DataTunnelExtensions.class.getName())
-                .getOrCreate()) {
+                        .appName("datatunnel-sql")
+                        .config("spark.ui.enabled", "false")
+                        .config("spark.sql.extensions", DataTunnelExtensions.class.getName())
+                        .getOrCreate();
+                var modules = com.superior.datatunnel.common.util.ModuleSpace.open(
+                        session.sparkContext().getConf().get("spark.datatunnel.modules", ""))) {
             session.sparkContext().addSparkListener(new SparkListener() {
                 @Override
                 public void onOtherEvent(SparkListenerEvent event) {

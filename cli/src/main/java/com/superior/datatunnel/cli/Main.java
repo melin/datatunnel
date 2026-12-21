@@ -156,7 +156,7 @@ public final class Main {
         ObjectNode result;
         try {
             var runtime = new SparkRuntime(home, Path.of(System.getenv("SPARK_HOME")), compatibility.equals("strict"));
-            var drivers = new Drivers(runtime.home.resolve("drivers"));
+            var drivers = new Drivers(runtime.drivers);
             Path base = Path.of(System.getenv()
                     .getOrDefault(
                             "DATATUNNEL_CONNECTORS_DIR", System.getProperty("user.home") + "/.datatunnel/connectors"));
@@ -164,28 +164,27 @@ public final class Main {
                 if (command.equals("plugins") && !words.equals(List.of("plugins", "list")))
                     return store.access(words.subList(1, words.size()));
                 store.access(List.of());
-                for (var entry : store.selected.entrySet()) {
-                    runtime.libraries.removeIf(
-                            p -> p.startsWith(runtime.home.resolve("connectors").resolve(entry.getKey())));
-                    runtime.libraries.addAll(SparkRuntime.jars(entry.getValue()));
+                try (var plan = new ModulePlan(runtime, store, data)) {
+                    runtime.plan = plan;
+                    if (data == null) {
+                        result = Request.object(runtime.release.deepCopy());
+                        result.remove("line");
+                        result.put("java", System.getProperty("java.version")).put("state", "SUCCEEDED");
+                        if (command.equals("doctor")) {
+                            SparkRuntime.require(
+                                    Files.isWritable(Path.of(System.getProperty("java.io.tmpdir"))), "tmp");
+                            var checks = result.putObject("checks");
+                            for (String check : List.of(
+                                    "manifest", "core", "spark", "scala", "java", "dependencies", "permissions"))
+                                checks.putObject(check)
+                                        .put("status", "PASS")
+                                        .put("expected", check)
+                                        .put("fix", "");
+                            drivers.diagnose(result, connector, verbose, runtime);
+                        }
+                    } else if (light) result = Inventory.list(runtime);
+                    else result = execute(runtime, data);
                 }
-                if (data == null) {
-                    result = Request.object(runtime.release.deepCopy());
-                    result.remove("line");
-                    result.put("java", System.getProperty("java.version")).put("state", "SUCCEEDED");
-                    if (command.equals("doctor")) {
-                        SparkRuntime.require(Files.isWritable(Path.of(System.getProperty("java.io.tmpdir"))), "tmp");
-                        var checks = result.putObject("checks");
-                        for (String check :
-                                List.of("manifest", "core", "spark", "scala", "java", "dependencies", "permissions"))
-                            checks.putObject(check)
-                                    .put("status", "PASS")
-                                    .put("expected", check)
-                                    .put("fix", "");
-                        drivers.diagnose(result, connector, verbose, runtime);
-                    }
-                } else if (light) result = Inventory.list(runtime);
-                else result = execute(runtime, data);
             }
         } catch (IllegalArgumentException invalid) {
             return error("INVALID", "DT-ARG");

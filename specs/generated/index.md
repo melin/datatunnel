@@ -85,7 +85,7 @@
 | [TR-BUILD-005](../requirements/technical/build/TR-BUILD-005.md) | 可复现构建与离线切换 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [TR-CONN-001](../requirements/technical/connector/TR-CONN-001.md) | 发行能力盘点 | 5.0.0 | NEW | APPROVED | VERIFIED |
 | [TR-CONN-002](../requirements/technical/connector/TR-CONN-002.md) | 旧 SPI 过渡适配 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
-| [TR-CONN-003](../requirements/technical/connector/TR-CONN-003.md) | 插件加载与双端隔离 | 5.0.0 | NEW | APPROVED | READY |
+| [TR-CONN-003](../requirements/technical/connector/TR-CONN-003.md) | 插件加载与双端隔离 | 5.0.0 | NEW | APPROVED | IN_PROGRESS |
 | [TR-DEV-001](../requirements/technical/dev/TR-DEV-001.md) | FRS 任务流转与追溯 | 1.0.0-dev | NEW | APPROVED | VERIFIED |
 | [TR-DEV-002](../requirements/technical/dev/TR-DEV-002.md) | Git 提交关联需求 | 1.0.0-dev | NEW | APPROVED | VERIFIED |
 | [TR-DEV-003](../requirements/technical/dev/TR-DEV-003.md) | Codex 需求驱动研发 | 1.0.0-dev | NEW | APPROVED | VERIFIED |

@@ -101,6 +101,7 @@ final class PluginStore implements AutoCloseable {
                     "checksum");
         }
         require(expected.isEmpty(), "missing digest");
+        for (Path file : SparkRuntime.jars(dir)) ModulePlan.validate(file);
         var d = Request.read(dir.resolve("connector.json"));
         for (String key : List.of("module", "version")) {
             require(d.path(key).isTextual(), "descriptor");

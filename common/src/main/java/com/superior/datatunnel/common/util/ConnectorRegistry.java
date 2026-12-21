@@ -10,7 +10,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
-import java.util.ServiceLoader;
 
 /** A fixed registry for one parser. No global class loader cache or hot replacement. */
 public final class ConnectorRegistry {
@@ -23,7 +22,7 @@ public final class ConnectorRegistry {
     private final Map<String, DataSourceType> legacy = new HashMap<>();
 
     public ConnectorRegistry(String spark, String scala) {
-        this(spark, scala, ServiceLoader.load(ConnectorProvider.class));
+        this(spark, scala, ModuleSpace.combined());
     }
 
     public ConnectorRegistry(String spark, String scala, Iterable<ConnectorProvider> providers) {

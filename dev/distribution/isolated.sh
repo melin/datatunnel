@@ -22,6 +22,9 @@ case "$1" in
     export SPARK_HOME=/spark
     bash first-run.sh /input README.md
     bash smoke.sh /input/datatunnel-*.tar.gz /input/h2.jar
+    tmp=$(mktemp -d)
+    tar -xzf /input/datatunnel-*.tar.gz -C "$tmp"
+    bash /checks/isolation.sh "$tmp"/datatunnel-*
     ;;
   *) exit 2 ;;
 esac
