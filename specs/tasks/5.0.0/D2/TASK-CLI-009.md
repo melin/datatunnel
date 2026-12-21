@@ -6,7 +6,7 @@ title: 配置覆盖与凭据引用
 domain: CLI
 revision: 1
 targetVersion: 5.0.0
-status: IN_REVIEW
+status: DONE
 size: M
 requirements:
 - FR-CLI-008
@@ -24,6 +24,11 @@ components:
 - assembly
 verification:
 - integration
+completion:
+  commit: 7b82dc331f22a4a770c2b409bffb618b593cd5b2
+  report: specs/reports/5.0.0/D2/TASK-CLI-009.md
+  expected: 预期按层覆盖，拒绝重复和缺失引用，替换端点不继承密码，诊断不输出值。
+  actual: CLI 单测通过。Spark 4.1/JDK 17 增量包 doctor 显示 spark.master 来自 defaults，敏感参数以 2 退出且未回显哨兵。
 ---
 
 # TASK-CLI-009 · 配置覆盖与凭据引用

@@ -27,7 +27,7 @@
 | 5.0.0 | BLOCKED | [FR-CLI-005](../requirements/functional/cli/FR-CLI-005.md) | 前置里程碑未完成 M5、未决变更 [CR-RELEASE-001](../changes/release/CR-RELEASE-001.md) |
 | 5.0.0 | BLOCKED | [FR-CLI-006](../requirements/functional/cli/FR-CLI-006.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [FR-CLI-007](../requirements/functional/cli/FR-CLI-007.md) | 缺少匹配的通过证据 |
-| 5.0.0 | BLOCKED | [FR-CLI-008](../requirements/functional/cli/FR-CLI-008.md) | 任务未完成 TASK-CLI-009、缺少匹配的通过证据 |
+| 5.0.0 | BLOCKED | [FR-CLI-008](../requirements/functional/cli/FR-CLI-008.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [FR-CLI-009](../requirements/functional/cli/FR-CLI-009.md) | 任务未完成 TASK-CLI-010、缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [FR-COMMIT-002](../requirements/functional/commit/FR-COMMIT-002.md) | 缺少匹配的通过证据、阻断缺陷 [BUG-COMMIT-001](../bugs/commit/BUG-COMMIT-001.md) |
 | 5.0.0 | BLOCKED | [FR-CONN-001](../requirements/functional/connector/FR-CONN-001.md) | 未决变更 CR-RELEASE-001、缺少匹配的通过证据 |
@@ -109,7 +109,6 @@
 | 5.0.0 | BLOCKED | 发行物 | 未满足发布条件 migration |
 | 5.0.0 | BLOCKED | 发行物 | 未满足发布条件 baseline |
 | 5.0.0 | BLOCKED | 发行物 | 尚未冻结或规格已偏离基线 |
-| 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-CLI-009](../tasks/5.0.0/D2/TASK-CLI-009.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-CLI-010](../tasks/5.0.0/D2/TASK-CLI-010.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-DOC-010](../tasks/5.0.0/D2/TASK-DOC-010.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-PERF-003](../tasks/5.0.0/D2/TASK-PERF-003.md) |
