@@ -22,7 +22,7 @@ public final class Main {
             "DT-UNKNOWN",
             "unknown");
 
-    @Parameters(arity = "1..2")
+    @Parameters(arity = "1..4")
     List<String> words;
 
     @Option(names = "--sql-file")
@@ -133,7 +133,7 @@ public final class Main {
         try {
             command = words.get(0);
             light = Set.of("version", "doctor", "plugins").contains(command);
-            Request.check(command.equals("plugins") ? words.equals(List.of("plugins", "list")) : words.size() == 1);
+            Request.check(command.equals("plugins") ? words.size() >= 2 : words.size() == 1);
             Request.check(Set.of("compatible", "strict").contains(compatibility));
             Request.check(format.equals("json") || (light && format.equals("table")));
             Request.check(command.equals("doctor") || (connector == null && !verbose));
@@ -157,23 +157,36 @@ public final class Main {
         try {
             var runtime = new SparkRuntime(home, Path.of(System.getenv("SPARK_HOME")), compatibility.equals("strict"));
             var drivers = new Drivers(runtime.home.resolve("drivers"));
-            if (data == null) {
-                result = Request.object(runtime.release.deepCopy());
-                result.remove("line");
-                result.put("java", System.getProperty("java.version")).put("state", "SUCCEEDED");
-                if (command.equals("doctor")) {
-                    SparkRuntime.require(Files.isWritable(Path.of(System.getProperty("java.io.tmpdir"))), "tmp");
-                    var checks = result.putObject("checks");
-                    for (String check :
-                            List.of("manifest", "core", "spark", "scala", "java", "dependencies", "permissions"))
-                        checks.putObject(check)
-                                .put("status", "PASS")
-                                .put("expected", check)
-                                .put("fix", "");
-                    drivers.diagnose(result, connector, verbose, runtime);
+            Path base = Path.of(System.getenv()
+                    .getOrDefault(
+                            "DATATUNNEL_CONNECTORS_DIR", System.getProperty("user.home") + "/.datatunnel/connectors"));
+            try (var store = new PluginStore(base, runtime.release)) {
+                if (command.equals("plugins") && !words.equals(List.of("plugins", "list")))
+                    return store.access(words.subList(1, words.size()));
+                store.access(List.of());
+                for (var entry : store.selected.entrySet()) {
+                    runtime.libraries.removeIf(
+                            p -> p.startsWith(runtime.home.resolve("connectors").resolve(entry.getKey())));
+                    runtime.libraries.addAll(SparkRuntime.jars(entry.getValue()));
                 }
-            } else if (light) result = Inventory.list(runtime);
-            else result = execute(runtime, data);
+                if (data == null) {
+                    result = Request.object(runtime.release.deepCopy());
+                    result.remove("line");
+                    result.put("java", System.getProperty("java.version")).put("state", "SUCCEEDED");
+                    if (command.equals("doctor")) {
+                        SparkRuntime.require(Files.isWritable(Path.of(System.getProperty("java.io.tmpdir"))), "tmp");
+                        var checks = result.putObject("checks");
+                        for (String check :
+                                List.of("manifest", "core", "spark", "scala", "java", "dependencies", "permissions"))
+                            checks.putObject(check)
+                                    .put("status", "PASS")
+                                    .put("expected", check)
+                                    .put("fix", "");
+                        drivers.diagnose(result, connector, verbose, runtime);
+                    }
+                } else if (light) result = Inventory.list(runtime);
+                else result = execute(runtime, data);
+            }
         } catch (IllegalArgumentException invalid) {
             return error("INVALID", "DT-ARG");
         } catch (Exception | LinkageError failure) {

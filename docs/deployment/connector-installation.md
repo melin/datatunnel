@@ -9,3 +9,18 @@
 ---
 
 [连接器](../connectors/README.md) · [故障排查](../user-guide/troubleshooting.md)
+
+## 离线版本管理
+
+设置 DATATUNNEL_CONNECTORS_DIR 指向自己的可写目录，默认使用 ~/.datatunnel/connectors。按 Spark 运行线分别保存。只安装从可信渠道核对过的插件，摘要不提供来源认证。下面以[单独构建](../getting-started/build.md#单独构建插件)的 Hive ZIP 为例，HIVE_ZIP 指向归档文件。
+
+```bash
+bin/datatunnel plugins install "$HIVE_ZIP"
+bin/datatunnel plugins versions hive
+bin/datatunnel plugins verify hive 5.0.0-SNAPSHOT
+bin/datatunnel plugins activate hive 5.0.0-SNAPSHOT
+bin/datatunnel plugins info hive
+bin/datatunnel plugins list
+```
+
+安装与激活分开。新进程使用激活版本，已启动进程继续使用原快照。激活另一个版本后，使用 `bin/datatunnel plugins rollback hive` 切回上一个仍存在的版本。确认不再需要回退后，使用 `bin/datatunnel plugins remove hive 1.0.0` 删除闲置版本。当前版本或持有运行锁的版本无法删除。请使用支持文件锁与同盘原子移动的本地文件系统。

@@ -50,7 +50,7 @@ release.json 记录 Spark 和 Scala 版本。外置 Spark、JDK 与数据库驱�
 )
 ```
 
-connector.json 列出物理模块、版本、运行线和各读写服务的实现类。connector.jar 是模块本身，Kafka 的 lib 目录另含客户端。包内摘要用于检查文件完整性，不能证明来源可信。当前仅提供构建和核对，请勿直接覆盖安装目录。运行仍遵循[内置连接器说明](../deployment/connector-installation.md)。
+connector.json 列出物理模块、版本、运行线和各读写服务的实现类。connector.jar 是模块本身，Kafka 的 lib 目录另含客户端。包内摘要用于检查文件完整性，不能证明来源可信。请勿直接覆盖安装目录，使用[离线版本管理命令](../deployment/connector-installation.md)。
 
 ## 其他构建方式
 
