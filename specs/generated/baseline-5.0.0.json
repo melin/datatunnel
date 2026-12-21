@@ -255,7 +255,7 @@
     },
     "TASK-BUILD-006": {
       "revision": 1,
-      "digest": "2452eb90779a1ee0b2d359566ff7c3a0bb5e8133d130ec153325c6a8b12748e7"
+      "digest": "f4db4430f94c7446ba9c25120c513bb84805915509ec518d398b382e36693017"
     },
     "TASK-CLI-001": {
       "revision": 1,
@@ -559,7 +559,7 @@
     },
     "TASK-SPARK-006": {
       "revision": 1,
-      "digest": "94e1bc9d51f8d7b58fa6bd8716c6372cf6ef40c8b3c589ac697d91d2ef891e1b"
+      "digest": "71ae3f4d45922b8f97303171dca8ead1834b5892c1aa60282b7cdb3b3a970e76"
     },
     "TASK-SPARK-007": {
       "revision": 1,

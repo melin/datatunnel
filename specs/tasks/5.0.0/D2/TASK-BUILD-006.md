@@ -6,7 +6,7 @@ title: 可复现构建与离线切换
 domain: BUILD
 revision: 1
 targetVersion: 5.0.0
-status: TODO
+status: IN_REVIEW
 size: M
 requirements:
 - TR-BUILD-005

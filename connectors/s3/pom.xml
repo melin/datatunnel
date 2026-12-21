@@ -17,6 +17,15 @@
             <artifactId>lombok</artifactId>
         </dependency>
     </dependencies>
+    <repositories>
+        <repository>
+            <snapshots>
+                <enabled>false</enabled>
+            </snapshots>
+            <id>huaweicloud</id>
+            <url>https://repo.huaweicloud.com/repository/maven/huaweicloudsdk/</url>
+        </repository>
+    </repositories>
     <profiles>
         <profile>
             <id>spark-3.5</id>

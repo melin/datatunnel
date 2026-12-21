@@ -82,7 +82,7 @@
 | [TR-BUILD-002](../requirements/technical/build/TR-BUILD-002.md) | 构建插件基线 | 5.0.0 | NEW | APPROVED | VERIFIED |
 | [TR-BUILD-003](../requirements/technical/build/TR-BUILD-003.md) | 统一 Wrapper 与 BOM | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [TR-BUILD-004](../requirements/technical/build/TR-BUILD-004.md) | 双线标准发行包 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
-| [TR-BUILD-005](../requirements/technical/build/TR-BUILD-005.md) | 可复现构建与离线切换 | 5.0.0 | NEW | APPROVED | READY |
+| [TR-BUILD-005](../requirements/technical/build/TR-BUILD-005.md) | 可复现构建与离线切换 | 5.0.0 | NEW | APPROVED | IN_PROGRESS |
 | [TR-CONN-001](../requirements/technical/connector/TR-CONN-001.md) | 发行能力盘点 | 5.0.0 | NEW | APPROVED | VERIFIED |
 | [TR-CONN-002](../requirements/technical/connector/TR-CONN-002.md) | 旧 SPI 过渡适配 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [TR-CONN-003](../requirements/technical/connector/TR-CONN-003.md) | 插件加载与双端隔离 | 5.0.0 | NEW | APPROVED | READY |
@@ -118,7 +118,7 @@
 | [TR-SPARK-002](../requirements/technical/spark/TR-SPARK-002.md) | 命令与 Catalog 适配 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [TR-SPARK-003](../requirements/technical/spark/TR-SPARK-003.md) | JDBC 异常签名适配 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [TR-SPARK-004](../requirements/technical/spark/TR-SPARK-004.md) | 监听器版本边界 | 5.0.0 | ENHANCED | APPROVED | IMPLEMENTED |
-| [TR-SPARK-005](../requirements/technical/spark/TR-SPARK-005.md) | 外置 Spark 校验与提交 | 5.0.0 | NEW | APPROVED | READY |
+| [TR-SPARK-005](../requirements/technical/spark/TR-SPARK-005.md) | 外置 Spark 校验与提交 | 5.0.0 | NEW | APPROVED | IN_PROGRESS |
 | [TR-TEST-001](../requirements/technical/test/TR-TEST-001.md) | 历史语料冻结 | 5.0.0 | NEW | APPROVED | VERIFIED |
 | [TR-TEST-002](../requirements/technical/test/TR-TEST-002.md) | 文件与覆盖基准 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [TR-TEST-003](../requirements/technical/test/TR-TEST-003.md) | CI 隔离运行 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
