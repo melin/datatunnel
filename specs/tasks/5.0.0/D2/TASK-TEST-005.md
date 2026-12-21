@@ -6,7 +6,7 @@ title: 发行证据与合并门禁
 domain: TEST
 revision: 1
 targetVersion: 5.0.0
-status: TODO
+status: IN_PROGRESS
 size: M
 requirements:
 - TR-TEST-005
