@@ -35,6 +35,7 @@
 - [本地模式](deployment/local.md)
 - [Spark SQL 会话](deployment/spark-sql.md)
 - [spark-submit 集成](deployment/spark-submit.md)
+- [Spark Standalone 提交](deployment/standalone.md)
 - [YARN 部署参考](deployment/yarn.md)
 
 ## SQL

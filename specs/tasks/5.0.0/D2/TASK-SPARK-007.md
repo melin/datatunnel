@@ -6,7 +6,7 @@ title: 集群提交与可观察状态
 domain: SPARK
 revision: 1
 targetVersion: 5.0.0
-status: IN_PROGRESS
+status: IN_REVIEW
 size: M
 requirements:
 - FR-SPARK-001

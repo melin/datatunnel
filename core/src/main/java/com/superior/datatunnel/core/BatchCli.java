@@ -15,7 +15,7 @@ public final class BatchCli {
 
     private static final ObjectMapper JSON = new ObjectMapper();
 
-    private static Map<String, Object> execute() throws Exception {
+    private static Map<String, Object> execute(Path reportPath) throws Exception {
         var request = JSON.readTree(System.in);
         String command = request.path("command").asText();
         if (command.equals("plugins")) {
@@ -59,6 +59,7 @@ public final class BatchCli {
                         .getOrCreate();
                 var modules = com.superior.datatunnel.common.util.ModuleSpace.open(
                         session.sparkContext().getConf().get("spark.datatunnel.modules", ""))) {
+            ClusterResources.check(session, reportPath);
             SparkJobs.bind(
                     session,
                     endpoints::get,
@@ -95,7 +96,7 @@ public final class BatchCli {
     public static void main(String[] args) throws Exception {
         Map<String, Object> result;
         try {
-            result = execute();
+            result = execute(Path.of(args[0]));
         } catch (IllegalArgumentException invalid) {
             result = Map.of("state", "INVALID");
         } catch (LinkageError missing) {

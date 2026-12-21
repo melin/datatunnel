@@ -23,6 +23,8 @@ final class SparkRuntime {
     final Path core;
     Path drivers;
     ModulePlan plan;
+    boolean cluster;
+    String resources = "";
     final List<Path> libraries;
     final JsonNode release;
     final boolean certified;
@@ -135,6 +137,15 @@ final class SparkRuntime {
         List<String> jars =
                 libraries.stream().map(p -> p.toUri().toASCIIString()).collect(Collectors.toList());
         Set<String> seen = new HashSet<>();
+        var manifest = new ArrayList<String>();
+        Set<String> names = new HashSet<>();
+        for (int i = 0; i < flags.size(); i += 2)
+            if (flags.get(i).equals("--master")) {
+                String master = flags.get(i + 1);
+                cluster = master.equals("yarn") || master.startsWith("spark://");
+                Request.check(
+                        cluster || master.equals("local") || master.matches("local\\[(?:[0-9]+|\\*)(?:,[0-9]+)?\\]"));
+            }
         for (int i = 0; i < flags.size(); i += 2) {
             String flag = flags.get(i), value = flags.get(i + 1);
             if (!Set.of(
@@ -158,6 +169,21 @@ final class SparkRuntime {
                             "spark\\.(sql\\.[A-Za-z0-9_.]+|default\\.parallelism|executor\\.instances|task\\.cpus)=[^\\r\\n]+"))
                 throw new IllegalArgumentException();
             if (flag.equals("--deploy-mode") && !value.equals("client")) throw new IllegalArgumentException();
+            if (cluster && (flag.equals("--files") || flag.equals("--jars"))) {
+                var paths = new ArrayList<String>();
+                for (String part : value.split(",", -1)) {
+                    Path path = (part.startsWith("file:") ? Path.of(java.net.URI.create(part)) : Path.of(part))
+                            .toRealPath();
+                    String name = path.getFileName().toString();
+                    Request.check(Files.isRegularFile(path)
+                            && name.matches("[A-Za-z0-9_.-]+")
+                            && names.add(name)
+                            && !name.startsWith("dt-"));
+                    manifest.add((flag.equals("--files") ? "file" : "jar") + ":" + sha(path) + ":" + name);
+                    paths.add(flag.equals("--files") ? path.toUri().toASCIIString() : path.toString());
+                }
+                value = String.join(",", paths);
+            }
             if (flag.equals("--jars")) {
                 for (String jar : value.split(",", -1)) {
                     Path p = Path.of(jar).toRealPath();
@@ -175,6 +201,14 @@ final class SparkRuntime {
             }
         }
         if (plan != null) plan.stage(report.getParent(), cmd);
+        if (cluster) {
+            if (!seen.contains("--deploy-mode")) cmd.addAll(List.of("--deploy-mode", "client"));
+            if (!manifest.isEmpty())
+                cmd.addAll(List.of("--conf", "spark.datatunnel.resources=" + String.join(",", manifest)));
+            for (String arg : cmd)
+                if (arg.startsWith("spark.datatunnel.modules=")) manifest.add(arg.substring(arg.indexOf('=') + 1));
+            resources = String.join(",", manifest);
+        }
         // Spark's JDBC path also uses DriverManager from the parent loader.
         var drivers = libraries.stream()
                 .filter(p -> p.startsWith(this.drivers))

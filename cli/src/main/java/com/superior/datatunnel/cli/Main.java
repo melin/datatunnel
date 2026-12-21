@@ -6,7 +6,10 @@ import java.util.*;
 import picocli.CommandLine;
 import picocli.CommandLine.*;
 
-@Command(name = "datatunnel", description = "sql -f FILE | version | doctor | plugins list | validate | explain | run")
+@Command(
+        name = "datatunnel",
+        description =
+                "sql -f FILE | status/cancel --application-id ID | version | doctor | plugins list | validate | explain | run")
 public final class Main {
     static final Map<String, Integer> EXIT =
             Map.of("SUCCEEDED", 0, "INVALID", 2, "FAILED", 3, "PARTIAL", 4, "CANCELLED", 5);
@@ -24,6 +27,9 @@ public final class Main {
 
     @Parameters(arity = "1..4")
     List<String> words;
+
+    @Option(names = "--application-id")
+    String applicationId;
 
     @Option(names = "--sql-file")
     Path sqlFile;
@@ -137,8 +143,34 @@ public final class Main {
                 try (var out = job.getOutputStream()) {
                     Request.JSON.writeValue(out, data);
                 }
-                if (job.waitFor() != 0) throw new java.io.IOException();
-                return classify(Request.read(report), command);
+                Path marker = dir.resolve("application");
+                String id = null;
+                while (!job.waitFor(300, java.util.concurrent.TimeUnit.MILLISECONDS)) {
+                    if (id == null && Files.exists(marker)) {
+                        id = Files.readString(marker);
+                        if (!quiet) System.err.println("applicationId=" + id + " resources=" + runtime.resources);
+                    }
+                }
+                if (id == null && Files.exists(marker)) id = Files.readString(marker);
+                ObjectNode reply;
+                if (job.exitValue() != 0 || !Files.exists(report))
+                    reply = error("FAILED", command.equals("run") ? "DT-COMMIT-UNKNOWN" : "DT-UNKNOWN");
+                else reply = classify(Request.read(report), command);
+                if (runtime.cluster) {
+                    if (id == null) return error("FAILED", "DT-UNKNOWN").put("applicationState", "UNKNOWN");
+                    String state = reply.path("state").asText();
+                    if (YarnControl.valid(id) && state.equals("SUCCEEDED")) {
+                        state = YarnControl.control("status", id)
+                                .path("applicationState")
+                                .asText();
+                        if (!state.equals("SUCCEEDED")) reply = error("FAILED", "DT-UNKNOWN");
+                    }
+                    reply.put("applicationId", id)
+                            .put("applicationState", state)
+                            .put("resources", runtime.resources);
+                    if (!quiet) System.err.println("applicationId=" + id + " applicationState=" + state);
+                }
+                return reply;
             } catch (Exception failed) {
                 if (job.isAlive()) job.destroy();
                 return error("FAILED", command.equals("run") ? "DT-COMMIT-UNKNOWN" : "DT-UNKNOWN");
@@ -161,6 +193,23 @@ public final class Main {
         boolean light;
         try {
             command = words.get(0);
+            if (Set.of("status", "cancel").contains(command)) {
+                Request.check(words.size() == 1
+                        && flags.isEmpty()
+                        && script == null
+                        && expression == null
+                        && sqlFile == null
+                        && config == null
+                        && bindings == null
+                        && params.isEmpty()
+                        && profile == null
+                        && connector == null
+                        && !history
+                        && !verbose
+                        && format.equals("json"));
+                return YarnControl.control(command, applicationId);
+            }
+            Request.check(applicationId == null);
             light = Set.of("version", "doctor", "plugins").contains(command);
             Request.check(command.equals("plugins") ? words.size() >= 2 : words.size() == 1);
             Request.check(Set.of("compatible", "strict").contains(compatibility));
