@@ -36,7 +36,7 @@ public final class SqlApplication {
                     }
                 }
             });
-            json.writeValue(report, SqlScriptExecutor.execute(session, json.readTree(System.in), lines));
+            SqlTerminal.serve(session, report.toPath(), lines);
         } catch (Exception failed) {
             json.writeValue(report, Map.of("state", "FAILED", "errorCode", "DT-RUN"));
         }

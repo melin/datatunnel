@@ -24,6 +24,16 @@ SELECT label, answer FROM demo;
 
 默认 table，每条查询最多显示 100 行，每个字段显示 50 个字符。用 --limit 调整行数，--truncate 0 关闭截断。--format 可选 table、json、csv、vertical。JSON 以数组返回各语句展示行，非空值以字符串表示。--quiet 关闭结果展示，保留失败诊断和退出码。展示选项不改变写入行数。
 
+## 交互终端
+
+在 TTY 中运行 `bin/datatunnel sql`，输入多行 SQL，最后一行以分号结尾。按 Tab 补全关键字、连接器名称和常用参数。脚本和重定向场景使用 -f 或 -e，不显示交互横幅。
+
+输入 HELP 查看命令，SHOW CONNECTORS 查看名称，CLEAR 清屏，HISTORY 查看已过滤的历史。执行 `SOURCE examples/sql/session.sql` 可在当前会话中运行文件。文件内只执行 SQL，不递归处理终端命令。输入 EXIT、QUIT 或按 Ctrl+D 离开。
+
+编辑时 Ctrl+C 丢弃当前输入。执行时 Ctrl+C 请求取消当前 Spark 作业组，取消不会撤销已完成的写入。请核对写入结果。
+
+默认只保留内存历史。使用 `bin/datatunnel sql --history` 时，退出时将最近 1000 条符合规则的历史保存到 ~/.datatunnel/history。含敏感键、引号、注释和多行输入等内容不保存。请勿直接输入凭据。
+
 ## 作业调度
 
 作业调度使用以下独立命令。

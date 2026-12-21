@@ -6,7 +6,7 @@ title: 交互终端
 domain: CLI
 revision: 1
 targetVersion: 5.0.0
-status: TODO
+status: IN_REVIEW
 size: M
 requirements:
 - FR-CLI-009

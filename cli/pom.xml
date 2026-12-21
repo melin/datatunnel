@@ -16,6 +16,8 @@
         <maven.compiler.release>11</maven.compiler.release>
     </properties>
     <dependencies>
+        <dependency><groupId>org.jline</groupId><artifactId>jline</artifactId><version>3.24.1</version></dependency>
+        <dependency><groupId>net.java.dev.jna</groupId><artifactId>jna</artifactId><version>5.13.0</version></dependency>
         <dependency><groupId>org.apache.commons</groupId><artifactId>commons-compress</artifactId><version>1.27.1</version></dependency>
         <dependency>
             <groupId>com.superior.datatunnel</groupId>

@@ -78,6 +78,11 @@ public final class Main {
     @Option(names = "--quiet")
     boolean quiet;
 
+    @Option(names = "--history")
+    boolean history;
+
+    boolean interactive;
+
     @Option(names = "--connector")
     String connector;
 
@@ -126,8 +131,9 @@ public final class Main {
                     .redirectOutput(ProcessBuilder.Redirect.DISCARD)
                     .redirectError(ProcessBuilder.Redirect.DISCARD)
                     .start();
-            if (!quiet) System.err.println("DataTunnel submitting Spark job");
+            if (!quiet && !interactive) System.err.println("DataTunnel submitting Spark job");
             try {
+                if (interactive) return TerminalClient.run(job, report, data, runtime.plan.names.keySet(), history);
                 try (var out = job.getOutputStream()) {
                     Request.JSON.writeValue(out, data);
                 }
@@ -163,11 +169,13 @@ public final class Main {
                     sql
                             ? Set.of("json", "csv", "vertical", "table").contains(format)
                             : format.equals("json") || (light && format.equals("table")));
+            interactive = sql && script == null && expression == null;
+            Request.check((!history || interactive) && (!interactive || System.console() != null));
             Request.check(limit > 0 && limit <= 100000 && truncate >= 0);
             Request.check(command.equals("doctor") || (connector == null && !verbose));
             Request.check(
                     sql
-                            ? (script != null) != (expression != null)
+                            ? interactive || (script != null) != (expression != null)
                             : script == null && expression == null && !quiet && limit == 100 && truncate == 50);
             if (light || sql)
                 Request.check(sqlFile == null
@@ -178,11 +186,12 @@ public final class Main {
                         && (!light || flags.isEmpty()));
             settings.apply(this);
             if (sql) {
-                String text = script == null ? expression : Files.readString(script);
-                Request.check(!text.isBlank());
+                String text = interactive ? "" : script == null ? expression : Files.readString(script);
+                Request.check(interactive || !text.isBlank());
                 data = Request.JSON
                         .createObjectNode()
                         .put("command", "sql")
+                        .put("interactive", interactive)
                         .put("input", text)
                         .put("format", format)
                         .put("quiet", quiet)

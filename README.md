@@ -52,4 +52,4 @@ SINK('log') OPTIONS(numRows=10)
 ```
 <!-- GENERATED:examples/sql/quick-start.sql:END -->
 
-接下来可按[本地快速开始](docs/getting-started/quick-start.md)执行金额转换和 H2 同步。用 `bin/datatunnel sql -f examples/sql/session.sql` 运行同会话脚本。配置覆盖与凭据引用见[配置指南](docs/user-guide/configuration.md)。更多入口见 [Spark SQL](docs/deployment/spark-sql.md)、[CLI](docs/user-guide/cli.md)、[spark-submit](docs/deployment/spark-submit.md) 和 [Java SDK](docs/development/sdk.md)。
+接下来可按[本地快速开始](docs/getting-started/quick-start.md)执行金额转换和 H2 同步。在终端运行 `bin/datatunnel sql` 进入交互会话，或用 `bin/datatunnel sql -f examples/sql/session.sql` 运行同会话脚本。配置覆盖与凭据引用见[配置指南](docs/user-guide/configuration.md)。更多入口见 [Spark SQL](docs/deployment/spark-sql.md)、[CLI](docs/user-guide/cli.md)、[spark-submit](docs/deployment/spark-submit.md) 和 [Java SDK](docs/development/sdk.md)。
