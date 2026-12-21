@@ -6,7 +6,7 @@ title: 独立手册工程化
 domain: DOC
 revision: 1
 targetVersion: 5.0.0
-status: IN_REVIEW
+status: DONE
 size: M
 requirements:
 - TR-DOC-011
@@ -27,6 +27,11 @@ components:
 - .github/workflows
 verification:
 - unit
+completion:
+  commit: ac23f6f05e62290828e66b49d2bd626eeaea2980
+  report: specs/reports/5.0.0/D3/TASK-DOC-012.md
+  expected: 多版本构建、浏览器、增量同步、草稿和归档隔离测试通过
+  actual: 主机文档 16 项、兼容 5 项、治理 37 项和网站 Manual 通过，草稿写入使用模拟接口，未部署
 ---
 
 # TASK-DOC-012 · 独立手册工程化

@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "1.0",
+  "evidenceId": "EV-DOC-012-ac23f6f05e62",
+  "testCaseId": "TC-DOC-012",
+  "testRevision": 1,
+  "requirements": {
+    "TR-DOC-011": 1
+  },
+  "criteria": [
+    "AC-TR-DOC-011-01",
+    "AC-TR-DOC-011-02",
+    "AC-TR-DOC-011-03",
+    "AC-TR-DOC-011-04",
+    "AC-TR-DOC-011-05",
+    "AC-TR-DOC-011-06"
+  ],
+  "environment": "host",
+  "environmentDetails": {
+    "os": "Darwin",
+    "python": "3.11.11",
+    "website": "2d80bcc97ebe1e23184205e0c97931b23f452db4",
+    "scope": "host unit tests, simulated draft API, local Chromium, digest of product SHA + LF + website SHA + LF"
+  },
+  "version": "5.0.0",
+  "gitCommit": "ac23f6f05e62290828e66b49d2bd626eeaea2980",
+  "artifactDigest": "sha256:2df6a4fc5f58107e706d454b697d5f805521ae6e4cff8f0180da309bd1ca70d2",
+  "method": "unit",
+  "result": "PASSED",
+  "executedAt": "2026-12-21T16:02:58.604666+00:00",
+  "expected": "手册构建、增量同步、草稿隔离和版本保护通过",
+  "actual": "16 项文档测试、2 项网站测试及构建与浏览器回归通过。未发布或使用实际跨仓库令牌。",
+  "reportPath": "specs/reports/5.0.0/D3/TASK-DOC-012.md"
+}

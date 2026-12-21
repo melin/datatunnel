@@ -87,7 +87,7 @@
 | 5.0.0 | BLOCKED | [TR-DOC-008](../requirements/technical/documentation/TR-DOC-008.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [TR-DOC-009](../requirements/technical/documentation/TR-DOC-009.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [TR-DOC-010](../requirements/technical/documentation/TR-DOC-010.md) | 缺少匹配的通过证据 |
-| 5.0.0 | BLOCKED | [TR-DOC-011](../requirements/technical/documentation/TR-DOC-011.md) | 任务未完成 TASK-DOC-012、缺少匹配的通过证据 |
+| 5.0.0 | BLOCKED | [TR-DOC-011](../requirements/technical/documentation/TR-DOC-011.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [TR-JDBC-001](../requirements/technical/jdbc/TR-JDBC-001.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [TR-MIGRATION-001](../requirements/technical/migration/TR-MIGRATION-001.md) | 前置里程碑未完成 M5 |
 | 5.0.0 | BLOCKED | [TR-RELEASE-001](../requirements/technical/release/TR-RELEASE-001.md) | 前置里程碑未完成 M5、未决变更 [CR-RELEASE-001](../changes/release/CR-RELEASE-001.md) |
@@ -110,7 +110,6 @@
 | 5.0.0 | BLOCKED | 发行物 | 未满足发布条件 migration |
 | 5.0.0 | BLOCKED | 发行物 | 未满足发布条件 baseline |
 | 5.0.0 | BLOCKED | 发行物 | 尚未冻结或规格已偏离基线 |
-| 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-DOC-012](../tasks/5.0.0/D3/TASK-DOC-012.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-FILE-002](../tasks/5.0.0/M5/TASK-FILE-002.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-OLAP-001](../tasks/5.0.0/M5/TASK-OLAP-001.md) |
 | 5.0.0 | BLOCKED | 发行物 | 未关闭阻断缺陷 [BUG-COMMIT-001](../bugs/commit/BUG-COMMIT-001.md) |
