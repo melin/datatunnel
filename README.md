@@ -8,10 +8,10 @@
 
 DataTunnel 基于 Apache Spark 批量搬运和转换数据。可以用一条 SQL 把数据库表写入仓库，也可以用 CLI 或 Java SDK 提交受约束的 JDBC 作业，先检查列映射，再按业务键核对结果。
 
-[从源码构建](docs/getting-started/build.md) · [本地快速开始](docs/getting-started/quick-start.md) · [用户手册](docs/README.md) · [连接器矩阵](docs/connectors/README.md) · [场景示例](docs/examples/README.md)
+[从源码构建](https://melin.github.io/datatunnel-website/main/getting-started/build.html) · [本地快速开始](https://melin.github.io/datatunnel-website/main/getting-started/quick-start.html) · [用户手册](https://melin.github.io/datatunnel-website/main/) · [连接器矩阵](https://melin.github.io/datatunnel-website/main/connectors/) · [场景示例](https://melin.github.io/datatunnel-website/main/examples/)
 
 > [!IMPORTANT]
-> 本页跟随当前分支。5.0.0-SNAPSHOT 是开发版本，未正式发布。请用同一提交的文档、构件和依赖清单。Kafka 仅维护普通消息链路，不支持 CDC。
+> 本页对应 5.0.0-SNAPSHOT，尚未正式发布。请核对手册标注的源码版本、构件和依赖清单。Kafka 仅维护普通消息链路，不支持 CDC。
 
 ## 支持哪些数据源
 
@@ -19,32 +19,32 @@ DataTunnel 基于 Apache Spark 批量搬运和转换数据。可以用一条 SQL
 
 | 数据源类型 | 连接器 | Spark 3.5 | Spark 4.1 |
 | --- | --- | :---: | :---: |
-| 关系型数据库 | [MySQL](docs/connectors/mysql.md)、[PostgreSQL](docs/connectors/postgresql.md)、[Oracle](docs/connectors/oracle.md)、[SQL Server](docs/connectors/sqlserver.md)、[Db2](docs/connectors/db2.md) | 读写 | 读写 |
-| 国产数据库 | [达梦](docs/connectors/dameng.md)、[KingbaseES](docs/connectors/kingbasees.md)、[OceanBase](docs/connectors/oceanbase.md) | 读写 | 读写 |
-| 分析型数据库与数仓 | [Greenplum](docs/connectors/greenplum.md)、[Gauss / DWS](docs/connectors/gauss.md)、[HashData](docs/connectors/hashdata.md)、[SAP HANA](docs/connectors/hana.md) | 读写 | 读写 |
-| Spark 与 Hive | [Spark](docs/connectors/spark.md)、[Hive](docs/connectors/hive.md) | 读写 | 读写 |
-| 文件与对象存储 | [HDFS](docs/connectors/hdfs.md)、[Amazon S3](docs/connectors/s3.md)、[MinIO](docs/connectors/minio.md)、[阿里云 OSS](docs/connectors/oss.md)、[腾讯云 COS](docs/connectors/cos.md) | 读写 | 读写 |
-| 调试输出 | [Log](docs/connectors/log.md) | 仅写 | 仅写 |
-| 文件传输 | [FTP](docs/connectors/ftp.md) | 读写 | — |
-| 文档数据库 | [MongoDB](docs/connectors/mongodb.md) | 读写 | — |
-| 云数仓 | [Amazon Redshift](docs/connectors/redshift.md) | 读写 | — |
-| 普通消息 | [Kafka](docs/connectors/kafka.md) | 读写 | — |
-| Kafka 消息写入湖表 | [Delta Lake](docs/connectors/delta.md)、[Apache Iceberg](docs/connectors/iceberg.md)、[Apache Paimon](docs/connectors/paimon.md) | 仅写 | — |
+| 关系型数据库 | [MySQL](https://melin.github.io/datatunnel-website/main/connectors/mysql.html)、[PostgreSQL](https://melin.github.io/datatunnel-website/main/connectors/postgresql.html)、[Oracle](https://melin.github.io/datatunnel-website/main/connectors/oracle.html)、[SQL Server](https://melin.github.io/datatunnel-website/main/connectors/sqlserver.html)、[Db2](https://melin.github.io/datatunnel-website/main/connectors/db2.html) | 读写 | 读写 |
+| 国产数据库 | [达梦](https://melin.github.io/datatunnel-website/main/connectors/dameng.html)、[KingbaseES](https://melin.github.io/datatunnel-website/main/connectors/kingbasees.html)、[OceanBase](https://melin.github.io/datatunnel-website/main/connectors/oceanbase.html) | 读写 | 读写 |
+| 分析型数据库与数仓 | [Greenplum](https://melin.github.io/datatunnel-website/main/connectors/greenplum.html)、[Gauss / DWS](https://melin.github.io/datatunnel-website/main/connectors/gauss.html)、[HashData](https://melin.github.io/datatunnel-website/main/connectors/hashdata.html)、[SAP HANA](https://melin.github.io/datatunnel-website/main/connectors/hana.html) | 读写 | 读写 |
+| Spark 与 Hive | [Spark](https://melin.github.io/datatunnel-website/main/connectors/spark.html)、[Hive](https://melin.github.io/datatunnel-website/main/connectors/hive.html) | 读写 | 读写 |
+| 文件与对象存储 | [HDFS](https://melin.github.io/datatunnel-website/main/connectors/hdfs.html)、[Amazon S3](https://melin.github.io/datatunnel-website/main/connectors/s3.html)、[MinIO](https://melin.github.io/datatunnel-website/main/connectors/minio.html)、[阿里云 OSS](https://melin.github.io/datatunnel-website/main/connectors/oss.html)、[腾讯云 COS](https://melin.github.io/datatunnel-website/main/connectors/cos.html) | 读写 | 读写 |
+| 调试输出 | [Log](https://melin.github.io/datatunnel-website/main/connectors/log.html) | 仅写 | 仅写 |
+| 文件传输 | [FTP](https://melin.github.io/datatunnel-website/main/connectors/ftp.html) | 读写 | — |
+| 文档数据库 | [MongoDB](https://melin.github.io/datatunnel-website/main/connectors/mongodb.html) | 读写 | — |
+| 云数仓 | [Amazon Redshift](https://melin.github.io/datatunnel-website/main/connectors/redshift.html) | 读写 | — |
+| 普通消息 | [Kafka](https://melin.github.io/datatunnel-website/main/connectors/kafka.html) | 读写 | — |
+| Kafka 消息写入湖表 | [Delta Lake](https://melin.github.io/datatunnel-website/main/connectors/delta.html)、[Apache Iceberg](https://melin.github.io/datatunnel-website/main/connectors/iceberg.html)、[Apache Paimon](https://melin.github.io/datatunnel-website/main/connectors/paimon.html) | 仅写 | — |
 
 两条运行线共有 **20 个服务**，Spark 3.5 另有 **7 个**。表中的 `—` 表示该运行线的标准包未提供此服务。同一个插件可以提供多个服务，例如 Spark 和 Hive 共用实现。读写方向按服务分别列出，具体的源和目标能否搭配使用，请查看对应页面。
 
 在安装目录运行 `bin/datatunnel plugins list --format table` 查看实际清单。`DISCOVERED` 只表示发现了服务，连接外部系统前还需核对依赖、权限和网络。OSS 的真实读写仍待验证。
 
-遇到 `MISSING_DRIVER` 时，先按[离线依赖指南](docs/deployment/dependencies.md)安装 [JDBC 驱动](docs/connectors/jdbc.md)。例如，检查 MySQL 可运行 `bin/datatunnel doctor --connector mysql`。
+遇到 `MISSING_DRIVER` 时，先按[离线依赖指南](https://melin.github.io/datatunnel-website/main/deployment/dependencies.html)安装 [JDBC 驱动](https://melin.github.io/datatunnel-website/main/connectors/jdbc.html)。例如，检查 MySQL 可运行 `bin/datatunnel doctor --connector mysql`。
 
 <details>
 <summary>当前两条运行线的标准包均未提供的服务</summary>
 
-以下服务有源码或说明页，但不能直接使用当前标准包运行。具体状态见[连接器矩阵](docs/connectors/README.md)。
+以下服务有源码或说明页，但不能直接使用当前标准包运行。具体状态见[连接器矩阵](https://melin.github.io/datatunnel-website/main/connectors/)。
 
-- 分析与数仓：[ClickHouse](docs/connectors/clickhouse.md)、[Doris](docs/connectors/doris.md)、[StarRocks](docs/connectors/starrocks.md)、[MaxCompute](docs/connectors/maxcompute.md)、[Snowflake](docs/connectors/snowflake.md)
-- NoSQL 与搜索：[Cassandra](docs/connectors/cassandra.md)、[HBase](docs/connectors/hbase.md)、[Redis](docs/connectors/redis.md)、[Elasticsearch](docs/connectors/elasticsearch.md)、[OpenSearch](docs/connectors/opensearch.md)
-- 协作平台：[飞书](docs/connectors/feishu.md) 当前存在服务注册异常。
+- 分析与数仓：[ClickHouse](https://melin.github.io/datatunnel-website/main/connectors/clickhouse.html)、[Doris](https://melin.github.io/datatunnel-website/main/connectors/doris.html)、[StarRocks](https://melin.github.io/datatunnel-website/main/connectors/starrocks.html)、[MaxCompute](https://melin.github.io/datatunnel-website/main/connectors/maxcompute.html)、[Snowflake](https://melin.github.io/datatunnel-website/main/connectors/snowflake.html)
+- NoSQL 与搜索：[Cassandra](https://melin.github.io/datatunnel-website/main/connectors/cassandra.html)、[HBase](https://melin.github.io/datatunnel-website/main/connectors/hbase.html)、[Redis](https://melin.github.io/datatunnel-website/main/connectors/redis.html)、[Elasticsearch](https://melin.github.io/datatunnel-website/main/connectors/elasticsearch.html)、[OpenSearch](https://melin.github.io/datatunnel-website/main/connectors/opensearch.html)
+- 协作平台：[飞书](https://melin.github.io/datatunnel-website/main/connectors/feishu.html) 当前存在服务注册异常。
 
 </details>
 
@@ -52,11 +52,11 @@ DataTunnel 基于 Apache Spark 批量搬运和转换数据。可以用一条 SQL
 
 | 我想做什么 | 示例 |
 | --- | --- |
-| 把业务表导入数仓 | [MySQL → Hive](docs/examples/mysql-to-hive.md) · [Oracle → Hive](docs/examples/oracle-to-hive.md) |
-| 在数据库之间同步订单 | [MySQL → PostgreSQL](docs/examples/mysql-to-postgresql.md) · [Hive → MySQL](docs/examples/hive-to-mysql.md) |
-| 在数仓与对象存储之间搬运数据 | [Hive → S3](docs/examples/hive-to-s3.md) · [S3 → Hive](docs/examples/s3-to-hive.md) · [HDFS → S3](docs/examples/hdfs-to-s3.md) |
-| 了解 Kafka 普通消息的写入限制 | [Kafka → Hive 不支持直接写入的原因与替代步骤](docs/examples/kafka-to-hive.md) |
-| 转换、导出或复制数据 | [金额转换](docs/examples/data-transform.md) · [导出文件](docs/examples/file-export.md) · [DistCp 目录复制](docs/examples/distcp.md) |
+| 把业务表导入数仓 | [MySQL → Hive](https://melin.github.io/datatunnel-website/main/examples/mysql-to-hive.html) · [Oracle → Hive](https://melin.github.io/datatunnel-website/main/examples/oracle-to-hive.html) |
+| 在数据库之间同步订单 | [MySQL → PostgreSQL](https://melin.github.io/datatunnel-website/main/examples/mysql-to-postgresql.html) · [Hive → MySQL](https://melin.github.io/datatunnel-website/main/examples/hive-to-mysql.html) |
+| 在数仓与对象存储之间搬运数据 | [Hive → S3](https://melin.github.io/datatunnel-website/main/examples/hive-to-s3.html) · [S3 → Hive](https://melin.github.io/datatunnel-website/main/examples/s3-to-hive.html) · [HDFS → S3](https://melin.github.io/datatunnel-website/main/examples/hdfs-to-s3.html) |
+| 了解 Kafka 普通消息的写入限制 | [Kafka → Hive 不支持直接写入的原因与替代步骤](https://melin.github.io/datatunnel-website/main/examples/kafka-to-hive.html) |
+| 转换、导出或复制数据 | [金额转换](https://melin.github.io/datatunnel-website/main/examples/data-transform.html) · [导出文件](https://melin.github.io/datatunnel-website/main/examples/file-export.html) · [DistCp 目录复制](https://melin.github.io/datatunnel-website/main/examples/distcp.html) |
 
 ## 选择运行环境
 
@@ -74,7 +74,7 @@ DataTunnel 基于 Apache Spark 批量搬运和转换数据。可以用一条 SQL
 | Spark 3.5 | `./mvnw clean package -Pspark-3.5` |
 | Spark 4.1 | `./mvnw clean package -Pspark-4.1` |
 
-详见[构建步骤](docs/getting-started/build.md)和[单独构建插件](docs/getting-started/build.md#单独构建插件)。
+详见[构建步骤](https://melin.github.io/datatunnel-website/main/getting-started/build.html)和[单独构建插件](https://melin.github.io/datatunnel-website/main/getting-started/build.html#单独构建插件)。
 
 在只含一个标准包的目录执行以下命令。示例使用 Spark 生成一笔订单并写到 Log，无需连接外部数据库。
 
@@ -110,6 +110,6 @@ SINK('log') OPTIONS (numRows = 10)
 
 ## 继续使用
 
-- [本地快速开始](docs/getting-started/quick-start.md)包含金额转换和 H2 同步，适合练习列映射和结果核对。
-- 运行 `bin/datatunnel sql` 进入[交互终端](docs/user-guide/cli.md)，或用 `bin/datatunnel sql -f examples/sql/session.sql` 在同一会话执行多条语句。
-- 连接业务数据库前，先阅读[连接配置与凭据引用](docs/user-guide/configuration.md)。部署和集成可参考 [Spark SQL](docs/deployment/spark-sql.md)、[spark-submit](docs/deployment/spark-submit.md) 和 [Java SDK](docs/development/sdk.md)。
+- [本地快速开始](https://melin.github.io/datatunnel-website/main/getting-started/quick-start.html)包含金额转换和 H2 同步，适合练习列映射和结果核对。
+- 运行 `bin/datatunnel sql` 进入[交互终端](https://melin.github.io/datatunnel-website/main/user-guide/cli.html)，或用 `bin/datatunnel sql -f examples/sql/session.sql` 在同一会话执行多条语句。
+- 连接业务数据库前，先阅读[连接配置与凭据引用](https://melin.github.io/datatunnel-website/main/user-guide/configuration.html)。部署和集成可参考 [Spark SQL](https://melin.github.io/datatunnel-website/main/deployment/spark-sql.html)、[spark-submit](https://melin.github.io/datatunnel-website/main/deployment/spark-submit.html) 和 [Java SDK](https://melin.github.io/datatunnel-website/main/development/sdk.html)。

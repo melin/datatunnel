@@ -1,11 +1,11 @@
 """Refresh only named Markdown regions. Run with --check in CI."""
+import argparse
+import os
 import re
-import sys
+from functools import cache
 
 from extract import ROOT, fields, option_class, services, sources
-
-DOCS = ROOT / "docs"
-PAGES = DOCS / "connectors"
+from manual import BLOB, PAGES, checkout, documents, source
 SQL = ROOT / "examples/sql"
 
 # Short usage notes for unannotated legacy beans.
@@ -114,8 +114,13 @@ def replace(text, key, body):
     return text.split(begin)[0] + begin + "\n" + body.strip() + "\n" + end + text.split(end)[1]
 
 
+@cache
+def source_base():
+    return BLOB + source() + "/"
+
+
 def table(index, path):
-    lines = [f"[{path.stem}](../../{path.relative_to(ROOT)})", "",
+    lines = [f"[{path.stem}]({source_base()}{path.relative_to(ROOT)})", "",
              "| 参数 | 类型 | 校验 | 初值 | 取值与用途 |", "| --- | --- | --- | --- | --- |"]
     for key, (kind, required, value, desc) in fields(index, path).items():
         if key == "truncate":
@@ -144,6 +149,10 @@ def snippet(path):
     return f"```{path.suffix[1:]}\n{path.read_text().strip()}\n```"
 
 
+def refresh_links(text):
+    return re.sub(r"(?<=\]\()" + re.escape(BLOB) + r"[a-f0-9]{40}/", source_base(), text)
+
+
 def pages():
     index, packages = sources(), snapshot()
     matrix = ["| 服务 | 源码方向 | Spark 3.5 | Spark 4.1 |", "| --- | --- | --- | --- |"]
@@ -167,12 +176,12 @@ def pages():
                 bean = option_class(index, impl)
                 blocks += [f"### {direction.upper()} · {module}", table(index, bean)]
         output[path] = replace(page, "options", "\n\n".join(blocks))
-    path = PAGES / "README.md"
+    path = PAGES / "index.md"
     output[path] = replace(path.read_text(), "matrix", "\n".join(matrix))
-    for path in [ROOT / "README.md", *sorted(DOCS.rglob("*.md"))]:
-        if "planning" in path.parts:
-            continue
+    for path in [ROOT / "README.md", *documents()]:
         text = output.get(path) or path.read_text()
+        if path != ROOT / "README.md":
+            text = refresh_links(text)
         for key in re.findall(r"<!-- GENERATED:(examples/[^:]+):BEGIN -->", text):
             text = replace(text, key, snippet(ROOT / key))
         output[path] = text
@@ -180,8 +189,18 @@ def pages():
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--check", action="store_true", help="read-only check of locked website and README")
+    mode.add_argument("--sync", action="store_true", help="update generated sections in the selected website")
+    args = parser.parse_args()
+    if args.sync:
+        if not os.environ.get("DT_WEBSITE"):
+            parser.error("set DT_WEBSITE to the website worktree to update")
+    else:
+        checkout()
     for file, content in pages().items():
         if content != file.read_text():
-            if sys.argv[1:] == ["--check"]:
-                sys.exit(f"stale documentation {file}")
+            if args.check or (file != ROOT / "README.md" and not args.sync):
+                raise SystemExit(f"stale documentation {file}")
             file.write_text(content)

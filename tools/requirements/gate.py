@@ -10,18 +10,7 @@ def plan(event, paths):
         event == "pull_request"
         and paths
         and all(
-            p.startswith(b"docs/")
-            and p.endswith(b".md")
-            and not p.startswith(
-                (
-                    b"docs/examples/",
-                    b"docs/sql/",
-                    b"docs/connectors/",
-                    b"docs/getting-started/",
-                    b"docs/deployment/",
-                    b"docs/user-guide/",
-                )
-            )
+            p.startswith(b"docs/planning/") and p.endswith(b".md")
             for p in paths
         )
     ):

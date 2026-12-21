@@ -22,8 +22,23 @@ jobs:
         with:
           python-version: '3.11'
       - run: python -m pip install -r tools/requirements/requirements.txt
-      - name: Check user documentation and frozen compatibility inputs
+      - name: Resolve the reviewed manual commit
+        id: manual
         run: |
+          revision=$(cat dev/docs/manual.lock)
+          [[ "$revision" =~ ^[0-9a-f]{40}$ ]] || exit 1
+          echo "revision=$revision" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v6
+        with:
+          repository: melin/datatunnel-website
+          ref: ${{ steps.manual.outputs.revision }}
+          path: target/manual
+          persist-credentials: false
+      - name: Check user documentation and frozen compatibility inputs
+        env:
+          DT_WEBSITE: ${{ github.workspace }}/target/manual
+        run: |
+          python -B dev/docs/generate.py --check
           python -B dev/docs/check.py
           python -B -m unittest discover dev/docs
           python -B -m unittest discover dev/compat

@@ -11,4 +11,4 @@ description: 根据 DataTunnel TASK 编号实施正式研发任务，执行对�
 
 ## 用户文档同步
 
-用户可见的命令、SQL、连接器、参数、依赖、构建和部署变更须同步当前分支的 README、docs 与 examples。每个 SPI 服务保留独立页面，核对读写方向、默认值、示例、风险和运行线差异。修改权威源码或示例后运行 `python3.11 -B dev/docs/generate.py`、`python3.11 -B dev/docs/check.py` 和 `python3.11 -B -m unittest discover dev/docs`，评审生成差异与手写说明。执行语义变更需按适用运行线回放示例。记录实际验证层级和未验证组合，不能仅更新时间或把语法通过当成集成通过。无用户影响时在评审中说明原因。
+用户可见的命令、SQL、连接器、参数、依赖、构建和部署变更须同步产品 README、examples 和独立仓库 melin/datatunnel-website 的开发版手册。产品 docs 仅保留 planning。按 dev/docs/README.md 在独立网站工作区执行生成同步，核对差异并更新 dev/docs/manual.lock，禁止直接覆盖历史版或发布。每个 SPI 服务保留独立页面，核对读写方向、默认值、示例、风险和运行线差异。修改权威源码或示例后运行 `python3.11 -B dev/docs/generate.py`、`python3.11 -B dev/docs/check.py` 和 `python3.11 -B -m unittest discover dev/docs`，评审生成差异与手写说明。执行语义变更需按适用运行线回放示例。记录实际验证层级和未验证组合，不能仅更新时间或把语法通过当成集成通过。无用户影响时在评审中说明原因。

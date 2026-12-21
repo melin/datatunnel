@@ -28,6 +28,9 @@ class Gate(unittest.TestCase):
             b"docs/connectors/mysql.md",
             b"examples/sql/quick-start.sql",
             b"dev/docs/check.py",
+            b"dev/docs/manual.lock",
+            b"docs/README.md",
+            b"docs/reference/compatibility.md",
         ):
             self.assertEqual(gate.plan("pull_request", docs + [path]), "full")
         self.assertEqual(gate.plan("push", docs), "full")
@@ -62,6 +65,15 @@ class Gate(unittest.TestCase):
         self.assertIn("master", main["on"]["push"]["branches"])
         self.assertIn("edited", main["on"]["pull_request"]["types"])
         jobs = main["jobs"]
+        steps = jobs["trace"]["steps"]
+        manual, = [s["with"] for s in steps if "repository" in s.get("with", {})]
+        self.assertEqual(manual["repository"], "melin/datatunnel-website")
+        self.assertEqual(manual["ref"], "${{ steps.manual.outputs.revision }}")
+        self.assertEqual(manual["persist-credentials"], "false")
+        check, = [s for s in steps if "dev/docs/check.py" in s.get("run", "")]
+        self.assertEqual(check["env"]["DT_WEBSITE"], "${{ github.workspace }}/" + manual["path"])
+        self.assertIn("dev/docs/generate.py --check", check["run"])
+        self.assertIn("unittest discover dev/docs", check["run"])
         self.assertEqual(
             jobs["merge-gate"]["needs"], ["trace", "spark", "candidate", "distribution"]
         )
