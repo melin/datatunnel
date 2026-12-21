@@ -6,7 +6,7 @@ title: 本地首跑、驱动诊断与凭据保护
 domain: CLI
 revision: 1
 targetVersion: 5.0.0
-status: IN_REVIEW
+status: DONE
 size: M
 requirements:
 - FR-CLI-007
@@ -29,6 +29,11 @@ components:
 verification:
 - end-to-end
 - integration
+completion:
+  commit: b596fe25ae534208373571c7885f01d3b6175dc2
+  report: specs/reports/5.0.0/D2/TASK-CLI-008.md
+  expected: 预期标准包只读运行 SQL 与 H2，缺失、重复和篡改驱动可诊断，凭据不回显且不重复写入。
+  actual: 双线四组合执行文件 SQL 得到 id=1、amount=10.20 和转换值 1020.00，H2 源与目标四行含空值和小数，按键逐列一致，主键冲突后结果不变。
 ---
 
 # TASK-CLI-008 · 本地首跑、驱动诊断与凭据保护
