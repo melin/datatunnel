@@ -94,6 +94,7 @@ final class SparkRuntime {
         }
         require(expected.contains(home.resolve("release.json")) && expected.containsAll(libraries), "dependencies");
         libraries.remove(core);
+        libraries.addAll(jars(home.resolve("drivers")));
     }
 
     private static void verifyApi(List<Path> external) throws Exception {
@@ -170,6 +171,12 @@ final class SparkRuntime {
                 cmd.add(value);
             }
         }
+        // Spark's JDBC path also uses DriverManager from the parent loader.
+        var drivers = libraries.stream()
+                .filter(p -> p.startsWith(home.resolve("drivers")))
+                .map(Path::toString)
+                .collect(Collectors.joining(java.io.File.pathSeparator));
+        if (!drivers.isEmpty()) cmd.addAll(List.of("--driver-class-path", drivers));
         if (!seen.contains("--master")) cmd.addAll(List.of("--master", "local[2]"));
         cmd.addAll(List.of(
                 "--jars",

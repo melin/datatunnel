@@ -134,6 +134,11 @@
                                     <fileset dir="src/main/distribution" />
                                     <fileset dir=".." includes="LICENSE,examples/sql/quick-start.sql,examples/sql/data-transform.sql" />
                                 </copy>
+                                <copy file="../dev/cli/troubleshooting.md" todir="${stage}" />
+                                <copy todir="${stage}/lib/cli">
+                                    <fileset dir="../cli/target" includes="datatunnel-cli-${project.version}.jar" />
+                                    <fileset dir="../cli/target/private" includes="*.jar" />
+                                </copy>
                                 <copy file="src/main/bin/datatunnel" todir="${stage}/bin" />
                                 <exec executable="${java.home}/bin/java" failonerror="true">
                                     <arg value="src/main/Stage.java" />
