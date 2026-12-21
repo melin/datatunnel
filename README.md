@@ -20,17 +20,17 @@ DataTunnel 基于 Apache Spark 批量搬运和转换数据。可以用一条 SQL
 | 3.5.8 | 2.12.18 | 11、17 | spark-3.5 |
 | 4.1.2 | 2.13.17 | 17、21 | spark-4.1 |
 
-两条线均用 JDK 17 构建。插件集合不同，不能跨线混用。准备好 Git、Python 3.11 和 JAVA_HOME，在仓库根目录运行下列命令。首次构建需要下载 Maven Wrapper 与依赖。
+两条线均用 JDK 17 构建。设置 JAVA_HOME 后在仓库根运行以下命令。Spark 4.1 用户将 Profile 改为 `-Pspark-4.1`。
 
 ```bash
-export OUT="$(mktemp -d)" CACHE="$(mktemp -d)"
-bash dev/release/build.sh 3.5 "$OUT/3.5" "$CACHE/3.5"
-bash dev/docs/run.sh "$OUT/3.5/bundle"
+./mvnw clean package -Pspark-3.5
+cd assembly/target
+shasum -a 256 -c datatunnel-*.tar.gz.sha256
 ```
 
 ## 第一条同步语句
 
-上面的脚本会执行这条自包含的 [SQL](examples/sql/quick-start.sql)，核对 Log 中的 `id=1`、`amount=10.20`。无需外部数据库。
+在匹配的 Spark 环境中执行这条自包含的 [SQL](examples/sql/quick-start.sql)，核对 Log 中的 `id=1`、`amount=10.20`。无需外部数据库。
 
 <!-- GENERATED:examples/sql/quick-start.sql:BEGIN -->
 ```sql

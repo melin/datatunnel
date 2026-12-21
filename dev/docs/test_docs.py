@@ -61,6 +61,8 @@ class Documentation(unittest.TestCase):
             self.assertIn(name + ".md", (guide / "README.md").read_text())
         build = (guide / "getting-started/build.md").read_text()
         for line in ("3.5", "4.1"):
-            self.assertIn(f'dev/release/build.sh {line} "$OUT/{line}" "$CACHE/{line}"', build)
+            self.assertIn(f"./mvnw clean package -Pspark-{line}", build)
+        self.assertIn("SHA256SUMS", build)
+        self.assertNotIn("dev/release/", build)
         self.assertIn("maxRetries=0", (guide / "sql/job-sql.md").read_text())
         self.assertIn("CLI 不接受", (guide / "sql/connector-sql.md").read_text())

@@ -6,7 +6,7 @@ title: 双线标准发行包
 domain: BUILD
 revision: 1
 targetVersion: 5.0.0
-status: TODO
+status: IN_REVIEW
 size: M
 requirements:
 - TR-BUILD-004

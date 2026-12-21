@@ -78,7 +78,8 @@
                 <artifactId>maven-assembly-plugin</artifactId>
                 <version>3.6.0</version>
                 <configuration>
-                    <finalName>datatunnel-${project.version}-spark-${spark.line}_${scala.bin.version}</finalName>
+                    <finalName>runtime</finalName>
+                    <attach>false</attach>
                     <appendAssemblyId>false</appendAssemblyId>
                     <descriptors>
                         <descriptor>src/main/assembly/assembly.xml</descriptor>
@@ -90,7 +91,62 @@
                         <goals>
                             <goal>single</goal>
                         </goals>
+                        <phase>prepare-package</phase>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-antrun-plugin</artifactId>
+                <version>3.2.0</version>
+                <executions>
+                    <execution>
+                        <id>reset-runtime</id>
+                        <goals>
+                            <goal>run</goal>
+                        </goals>
+                        <phase>initialize</phase>
+                        <configuration>
+                            <target>
+                                <delete dir="${project.build.directory}/runtime" />
+                            </target>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>standard-distribution</id>
+                        <goals>
+                            <goal>run</goal>
+                        </goals>
                         <phase>package</phase>
+                        <configuration>
+                            <target>
+                                <property name="stem" value="datatunnel-${project.version}-spark-${spark.line}_${scala.bin.version}" />
+                                <property location="${project.build.directory}/stage" name="stage" />
+                                <property location="${project.build.directory}/${stem}.tar.gz" name="archive" />
+                                <delete dir="${stage}" />
+                                <copy todir="${stage}">
+                                    <fileset dir="src/main/distribution" />
+                                    <fileset dir=".." includes="LICENSE,examples/sql/quick-start.sql,examples/sql/data-transform.sql" />
+                                </copy>
+                                <copy file="src/main/bin/datatunnel" todir="${stage}/bin" />
+                                <exec executable="${java.home}/bin/java" failonerror="true">
+                                    <arg value="src/main/Stage.java" />
+                                    <arg value="${stage}" />
+                                    <arg value="${spark.line}" />
+                                    <arg value="${scala.bin.version}" />
+                                    <arg value="${project.build.directory}/runtime" />
+                                    <arg value="${project.version}" />
+                                    <arg value="${spark.version}" />
+                                    <arg value="${scala.version}" />
+                                </exec>
+                                <tar compression="gzip" destfile="${archive}.tmp" longfile="gnu">
+                                    <tarfileset dir="${stage}" excludes="bin/**" prefix="${stem}" />
+                                    <tarfileset dir="${stage}/bin" filemode="755" prefix="${stem}/bin" />
+                                </tar>
+                                <move file="${archive}.tmp" tofile="${archive}" />
+                                <checksum algorithm="SHA-256" file="${archive}" fileext=".sha256" forceOverwrite="true" format="MD5SUM" />
+                            </target>
+                        </configuration>
                     </execution>
                 </executions>
             </plugin>

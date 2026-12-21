@@ -5,16 +5,12 @@ import hashlib
 import json
 import shutil
 import subprocess
-import tarfile
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
 
 def freeze(line, output):
     scala = {"3.5": "2.12", "4.1": "2.13"}[line]
-    (archive,) = Path("assembly/target").glob(
-        f"datatunnel-*-spark-{line}_{scala}.tar.gz"
-    )
     report = next(Path("distcp/target/surefire-reports").glob("TEST-*.xml"))
     classpath = (
         ET.parse(report).find(".//property[@name='java.class.path']").get("value")
@@ -32,19 +28,15 @@ def freeze(line, output):
         shutil.copyfile(src, dst)
         jars.append(dst)
     launcher = output / "bin" / "datatunnel"
-    with tarfile.open(archive) as tar:
-        for member in tar:
-            if member.isfile() and member.name.endswith("/bin/datatunnel"):
-                launcher.parent.mkdir(exist_ok=True)
-                with launcher.open("xb") as dest:
-                    shutil.copyfileobj(tar.extractfile(member), dest)
-                launcher.chmod(0o755)
-            if member.isfile() and member.name.endswith(".jar"):
-                dst = output / "lib" / Path(member.name).name
-                dst.parent.mkdir(exist_ok=True)
-                with dst.open("xb") as f:
-                    shutil.copyfileobj(tar.extractfile(member), f)
-                jars.append(dst)
+    # The internal compatibility fixture deliberately keeps the previous CLI.
+    launcher.parent.mkdir(exist_ok=True)
+    shutil.copyfile("dev/cli/legacy.py", launcher)
+    launcher.chmod(0o755)
+    (output / "lib").mkdir()
+    for src in sorted(Path("assembly/target/runtime").glob("*.jar")):
+        dst = output / "lib" / src.name
+        shutil.copyfile(src, dst)
+        jars.append(dst)
     if len(list((output / "lib").glob("datatunnel-sdk-*.jar"))) != 1:
         raise ValueError("expected one portable SDK")
     for name in ["core", "distcp", "connector-log", "connector-hive", "connector-jdbc"]:
