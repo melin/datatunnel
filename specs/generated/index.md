@@ -122,5 +122,5 @@
 | [TR-TEST-001](../requirements/technical/test/TR-TEST-001.md) | 历史语料冻结 | 5.0.0 | NEW | APPROVED | VERIFIED |
 | [TR-TEST-002](../requirements/technical/test/TR-TEST-002.md) | 文件与覆盖基准 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [TR-TEST-003](../requirements/technical/test/TR-TEST-003.md) | CI 隔离运行 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
-| [TR-TEST-004](../requirements/technical/test/TR-TEST-004.md) | 无 Python 发行验证 | 5.0.0 | NEW | APPROVED | IN_PROGRESS |
+| [TR-TEST-004](../requirements/technical/test/TR-TEST-004.md) | 无 Python 发行验证 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [TR-TEST-005](../requirements/technical/test/TR-TEST-005.md) | 发行证据与合并门禁 | 5.0.0 | NEW | APPROVED | READY |
