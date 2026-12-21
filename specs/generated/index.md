@@ -18,7 +18,7 @@
 | [FR-CONN-001](../requirements/functional/connector/FR-CONN-001.md) | 动态标识注册 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [FR-CONN-002](../requirements/functional/connector/FR-CONN-002.md) | 条件能力校验 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [FR-CONN-003](../requirements/functional/connector/FR-CONN-003.md) | 长尾连接器扩展认证 | 5.5.0 | NEW | DRAFT | NOT_READY |
-| [FR-CONN-004](../requirements/functional/connector/FR-CONN-004.md) | 离线插件与单活版本 | 5.0.0 | NEW | APPROVED | IN_PROGRESS |
+| [FR-CONN-004](../requirements/functional/connector/FR-CONN-004.md) | 离线插件与单活版本 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [FR-CORE-001](../requirements/functional/core/FR-CORE-001.md) | 运行身份隔离 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [FR-CORE-002](../requirements/functional/core/FR-CORE-002.md) | 参数与逻辑数据源 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [FR-CORE-003](../requirements/functional/core/FR-CORE-003.md) | Spark 表与调试输出 | 5.0.0 | EXISTING | APPROVED | IMPLEMENTED |
