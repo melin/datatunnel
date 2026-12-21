@@ -25,6 +25,7 @@ case "$1" in
     tmp=$(mktemp -d)
     tar -xzf /input/datatunnel-*.tar.gz -C "$tmp"
     bash /checks/isolation.sh "$tmp"/datatunnel-*
+    bash /checks/sql-check.sh "$tmp"/datatunnel-*/bin/datatunnel
     ;;
   *) exit 2 ;;
 esac

@@ -66,6 +66,18 @@ public final class Main {
     @Option(names = {"-f", "--file"})
     Path script;
 
+    @Option(names = {"-e", "--execute"})
+    String expression;
+
+    @Option(names = "--limit")
+    int limit = 100;
+
+    @Option(names = "--truncate")
+    int truncate = 50;
+
+    @Option(names = "--quiet")
+    boolean quiet;
+
     @Option(names = "--connector")
     String connector;
 
@@ -98,6 +110,9 @@ public final class Main {
                 state.equals("INVALID") ? "DT-ARG" : state.equals("PARTIAL") ? "DT-COMMIT-UNKNOWN" : "DT-UNKNOWN";
         var safe = error(state, result.path("errorCode").asText(fallback));
         if (result.has("runId")) safe.set("runId", result.get("runId"));
+        if (command.equals("sql"))
+            for (String key : List.of("output", "statement", "line"))
+                if (result.has(key)) safe.set(key, result.get(key));
         return safe;
     }
 
@@ -111,7 +126,7 @@ public final class Main {
                     .redirectOutput(ProcessBuilder.Redirect.DISCARD)
                     .redirectError(ProcessBuilder.Redirect.DISCARD)
                     .start();
-            System.err.println("DataTunnel submitting Spark job");
+            if (!quiet) System.err.println("DataTunnel submitting Spark job");
             try {
                 try (var out = job.getOutputStream()) {
                     Request.JSON.writeValue(out, data);
@@ -143,10 +158,18 @@ public final class Main {
             light = Set.of("version", "doctor", "plugins").contains(command);
             Request.check(command.equals("plugins") ? words.size() >= 2 : words.size() == 1);
             Request.check(Set.of("compatible", "strict").contains(compatibility));
-            Request.check(format.equals("json") || (light && format.equals("table")));
+            boolean sql = command.equals("sql");
+            Request.check(
+                    sql
+                            ? Set.of("json", "csv", "vertical", "table").contains(format)
+                            : format.equals("json") || (light && format.equals("table")));
+            Request.check(limit > 0 && limit <= 100000 && truncate >= 0);
             Request.check(command.equals("doctor") || (connector == null && !verbose));
-            Request.check(command.equals("sql") == (script != null));
-            if (light || script != null)
+            Request.check(
+                    sql
+                            ? (script != null) != (expression != null)
+                            : script == null && expression == null && !quiet && limit == 100 && truncate == 50);
+            if (light || sql)
                 Request.check(sqlFile == null
                         && config == null
                         && bindings == null
@@ -154,10 +177,17 @@ public final class Main {
                         && profile == null
                         && (!light || flags.isEmpty()));
             settings.apply(this);
-            if (script != null) {
-                String text = Files.readString(script);
+            if (sql) {
+                String text = script == null ? expression : Files.readString(script);
                 Request.check(!text.isBlank());
-                data = Request.JSON.createObjectNode().put("command", "sql").put("input", text);
+                data = Request.JSON
+                        .createObjectNode()
+                        .put("command", "sql")
+                        .put("input", text)
+                        .put("format", format)
+                        .put("quiet", quiet)
+                        .put("limit", limit)
+                        .put("truncate", truncate);
             } else data = light && !command.equals("plugins") ? null : Request.build(this);
         } catch (Exception invalid) {
             return error("INVALID", "DT-ARG");
@@ -246,6 +276,10 @@ public final class Main {
         ObjectNode result;
         try {
             var parsed = cli.parseArgs(argv);
+            if (main.words != null
+                    && !main.words.isEmpty()
+                    && main.words.get(0).equals("sql")
+                    && !parsed.hasMatchedOption("--format")) main.format = "table";
             if (main.help || List.of(argv).equals(List.of("help"))) {
                 cli.usage(System.out);
                 return;
@@ -262,9 +296,12 @@ public final class Main {
         } catch (ParameterException invalid) {
             result = error("INVALID", "DT-ARG");
         }
-        if ("sql".equals(main.command) && result.has("output"))
-            System.out.println(result.get("output").asText());
-        else if ("table".equals(main.format) && result.has("plugins")) {
+        if ("sql".equals(main.command)) {
+            String output = result.path("output").asText();
+            if (!output.isEmpty()) System.out.println(output);
+            result.remove("output");
+            if (!"SUCCEEDED".equals(result.path("state").asText())) System.err.println(result);
+        } else if ("table".equals(main.format) && result.has("plugins")) {
             System.out.println("NAME\tDIRECTION\tSTATUS\tVERSION\tSOURCE");
             for (var plugin : result.get("plugins"))
                 plugin.get("directions").fields().forEachRemaining(entry -> {

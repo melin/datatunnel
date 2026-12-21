@@ -4,7 +4,29 @@
 
 在[快速开始](../getting-started/quick-start.md)创建的隔离环境中，从展开目录选择一个输入。
 
-单条原生 SQL 或 Connector SQL 文件使用 `bin/datatunnel sql -f examples/sql/quick-start.sql`。作业调度使用以下独立命令。
+## SQL 脚本
+
+```bash
+bin/datatunnel sql -f examples/sql/session.sql
+bin/datatunnel sql -e "SELECT 42 AS answer" --format json
+```
+
+<!-- GENERATED:examples/sql/session.sql:BEGIN -->
+```sql
+CREATE TEMPORARY VIEW demo AS SELECT 'one;two' AS label, 42 AS answer;
+-- Semicolons here do not split the script ;
+SELECT label, answer FROM demo;
+```
+<!-- GENERATED:examples/sql/session.sql:END -->
+
+
+一个脚本共享同一个 Spark 会话。分号分隔语句，引号和注释内的分号保留。示例先创建临时视图，再查询得到 one;two 和 42。原生 SQL 由 Spark 执行，也可使用 Connector SQL、DistCp 和 Export。首错停止，标准错误给出语句序号和起始行号，已完成的写入不会回滚。重跑前先核对目标数据。
+
+默认 table，每条查询最多显示 100 行，每个字段显示 50 个字符。用 --limit 调整行数，--truncate 0 关闭截断。--format 可选 table、json、csv、vertical。JSON 以数组返回各语句展示行，非空值以字符串表示。--quiet 关闭结果展示，保留失败诊断和退出码。展示选项不改变写入行数。
+
+## 作业调度
+
+作业调度使用以下独立命令。
 
 ```bash
 
