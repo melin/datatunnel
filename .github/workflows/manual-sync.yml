@@ -1,0 +1,65 @@
+name: Manual draft
+on:
+  workflow_dispatch:
+    inputs:
+      pull_request:
+        description: Open DataTunnel PR number
+        type: string
+        required: true
+permissions:
+  contents: read
+  pull-requests: read
+concurrency: manual-draft-${{ inputs.pull_request }}
+jobs:
+  prepare:
+    if: github.repository == 'melin/datatunnel' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    outputs:
+      sha: ${{ steps.resolve.outputs.sha }}
+    steps:
+      - id: resolve
+        env:
+          NUMBER: ${{ inputs.pull_request }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [[ "$NUMBER" =~ ^[1-9][0-9]*$ ]] || exit 1
+          sha=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$NUMBER" |
+            jq -er 'select(.state=="open" and .base.ref=="master" and .head.repo.full_name=="melin/datatunnel") | .head.sha')
+          [[ "$sha" =~ ^[0-9a-f]{40}$ ]] || exit 1
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ steps.resolve.outputs.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          repository: melin/datatunnel-website
+          ref: main
+          path: target/manual
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: DT_WEBSITE="$PWD/target/manual" python3 -B dev/docs/sync.py --payload "$RUNNER_TEMP/manual.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: manual
+          path: ${{ runner.temp }}/manual.json
+          if-no-files-found: error
+  draft:
+    needs: prepare
+    runs-on: ubuntu-latest
+    environment: manual-sync
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: manual
+          path: ${{ runner.temp }}/input
+      - env:
+          GH_TOKEN: ${{ secrets.DT_WEBSITE_TOKEN }}
+          PRODUCT: ${{ needs.prepare.outputs.sha }}
+        run: python3 -I dev/docs/draft.py "$RUNNER_TEMP/input/manual.json" "$PRODUCT"

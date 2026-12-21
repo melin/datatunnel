@@ -28,8 +28,8 @@ def safe(text):
 
 
 @cache
-def source_files():
-    return set(git(ROOT, "ls-tree", "-r", "--name-only", source()).splitlines())
+def source_files(sha):
+    return set(git(ROOT, "ls-tree", "-r", "--name-only", sha).splitlines())
 
 
 def links(path, text):
@@ -40,10 +40,11 @@ def links(path, text):
         if name.startswith("https://melin.github.io/datatunnel-website/"):
             target = site_path(name)
         elif name.startswith(BLOB):
-            if not name.startswith(source_base()):
+            prefix = source_base(path)
+            if not name.startswith(prefix):
                 raise ValueError(f"incorrect source revision: {link}")
-            relative = name[len(source_base()):]
-            if relative not in source_files():
+            relative = name[len(prefix):]
+            if relative not in source_files(source(path)):
                 raise ValueError(f"missing file in referenced revision: {link}")
             target = (ROOT / relative).resolve()
         elif name.startswith(("https://", "http://", "mailto:")):

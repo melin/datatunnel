@@ -1,4 +1,5 @@
 stages:
+  D3: [D2]
   D2: [D1]
   D1: []
   G1: []
@@ -18,6 +19,7 @@ stages:
   M6:
   - M5
 packages:
+  D3.1: 独立手册工程化
   D2.1: 发行构建
   D2.2: Java命令行
   D2.3: 外置Spark

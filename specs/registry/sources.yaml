@@ -961,3 +961,7 @@ D2R5Q20:
   kind: 管理决策
   reference: docs/planning/distribution-decisions.md#L110
   title: A 优先交付 Java CLI、外置 Spark、JDBC H2 和无 Python 文档，B 扩展 SQL 和插件，C 集群
+DOC11:
+  kind: 管理决策
+  reference: docs/planning/documentation-engineering.md#L5
+  title: 独立手册工程化
