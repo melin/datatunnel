@@ -461,6 +461,11 @@ def main():
                 for k in ((7,) if fault else (7, 37))
             ]
             owned = [w.owner for w in worlds]
+            # Persist before starting Docker so an always() step can reclaim this cell.
+            if os.environ.get("DT_BATCH_OWNERS"):
+                with Path(os.environ["DT_BATCH_OWNERS"]).open("a") as journal:
+                    for owner in owned:
+                        print(owner, file=journal)
             with guarded(owned), ExitStack() as stack:
                 for world in worlds:
                     stack.callback(world.check_log)

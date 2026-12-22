@@ -69,6 +69,10 @@ jobs:
     needs: trace
     if: needs.trace.outputs.mode == 'full'
     uses: ./.github/workflows/distribution.yml
+  integration-preview:
+    needs: distribution
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && needs.distribution.result == 'success'
+    uses: ./.github/workflows/integration.yml
   merge-gate:
     if: always()
     needs: [trace, spark, candidate, distribution]

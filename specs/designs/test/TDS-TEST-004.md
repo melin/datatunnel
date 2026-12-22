@@ -4,7 +4,7 @@ id: TDS-TEST-004
 type: design
 title: 隔离集成验证与结果追溯
 domain: TEST
-revision: 1
+revision: 2
 targetVersion: 1.0.0-dev
 status: APPROVED
 requirements:
@@ -34,6 +34,6 @@ references: [docs/planning/q2-integration-review.md, docs/planning/13-testing-an
 
 ## 调度、授权与回退
 
-PR 运行静态检查、单测、双线核心和已批准的无凭据集成子集。夜间扩展到故障及组合，候选按声明范围重跑全部必需项。性能使用独立资源基线。调度批次与 specs/governance/evidence.md 中 E0～E5 证据等级分开，实际 method 决定证据，不由触发方式推定。Log 只写，S3、MinIO、OSS 各自验证，Kafka 仅普通消息。
+PR 运行静态检查、单测、双线核心和已批准的无凭据集成子集。按 CR-TEST-001，完整矩阵仅在 master 手动发起候选验证，包含全部故障及组合。性能使用独立资源基线。调度批次与 specs/governance/evidence.md 中 E0～E5 证据等级分开，实际 method 决定证据，不由触发方式推定。Log 只写，S3、MinIO、OSS 各自验证，Kafka 仅普通消息。
 
 不可信 PR 禁用外部凭据、宿主机服务及特权容器。仅托管临时 runner 和合成数据，外部验证经受保护环境和明确许可。结果只含凭据引用。缺资源记 BLOCKED，未运行记 NOT_RUN，超时、故障断言失败和清理失败均不能通过。漏项不得绕过原门禁。先观察差异，审批后接入强制汇总。故障回退经独立 PR 还原新增调度，保留旧检查、失败记录和未验证范围。

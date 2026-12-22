@@ -7,7 +7,7 @@
 | Q2.1 | 场景清单、选择与证据校验 | [TASK-TEST-006](../tasks/1.0.0-dev/Q2/TASK-TEST-006.md) |
 | Q2.2 | 三入口确定性数据与独立对账 | [TASK-TEST-007](../tasks/1.0.0-dev/Q2/TASK-TEST-007.md) |
 | Q2.3 | 隔离资源与故障保护 | [TASK-TEST-008](../tasks/1.0.0-dev/Q2/TASK-TEST-008.md) [TASK-TEST-009](../tasks/1.0.0-dev/Q2/TASK-TEST-009.md) |
-| Q2.4 | 夜间与候选验证调度 | [TASK-TEST-010](../tasks/1.0.0-dev/Q2/TASK-TEST-010.md) |
+| Q2.4 | 夜间与候选验证调度 | [TASK-TEST-010](../tasks/1.0.0-dev/Q2/TASK-TEST-010.md) [TASK-TEST-011](../tasks/1.0.0-dev/Q2/TASK-TEST-011.md) |
 | Q1.1 | 发布缺口与报告一致性复核 | [TASK-DEV-012](../tasks/1.0.0-dev/Q1/TASK-DEV-012.md) |
 | Q1.2 | 历史 SQL 同会话隔离及风险复验 | [TASK-OBS-004](../tasks/5.0.0/Q1/TASK-OBS-004.md) |
 | D3.1 | 独立手册工程化 | [TASK-DOC-012](../tasks/5.0.0/D3/TASK-DOC-012.md) |
