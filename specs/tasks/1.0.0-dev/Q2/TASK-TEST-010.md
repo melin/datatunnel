@@ -6,7 +6,7 @@ title: 夜间与候选运行清单复核
 domain: TEST
 revision: 1
 targetVersion: 1.0.0-dev
-status: TODO
+status: IN_REVIEW
 size: M
 requirements:
 - TR-TEST-006

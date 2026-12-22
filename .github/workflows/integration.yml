@@ -1,0 +1,212 @@
+name: Integration review
+on:
+  schedule:
+    - cron: '17 18 * * *'
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: Full replay on master without publication
+        type: choice
+        options: [candidate, schedule]
+        required: true
+  workflow_call:
+permissions:
+  contents: read
+concurrency:
+  group: integration-${{ github.event.pull_request.number || 'master' }}
+  cancel-in-progress: false
+env:
+  REVISION: ${{ github.event.pull_request.head.sha || github.sha }}
+  BATCH: ${{ github.event_name == 'pull_request' && 'pr' || inputs.suite || 'schedule' }}
+  RUN_ID: ${{ github.run_id }}
+  ATTEMPT: ${{ github.run_attempt }}
+  SPARK_LOCAL_IP: 127.0.0.1
+jobs:
+  prepare:
+    if: github.repository == 'melin/datatunnel' && ((github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository) || (github.event_name != 'pull_request' && github.ref == 'refs/heads/master'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        line: ['3.5', '4.1']
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ env.REVISION }}
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/download-artifact@v8
+        if: github.event_name == 'pull_request'
+        with:
+          name: standard-${{ matrix.line }}
+          path: input
+      - run: bash dev/risks/prepare.sh '${{ matrix.line }}'
+      - uses: actions/upload-artifact@v7
+        with:
+          name: identity-${{ github.run_attempt }}-${{ matrix.line }}
+          path: ${{ matrix.line }}.json
+          if-no-files-found: error
+          retention-days: 14
+      - uses: actions/upload-artifact@v7
+        with:
+          name: input-${{ github.run_attempt }}-${{ matrix.line }}
+          path: input.tar
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: ${{ env.BATCH == 'candidate' && 14 || 1 }}
+  plan:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ env.REVISION }}
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: identity-${{ github.run_attempt }}-*
+          merge-multiple: true
+          path: plan
+      - uses: actions/setup-go@v6
+        if: github.event_name != 'pull_request'
+        with:
+          go-version: '1.25.x'
+          cache: false
+      - if: github.event_name != 'pull_request'
+        run: bash dev/risks/minio.sh
+      - if: github.event_name != 'pull_request'
+        uses: actions/upload-artifact@v7
+        with:
+          name: service-${{ github.run_attempt }}
+          path: service
+          retention-days: 1
+          if-no-files-found: error
+      - run: python -B ../dev/risks/batch.py resolve
+        working-directory: plan
+        if: github.event_name != 'pull_request'
+      - run: python -B ../dev/risks/batch.py plan
+        working-directory: plan
+      - uses: actions/upload-artifact@v7
+        with:
+          name: plan-${{ github.run_attempt }}
+          path: plan
+          retention-days: 14
+          if-no-files-found: error
+  replay:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - {line: '3.5', jdk: '11'}
+          - {line: '3.5', jdk: '17'}
+          - {line: '4.1', jdk: '17'}
+          - {line: '4.1', jdk: '21'}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ env.REVISION }}
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.jdk }}
+      - uses: actions/download-artifact@v8
+        with:
+          name: plan-${{ github.run_attempt }}
+          path: plan
+      - uses: actions/download-artifact@v8
+        with:
+          name: input-${{ github.run_attempt }}-${{ matrix.line }}
+      - run: mkdir input && tar -xf input.tar -C input
+      - if: github.event_name != 'pull_request'
+        uses: actions/download-artifact@v8
+        with:
+          name: service-${{ github.run_attempt }}
+          path: service
+      - if: github.event_name != 'pull_request'
+        working-directory: plan
+        run: |
+          aws --version
+          docker load -i ../service/minio.tar
+          python -B ../dev/risks/batch.py pull
+      - working-directory: plan
+        env:
+          DT_BATCH_OWNERS: ${{ runner.temp }}/owners
+          JAVA_TOOL_OPTIONS: -XX:ActiveProcessorCount=2 -XX:TieredStopAtLevel=1 -Duser.timezone=UTC
+        run: python -B ../dev/risks/batch.py run '${{ matrix.line }}' '${{ matrix.jdk }}' ../input ../reports/${{ matrix.line }}-${{ matrix.jdk }}
+      - if: always() && github.event_name != 'pull_request'
+        env:
+          DT_BATCH_OWNERS: ${{ runner.temp }}/owners
+        run: python -B dev/risks/batch.py cleanup
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: cell-${{ github.run_attempt }}-${{ matrix.line }}-${{ matrix.jdk }}
+          path: reports/**/*.json
+          retention-days: 14
+          if-no-files-found: error
+  collect:
+    if: always()
+    needs: [prepare, plan, replay]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ env.REVISION }}
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Record upstream states
+        env:
+          PREPARE: ${{ needs.prepare.result }}
+          PLAN: ${{ needs.plan.result }}
+          REPLAY: ${{ needs.replay.result }}
+        run: |
+          echo "$REVISION $BATCH $RUN_ID $ATTEMPT $PREPARE $PLAN $REPLAY" > states.txt
+          if (( ATTEMPT > 1 )); then echo "previous $RUN_ID $((ATTEMPT-1))" >> states.txt; fi
+      - uses: actions/download-artifact@v8
+        with:
+          name: plan-${{ github.run_attempt }}
+          path: plan
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: cell-${{ github.run_attempt }}-*
+          merge-multiple: true
+          path: reports
+      - working-directory: plan
+        env:
+          REPLAY_RESULT: ${{ needs.replay.result }}
+        run: python -B ../dev/risks/batch.py collect ../reports
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: review-${{ github.run_attempt }}
+          path: |
+            states.txt
+            plan
+            reports
+          retention-days: 14
+          if-no-files-found: error
+      - if: always()
+        run: test '${{ needs.replay.result }}' = success
