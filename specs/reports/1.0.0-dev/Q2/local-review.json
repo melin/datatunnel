@@ -1,0 +1,349 @@
+{
+  "context": {
+    "artifacts": {
+      "3.5": "ea8a5543cb9fce2b81941a1b8935fed798c18e3464cb1024e7509b416d507b55",
+      "4.1": "a1b250ab099b233fffb9a7cb25acdd9ba20aa7b298a650c18a695a4939e4b412"
+    },
+    "attempt": 2,
+    "event": "local",
+    "head": "7a29065a27fef831862e64180481aece5351e18b",
+    "paths": [],
+    "runId": "local-1797906160"
+  },
+  "failures": [],
+  "measurements": [
+    {
+      "caseId": "h2-sql-read-3.5-11",
+      "checks": {
+        "matched": true,
+        "negativeControls": true
+      },
+      "cleanup": "PASSED",
+      "ended": "2026-12-22T02:24:09.036934+00:00",
+      "rows": 10000,
+      "sha256": "6ca014e9bd6614e912dd67df12004a2c8bd087f5cfabe32d03d4f50bbd027051",
+      "started": "2026-12-22T02:23:46.064978+00:00"
+    },
+    {
+      "caseId": "h2-sql-write-3.5-11",
+      "checks": {
+        "matched": true,
+        "negativeControls": true
+      },
+      "cleanup": "PASSED",
+      "ended": "2026-12-22T02:24:09.037201+00:00",
+      "rows": 10000,
+      "sha256": "ee0d4187003626a317d7888d9ded0b7369f14a567201103cadbd8883bf2c6333",
+      "started": "2026-12-22T02:23:46.064978+00:00"
+    },
+    {
+      "caseId": "h2-cli-read-3.5-11",
+      "checks": {
+        "matched": true,
+        "negativeControls": true
+      },
+      "cleanup": "PASSED",
+      "ended": "2026-12-22T02:24:09.037316+00:00",
+      "rows": 10000,
+      "sha256": "9b1ab354e84c650b925390e72231917fa635eaf11135ee60b5002edc400cec6a",
+      "started": "2026-12-22T02:23:46.064978+00:00"
+    },
+    {
+      "caseId": "h2-cli-write-3.5-11",
+      "checks": {
+        "matched": true,
+        "negativeControls": true
+      },
+      "cleanup": "PASSED",
+      "ended": "2026-12-22T02:24:09.037427+00:00",
+      "rows": 10000,
+      "sha256": "0800e5c6d379556599720018747b18dd62b3f2a5e7e118222d3aa18c87d7d7c6",
+      "started": "2026-12-22T02:23:46.064978+00:00"
+    },
+    {
+      "caseId": "h2-sdk-read-3.5-11",
+      "checks": {
+        "matched": true,
+        "negativeControls": true
+      },
+      "cleanup": "PASSED",
+      "ended": "2026-12-22T02:24:09.037549+00:00",
+      "rows": 10000,
+      "sha256": "65c3ed41d1ea65250ebccd2d689340cab7693ad3b0bdd10b341ed7b67dbded59",
+      "started": "2026-12-22T02:23:46.064978+00:00"
+    },
+    {
+      "caseId": "h2-sdk-write-3.5-11",
+      "checks": {
+        "matched": true,
+        "negativeControls": true
+      },
+      "cleanup": "PASSED",
+      "ended": "2026-12-22T02:24:09.037656+00:00",
+      "rows": 10000,
+      "sha256": "55dd69280fbc25a0c8070f7af1b07e43db3813e5512935d45b84947e4628b6de",
+      "started": "2026-12-22T02:23:46.064978+00:00"
+    },
+    {
+      "caseId": "local-cli-write-3.5-11",
+      "checks": {
+        "matched": true
+      },
+      "cleanup": "PASSED",
+      "ended": "2026-12-22T02:24:09.037761+00:00",
+      "rows": 1,
+      "sha256": "c141da5ce9e3c1448a97205e1548dc033e7056c073827f1bc3660565df6bf016",
+      "started": "2026-12-22T02:23:46.064978+00:00"
+    },
+    {
+      "caseId": "h2-sql-read-3.5-17",
+      "checks": {
+        "matched": true,
+        "negativeControls": true
+      },
+      "cleanup": "PASSED",
+      "ended": "2026-12-22T02:24:50.106174+00:00",
+      "rows": 10000,
+      "sha256": "84fc730ac2de3611747bb001781ab1161d98881a37f1ae1a9422f38f00ba388b",
+      "started": "2026-12-22T02:24:30.742113+00:00"
+    },
+    {
+      "caseId": "h2-sql-write-3.5-17",
+      "checks": {
+        "matched": true,
+        "negativeControls": true
+      },
+      "cleanup": "PASSED",
+      "ended": "2026-12-22T02:24:50.106398+00:00",
+      "rows": 10000,
+      "sha256": "27bb6387027a93b3c369e7ac18aca0dbf479487138ec5a6c88e7914992191f04",
+      "started": "2026-12-22T02:24:30.742113+00:00"
+    },
+    {
+      "caseId": "h2-cli-read-3.5-17",
+      "checks": {
+        "matched": true,
+        "negativeControls": true
+      },
+      "cleanup": "PASSED",
+      "ended": "2026-12-22T02:24:50.106510+00:00",
+      "rows": 10000,
+      "sha256": "65e484136abc957e5a8129d563fb8d930570590f3eb53e2239831aaf744ab944",
+      "started": "2026-12-22T02:24:30.742113+00:00"
+    },
+    {
+      "caseId": "h2-cli-write-3.5-17",
+      "checks": {
+        "matched": true,
+        "negativeControls": true
+      },
+      "cleanup": "PASSED",
+      "ended": "2026-12-22T02:24:50.106609+00:00",
+      "rows": 10000,
+      "sha256": "fc14a8ffd3bf27c679a3e00b75ec68586c941598fc7422a17661943c8c40cb46",
+      "started": "2026-12-22T02:24:30.742113+00:00"
+    },
+    {
+      "caseId": "h2-sdk-read-3.5-17",
+      "checks": {
+        "matched": true,
+        "negativeControls": true
+      },
+      "cleanup": "PASSED",
+      "ended": "2026-12-22T02:24:50.106706+00:00",
+      "rows": 10000,
+      "sha256": "d5938d0e77681773708d40b7199eeb9b996e26110b38b7f7b361a9fa82a52ac4",
+      "started": "2026-12-22T02:24:30.742113+00:00"
+    },
+    {
+      "caseId": "h2-sdk-write-3.5-17",
+      "checks": {
+        "matched": true,
+        "negativeControls": true
+      },
+      "cleanup": "PASSED",
+      "ended": "2026-12-22T02:24:50.106799+00:00",
+      "rows": 10000,
+      "sha256": "c60b0a81625245df87f8419b157e1d8a7706404a80dbc3655bf06e9de7261511",
+      "started": "2026-12-22T02:24:30.742113+00:00"
+    },
+    {
+      "caseId": "local-cli-write-3.5-17",
+      "checks": {
+        "matched": true
+      },
+      "cleanup": "PASSED",
+      "ended": "2026-12-22T02:24:50.106907+00:00",
+      "rows": 1,
+      "sha256": "aeda4ffa0d3d4779b2297eac648ecb6510876975ed1fdd7b0a5e9a4c89cf6dc5",
+      "started": "2026-12-22T02:24:30.742113+00:00"
+    },
+    {
+      "caseId": "h2-sql-read-4.1-17",
+      "checks": {
+        "matched": true,
+        "negativeControls": true
+      },
+      "cleanup": "PASSED",
+      "ended": "2026-12-22T02:25:14.067850+00:00",
+      "rows": 10000,
+      "sha256": "7014ba4a8d015301e0e4c77f90807c642fed41f0fdfe5942dcd02ad4dfa75a40",
+      "started": "2026-12-22T02:24:50.201321+00:00"
+    },
+    {
+      "caseId": "h2-sql-write-4.1-17",
+      "checks": {
+        "matched": true,
+        "negativeControls": true
+      },
+      "cleanup": "PASSED",
+      "ended": "2026-12-22T02:25:14.068097+00:00",
+      "rows": 10000,
+      "sha256": "1fed053e7997190db4a915a82b55957a0029287af1fa690ba2b6d35ccab45dca",
+      "started": "2026-12-22T02:24:50.201321+00:00"
+    },
+    {
+      "caseId": "h2-cli-read-4.1-17",
+      "checks": {
+        "matched": true,
+        "negativeControls": true
+      },
+      "cleanup": "PASSED",
+      "ended": "2026-12-22T02:25:14.068208+00:00",
+      "rows": 10000,
+      "sha256": "af32a5ab247f82df0256f633d467ef73fa532e94f0a752b755921ea9020f28a8",
+      "started": "2026-12-22T02:24:50.201321+00:00"
+    },
+    {
+      "caseId": "h2-cli-write-4.1-17",
+      "checks": {
+        "matched": true,
+        "negativeControls": true
+      },
+      "cleanup": "PASSED",
+      "ended": "2026-12-22T02:25:14.068309+00:00",
+      "rows": 10000,
+      "sha256": "fb49ea935f7827335e6fe91dd339633b638ef1e2d9577ce549be314a1777fee0",
+      "started": "2026-12-22T02:24:50.201321+00:00"
+    },
+    {
+      "caseId": "h2-sdk-read-4.1-17",
+      "checks": {
+        "matched": true,
+        "negativeControls": true
+      },
+      "cleanup": "PASSED",
+      "ended": "2026-12-22T02:25:14.068404+00:00",
+      "rows": 10000,
+      "sha256": "910286d056b9d1f526fc353b37a5062dcabd50d04083fb09e5316df4ae019799",
+      "started": "2026-12-22T02:24:50.201321+00:00"
+    },
+    {
+      "caseId": "h2-sdk-write-4.1-17",
+      "checks": {
+        "matched": true,
+        "negativeControls": true
+      },
+      "cleanup": "PASSED",
+      "ended": "2026-12-22T02:25:14.068494+00:00",
+      "rows": 10000,
+      "sha256": "b8f32d15ff2a8fedbb60e8a147b1a3392b67e954353fbe5d3b57cb0cfe5d3ed5",
+      "started": "2026-12-22T02:24:50.201321+00:00"
+    },
+    {
+      "caseId": "local-cli-write-4.1-17",
+      "checks": {
+        "matched": true
+      },
+      "cleanup": "PASSED",
+      "ended": "2026-12-22T02:25:14.068590+00:00",
+      "rows": 1,
+      "sha256": "b18132439ec2bdb7634ec105007ab030cba97bc6a5ccf2614b9d975a4e03bd8a",
+      "started": "2026-12-22T02:24:50.201321+00:00"
+    },
+    {
+      "caseId": "h2-sql-read-4.1-21",
+      "checks": {
+        "matched": true,
+        "negativeControls": true
+      },
+      "cleanup": "PASSED",
+      "ended": "2026-12-22T02:24:30.637091+00:00",
+      "rows": 10000,
+      "sha256": "7a2ace9aacfa5910b9bc4e686ecc7416bbe87fbcd49ce8b479789e4349e5caa6",
+      "started": "2026-12-22T02:24:09.136105+00:00"
+    },
+    {
+      "caseId": "h2-sql-write-4.1-21",
+      "checks": {
+        "matched": true,
+        "negativeControls": true
+      },
+      "cleanup": "PASSED",
+      "ended": "2026-12-22T02:24:30.637347+00:00",
+      "rows": 10000,
+      "sha256": "dacee311b19ddf2de8f9a836160e3d6636272f39b5328bf4f011d850d57fb4c8",
+      "started": "2026-12-22T02:24:09.136105+00:00"
+    },
+    {
+      "caseId": "h2-cli-read-4.1-21",
+      "checks": {
+        "matched": true,
+        "negativeControls": true
+      },
+      "cleanup": "PASSED",
+      "ended": "2026-12-22T02:24:30.637468+00:00",
+      "rows": 10000,
+      "sha256": "112d852417782bf2ae93edb49e364703c762f2210a0d0de06f23d373ac0706bb",
+      "started": "2026-12-22T02:24:09.136105+00:00"
+    },
+    {
+      "caseId": "h2-cli-write-4.1-21",
+      "checks": {
+        "matched": true,
+        "negativeControls": true
+      },
+      "cleanup": "PASSED",
+      "ended": "2026-12-22T02:24:30.637581+00:00",
+      "rows": 10000,
+      "sha256": "949e91a034ff2d572bd3cee505c066f73372ac212b8b10735ab3c5465640ec5a",
+      "started": "2026-12-22T02:24:09.136105+00:00"
+    },
+    {
+      "caseId": "h2-sdk-read-4.1-21",
+      "checks": {
+        "matched": true,
+        "negativeControls": true
+      },
+      "cleanup": "PASSED",
+      "ended": "2026-12-22T02:24:30.637683+00:00",
+      "rows": 10000,
+      "sha256": "161e24f2a7fd32be3294da4d78ee2ab7d8a77f7792b58b8d453e0d3f71e22622",
+      "started": "2026-12-22T02:24:09.136105+00:00"
+    },
+    {
+      "caseId": "h2-sdk-write-4.1-21",
+      "checks": {
+        "matched": true,
+        "negativeControls": true
+      },
+      "cleanup": "PASSED",
+      "ended": "2026-12-22T02:24:30.637883+00:00",
+      "rows": 10000,
+      "sha256": "d1dc504ac9141188da5ec341c0520f86e2cf8f4f2757c963f9094b5a52e1ba48",
+      "started": "2026-12-22T02:24:09.136105+00:00"
+    },
+    {
+      "caseId": "local-cli-write-4.1-21",
+      "checks": {
+        "matched": true
+      },
+      "cleanup": "PASSED",
+      "ended": "2026-12-22T02:24:30.637977+00:00",
+      "rows": 1,
+      "sha256": "85e5eebd1a64ddc2f064082201a02211d46706d72fb310ed1d632849d31449ad",
+      "started": "2026-12-22T02:24:09.136105+00:00"
+    }
+  ],
+  "status": "REVIEW_REQUIRED"
+}
