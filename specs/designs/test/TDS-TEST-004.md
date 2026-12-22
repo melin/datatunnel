@@ -5,7 +5,8 @@ type: design
 title: 隔离集成验证与结果追溯
 domain: TEST
 revision: 1
-status: REVIEWING
+targetVersion: 1.0.0-dev
+status: APPROVED
 requirements:
 - TR-TEST-006
 references: [docs/planning/q2-integration-review.md, docs/planning/13-testing-and-release.md]

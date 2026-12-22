@@ -5,7 +5,8 @@ type: test
 title: 证据绑定
 domain: TEST
 revision: 1
-status: DRAFT
+targetVersion: 1.0.0-dev
+status: ACTIVE
 verifies:
 - AC-TR-TEST-006-05
 method: unit

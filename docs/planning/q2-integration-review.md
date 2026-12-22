@@ -4,11 +4,11 @@
 
 | 来源 | 产品意图 |
 |---|---|
-| QA02 | 隔离执行真实组件、按数据核对和故障断言决定结果，证据可追溯。当前仅设计评审。 |
+| QA02 | 隔离执行真实组件、按数据核对和故障断言决定结果，证据可追溯。按批准的设计分阶段实施。 |
 
 ## 评审结论
 
-建议分步实施。保留已有矩阵和唯一 merge-gate。新增 [TR-TEST-006](../../specs/requirements/technical/test/TR-TEST-006.md) 与 [TDS-TEST-004](../../specs/designs/test/TDS-TEST-004.md) 送审，未分配版本，批准后拆任务。不调整 5.0 的 GA 范围，不启用外部环境，不扩展 CDC。
+建议分步实施。保留已有矩阵和唯一 merge-gate。新增 [TR-TEST-006](../../specs/requirements/technical/test/TR-TEST-006.md) 与 [TDS-TEST-004](../../specs/designs/test/TDS-TEST-004.md) 已获产品批准，五项验收标准按治理版本 1.0.0-dev 分派。先实施 Q2.1 和 Q2.2。不调整 5.0 的 GA 范围，不启用外部环境，不扩展 CDC。
 
 | 严重性 | 现状与依据 | 设计处理 | 验收反例 |
 |---|---|---|---|

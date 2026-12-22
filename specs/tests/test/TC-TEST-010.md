@@ -5,7 +5,8 @@ type: test
 title: 隔离与清理
 domain: TEST
 revision: 1
-status: DRAFT
+targetVersion: 1.0.0-dev
+status: ACTIVE
 verifies:
 - AC-TR-TEST-006-02
 method: integration

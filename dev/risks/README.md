@@ -24,3 +24,5 @@ DT_CP="$base:$repo/iceberg/iceberg-spark-runtime-3.5_2.12/1.10.2/*" bash dev/ris
 | IcebergReplay | R02。对本地 Iceberg 表重复调用同一微批，追加会重复，按键合并只断言选中某个输入值。 |
 
 Overwrite 和 Metrics 使用正向保护断言。IcebergReplay 仍用于描述重放风险。
+
+[Q2 场景选择与三入口本机验证](integration.md)
