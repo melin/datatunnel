@@ -98,7 +98,10 @@ class Governance(unittest.TestCase):
             "specs/releases",
             "specs/requirements/technical/dev",
             "specs/designs/dev",
-            "specs/tasks/1.0.0-dev",
+            # Match the DEV-only requirements and designs above. Other domains
+            # can share this governance version and depend on product tasks.
+            "specs/tasks/1.0.0-dev/DEV",
+            "specs/tasks/1.0.0-dev/Q1",
             "docs/planning",
         ):
             shutil.copytree(ROOT / p, root / p)

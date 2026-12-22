@@ -6,7 +6,8 @@ title: 隔离集成验证与结果追溯
 domain: TEST
 revision: 1
 feature: FEAT-TEST
-approvalStatus: REVIEWING
+targetVersion: 1.0.0-dev
+approvalStatus: APPROVED
 priority: P0
 origin: NEW
 sources:
@@ -19,7 +20,7 @@ components: [dev/risks, dev/spark, .github/workflows, tools/requirements]
 
 ## 范围与非目标
 
-研发与发布评审者需要按提交重现隔离测试并识别缺失组合。沿用双 Spark、四种 JDK 组合，区分产品支持与试验结果。暂未安排交付版本，不扩大 5.0 的产品支持范围。排除 CDC、外部生产写入、自动发布和自动变更正式验收状态。
+研发与发布评审者需要按提交重现隔离测试并识别缺失组合。沿用双 Spark、四种 JDK 组合，区分产品支持与试验结果。按研发治理版本 1.0.0-dev 统计，不扩大 5.0 的产品支持范围。排除 CDC、外部生产写入、自动发布和自动变更正式验收状态。
 
 ## 验收标准
 

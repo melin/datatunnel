@@ -46,6 +46,10 @@ jobs:
         env:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: python tools/requirements/gate.py plan >> "$GITHUB_OUTPUT"
+      - name: Preview integration scenarios (no connector execution)
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: python tools/requirements/integration.py --preview
       - name: Check introduced commits
         env:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}

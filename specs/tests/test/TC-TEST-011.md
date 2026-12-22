@@ -5,7 +5,8 @@ type: test
 title: 数据核对
 domain: TEST
 revision: 1
-status: DRAFT
+targetVersion: 1.0.0-dev
+status: ACTIVE
 verifies:
 - AC-TR-TEST-006-03
 method: end-to-end
