@@ -6,7 +6,7 @@ title: 提交故障与失败保护
 domain: TEST
 revision: 1
 targetVersion: 1.0.0-dev
-status: TODO
+status: IN_PROGRESS
 size: M
 requirements:
 - TR-TEST-006
