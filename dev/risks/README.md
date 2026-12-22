@@ -26,3 +26,5 @@ DT_CP="$base:$repo/iceberg/iceberg-spark-runtime-3.5_2.12/1.10.2/*" bash dev/ris
 Overwrite 和 Metrics 使用正向保护断言。IcebergReplay 仍用于描述重放风险。
 
 [Q2 场景选择与三入口本机验证](integration.md)
+
+[Q2.3 真实组件隔离回放](components.md)

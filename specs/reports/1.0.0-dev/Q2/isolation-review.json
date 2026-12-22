@@ -1,0 +1,454 @@
+{
+  "context": {
+    "artifacts": {
+      "3.5": "c4afc126de2a73b5a7ca35b04386c9b1359792b5b5921e3328404f757a51ebc9",
+      "4.1": "413774ecace457140c65cf6a02eb77d33783a790dfdd4afd041614979c7d8d3c"
+    },
+    "attempt": 2,
+    "event": "isolation",
+    "head": "08c58529ef94a3ef667cd1ba0cbcdd0cb812a620",
+    "images": {
+      "minio": "sha256:6447efe4986e15215a36d5792d438191564b2d8fd202c979390e819e20d2b461",
+      "mysql": "sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b",
+      "postgresql": "sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a"
+    },
+    "paths": [],
+    "runId": "dt-q23-lab"
+  },
+  "failures": [],
+  "measurements": [
+    {
+      "caseId": "mysql-sql-read-3.5-11",
+      "checks": {
+        "cancelledPeer": true,
+        "isolation": true,
+        "redacted": true
+      },
+      "cleanup": "PASSED",
+      "details": {
+        "cancelExit": 143,
+        "distinctPorts": 6,
+        "hit": "PgSleep",
+        "peer": "completed"
+      },
+      "ended": "2026-12-22T03:32:19.854516+00:00",
+      "sha256": "13a03ab5fdc8357549da05c11211c2036d66c9d8a1f5241fb6bfc15a565eddb2",
+      "started": "2026-12-22T03:31:43.129382+00:00"
+    },
+    {
+      "caseId": "mysql-sql-write-3.5-11",
+      "checks": {
+        "cancelledPeer": true,
+        "isolation": true,
+        "redacted": true
+      },
+      "cleanup": "PASSED",
+      "details": {
+        "cancelExit": 143,
+        "distinctPorts": 6,
+        "hit": "PgSleep",
+        "peer": "completed"
+      },
+      "ended": "2026-12-22T03:32:19.854856+00:00",
+      "sha256": "278102e0c4bfb1fefd824aadb264a28018e4bcfff774fa5eb00ce2b472f8d1b3",
+      "started": "2026-12-22T03:31:43.129382+00:00"
+    },
+    {
+      "caseId": "postgresql-sql-read-3.5-11",
+      "checks": {
+        "cancelledPeer": true,
+        "isolation": true,
+        "redacted": true
+      },
+      "cleanup": "PASSED",
+      "details": {
+        "cancelExit": 143,
+        "distinctPorts": 6,
+        "hit": "PgSleep",
+        "peer": "completed"
+      },
+      "ended": "2026-12-22T03:32:19.854973+00:00",
+      "sha256": "de5b025f8ac28a09b3c3033ac5fea5cf4b731dffe26ffe1bbd5d5bda8152f180",
+      "started": "2026-12-22T03:31:43.129382+00:00"
+    },
+    {
+      "caseId": "postgresql-sql-write-3.5-11",
+      "checks": {
+        "cancelledPeer": true,
+        "isolation": true,
+        "redacted": true
+      },
+      "cleanup": "PASSED",
+      "details": {
+        "cancelExit": 143,
+        "distinctPorts": 6,
+        "hit": "PgSleep",
+        "peer": "completed"
+      },
+      "ended": "2026-12-22T03:32:19.855080+00:00",
+      "sha256": "95c6fc420de390234325bfb3f4f4b9293c486e5084f8ef4d3a005bd2834ef9e8",
+      "started": "2026-12-22T03:31:43.129382+00:00"
+    },
+    {
+      "caseId": "minio-sql-read-3.5-11",
+      "checks": {
+        "cancelledPeer": true,
+        "isolation": true,
+        "redacted": true
+      },
+      "cleanup": "PASSED",
+      "details": {
+        "cancelExit": 143,
+        "distinctPorts": 6,
+        "hit": "PgSleep",
+        "peer": "completed"
+      },
+      "ended": "2026-12-22T03:32:19.855244+00:00",
+      "sha256": "38248b0bcaf24501cef9abda597c1d0eb78c67914156229696497099d7cf6062",
+      "started": "2026-12-22T03:31:43.129382+00:00"
+    },
+    {
+      "caseId": "minio-sql-write-3.5-11",
+      "checks": {
+        "cancelledPeer": true,
+        "isolation": true,
+        "redacted": true
+      },
+      "cleanup": "PASSED",
+      "details": {
+        "cancelExit": 143,
+        "distinctPorts": 6,
+        "hit": "PgSleep",
+        "peer": "completed"
+      },
+      "ended": "2026-12-22T03:32:19.855392+00:00",
+      "sha256": "b0ac519c9cdc7afd5ff450e4de801f767bf29c61f86a69b6128815b0d707e8bb",
+      "started": "2026-12-22T03:31:43.129382+00:00"
+    },
+    {
+      "caseId": "mysql-sql-read-3.5-17",
+      "checks": {
+        "cancelledPeer": true,
+        "isolation": true,
+        "redacted": true
+      },
+      "cleanup": "PASSED",
+      "details": {
+        "cancelExit": 143,
+        "distinctPorts": 6,
+        "hit": "PgSleep",
+        "peer": "completed"
+      },
+      "ended": "2026-12-22T03:33:33.105754+00:00",
+      "sha256": "7561d8f1362dea8eddf3cccb937cf437db24e949afa920b9570d8496431fb9f8",
+      "started": "2026-12-22T03:33:02.922502+00:00"
+    },
+    {
+      "caseId": "mysql-sql-write-3.5-17",
+      "checks": {
+        "cancelledPeer": true,
+        "isolation": true,
+        "redacted": true
+      },
+      "cleanup": "PASSED",
+      "details": {
+        "cancelExit": 143,
+        "distinctPorts": 6,
+        "hit": "PgSleep",
+        "peer": "completed"
+      },
+      "ended": "2026-12-22T03:33:33.106161+00:00",
+      "sha256": "ddfe3df6c7bb0d97022ce229211baf88424b3c353f377301924c598d5bc1803e",
+      "started": "2026-12-22T03:33:02.922502+00:00"
+    },
+    {
+      "caseId": "postgresql-sql-read-3.5-17",
+      "checks": {
+        "cancelledPeer": true,
+        "isolation": true,
+        "redacted": true
+      },
+      "cleanup": "PASSED",
+      "details": {
+        "cancelExit": 143,
+        "distinctPorts": 6,
+        "hit": "PgSleep",
+        "peer": "completed"
+      },
+      "ended": "2026-12-22T03:33:33.106307+00:00",
+      "sha256": "03ac03db00bd228b395d92b6cedf29c10855db927319e45c74c93ef9030c6f6e",
+      "started": "2026-12-22T03:33:02.922502+00:00"
+    },
+    {
+      "caseId": "postgresql-sql-write-3.5-17",
+      "checks": {
+        "cancelledPeer": true,
+        "isolation": true,
+        "redacted": true
+      },
+      "cleanup": "PASSED",
+      "details": {
+        "cancelExit": 143,
+        "distinctPorts": 6,
+        "hit": "PgSleep",
+        "peer": "completed"
+      },
+      "ended": "2026-12-22T03:33:33.106436+00:00",
+      "sha256": "98cb5de664669db2dc27df381742170d75ec53fbf76cd5ae5e63acf48837c883",
+      "started": "2026-12-22T03:33:02.922502+00:00"
+    },
+    {
+      "caseId": "minio-sql-read-3.5-17",
+      "checks": {
+        "cancelledPeer": true,
+        "isolation": true,
+        "redacted": true
+      },
+      "cleanup": "PASSED",
+      "details": {
+        "cancelExit": 143,
+        "distinctPorts": 6,
+        "hit": "PgSleep",
+        "peer": "completed"
+      },
+      "ended": "2026-12-22T03:33:33.106549+00:00",
+      "sha256": "1c96130a041275b868ff48f1405c120626cbf9be54864c047254a700a69eaaf6",
+      "started": "2026-12-22T03:33:02.922502+00:00"
+    },
+    {
+      "caseId": "minio-sql-write-3.5-17",
+      "checks": {
+        "cancelledPeer": true,
+        "isolation": true,
+        "redacted": true
+      },
+      "cleanup": "PASSED",
+      "details": {
+        "cancelExit": 143,
+        "distinctPorts": 6,
+        "hit": "PgSleep",
+        "peer": "completed"
+      },
+      "ended": "2026-12-22T03:33:33.106681+00:00",
+      "sha256": "3f1bcf50a89c9a1b2c7258a55caa5441a270de1b0e30ec94b352b7a4825ee0e9",
+      "started": "2026-12-22T03:33:02.922502+00:00"
+    },
+    {
+      "caseId": "mysql-sql-read-4.1-17",
+      "checks": {
+        "cancelledPeer": true,
+        "isolation": true,
+        "redacted": true
+      },
+      "cleanup": "PASSED",
+      "details": {
+        "cancelExit": 143,
+        "distinctPorts": 6,
+        "hit": "PgSleep",
+        "peer": "completed"
+      },
+      "ended": "2026-12-22T03:34:13.526156+00:00",
+      "sha256": "a01a020b00e73433b4b5e166c8c8fb4bf7d10465e69f2e9d4f0a67fba11ca15b",
+      "started": "2026-12-22T03:33:34.057192+00:00"
+    },
+    {
+      "caseId": "mysql-sql-write-4.1-17",
+      "checks": {
+        "cancelledPeer": true,
+        "isolation": true,
+        "redacted": true
+      },
+      "cleanup": "PASSED",
+      "details": {
+        "cancelExit": 143,
+        "distinctPorts": 6,
+        "hit": "PgSleep",
+        "peer": "completed"
+      },
+      "ended": "2026-12-22T03:34:13.526674+00:00",
+      "sha256": "99eb9c1103f7fe11a111cce200edd2edf5a0f921fe822813856fa81c4657833a",
+      "started": "2026-12-22T03:33:34.057192+00:00"
+    },
+    {
+      "caseId": "postgresql-sql-read-4.1-17",
+      "checks": {
+        "cancelledPeer": true,
+        "isolation": true,
+        "redacted": true
+      },
+      "cleanup": "PASSED",
+      "details": {
+        "cancelExit": 143,
+        "distinctPorts": 6,
+        "hit": "PgSleep",
+        "peer": "completed"
+      },
+      "ended": "2026-12-22T03:34:13.526862+00:00",
+      "sha256": "6ca4d9368962b643f51cb51e42fb2f41765e68cf99031cbfe9de49fdd3b7fc5c",
+      "started": "2026-12-22T03:33:34.057192+00:00"
+    },
+    {
+      "caseId": "postgresql-sql-write-4.1-17",
+      "checks": {
+        "cancelledPeer": true,
+        "isolation": true,
+        "redacted": true
+      },
+      "cleanup": "PASSED",
+      "details": {
+        "cancelExit": 143,
+        "distinctPorts": 6,
+        "hit": "PgSleep",
+        "peer": "completed"
+      },
+      "ended": "2026-12-22T03:34:13.527009+00:00",
+      "sha256": "dbd02c5f1f49f4a8c453c12409ca151c5e368dc92c69ed2b838b7cbbb33bc7ad",
+      "started": "2026-12-22T03:33:34.057192+00:00"
+    },
+    {
+      "caseId": "minio-sql-read-4.1-17",
+      "checks": {
+        "cancelledPeer": true,
+        "isolation": true,
+        "redacted": true
+      },
+      "cleanup": "PASSED",
+      "details": {
+        "cancelExit": 143,
+        "distinctPorts": 6,
+        "hit": "PgSleep",
+        "peer": "completed"
+      },
+      "ended": "2026-12-22T03:34:13.527134+00:00",
+      "sha256": "cac1b602d1e200e781c1ee873ae21c45fcd2263e0e054d01a3e2cd3b74173e2c",
+      "started": "2026-12-22T03:33:34.057192+00:00"
+    },
+    {
+      "caseId": "minio-sql-write-4.1-17",
+      "checks": {
+        "cancelledPeer": true,
+        "isolation": true,
+        "redacted": true
+      },
+      "cleanup": "PASSED",
+      "details": {
+        "cancelExit": 143,
+        "distinctPorts": 6,
+        "hit": "PgSleep",
+        "peer": "completed"
+      },
+      "ended": "2026-12-22T03:34:13.527278+00:00",
+      "sha256": "475c93d667fea18b11c8ef0eab2a24dfe80c4d13aa9636903bae1528315542dd",
+      "started": "2026-12-22T03:33:34.057192+00:00"
+    },
+    {
+      "caseId": "mysql-sql-read-4.1-21",
+      "checks": {
+        "cancelledPeer": true,
+        "isolation": true,
+        "redacted": true
+      },
+      "cleanup": "PASSED",
+      "details": {
+        "cancelExit": 143,
+        "distinctPorts": 6,
+        "hit": "PgSleep",
+        "peer": "completed"
+      },
+      "ended": "2026-12-22T03:33:02.277410+00:00",
+      "sha256": "88b964a3f7e50473bc2f735f7e806f5ebc20e4dd6ac3beb6182959b208203bd8",
+      "started": "2026-12-22T03:32:20.759674+00:00"
+    },
+    {
+      "caseId": "mysql-sql-write-4.1-21",
+      "checks": {
+        "cancelledPeer": true,
+        "isolation": true,
+        "redacted": true
+      },
+      "cleanup": "PASSED",
+      "details": {
+        "cancelExit": 143,
+        "distinctPorts": 6,
+        "hit": "PgSleep",
+        "peer": "completed"
+      },
+      "ended": "2026-12-22T03:33:02.278006+00:00",
+      "sha256": "654bd4701f488d73d8e9ba8b512f1cf24c9a8a4f0b5e37ff68b2971b97350ed4",
+      "started": "2026-12-22T03:32:20.759674+00:00"
+    },
+    {
+      "caseId": "postgresql-sql-read-4.1-21",
+      "checks": {
+        "cancelledPeer": true,
+        "isolation": true,
+        "redacted": true
+      },
+      "cleanup": "PASSED",
+      "details": {
+        "cancelExit": 143,
+        "distinctPorts": 6,
+        "hit": "PgSleep",
+        "peer": "completed"
+      },
+      "ended": "2026-12-22T03:33:02.278118+00:00",
+      "sha256": "96452a4b7e7d3f6d4c9217bcd1100f0caa7155d31c251b87d2025532ed8e6759",
+      "started": "2026-12-22T03:32:20.759674+00:00"
+    },
+    {
+      "caseId": "postgresql-sql-write-4.1-21",
+      "checks": {
+        "cancelledPeer": true,
+        "isolation": true,
+        "redacted": true
+      },
+      "cleanup": "PASSED",
+      "details": {
+        "cancelExit": 143,
+        "distinctPorts": 6,
+        "hit": "PgSleep",
+        "peer": "completed"
+      },
+      "ended": "2026-12-22T03:33:02.278225+00:00",
+      "sha256": "33d8c9963aea3a645b3ac6048c2b118f40f3f7d46bfdef1d57de7b9718bb091e",
+      "started": "2026-12-22T03:32:20.759674+00:00"
+    },
+    {
+      "caseId": "minio-sql-read-4.1-21",
+      "checks": {
+        "cancelledPeer": true,
+        "isolation": true,
+        "redacted": true
+      },
+      "cleanup": "PASSED",
+      "details": {
+        "cancelExit": 143,
+        "distinctPorts": 6,
+        "hit": "PgSleep",
+        "peer": "completed"
+      },
+      "ended": "2026-12-22T03:33:02.278320+00:00",
+      "sha256": "e1b17d693f67a6e8eecd3bcb474bbd4ae4d2832ab31d74a23020b981f2103240",
+      "started": "2026-12-22T03:32:20.759674+00:00"
+    },
+    {
+      "caseId": "minio-sql-write-4.1-21",
+      "checks": {
+        "cancelledPeer": true,
+        "isolation": true,
+        "redacted": true
+      },
+      "cleanup": "PASSED",
+      "details": {
+        "cancelExit": 143,
+        "distinctPorts": 6,
+        "hit": "PgSleep",
+        "peer": "completed"
+      },
+      "ended": "2026-12-22T03:33:02.278427+00:00",
+      "sha256": "d67cae75334a933701c7232f6acd05e2633377e96b0db469b17913f9cecb2338",
+      "started": "2026-12-22T03:32:20.759674+00:00"
+    }
+  ],
+  "status": "REVIEW_REQUIRED"
+}

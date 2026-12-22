@@ -28,7 +28,7 @@ SCENARIOS = (
         "jdbc",
         "mysql",
         "jdbc:mysql",
-        "mysql-connector-j",
+        "mysql-connector-j-8.4.0",
         ("sql",),
         ("read", "write"),
         10,
@@ -37,7 +37,7 @@ SCENARIOS = (
         "jdbc",
         "postgresql",
         "jdbc:postgresql",
-        "postgresql",
+        "postgresql-42.7.7",
         ("sql",),
         ("read", "write"),
         10,
@@ -90,13 +90,23 @@ def select(event, paths):
                 selected.clear()
                 break
             selected.add(match[1])
-    if event not in ("local", "pull_request", "push", "schedule", "candidate"):
+    if event not in (
+        "local",
+        "isolation",
+        "fault",
+        "pull_request",
+        "push",
+        "schedule",
+        "candidate",
+    ):
         raise ValueError("unknown event")
     return [
         scenario
         for scenario in SCENARIOS
         if (not selected or scenario[0] in selected)
         and (event != "local" or scenario[-1] == 11)
+        and (event != "isolation" or scenario[-1] == 10)
+        and (event != "fault" or scenario[1] == "postgresql")
     ]
 
 
@@ -146,7 +156,15 @@ def plan(context):
                             "connector": connector,
                             "dialect": dialect,
                             "protocol": protocol,
-                            "driver": driver,
+                            "driver": (
+                                (
+                                    "hadoop-aws-3.3.4"
+                                    if line == "3.5"
+                                    else "hadoop-aws-3.4.3"
+                                )
+                                if dialect == "minio"
+                                else driver
+                            ),
                             "entry": entry,
                             "direction": direction,
                             "imageDigest": image,
@@ -163,6 +181,23 @@ def plan(context):
                             "attempt": attempt,
                             "event": event,
                         }
+    if event == "fault":
+        faults = {}
+        for case in expected.values():
+            if case["direction"] != "write":
+                continue
+            for point in ("partition-check", "before-commit", "lost-ack"):
+                key = f"postgresql-{point}-{case['line']}-{case['jdk']}"
+                faults[key] = {
+                    **case,
+                    "caseId": key,
+                    "entry": "SparkRun.transfer",
+                    "method": "fault-injection",
+                    "faultPoint": point,
+                    "criterion": "AC-TR-TEST-006-04",
+                    "test": "TC-TEST-012",
+                }
+        return faults
     return expected
 
 
@@ -198,8 +233,40 @@ def validate_report(folder, item, case):
         or not record["resources"]
     ):
         return "unconfirmed cleanup"
+    if case["event"] == "fault":
+        point = case["faultPoint"]
+        committed = point == "lost-ack"
+        partition = point == "partition-check"
+        proof = {
+            "hit": point,
+            "attempts": 1,
+            "rows": 4 if committed else 10000,
+            "commitCalls": 0 if partition else 1,
+            "commits": 1 if committed else 0,
+            "acks": 0,
+            "constraintCalls": 3 if partition else 8,
+            "reported": "UNKNOWN",
+            "retry": "rejected",
+            "ddl": "unchanged",
+        }
+        if json.dumps(record["details"], sort_keys=True) != json.dumps(
+            proof, sort_keys=True
+        ):
+            return "missing fault proof"
+    if case["event"] == "isolation":
+        detail = record["details"]
+        if (
+            len(set(record["resources"])) != 2
+            or detail["hit"] != "PgSleep"
+            or detail["cancelExit"] not in (-9, -15, 143)
+            or detail["peer"] != "completed"
+            or detail["distinctPorts"] != 6
+        ):
+            return "missing cancellation proof"
     required = (
-        {"isolation", "cancelledPeer", "redacted"}
+        {"keys", "dependencies", "replayRejected"}
+        if case["event"] == "fault"
+        else {"isolation", "cancelledPeer", "redacted"}
         if case["test"] == "TC-TEST-010"
         else {"matched", "negativeControls"}
         if case["dialect"] == "h2"

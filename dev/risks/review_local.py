@@ -12,7 +12,7 @@ import integration as it
 
 
 def review(ctx, cells):
-    if ctx["event"] != "local":
+    if ctx["event"] not in ("local", "isolation", "fault"):
         raise ValueError("expected local context")
     index = []
     expected = it.plan(ctx)
@@ -38,7 +38,11 @@ def review(ctx, cells):
                 {
                     "caseId": key,
                     "sha256": item["sha256"],
-                    "rows": record["rows"],
+                    **(
+                        {"rows": record["rows"]}
+                        if ctx["event"] == "local"
+                        else {"details": record["details"]}
+                    ),
                     "started": record["started"],
                     "ended": record["ended"],
                     "cleanup": record["cleanup"],

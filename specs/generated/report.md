@@ -4,7 +4,7 @@
 
 | 版本 | 状态 | 需求或发行项 | 阻断项 |
 |---|---|---|---|
-| 1.0.0-dev | BLOCKED | [TR-TEST-006](../requirements/technical/test/TR-TEST-006.md) | 任务未完成 TASK-TEST-008、任务未完成 TASK-TEST-009、任务未完成 TASK-TEST-010、缺少匹配的通过证据 |
+| 1.0.0-dev | BLOCKED | [TR-TEST-006](../requirements/technical/test/TR-TEST-006.md) | 任务未完成 TASK-TEST-010、缺少匹配的通过证据 |
 | 1.0.0-dev | BLOCKED | 发行物 | 未满足发布条件 documentation |
 | 1.0.0-dev | BLOCKED | 发行物 | 未满足发布条件 compatibility |
 | 1.0.0-dev | BLOCKED | 发行物 | 未满足发布条件 performance |
@@ -13,8 +13,6 @@
 | 1.0.0-dev | BLOCKED | 发行物 | 未满足发布条件 baseline |
 | 1.0.0-dev | BLOCKED | 发行物 | 尚未冻结或规格已偏离基线 |
 | 1.0.0-dev | BLOCKED | 发行物 | 缺少候选构件 spark-3.5-jdk11,spark-3.5-jdk17,spark-4.1-jdk17,spark-4.1-jdk21 |
-| 1.0.0-dev | BLOCKED | 发行物 | 任务未交付 [TASK-TEST-008](../tasks/1.0.0-dev/Q2/TASK-TEST-008.md) |
-| 1.0.0-dev | BLOCKED | 发行物 | 任务未交付 [TASK-TEST-009](../tasks/1.0.0-dev/Q2/TASK-TEST-009.md) |
 | 1.0.0-dev | BLOCKED | 发行物 | 任务未交付 [TASK-TEST-010](../tasks/1.0.0-dev/Q2/TASK-TEST-010.md) |
 | 1.1.0-dev | BLOCKED | 发行物 | 未满足发布条件 documentation |
 | 1.1.0-dev | BLOCKED | 发行物 | 未满足发布条件 compatibility |
