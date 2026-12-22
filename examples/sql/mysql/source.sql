@@ -8,4 +8,6 @@ SOURCE('mysql') OPTIONS (
     columns = ['id', 'amount']
 )
 
-SINK('log') OPTIONS (numRows = 10)
+SINK('log') OPTIONS (
+    numRows = 10
+)
