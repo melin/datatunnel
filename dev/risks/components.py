@@ -388,6 +388,17 @@ def pair(worlds, java):
     }
 
 
+def faults(world, java):
+    world.start(["postgresql"])
+    wait_for(world.ready)
+    world.spawn([*java, world.ports["postgresql"], *world.runtime])
+    require(world.proc.wait(timeout=180) == 0, "fault assertions failed")
+    return {
+        point: it.decode((world.work / (point + ".json")).read_bytes())
+        for point in ("partition-check", "before-commit", "lost-ack")
+    }
+
+
 def main():
     if sys.argv[1:] == ["digest"]:
         print(manifest(os.environ["DT_CP"]))
@@ -401,7 +412,7 @@ def main():
     parser.add_argument("output", type=Path)
     parser.add_argument("line")
     parser.add_argument("jdk", type=int)
-    parser.add_argument("mode", choices=["isolation"])
+    parser.add_argument("mode", choices=["isolation", "fault"])
     args = parser.parse_args()
     ctx = it.decode(args.context.read_bytes())
     cp = os.environ["DT_CP"]
@@ -414,7 +425,9 @@ def main():
         for c in it.plan(ctx).values()
         if c["line"] == args.line and c["jdk"] == args.jdk
     ]
-    require(len(cases) == 6, "matrix")
+    fault = args.mode == "fault"
+    probe = "CommitFaultProbe" if fault else "IsolationProbe"
+    require(len(cases) == (3 if fault else 6), "matrix")
     args.output.mkdir(mode=0o700)
     started = datetime.now(UTC).isoformat()
     home = Path(os.environ["JAVA_HOME"]) / "bin"
@@ -431,7 +444,7 @@ def main():
                 cp,
                 "-d",
                 work,
-                HERE / "IsolationProbe.java",
+                HERE / (probe + ".java"),
             )
             java = [
                 home / "java",
@@ -441,15 +454,18 @@ def main():
                 "--add-opens=java.base/java.lang.invoke=ALL-UNNAMED",
                 "-cp",
                 str(work) + os.pathsep + cp,
-                "IsolationProbe",
+                probe,
             ]
-            worlds = [World(ctx["images"], work, k, cases[0]) for k in (7, 37)]
+            worlds = [
+                World(ctx["images"], work, k, cases[0])
+                for k in ((7,) if fault else (7, 37))
+            ]
             owned = [w.owner for w in worlds]
             with guarded(owned), ExitStack() as stack:
                 for world in worlds:
                     stack.callback(world.check_log)
                     stack.callback(world.stop)
-                details = pair(worlds, java)
+                details = faults(worlds[0], java) if fault else pair(worlds, java)
         clean = "PASSED"
         result = "PASSED"
     finally:
@@ -463,14 +479,18 @@ def main():
                 "resources": owned,
                 "cleanup": clean,
                 "result": result,
-                "details": details,
+                "details": details.get(case["faultPoint"], {}) if fault else details,
             }
             if result == "PASSED":
-                record["checks"] = {
-                    "isolation": True,
-                    "cancelledPeer": True,
-                    "redacted": True,
-                }
+                record["checks"] = (
+                    {"keys": True, "dependencies": True, "replayRejected": True}
+                    if fault
+                    else {
+                        "isolation": True,
+                        "cancelledPeer": True,
+                        "redacted": True,
+                    }
+                )
             else:
                 record["reason"] = "probe_failed"
             raw = (json.dumps(record, sort_keys=True) + "\n").encode()

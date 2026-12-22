@@ -86,3 +86,61 @@ class Components(unittest.TestCase):
             self.assertEqual(
                 it.collect(self.ctx, self.root, index)["status"], "BLOCKED"
             )
+
+    def test_fault_evidence(self):
+        ctx = {**self.ctx, "event": "fault"}
+        cases = it.plan(ctx)
+        self.assertEqual(len(cases), 12)
+        self.assertEqual({case["test"] for case in cases.values()}, {"TC-TEST-012"})
+        self.assertEqual(
+            {case["faultPoint"] for case in cases.values()},
+            {"partition-check", "before-commit", "lost-ack"},
+        )
+        key = "postgresql-lost-ack-4.1-21"
+        case = cases[key]
+        proof = {
+            "hit": "lost-ack",
+            "attempts": 1,
+            "rows": 4,
+            "commitCalls": 1,
+            "commits": 1,
+            "acks": 0,
+            "constraintCalls": 8,
+            "reported": "UNKNOWN",
+            "retry": "rejected",
+            "ddl": "unchanged",
+        }
+
+        def check(details):
+            raw = json.dumps(
+                {
+                    "case": case,
+                    "result": "PASSED",
+                    "cleanup": "PASSED",
+                    "resources": ["one"],
+                    "started": "2026-01-01T00:00:00Z",
+                    "ended": "2026-01-01T00:00:10Z",
+                    "checks": {
+                        "keys": True,
+                        "dependencies": True,
+                        "replayRejected": True,
+                    },
+                    "details": details,
+                }
+            ).encode()
+            (self.root / (key + ".json")).write_bytes(raw)
+            return it.validate_report(self.root, {"sha256": it.digest(raw)}, case)
+
+        self.assertIsNone(check(proof))
+        for field, bad in (
+            ("hit", "before-commit"),
+            ("attempts", 2),
+            ("retry", "allowed"),
+            ("commitCalls", 2),
+            ("rows", 10000),
+            ("commits", 0),
+            ("reported", "SUCCESS"),
+            ("acks", 1),
+            ("ddl", "changed"),
+        ):
+            self.assertEqual(check({**proof, field: bad}), "missing fault proof")

@@ -12,7 +12,7 @@ import integration as it
 
 
 def review(ctx, cells):
-    if ctx["event"] not in ("local", "isolation"):
+    if ctx["event"] not in ("local", "isolation", "fault"):
         raise ValueError("expected local context")
     index = []
     expected = it.plan(ctx)

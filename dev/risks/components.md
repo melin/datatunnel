@@ -31,3 +31,30 @@ python3.11 -B dev/risks/review_local.py "$WORK/isolation.json" "$WORK"/iso-* >"$
 每组资源只按本轮唯一所有权标签查找并核对，清理容器及匿名卷后再删除网络。正常退出和 SIGTERM 运行清理逻辑，独立看护进程在管道关闭或超时时兜底回收容器、网络。看护进程不删除宿主目录。若宿主崩溃，需根据原始报告的 resources 和 Docker 标签人工核实残留。不允许全局清理。每份原始报告只保存场景身份、脱敏断言和统计，不复制数据库口令、访问密钥或原始日志。
 
 此组仅验证回环环境中的协议、方向和中断隔离，不代表托管 AWS、真实 OSS 或其他数据库已经验收。
+
+## PostgreSQL 提交故障回放
+
+准备 event 为 fault 的上下文，使用独立 runId，images 只需 postgresql。其余字段与本机隔离验证相同。按四个组合运行以下命令，所有报告来自同一次 attempt。
+
+```bash
+fault_cell() {
+  JAVA_HOME="$1" DT_CP="$2" SPARK_LOCAL_IP=127.0.0.1 \
+    python3.11 -B dev/risks/components.py "$WORK/fault.json" \
+      "$WORK/fault-$3-$4" "$3" "$4" fault
+}
+fault_cell "$JDK11" "$CP35" 3.5 11
+fault_cell "$JDK17" "$CP35" 3.5 17
+fault_cell "$JDK17" "$CP41" 4.1 17
+fault_cell "$JDK21" "$CP41" 4.1 21
+python3.11 -B dev/risks/review_local.py "$WORK/fault.json" "$WORK"/fault-* >"$WORK/result.json"
+```
+
+每组使用独立 PostgreSQL，分别建立原表、主键、检查约束及依赖视图。在 SparkRun.transfer 内调用实际 PostgreSqlHelper.replace。两个 Spark 分区各两行，经同一事务的 COPY 暂存及发布。用独立 JDBC 连接按序核对全部键和表、视图标识及定义。非事务序列记录约束实际求值次数。
+
+| 故障点 | 注入与命中依据 | 目标状态 |
+|---|---|---|
+| partition-check | 第二分区首行违反约束，SQLState 23514，检查次数为 3，未进入提交 | 旧键 1 至 10000 |
+| before-commit | 在调用真实 JDBC commit 前关闭连接并抛出异常，真实提交数为 0 | 旧键 1 至 10000 |
+| lost-ack | 真实 commit 完成后测试代理丢弃回执并抛出异常，真实提交数为 1 | 新键 10001 至 10004 |
+
+后两种故障都在 JDBC 调用边界注入，未模拟物理网络分区。提交状态未知时报告保留 UNKNOWN、目标标识和空提交量，调用 nextAttempt 必须被拒绝。每个独立故障只允许一个执行尝试。三个样本均为安全覆盖，不扩展到其他提交模式或其他数据库。
