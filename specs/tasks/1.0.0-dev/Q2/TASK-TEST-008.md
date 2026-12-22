@@ -6,7 +6,7 @@ title: 隔离并发与取消回收
 domain: TEST
 revision: 1
 targetVersion: 1.0.0-dev
-status: TODO
+status: IN_REVIEW
 size: M
 requirements:
 - TR-TEST-006

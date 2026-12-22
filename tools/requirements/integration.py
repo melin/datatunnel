@@ -28,7 +28,7 @@ SCENARIOS = (
         "jdbc",
         "mysql",
         "jdbc:mysql",
-        "mysql-connector-j",
+        "mysql-connector-j-8.4.0",
         ("sql",),
         ("read", "write"),
         10,
@@ -37,7 +37,7 @@ SCENARIOS = (
         "jdbc",
         "postgresql",
         "jdbc:postgresql",
-        "postgresql",
+        "postgresql-42.7.7",
         ("sql",),
         ("read", "write"),
         10,
@@ -90,13 +90,21 @@ def select(event, paths):
                 selected.clear()
                 break
             selected.add(match[1])
-    if event not in ("local", "pull_request", "push", "schedule", "candidate"):
+    if event not in (
+        "local",
+        "isolation",
+        "pull_request",
+        "push",
+        "schedule",
+        "candidate",
+    ):
         raise ValueError("unknown event")
     return [
         scenario
         for scenario in SCENARIOS
         if (not selected or scenario[0] in selected)
         and (event != "local" or scenario[-1] == 11)
+        and (event != "isolation" or scenario[-1] == 10)
     ]
 
 
@@ -146,7 +154,15 @@ def plan(context):
                             "connector": connector,
                             "dialect": dialect,
                             "protocol": protocol,
-                            "driver": driver,
+                            "driver": (
+                                (
+                                    "hadoop-aws-3.3.4"
+                                    if line == "3.5"
+                                    else "hadoop-aws-3.4.3"
+                                )
+                                if dialect == "minio"
+                                else driver
+                            ),
                             "entry": entry,
                             "direction": direction,
                             "imageDigest": image,
@@ -198,6 +214,16 @@ def validate_report(folder, item, case):
         or not record["resources"]
     ):
         return "unconfirmed cleanup"
+    if case["event"] == "isolation":
+        detail = record["details"]
+        if (
+            len(set(record["resources"])) != 2
+            or detail["hit"] != "PgSleep"
+            or detail["cancelExit"] not in (-9, -15, 143)
+            or detail["peer"] != "completed"
+            or detail["distinctPorts"] != 6
+        ):
+            return "missing cancellation proof"
     required = (
         {"isolation", "cancelledPeer", "redacted"}
         if case["test"] == "TC-TEST-010"
