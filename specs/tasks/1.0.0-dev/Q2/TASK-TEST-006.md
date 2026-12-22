@@ -6,7 +6,7 @@ title: 场景选择与执行证据核对
 domain: TEST
 revision: 1
 targetVersion: 1.0.0-dev
-status: IN_REVIEW
+status: DONE
 size: M
 requirements:
 - TR-TEST-006
@@ -26,6 +26,11 @@ components:
 - .github/workflows
 verification:
 - unit
+completion:
+  commit: 8b89d3086304e79ff9ad4cf6f440b4abb272cfd3
+  report: specs/reports/1.0.0-dev/Q2/TASK-TEST-006.md
+  expected: 必需组合逐项校验并拒绝替换
+  actual: 六项专项和全部 44 项治理测试通过，待审结果独立输出
 ---
 
 # TASK-TEST-006 · 场景选择与执行证据核对
