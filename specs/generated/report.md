@@ -4,6 +4,7 @@
 
 | 版本 | 状态 | 需求或发行项 | 阻断项 |
 |---|---|---|---|
+| 1.0.0-dev | BLOCKED | [TR-DEV-005](../requirements/technical/dev/TR-DEV-005.md) | 任务未完成 [TASK-DEV-012](../tasks/1.0.0-dev/Q1/TASK-DEV-012.md) |
 | 1.0.0-dev | BLOCKED | 发行物 | 未满足发布条件 documentation |
 | 1.0.0-dev | BLOCKED | 发行物 | 未满足发布条件 compatibility |
 | 1.0.0-dev | BLOCKED | 发行物 | 未满足发布条件 performance |
@@ -12,6 +13,7 @@
 | 1.0.0-dev | BLOCKED | 发行物 | 未满足发布条件 baseline |
 | 1.0.0-dev | BLOCKED | 发行物 | 尚未冻结或规格已偏离基线 |
 | 1.0.0-dev | BLOCKED | 发行物 | 缺少候选构件 spark-3.5-jdk11,spark-3.5-jdk17,spark-4.1-jdk17,spark-4.1-jdk21 |
+| 1.0.0-dev | BLOCKED | 发行物 | 任务未交付 [TASK-DEV-012](../tasks/1.0.0-dev/Q1/TASK-DEV-012.md) |
 | 1.1.0-dev | BLOCKED | 发行物 | 未满足发布条件 documentation |
 | 1.1.0-dev | BLOCKED | 发行物 | 未满足发布条件 compatibility |
 | 1.1.0-dev | BLOCKED | 发行物 | 未满足发布条件 performance |
@@ -52,7 +54,7 @@
 | 5.0.0 | BLOCKED | [FR-KAFKA-002](../requirements/functional/kafka/FR-KAFKA-002.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [FR-LAKE-001](../requirements/functional/lake/FR-LAKE-001.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [FR-LAKE-002](../requirements/functional/lake/FR-LAKE-002.md) | 缺少匹配的通过证据 |
-| 5.0.0 | BLOCKED | [FR-OBS-001](../requirements/functional/obs/FR-OBS-001.md) | 缺少匹配的通过证据 |
+| 5.0.0 | BLOCKED | [FR-OBS-001](../requirements/functional/obs/FR-OBS-001.md) | 任务未完成 TASK-OBS-004、缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [FR-OBS-002](../requirements/functional/obs/FR-OBS-002.md) | 前置里程碑未完成 M5 |
 | 5.0.0 | BLOCKED | [FR-OLAP-001](../requirements/functional/olap/FR-OLAP-001.md) | 任务未完成 TASK-OLAP-001、缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [FR-PLAN-001](../requirements/functional/plan/FR-PLAN-001.md) | 缺少匹配的通过证据 |
@@ -112,6 +114,7 @@
 | 5.0.0 | BLOCKED | 发行物 | 尚未冻结或规格已偏离基线 |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-FILE-002](../tasks/5.0.0/M5/TASK-FILE-002.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-OLAP-001](../tasks/5.0.0/M5/TASK-OLAP-001.md) |
+| 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-OBS-004](../tasks/5.0.0/Q1/TASK-OBS-004.md) |
 | 5.0.0 | BLOCKED | 发行物 | 未关闭阻断缺陷 [BUG-COMMIT-001](../bugs/commit/BUG-COMMIT-001.md) |
 | 5.0.0 | BLOCKED | 发行物 | 重大变更尚未处理 [CR-RELEASE-001](../changes/release/CR-RELEASE-001.md) |
 | 5.1.0 | BLOCKED | [FR-COMMIT-001](../requirements/functional/commit/FR-COMMIT-001.md) | AC 未分派 AC-FR-COMMIT-001-01,AC-FR-COMMIT-001-02,AC-FR-COMMIT-001-03,AC-FR-COMMIT-001-04,AC-FR-COMMIT-001-05、前置条件未批准或阻断 NFR-REC-002、用例或环境覆盖缺失、缺少匹配的通过证据、缺少已批准设计、缺少必要任务、需求未批准 |

@@ -39,3 +39,7 @@
 ## D2 用户发行与使用
 
 [五轮产品决定](distribution-decisions.md) · [三阶段计划和验收矩阵](distribution-plan.md)
+
+## Q2 自动化集成测试
+
+[专项设计评审与待决事项](q2-integration-review.md)

@@ -48,7 +48,7 @@
 | [FR-LAKE-002](../requirements/functional/lake/FR-LAKE-002.md) | Iceberg 批量通路 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [FR-LAKE-003](../requirements/functional/lake/FR-LAKE-003.md) | 湖表快照与版本增量 | 5.2.0 | NEW | DRAFT | NOT_READY |
 | [FR-LINEAGE-001](../requirements/functional/lineage/FR-LINEAGE-001.md) | 表级及字段血缘 | 5.4.0 | NEW | DRAFT | NOT_READY |
-| [FR-OBS-001](../requirements/functional/obs/FR-OBS-001.md) | 执行报告 | 5.0.0 | ENHANCED | APPROVED | IMPLEMENTED |
+| [FR-OBS-001](../requirements/functional/obs/FR-OBS-001.md) | 执行报告 | 5.0.0 | ENHANCED | APPROVED | IN_PROGRESS |
 | [FR-OBS-002](../requirements/functional/obs/FR-OBS-002.md) | 统一错误码与排障指南 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [FR-OLAP-001](../requirements/functional/olap/FR-OLAP-001.md) | 分析库专用读写 | 5.0.0 | EXISTING | APPROVED | IN_PROGRESS |
 | [FR-PLAN-001](../requirements/functional/plan/FR-PLAN-001.md) | 基础执行计划 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
@@ -90,7 +90,7 @@
 | [TR-DEV-002](../requirements/technical/dev/TR-DEV-002.md) | Git 提交关联需求 | 1.0.0-dev | NEW | APPROVED | VERIFIED |
 | [TR-DEV-003](../requirements/technical/dev/TR-DEV-003.md) | Codex 需求驱动研发 | 1.0.0-dev | NEW | APPROVED | VERIFIED |
 | [TR-DEV-004](../requirements/technical/dev/TR-DEV-004.md) | 研发质量门禁 | 1.0.0-dev | NEW | APPROVED | VERIFIED |
-| [TR-DEV-005](../requirements/technical/dev/TR-DEV-005.md) | 规格与研发报告一致性 | 1.0.0-dev | NEW | APPROVED | VERIFIED |
+| [TR-DEV-005](../requirements/technical/dev/TR-DEV-005.md) | 规格与研发报告一致性 | 1.0.0-dev | NEW | APPROVED | IN_PROGRESS |
 | [TR-DEV-006](../requirements/technical/dev/TR-DEV-006.md) | 分支生命周期 | 1.1.0-dev | NEW | APPROVED | VERIFIED |
 | [TR-DEV-007](../requirements/technical/dev/TR-DEV-007.md) | 纯合并提交追溯 | 1.1.0-dev | NEW | APPROVED | VERIFIED |
 | [TR-DEV-008](../requirements/technical/dev/TR-DEV-008.md) | 统一合并门禁 | 1.1.0-dev | NEW | APPROVED | VERIFIED |
@@ -125,3 +125,4 @@
 | [TR-TEST-003](../requirements/technical/test/TR-TEST-003.md) | CI 隔离运行 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [TR-TEST-004](../requirements/technical/test/TR-TEST-004.md) | 无 Python 发行验证 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [TR-TEST-005](../requirements/technical/test/TR-TEST-005.md) | 发行证据与合并门禁 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
+| [TR-TEST-006](../requirements/technical/test/TR-TEST-006.md) | 隔离集成验证与结果追溯 | — | NEW | REVIEWING | NOT_READY |
