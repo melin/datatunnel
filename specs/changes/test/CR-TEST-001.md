@@ -6,7 +6,7 @@ title: 取消夜间批次，仅按需执行候选完整矩阵
 domain: TEST
 revision: 1
 targetVersion: 1.0.0-dev
-status: APPROVED
+status: IMPLEMENTED
 level: L2
 affects:
 - TR-TEST-006
