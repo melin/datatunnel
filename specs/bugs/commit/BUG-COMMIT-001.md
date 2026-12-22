@@ -6,7 +6,7 @@ title: PostgreSQL 覆盖写入中断后旧键全部丢失并留下部分新数�
 domain: COMMIT
 revision: 1
 targetVersion: 5.0.0
-status: CONFIRMED
+status: CLOSED
 severity: BLOCKER
 reproducedBy:
 - TC-COMMIT-001
@@ -35,3 +35,5 @@ affectedRequirements:
 ## 修复及回归
 
 M5.4 TASK-COMMIT-001 修复后按 TC-COMMIT-001 反向核对保护行为。
+
+[Q1 回归](../../reports/5.0.0/Q1/TASK-OBS-004.md) TASK-COMMIT-001 修复后四组通过，关闭此缺陷。

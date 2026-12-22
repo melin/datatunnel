@@ -224,6 +224,18 @@ class Workflow(unittest.TestCase):
             self.assertTrue((self.root / path).exists())
         self.assertFalse(Catalog(self.root).errors)
 
+    def test_refresh_tracked_version_coverage(self):
+        a = self.view()
+        path = generate(a, "coverage", V, "md")[0]
+        report = self.root / path
+        expected = report.read_text()
+        report.write_text("stale")
+        baseline = report.with_name("baseline-" + V + ".json")
+        baseline.write_text("unchanged")
+        self.assertIn(path, generate(a, "all", None, "md"))
+        self.assertEqual(report.read_text(), expected)
+        self.assertEqual(baseline.read_text(), "unchanged")
+
     def test_derived_reports(self):
         a = self.view()
         paths = generate(a, "all", None, "md")

@@ -965,3 +965,7 @@ DOC11:
   kind: 管理决策
   reference: docs/planning/documentation-engineering.md#L5
   title: 独立手册工程化
+QA02:
+  kind: 管理决策
+  reference: docs/planning/q2-integration-review.md#L7
+  title: 自动化集成测试专项设计评审

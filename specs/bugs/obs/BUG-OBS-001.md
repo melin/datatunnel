@@ -6,7 +6,7 @@ title: 同会话串行和并发执行均打印空指标数组
 domain: OBS
 revision: 1
 targetVersion: 5.0.0
-status: CONFIRMED
+status: CLOSED
 severity: HIGH
 reproducedBy:
 - TC-OBS-001
@@ -35,3 +35,5 @@ affectedRequirements:
 ## 修复及回归
 
 M2.3 按 TC-OBS-001 核对执行隔离、读取量和未知提交状态。
+
+[Q1 回归](../../reports/5.0.0/Q1/TASK-OBS-004.md) TASK-OBS-004 修复后四组通过，关闭此缺陷。

@@ -35,3 +35,5 @@ affectedRequirements:
 ## 修复及回归
 
 TASK-KAFKA-001 在流结束后直接返回。以 TC-KAFKA-001/002 的 JSON 样本在 Spark 3.5 复核。Spark 4.1 未验收。
+
+[Q1 回归](../../reports/5.0.0/Q1/TASK-OBS-004.md) 3.5 两组通过，4.1 缺插件，保留 FIXED。

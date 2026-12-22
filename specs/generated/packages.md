@@ -4,6 +4,8 @@
 
 | 工作包 | 描述 | 任务 |
 |---|---|---|
+| Q1.1 | 发布缺口与报告一致性复核 | [TASK-DEV-012](../tasks/1.0.0-dev/Q1/TASK-DEV-012.md) |
+| Q1.2 | 历史 SQL 同会话隔离及风险复验 | [TASK-OBS-004](../tasks/5.0.0/Q1/TASK-OBS-004.md) |
 | D3.1 | 独立手册工程化 | [TASK-DOC-012](../tasks/5.0.0/D3/TASK-DOC-012.md) |
 | D2.1 | 发行构建 | [TASK-BUILD-005](../tasks/5.0.0/D2/TASK-BUILD-005.md) [TASK-BUILD-006](../tasks/5.0.0/D2/TASK-BUILD-006.md) |
 | D2.2 | Java命令行 | [TASK-CLI-007](../tasks/5.0.0/D2/TASK-CLI-007.md) |

@@ -1,0 +1,92 @@
+[3.5-11-Metrics] exit=0 Spark=3.5.8 Java=11.0.23
+26/12/22 09:13:07 INFO DataTunnelExprCommand: execution metrics:[{"runId":"0907da75-691d-46fb-a89d-44ac147b383a","status":"SUCCEEDED","committedRows":"UNKNOWN","readRows":"3"}]
+command=seq3 sourceRows=3 committed=UNKNOWN
+26/12/22 09:13:07 INFO DataTunnelExprCommand: execution metrics:[{"runId":"ec1074ab-c5c6-4da1-a788-ad2fbdf70de1","status":"SUCCEEDED","committedRows":"UNKNOWN","readRows":"11"}]
+command=seq11 sourceRows=11 committed=UNKNOWN
+26/12/22 09:13:07 INFO DataTunnelExprCommand: execution metrics:[{"runId":"d8ca5928-4b46-43de-91fb-4eb5bb9ddda6","status":"SUCCEEDED","committedRows":"UNKNOWN","readRows":"3"}]
+command=parallel3 sourceRows=3 committed=UNKNOWN
+26/12/22 09:13:07 INFO DataTunnelExprCommand: execution metrics:[{"runId":"5b1b45ea-b4fb-4ce9-b262-383960c13a33","status":"SUCCEEDED","committedRows":"UNKNOWN","readRows":"11"}]
+command=parallel11 sourceRows=11 committed=UNKNOWN
+linked={seq3=[4], parallel11=[15], seq11=[8], parallel3=[14]}
+26/12/22 09:13:07 INFO DataTunnelExprCommand: execution metrics:[{"runId":"354ba24c-c3a1-434b-bb9b-ffee3ac783b6","status":"FAILED","committedRows":"UNKNOWN","readRows":"UNKNOWN"}]
+PASS isolated reports, row sets and view cleanup
+[3.5-11-Overwrite] exit=0 Spark=3.5.8 Java=11.0.23
+PASS rollback=10000 rejected=3 published=2
+[3.5-11-OracleBounds] exit=0 Spark=3.5.8 Java=11.0.23
+size=40000 bounds=251707..4294894721 expected=251707..4294894721 partitions=4 rows=40000
+size=0 bounds=null..null expected=null..null partitions=1 rows=0
+size=1 bounds=4106491102..4106491102 expected=4106491102..4106491102 partitions=1 rows=1
+[3.5-11-KafkaReplay] exit=0 Spark=3.5.8 Java=11.0.23
+26/12/22 09:15:12 INFO DataTunnelExprCommand: execution metrics:[{"runId":"5f177144-d042-49b2-b1d9-9373a181b0fd","status":"SUCCEEDED","committedRows":"UNKNOWN","readRows":"UNKNOWN"}]
+normal stop initial
+26/12/22 09:15:15 INFO DataTunnelExprCommand: execution metrics:[{"runId":"b97e68aa-1b6c-497e-8604-71242fec4592","status":"SUCCEEDED","committedRows":"UNKNOWN","readRows":"UNKNOWN"}]
+normal stop retry
+replayed=[[{"value":"A"}], [{"value":"B"}], [{"value":"A"}], [{"value":"B"}]]
+26/12/22 09:15:19 INFO DataTunnelExprCommand: execution metrics:[{"runId":"75dfeaaa-9567-4cc9-b42a-48a2df485167","status":"FAILED","committedRows":"UNKNOWN","readRows":"UNKNOWN"}]
+root=java.lang.IllegalArgumentException: Kafka deliveryGuarantee only supports at-least-once
+26/12/22 09:15:25 INFO DataTunnelExprCommand: execution metrics:[{"runId":"b295ca37-de90-4c65-8d09-0617093f215e","status":"FAILED","committedRows":"UNKNOWN","readRows":"UNKNOWN"}]
+root=org.apache.kafka.common.errors.TimeoutException: Topic outgoing not present in metadata after 5000 ms.
+[3.5-17-Metrics] exit=0 Spark=3.5.8 Java=17.0.13
+26/12/22 09:15:35 INFO DataTunnelExprCommand: execution metrics:[{"runId":"f9d1f294-dc24-49f0-bbe5-23bbeb6bb53e","status":"SUCCEEDED","committedRows":"UNKNOWN","readRows":"3"}]
+command=seq3 sourceRows=3 committed=UNKNOWN
+26/12/22 09:15:35 INFO DataTunnelExprCommand: execution metrics:[{"runId":"067289ec-b48a-4a8b-afb7-d84149094af2","status":"SUCCEEDED","committedRows":"UNKNOWN","readRows":"11"}]
+command=seq11 sourceRows=11 committed=UNKNOWN
+26/12/22 09:15:35 INFO DataTunnelExprCommand: execution metrics:[{"runId":"1237c42a-3dff-4be6-a97c-6e4046e25040","status":"SUCCEEDED","committedRows":"UNKNOWN","readRows":"3"}]
+command=parallel3 sourceRows=3 committed=UNKNOWN
+26/12/22 09:15:35 INFO DataTunnelExprCommand: execution metrics:[{"runId":"5f12e8b8-a78f-4be0-83a3-c08e83398207","status":"SUCCEEDED","committedRows":"UNKNOWN","readRows":"11"}]
+command=parallel11 sourceRows=11 committed=UNKNOWN
+linked={seq3=[4], parallel11=[14], seq11=[8], parallel3=[15]}
+26/12/22 09:15:35 INFO DataTunnelExprCommand: execution metrics:[{"runId":"22098b9b-9c26-40d9-a51f-398c1aad3f7a","status":"FAILED","committedRows":"UNKNOWN","readRows":"UNKNOWN"}]
+PASS isolated reports, row sets and view cleanup
+[3.5-17-Overwrite] exit=0 Spark=3.5.8 Java=17.0.13
+PASS rollback=10000 rejected=3 published=2
+[3.5-17-OracleBounds] exit=0 Spark=3.5.8 Java=17.0.13
+size=40000 bounds=251707..4294894721 expected=251707..4294894721 partitions=4 rows=40000
+size=0 bounds=null..null expected=null..null partitions=1 rows=0
+size=1 bounds=4093249018..4093249018 expected=4093249018..4093249018 partitions=1 rows=1
+[3.5-17-KafkaReplay] exit=0 Spark=3.5.8 Java=17.0.13
+26/12/22 09:17:12 INFO DataTunnelExprCommand: execution metrics:[{"runId":"5a253866-4d71-4f16-85e3-5f4081b23c9f","status":"SUCCEEDED","committedRows":"UNKNOWN","readRows":"UNKNOWN"}]
+normal stop initial
+26/12/22 09:17:13 INFO DataTunnelExprCommand: execution metrics:[{"runId":"49883058-67f0-4d38-8137-7c19332727c4","status":"SUCCEEDED","committedRows":"UNKNOWN","readRows":"UNKNOWN"}]
+normal stop retry
+replayed=[[{"value":"A"}], [{"value":"B"}], [{"value":"A"}], [{"value":"B"}]]
+26/12/22 09:17:15 INFO DataTunnelExprCommand: execution metrics:[{"runId":"014ee44e-432b-434e-9ade-a1fea4cdf4de","status":"FAILED","committedRows":"UNKNOWN","readRows":"UNKNOWN"}]
+root=java.lang.IllegalArgumentException: Kafka deliveryGuarantee only supports at-least-once
+26/12/22 09:17:22 INFO DataTunnelExprCommand: execution metrics:[{"runId":"88e84905-d786-496d-bd0f-fe6b54e412e4","status":"FAILED","committedRows":"UNKNOWN","readRows":"UNKNOWN"}]
+root=org.apache.kafka.common.errors.TimeoutException: Topic outgoing not present in metadata after 5000 ms.
+[4.1-17-Metrics] exit=0 Spark=4.1.2 Java=17.0.13+10-LTS-268
+26/12/22 09:17:38 INFO DataTunnelExprCommand: execution metrics:[{"runId":"0cc9a255-0b0d-4887-9a92-f92867bf2ee6","status":"SUCCEEDED","committedRows":"UNKNOWN","readRows":"3"}]
+command=seq3 sourceRows=3 committed=UNKNOWN
+26/12/22 09:17:38 INFO DataTunnelExprCommand: execution metrics:[{"runId":"17ea1cf2-490c-4351-9538-514936554f5a","status":"SUCCEEDED","committedRows":"UNKNOWN","readRows":"11"}]
+command=seq11 sourceRows=11 committed=UNKNOWN
+26/12/22 09:17:38 INFO DataTunnelExprCommand: execution metrics:[{"runId":"adbda257-a49a-4ed4-94dc-e21af7805074","status":"SUCCEEDED","committedRows":"UNKNOWN","readRows":"11"}]
+command=parallel11 sourceRows=11 committed=UNKNOWN
+26/12/22 09:17:38 INFO DataTunnelExprCommand: execution metrics:[{"runId":"edfa833c-0889-4b16-a3a4-7cb3d454e417","status":"SUCCEEDED","committedRows":"UNKNOWN","readRows":"3"}]
+command=parallel3 sourceRows=3 committed=UNKNOWN
+linked={seq3=[4], parallel11=[14], seq11=[8], parallel3=[15]}
+26/12/22 09:17:38 INFO DataTunnelExprCommand: execution metrics:[{"runId":"1de89222-8ca1-415b-99a4-2efaaa3e223d","status":"FAILED","committedRows":"UNKNOWN","readRows":"UNKNOWN"}]
+PASS isolated reports, row sets and view cleanup
+[4.1-17-Overwrite] exit=0 Spark=4.1.2 Java=17.0.13+10-LTS-268
+PASS rollback=10000 rejected=3 published=2
+[4.1-17-OracleBounds] exit=0 Spark=4.1.2 Java=17.0.13+10-LTS-268
+size=40000 bounds=251707..4294894721 expected=251707..4294894721 partitions=4 rows=40000
+size=0 bounds=null..null expected=null..null partitions=1 rows=0
+size=1 bounds=4106491102..4106491102 expected=4106491102..4106491102 partitions=1 rows=1
+[4.1-21-Metrics] exit=0 Spark=4.1.2 Java=21.0.10+8-LTS-217
+26/12/22 09:20:15 INFO DataTunnelExprCommand: execution metrics:[{"runId":"aa4a5dc5-058f-4c3b-a33b-aa0d522180f9","status":"SUCCEEDED","committedRows":"UNKNOWN","readRows":"3"}]
+command=seq3 sourceRows=3 committed=UNKNOWN
+26/12/22 09:20:16 INFO DataTunnelExprCommand: execution metrics:[{"runId":"290591a5-84ac-4985-ac3b-f55363d28839","status":"SUCCEEDED","committedRows":"UNKNOWN","readRows":"11"}]
+command=seq11 sourceRows=11 committed=UNKNOWN
+26/12/22 09:20:16 INFO DataTunnelExprCommand: execution metrics:[{"runId":"20831c52-59cb-4fee-a78f-76de5bbacbdf","status":"SUCCEEDED","committedRows":"UNKNOWN","readRows":"11"}]
+26/12/22 09:20:16 INFO DataTunnelExprCommand: execution metrics:[{"runId":"193143cf-46a3-4207-9fe6-33501da53547","status":"SUCCEEDED","committedRows":"UNKNOWN","readRows":"3"}]
+command=parallel11 sourceRows=11 committed=UNKNOWN
+command=parallel3 sourceRows=3 committed=UNKNOWN
+linked={seq3=[4], parallel11=[15], seq11=[8], parallel3=[14]}
+26/12/22 09:20:16 INFO DataTunnelExprCommand: execution metrics:[{"runId":"c311ad9f-004c-4996-ade8-35f89a7b0631","status":"FAILED","committedRows":"UNKNOWN","readRows":"UNKNOWN"}]
+PASS isolated reports, row sets and view cleanup
+[4.1-21-Overwrite] exit=0 Spark=4.1.2 Java=21.0.10+8-LTS-217
+PASS rollback=10000 rejected=3 published=2
+[4.1-21-OracleBounds] exit=0 Spark=4.1.2 Java=21.0.10+8-LTS-217
+size=40000 bounds=251707..4294894721 expected=251707..4294894721 partitions=4 rows=40000
+size=0 bounds=null..null expected=null..null partitions=1 rows=0
+size=1 bounds=4093249018..4093249018 expected=4093249018..4093249018 partitions=1 rows=1

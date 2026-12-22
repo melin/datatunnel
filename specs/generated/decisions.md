@@ -243,4 +243,5 @@
 | [D2R5Q19](../../docs/planning/distribution-decisions.md#L109) | 管理决策 | 各阶段本地验证、评审、推送草稿 PR，Spark、候选包与发行证据完整，合并单独授权 | [TR-TEST-005](../requirements/technical/test/TR-TEST-005.md) |
 | [D2R5Q20](../../docs/planning/distribution-decisions.md#L110) | 管理决策 | A 优先交付 Java CLI、外置 Spark、JDBC H2 和无 Python 文档，B 扩展 SQL 和插件，C 集群 | [FR-CLI-007](../requirements/functional/cli/FR-CLI-007.md) |
 | [DOC11](../../docs/planning/documentation-engineering.md#L5) | 管理决策 | 独立手册工程化 | [TR-DOC-011](../requirements/technical/documentation/TR-DOC-011.md) |
+| [QA02](../../docs/planning/q2-integration-review.md#L7) | 管理决策 | 自动化集成测试专项设计评审 | [TR-TEST-006](../requirements/technical/test/TR-TEST-006.md) |
 | [PROPOSAL](../../specs/README.md) | 提案 | 未归入既有决策的新提案 | 保留原约束或决策 |
