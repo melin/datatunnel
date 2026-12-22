@@ -125,4 +125,4 @@
 | [TR-TEST-003](../requirements/technical/test/TR-TEST-003.md) | CI 隔离运行 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [TR-TEST-004](../requirements/technical/test/TR-TEST-004.md) | 无 Python 发行验证 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
 | [TR-TEST-005](../requirements/technical/test/TR-TEST-005.md) | 发行证据与合并门禁 | 5.0.0 | NEW | APPROVED | IMPLEMENTED |
-| [TR-TEST-006](../requirements/technical/test/TR-TEST-006.md) | 隔离集成验证与结果追溯 | 1.0.0-dev | NEW | APPROVED | IMPLEMENTED |
+| [TR-TEST-006](../requirements/technical/test/TR-TEST-006.md) | 隔离集成验证与结果追溯 | 1.0.0-dev | NEW | APPROVED | IN_PROGRESS |

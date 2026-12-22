@@ -29,7 +29,7 @@ def write(path, data):
 
 def identity():
     event = os.environ["BATCH"]
-    require(event in ("pr", "schedule", "candidate"), "unexpected trigger")
+    require(event in ("pr", "candidate"), "unexpected trigger")
     return {
         "head": os.environ["REVISION"],
         "runId": f"dt-{event}-{os.environ['RUN_ID']}",

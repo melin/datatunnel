@@ -96,7 +96,6 @@ def select(event, paths):
         "fault",
         "pull_request",
         "push",
-        "schedule",
         "candidate",
     ):
         raise ValueError("unknown event")

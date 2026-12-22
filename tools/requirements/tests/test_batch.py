@@ -7,6 +7,8 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
+import yaml
+
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "dev/risks"))
 import batch
@@ -16,7 +18,7 @@ from batch import it
 class Batch(unittest.TestCase):
     def setUp(self):
         env = patch.dict(
-            os.environ, BATCH="schedule", REVISION="a" * 40, RUN_ID="234", ATTEMPT="2"
+            os.environ, BATCH="candidate", REVISION="a" * 40, RUN_ID="234", ATTEMPT="2"
         )
         env.start()
         self.addCleanup(env.stop)
@@ -31,8 +33,19 @@ class Batch(unittest.TestCase):
             for k in it.RUNTIMES
         }
 
+    def test_no_nightly_entry(self):
+        source = (ROOT / ".github/workflows/integration.yml").read_text()
+        workflow = yaml.load(source, Loader=yaml.BaseLoader)
+        self.assertEqual(set(workflow["on"]), {"workflow_dispatch", "workflow_call"})
+        self.assertFalse(workflow["on"]["workflow_dispatch"])
+        self.assertNotIn("schedule", source)
+        with patch.dict(os.environ, BATCH="schedule"), self.assertRaises(ValueError):
+            batch.identity()
+        with self.assertRaises(ValueError):
+            it.select("schedule", [])
+
     def test_scopes_and_stale_attempt(self):
-        for trigger, count in (("pr", 28), ("candidate", 64), ("schedule", 64)):
+        for trigger, count in (("pr", 28), ("candidate", 64)):
             os.environ["BATCH"] = trigger
             builds = self.builds()
             plan = batch.contexts(builds, {} if trigger == "pr" else self.images)
