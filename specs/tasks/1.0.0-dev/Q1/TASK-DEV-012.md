@@ -6,7 +6,7 @@ title: 发布缺口与版本报告一致性
 domain: DEV
 revision: 1
 targetVersion: 1.0.0-dev
-status: IN_REVIEW
+status: DONE
 size: M
 requirements:
 - TR-DEV-005
@@ -24,6 +24,11 @@ components:
 - docs/planning
 verification:
 - review
+completion:
+  commit: d8ee846feca4da62b5a111a8b0b500c58db9ffe5
+  report: specs/reports/1.0.0-dev/Q1/TASK-DEV-012.md
+  expected: 分版覆盖随全量生成刷新并保留发布缺口
+  actual: 分版回归通过，归档风险及 D3，未重绑候选
 ---
 
 # TASK-DEV-012 · 发布缺口与版本报告一致性

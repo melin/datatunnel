@@ -6,7 +6,7 @@ title: 用户发行包布局与启动协议迁移
 domain: RELEASE
 revision: 1
 targetVersion: 5.0.0
-status: APPROVED
+status: IMPLEMENTED
 level: L3
 affects:
 - TR-RELEASE-001
@@ -45,3 +45,7 @@ affects:
 ## 评审记录
 
 五轮产品方向已采纳，产品已明确批准全部 D2 需求、技术设计、验收标准及本变更单。先实施 D2-A，后续阶段按合并与验证顺序推进。
+
+## Q1 实施复核
+
+[D2 交付记录](../../reports/5.0.0/D2/) 中 TASK-BUILD-005/006、TASK-CLI-007、TASK-TEST-005 和 TASK-DOC-010 已覆盖构建、启动、回归及迁移说明。结合[主干检查](https://github.com/melin/datatunnel/actions/runs/50926107197) 登记已实施。保留旧入口迁移窗口、独立发布审批和未完成的真实环境验证。

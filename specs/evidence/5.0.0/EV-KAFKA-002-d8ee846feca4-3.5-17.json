@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0",
+  "evidenceId": "EV-KAFKA-002-d8ee846feca4-3.5-17",
+  "testCaseId": "TC-KAFKA-002",
+  "testRevision": 1,
+  "requirements": {
+    "FR-KAFKA-001": 1
+  },
+  "criteria": [
+    "AC-FR-KAFKA-001-02"
+  ],
+  "environment": "spark-3.5-jdk17",
+  "environmentDetails": {
+    "spark": "3.5.8",
+    "java": "17.0.13",
+    "component": "Kafka 3.9.2 / spark-sql-kafka 3.5.8",
+    "entry": "KafkaReplay",
+    "scope": "Darwin local regression, 092c4a18 + implementation patch, classpath manifest only"
+  },
+  "version": "5.0.0",
+  "gitCommit": "d8ee846feca4da62b5a111a8b0b500c58db9ffe5",
+  "artifactDigest": "sha256:b445d328d8406db9b8d8e78e48af92fa607ec78e293c00b5899615b965af20ea",
+  "method": "integration",
+  "result": "PASSED",
+  "executedAt": "2026-12-22T01:17:22.963166+00:00",
+  "expected": "保留真实异常并返回失败。",
+  "actual": "正常停流和重放，拒绝额外保证，不可达目标保留 TimeoutException",
+  "reportPath": "specs/reports/5.0.0/Q1/TASK-OBS-004.md"
+}

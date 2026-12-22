@@ -6,7 +6,7 @@ title: Oracle ROWID 哈希上界读取最小值导致四分片退化为一个分
 domain: JDBC
 revision: 1
 targetVersion: 5.0.0
-status: FIXED
+status: CLOSED
 severity: HIGH
 reproducedBy:
 - TC-JDBC-001
@@ -35,3 +35,5 @@ affectedRequirements:
 ## 修复及回归
 
 TASK-JDBC-001 改读 max_value，聚合为 NULL 时清除两个旧边界。Spark 3.5 的 TC-JDBC-001/002 已通过，待 Spark 4.1 复核。
+
+[Q1 回归](../../reports/5.0.0/Q1/TASK-OBS-004.md) TASK-JDBC-001 修复后四组通过，关闭此缺陷。

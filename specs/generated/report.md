@@ -4,7 +4,6 @@
 
 | 版本 | 状态 | 需求或发行项 | 阻断项 |
 |---|---|---|---|
-| 1.0.0-dev | BLOCKED | [TR-DEV-005](../requirements/technical/dev/TR-DEV-005.md) | 任务未完成 [TASK-DEV-012](../tasks/1.0.0-dev/Q1/TASK-DEV-012.md) |
 | 1.0.0-dev | BLOCKED | 发行物 | 未满足发布条件 documentation |
 | 1.0.0-dev | BLOCKED | 发行物 | 未满足发布条件 compatibility |
 | 1.0.0-dev | BLOCKED | 发行物 | 未满足发布条件 performance |
@@ -13,7 +12,6 @@
 | 1.0.0-dev | BLOCKED | 发行物 | 未满足发布条件 baseline |
 | 1.0.0-dev | BLOCKED | 发行物 | 尚未冻结或规格已偏离基线 |
 | 1.0.0-dev | BLOCKED | 发行物 | 缺少候选构件 spark-3.5-jdk11,spark-3.5-jdk17,spark-4.1-jdk17,spark-4.1-jdk21 |
-| 1.0.0-dev | BLOCKED | 发行物 | 任务未交付 [TASK-DEV-012](../tasks/1.0.0-dev/Q1/TASK-DEV-012.md) |
 | 1.1.0-dev | BLOCKED | 发行物 | 未满足发布条件 documentation |
 | 1.1.0-dev | BLOCKED | 发行物 | 未满足发布条件 compatibility |
 | 1.1.0-dev | BLOCKED | 发行物 | 未满足发布条件 performance |
@@ -22,17 +20,17 @@
 | 1.1.0-dev | BLOCKED | 发行物 | 未满足发布条件 baseline |
 | 1.1.0-dev | BLOCKED | 发行物 | 尚未冻结或规格已偏离基线 |
 | 1.1.0-dev | BLOCKED | 发行物 | 缺少候选构件 spark-3.5-jdk11,spark-3.5-jdk17,spark-4.1-jdk17,spark-4.1-jdk21 |
-| 5.0.0 | BLOCKED | [FR-CLI-001](../requirements/functional/cli/FR-CLI-001.md) | 前置里程碑未完成 M5、未决变更 [CR-RELEASE-001](../changes/release/CR-RELEASE-001.md) |
-| 5.0.0 | BLOCKED | [FR-CLI-002](../requirements/functional/cli/FR-CLI-002.md) | 前置里程碑未完成 M5、未决变更 [CR-RELEASE-001](../changes/release/CR-RELEASE-001.md) |
-| 5.0.0 | BLOCKED | [FR-CLI-003](../requirements/functional/cli/FR-CLI-003.md) | 前置里程碑未完成 M5、未决变更 [CR-RELEASE-001](../changes/release/CR-RELEASE-001.md) |
-| 5.0.0 | BLOCKED | [FR-CLI-004](../requirements/functional/cli/FR-CLI-004.md) | 前置里程碑未完成 M5、未决变更 [CR-RELEASE-001](../changes/release/CR-RELEASE-001.md) |
-| 5.0.0 | BLOCKED | [FR-CLI-005](../requirements/functional/cli/FR-CLI-005.md) | 前置里程碑未完成 M5、未决变更 [CR-RELEASE-001](../changes/release/CR-RELEASE-001.md) |
+| 5.0.0 | BLOCKED | [FR-CLI-001](../requirements/functional/cli/FR-CLI-001.md) | 前置里程碑未完成 M5 |
+| 5.0.0 | BLOCKED | [FR-CLI-002](../requirements/functional/cli/FR-CLI-002.md) | 前置里程碑未完成 M5 |
+| 5.0.0 | BLOCKED | [FR-CLI-003](../requirements/functional/cli/FR-CLI-003.md) | 前置里程碑未完成 M5 |
+| 5.0.0 | BLOCKED | [FR-CLI-004](../requirements/functional/cli/FR-CLI-004.md) | 前置里程碑未完成 M5 |
+| 5.0.0 | BLOCKED | [FR-CLI-005](../requirements/functional/cli/FR-CLI-005.md) | 前置里程碑未完成 M5 |
 | 5.0.0 | BLOCKED | [FR-CLI-006](../requirements/functional/cli/FR-CLI-006.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [FR-CLI-007](../requirements/functional/cli/FR-CLI-007.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [FR-CLI-008](../requirements/functional/cli/FR-CLI-008.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [FR-CLI-009](../requirements/functional/cli/FR-CLI-009.md) | 缺少匹配的通过证据 |
-| 5.0.0 | BLOCKED | [FR-COMMIT-002](../requirements/functional/commit/FR-COMMIT-002.md) | 缺少匹配的通过证据、阻断缺陷 [BUG-COMMIT-001](../bugs/commit/BUG-COMMIT-001.md) |
-| 5.0.0 | BLOCKED | [FR-CONN-001](../requirements/functional/connector/FR-CONN-001.md) | 未决变更 CR-RELEASE-001、缺少匹配的通过证据 |
+| 5.0.0 | BLOCKED | [FR-COMMIT-002](../requirements/functional/commit/FR-COMMIT-002.md) | 缺少匹配的通过证据 |
+| 5.0.0 | BLOCKED | [FR-CONN-001](../requirements/functional/connector/FR-CONN-001.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [FR-CONN-002](../requirements/functional/connector/FR-CONN-002.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [FR-CONN-004](../requirements/functional/connector/FR-CONN-004.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [FR-CORE-001](../requirements/functional/core/FR-CORE-001.md) | 缺少匹配的通过证据 |
@@ -54,7 +52,7 @@
 | 5.0.0 | BLOCKED | [FR-KAFKA-002](../requirements/functional/kafka/FR-KAFKA-002.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [FR-LAKE-001](../requirements/functional/lake/FR-LAKE-001.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [FR-LAKE-002](../requirements/functional/lake/FR-LAKE-002.md) | 缺少匹配的通过证据 |
-| 5.0.0 | BLOCKED | [FR-OBS-001](../requirements/functional/obs/FR-OBS-001.md) | 任务未完成 TASK-OBS-004、缺少匹配的通过证据 |
+| 5.0.0 | BLOCKED | [FR-OBS-001](../requirements/functional/obs/FR-OBS-001.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [FR-OBS-002](../requirements/functional/obs/FR-OBS-002.md) | 前置里程碑未完成 M5 |
 | 5.0.0 | BLOCKED | [FR-OLAP-001](../requirements/functional/olap/FR-OLAP-001.md) | 任务未完成 TASK-OLAP-001、缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [FR-PLAN-001](../requirements/functional/plan/FR-PLAN-001.md) | 缺少匹配的通过证据 |
@@ -74,27 +72,27 @@
 | 5.0.0 | BLOCKED | [NFR-REC-001](../requirements/non-functional/recovery/NFR-REC-001.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [NFR-SDK-001](../requirements/non-functional/sdk/NFR-SDK-001.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [NFR-SPARK-001](../requirements/non-functional/spark/NFR-SPARK-001.md) | 缺少匹配的通过证据 |
-| 5.0.0 | BLOCKED | [TR-BUILD-003](../requirements/technical/build/TR-BUILD-003.md) | 未决变更 CR-RELEASE-001、缺少匹配的通过证据 |
+| 5.0.0 | BLOCKED | [TR-BUILD-003](../requirements/technical/build/TR-BUILD-003.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [TR-BUILD-004](../requirements/technical/build/TR-BUILD-004.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [TR-BUILD-005](../requirements/technical/build/TR-BUILD-005.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [TR-CONN-002](../requirements/technical/connector/TR-CONN-002.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [TR-CONN-003](../requirements/technical/connector/TR-CONN-003.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [TR-DOC-001](../requirements/technical/documentation/TR-DOC-001.md) | 缺少匹配的通过证据 |
-| 5.0.0 | BLOCKED | [TR-DOC-002](../requirements/technical/documentation/TR-DOC-002.md) | 未决变更 CR-RELEASE-001、缺少匹配的通过证据 |
+| 5.0.0 | BLOCKED | [TR-DOC-002](../requirements/technical/documentation/TR-DOC-002.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [TR-DOC-003](../requirements/technical/documentation/TR-DOC-003.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [TR-DOC-004](../requirements/technical/documentation/TR-DOC-004.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [TR-DOC-005](../requirements/technical/documentation/TR-DOC-005.md) | 缺少匹配的通过证据 |
-| 5.0.0 | BLOCKED | [TR-DOC-006](../requirements/technical/documentation/TR-DOC-006.md) | 未决变更 CR-RELEASE-001、缺少匹配的通过证据 |
-| 5.0.0 | BLOCKED | [TR-DOC-007](../requirements/technical/documentation/TR-DOC-007.md) | 未决变更 CR-RELEASE-001、缺少匹配的通过证据 |
+| 5.0.0 | BLOCKED | [TR-DOC-006](../requirements/technical/documentation/TR-DOC-006.md) | 缺少匹配的通过证据 |
+| 5.0.0 | BLOCKED | [TR-DOC-007](../requirements/technical/documentation/TR-DOC-007.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [TR-DOC-008](../requirements/technical/documentation/TR-DOC-008.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [TR-DOC-009](../requirements/technical/documentation/TR-DOC-009.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [TR-DOC-010](../requirements/technical/documentation/TR-DOC-010.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [TR-DOC-011](../requirements/technical/documentation/TR-DOC-011.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [TR-JDBC-001](../requirements/technical/jdbc/TR-JDBC-001.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [TR-MIGRATION-001](../requirements/technical/migration/TR-MIGRATION-001.md) | 前置里程碑未完成 M5 |
-| 5.0.0 | BLOCKED | [TR-RELEASE-001](../requirements/technical/release/TR-RELEASE-001.md) | 前置里程碑未完成 M5、未决变更 [CR-RELEASE-001](../changes/release/CR-RELEASE-001.md) |
+| 5.0.0 | BLOCKED | [TR-RELEASE-001](../requirements/technical/release/TR-RELEASE-001.md) | 前置里程碑未完成 M5 |
 | 5.0.0 | BLOCKED | [TR-RELEASE-002](../requirements/technical/release/TR-RELEASE-002.md) | 前置里程碑未完成 M5、缺少匹配的通过证据 |
-| 5.0.0 | BLOCKED | [TR-RELEASE-003](../requirements/technical/release/TR-RELEASE-003.md) | 前置里程碑未完成 M5、未决变更 CR-RELEASE-001、缺少匹配的通过证据 |
+| 5.0.0 | BLOCKED | [TR-RELEASE-003](../requirements/technical/release/TR-RELEASE-003.md) | 前置里程碑未完成 M5、缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [TR-SDK-001](../requirements/technical/sdk/TR-SDK-001.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [TR-SPARK-001](../requirements/technical/spark/TR-SPARK-001.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [TR-SPARK-002](../requirements/technical/spark/TR-SPARK-002.md) | 缺少匹配的通过证据 |
@@ -102,7 +100,7 @@
 | 5.0.0 | BLOCKED | [TR-SPARK-004](../requirements/technical/spark/TR-SPARK-004.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [TR-SPARK-005](../requirements/technical/spark/TR-SPARK-005.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [TR-TEST-002](../requirements/technical/test/TR-TEST-002.md) | 缺少匹配的通过证据 |
-| 5.0.0 | BLOCKED | [TR-TEST-003](../requirements/technical/test/TR-TEST-003.md) | 未决变更 CR-RELEASE-001、缺少匹配的通过证据 |
+| 5.0.0 | BLOCKED | [TR-TEST-003](../requirements/technical/test/TR-TEST-003.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [TR-TEST-004](../requirements/technical/test/TR-TEST-004.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | [TR-TEST-005](../requirements/technical/test/TR-TEST-005.md) | 缺少匹配的通过证据 |
 | 5.0.0 | BLOCKED | 发行物 | 未满足发布条件 documentation |
@@ -114,9 +112,6 @@
 | 5.0.0 | BLOCKED | 发行物 | 尚未冻结或规格已偏离基线 |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-FILE-002](../tasks/5.0.0/M5/TASK-FILE-002.md) |
 | 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-OLAP-001](../tasks/5.0.0/M5/TASK-OLAP-001.md) |
-| 5.0.0 | BLOCKED | 发行物 | 任务未交付 [TASK-OBS-004](../tasks/5.0.0/Q1/TASK-OBS-004.md) |
-| 5.0.0 | BLOCKED | 发行物 | 未关闭阻断缺陷 [BUG-COMMIT-001](../bugs/commit/BUG-COMMIT-001.md) |
-| 5.0.0 | BLOCKED | 发行物 | 重大变更尚未处理 [CR-RELEASE-001](../changes/release/CR-RELEASE-001.md) |
 | 5.1.0 | BLOCKED | [FR-COMMIT-001](../requirements/functional/commit/FR-COMMIT-001.md) | AC 未分派 AC-FR-COMMIT-001-01,AC-FR-COMMIT-001-02,AC-FR-COMMIT-001-03,AC-FR-COMMIT-001-04,AC-FR-COMMIT-001-05、前置条件未批准或阻断 NFR-REC-002、用例或环境覆盖缺失、缺少匹配的通过证据、缺少已批准设计、缺少必要任务、需求未批准 |
 | 5.1.0 | BLOCKED | [FR-DQ-001](../requirements/functional/dq/FR-DQ-001.md) | AC 未分派 AC-FR-DQ-001-01,AC-FR-DQ-001-02、用例或环境覆盖缺失、缺少匹配的通过证据、缺少已批准设计、缺少必要任务、需求未批准 |
 | 5.1.0 | BLOCKED | [FR-INC-001](../requirements/functional/incremental/FR-INC-001.md) | AC 未分派 AC-FR-INC-001-01,AC-FR-INC-001-02、前置条件未批准或阻断 FR-STATE-001、用例或环境覆盖缺失、缺少匹配的通过证据、缺少已批准设计、缺少必要任务、需求未批准 |

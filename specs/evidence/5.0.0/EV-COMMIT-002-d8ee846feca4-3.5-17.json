@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0",
+  "evidenceId": "EV-COMMIT-002-d8ee846feca4-3.5-17",
+  "testCaseId": "TC-COMMIT-002",
+  "testRevision": 1,
+  "requirements": {
+    "FR-COMMIT-002": 1
+  },
+  "criteria": [
+    "AC-FR-COMMIT-002-02"
+  ],
+  "environment": "spark-3.5-jdk17",
+  "environmentDetails": {
+    "spark": "3.5.8",
+    "java": "17.0.13",
+    "component": "PostgreSQL 16 / 42.7.7",
+    "entry": "Overwrite",
+    "scope": "Darwin local regression, 092c4a18 + implementation patch, classpath manifest only"
+  },
+  "version": "5.0.0",
+  "gitCommit": "d8ee846feca4da62b5a111a8b0b500c58db9ffe5",
+  "artifactDigest": "sha256:ad08a06a0acd6f2cfa7033be9a1890a3dbdb769338f7686e7c17afbaf9949d71",
+  "method": "fault-injection",
+  "result": "PASSED",
+  "executedAt": "2026-12-22T01:15:42.493862+00:00",
+  "expected": "明确拒绝且不回退普通覆盖。",
+  "actual": "保留旧一万行及依赖，拒绝三种不安全请求，发布两行",
+  "reportPath": "specs/reports/5.0.0/Q1/TASK-OBS-004.md"
+}

@@ -6,7 +6,7 @@ title: 同会话指标与临时视图隔离
 domain: OBS
 revision: 1
 targetVersion: 5.0.0
-status: IN_REVIEW
+status: DONE
 size: M
 requirements:
 - FR-OBS-001
@@ -28,6 +28,11 @@ components:
 - dev/spark
 verification:
 - integration
+completion:
+  commit: d8ee846feca4da62b5a111a8b0b500c58db9ffe5
+  report: specs/reports/5.0.0/Q1/TASK-OBS-004.md
+  expected: 并发隔离，保留未知提交量，异常无残留
+  actual: 四组合串并行、未知量和失败清理通过
 ---
 
 # TASK-OBS-004 · 同会话指标与临时视图隔离

@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0",
+  "evidenceId": "EV-OBS-002-d8ee846feca4-3.5-11",
+  "testCaseId": "TC-OBS-002",
+  "testRevision": 1,
+  "requirements": {
+    "FR-OBS-001": 1
+  },
+  "criteria": [
+    "AC-FR-OBS-001-02"
+  ],
+  "environment": "spark-3.5-jdk11",
+  "environmentDetails": {
+    "spark": "3.5.8",
+    "java": "11.0.23",
+    "component": "Hive global_temp → Log",
+    "entry": "Metrics",
+    "scope": "Darwin local regression, 092c4a18 + implementation patch, classpath manifest only"
+  },
+  "version": "5.0.0",
+  "gitCommit": "d8ee846feca4da62b5a111a8b0b500c58db9ffe5",
+  "artifactDigest": "sha256:ad08a06a0acd6f2cfa7033be9a1890a3dbdb769338f7686e7c17afbaf9949d71",
+  "method": "integration",
+  "result": "PASSED",
+  "executedAt": "2026-12-22T01:13:08.113289+00:00",
+  "expected": "报告明确未知而非伪造零或空成功。",
+  "actual": "读取 3/11 行，串并行独立，提交未知，异常清理成功",
+  "reportPath": "specs/reports/5.0.0/Q1/TASK-OBS-004.md"
+}

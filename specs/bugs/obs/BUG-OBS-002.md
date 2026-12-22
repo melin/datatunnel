@@ -6,7 +6,7 @@ title: 同一会话并发写 Log 时毫秒级临时视图名称冲突
 domain: OBS
 revision: 1
 targetVersion: 5.0.0
-status: CONFIRMED
+status: CLOSED
 severity: HIGH
 reproducedBy:
 - TC-OBS-001
@@ -35,3 +35,5 @@ affectedRequirements:
 ## 修复及回归
 
 与 TASK-OBS-002 同时发现。后续修复需验证并发视图名唯一、行集无串扰和异常清理。
+
+[Q1 回归](../../reports/5.0.0/Q1/TASK-OBS-004.md) TASK-OBS-004 修复后四组通过，关闭此缺陷。
