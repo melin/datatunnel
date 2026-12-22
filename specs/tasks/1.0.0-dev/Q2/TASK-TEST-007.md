@@ -6,7 +6,7 @@ title: 三入口合成数据和多重集对账
 domain: TEST
 revision: 1
 targetVersion: 1.0.0-dev
-status: IN_PROGRESS
+status: IN_REVIEW
 size: M
 requirements:
 - TR-TEST-006
