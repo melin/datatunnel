@@ -124,8 +124,13 @@ public class CommonUtils {
 
         String tdlName = "tdl_datatunnel_"
                 + (dataSourceType == null ? "plugin" : dataSourceType.name().toLowerCase()) + "_"
-                + System.currentTimeMillis();
+                + java.util.UUID.randomUUID().toString().replace("-", "");
+        String sql = outputProjection(tdlName, sourceColumns, sinkColumns);
         dataset.createTempView(tdlName);
+        return sql;
+    }
+
+    public static String outputProjection(String tdlName, String[] sourceColumns, String[] sinkColumns) {
 
         String sql;
         if (sourceColumns.length != sinkColumns.length) {

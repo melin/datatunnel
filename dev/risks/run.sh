@@ -46,10 +46,4 @@ esac
 run_java() {
   java --add-opens=java.base/java.nio=ALL-UNNAMED --add-opens=java.base/sun.nio.ch=ALL-UNNAMED -cp ".:$DT_CP" "$1" "$port"
 }
-if [[ $1 == Metrics ]]; then
-  run_java "$@" 2>&1 | tee metrics.log
-  # Reproduction only. A change in output requires reassessing the baseline.
-  [[ $(grep -Fc 'DataTunnelExprCommand: execution metrics:[]' metrics.log) == 4 ]]
-else
-  run_java "$@"
-fi
+run_java "$@"

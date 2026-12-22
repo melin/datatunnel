@@ -13,7 +13,11 @@ import org.apache.commons.lang3.StringUtils
 import org.apache.commons.lang3.reflect.FieldUtils
 import org.apache.spark.internal.Logging
 import org.apache.spark.sql.execution.command.LeafRunnableCommand
-import org.apache.spark.sql.{Row, SparkSession}
+import org.apache.spark.sql.{Observation, Row, SparkSession, functions}
+
+import scala.concurrent.Await
+import scala.concurrent.duration.DurationInt
+import scala.util.control.NonFatal
 
 import java.util
 import scala.collection.JavaConverters._
@@ -26,6 +30,36 @@ case class DataTunnelExprCommand(sqlText: String, ctx: DatatunnelExprContext, @t
     with Logging {
 
   override def run(sparkSession: SparkSession): Seq[Row] = {
+    val runId = java.util.UUID.randomUUID().toString
+    val observation = new Observation(runId)
+    var success = false
+    var observed = false
+    try {
+      observed = executeTransfer(sparkSession, observation, runId)
+      success = true
+      Seq.empty[Row]
+    } finally {
+      val metrics = new util.LinkedHashMap[String, String]()
+      metrics.put("runId", runId)
+      metrics.put("status", if (success) "SUCCEEDED" else "FAILED")
+      metrics.put("committedRows", "UNKNOWN")
+      val rows =
+        try {
+          if (observed)
+            Await.result(observation.future, 2.seconds).getLong(0).toString
+          else "UNKNOWN"
+        } catch {
+          case _: InterruptedException =>
+            Thread.currentThread().interrupt()
+            "UNKNOWN"
+          case NonFatal(_) => "UNKNOWN"
+        }
+      metrics.put("readRows", rows)
+      logInfo("execution metrics:" + JsonUtils.toJSONString(util.Collections.singletonList(metrics)))
+    }
+  }
+
+  private def executeTransfer(sparkSession: SparkSession, observation: Observation, runId: String): Boolean = {
     val sourceName = CommonUtils.cleanQuote(ctx.sourceName.getText)
     val sinkName = CommonUtils.cleanQuote(ctx.sinkName.getText)
     val sourceOpts = DataTunnelUtils.convertOptions(ctx.sourceOpts)
@@ -142,9 +176,11 @@ case class DataTunnelExprCommand(sqlText: String, ctx: DatatunnelExprContext, @t
       try sourceConnector.read(context)
       finally cteView.foreach(name => sparkSession.catalog.dropTempView(name))
     if (sourceType == KAFKA) {
-      return Seq.empty[Row]
+      return false
     }
 
+    // Observe only the rows consumed by this execution. Never rescan the source for metrics.
+    df = df.observe(observation, functions.count(functions.lit(1)).as("readRows"))
     if (transform) {
       df.createTempView(view)
       try {
@@ -152,14 +188,13 @@ case class DataTunnelExprCommand(sqlText: String, ctx: DatatunnelExprContext, @t
         df.schema // Resolve the input before removing the temporary view.
       } finally sparkSession.catalog.dropTempView(view)
     } else {
-      val sql = CommonUtils.genOutputSql(
-        df,
-        sourceOption.getColumns,
-        sinkOption.getColumns,
-        sinkOption.getDataSourceType
-      )
-      logInfo("temp output sql: " + sql)
-      df = context.getSparkSession.sql(sql)
+      val outputView = "tdl_datatunnel_" + runId.replace("-", "")
+      val sql = CommonUtils.outputProjection(outputView, sourceOption.getColumns, sinkOption.getColumns)
+      df.createTempView(outputView)
+      try {
+        df = sparkSession.sql(sql)
+        df.schema
+      } finally sparkSession.catalog.dropTempView(outputView)
     }
 
     val schemaInfo = df.schema.treeString(Int.MaxValue)
@@ -167,28 +202,7 @@ case class DataTunnelExprCommand(sqlText: String, ctx: DatatunnelExprContext, @t
 
     sinkConnector.createTable(df, context)
     sinkConnector.sink(df, context)
-    printMetrics(sparkSession)
-    Seq.empty[Row]
-  }
-
-  private def printMetrics(spark: SparkSession): Unit = {
-    val metrics = new util.ArrayList[util.HashMap[String, String]]()
-    spark.sharedState.statusStore
-      .executionsList()
-      .foreach(execution => {
-        val map = new util.HashMap[String, String]
-        map.put("executionId", execution.executionId.toString)
-        execution.metrics.foreach(metric => {
-          if (execution.metricValues != null && metric.accumulatorId != null) {
-            val numPartsOpt = execution.metricValues.get(metric.accumulatorId)
-            if (numPartsOpt.isDefined) {
-              map.put(metric.name, numPartsOpt.get)
-            }
-          }
-        })
-      })
-
-    logInfo("execution metrics:" + JsonUtils.toJSONString(metrics))
+    true
   }
 
   def validateOptions(
