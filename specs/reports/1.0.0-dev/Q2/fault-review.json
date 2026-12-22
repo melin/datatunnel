@@ -1,0 +1,308 @@
+{
+  "context": {
+    "artifacts": {
+      "3.5": "c4afc126de2a73b5a7ca35b04386c9b1359792b5b5921e3328404f757a51ebc9",
+      "4.1": "413774ecace457140c65cf6a02eb77d33783a790dfdd4afd041614979c7d8d3c"
+    },
+    "attempt": 1,
+    "event": "fault",
+    "head": "08c58529ef94a3ef667cd1ba0cbcdd0cb812a620",
+    "images": {
+      "postgresql": "sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a"
+    },
+    "paths": [],
+    "runId": "dt-q23-commit"
+  },
+  "failures": [],
+  "measurements": [
+    {
+      "caseId": "postgresql-partition-check-3.5-11",
+      "checks": {
+        "dependencies": true,
+        "keys": true,
+        "replayRejected": true
+      },
+      "cleanup": "PASSED",
+      "details": {
+        "acks": 0,
+        "attempts": 1,
+        "commitCalls": 0,
+        "commits": 0,
+        "constraintCalls": 3,
+        "ddl": "unchanged",
+        "hit": "partition-check",
+        "reported": "UNKNOWN",
+        "retry": "rejected",
+        "rows": 10000
+      },
+      "ended": "2026-12-22T03:36:49.292764+00:00",
+      "sha256": "63a723e934f3f9090930c184532e957ce32b635e3d53ba453273836dce76ca0a",
+      "started": "2026-12-22T03:36:40.378362+00:00"
+    },
+    {
+      "caseId": "postgresql-before-commit-3.5-11",
+      "checks": {
+        "dependencies": true,
+        "keys": true,
+        "replayRejected": true
+      },
+      "cleanup": "PASSED",
+      "details": {
+        "acks": 0,
+        "attempts": 1,
+        "commitCalls": 1,
+        "commits": 0,
+        "constraintCalls": 8,
+        "ddl": "unchanged",
+        "hit": "before-commit",
+        "reported": "UNKNOWN",
+        "retry": "rejected",
+        "rows": 10000
+      },
+      "ended": "2026-12-22T03:36:49.293354+00:00",
+      "sha256": "0add19b17392c00ca97110be69fd79491b4991538458cc0a06c9c3321d90ef96",
+      "started": "2026-12-22T03:36:40.378362+00:00"
+    },
+    {
+      "caseId": "postgresql-lost-ack-3.5-11",
+      "checks": {
+        "dependencies": true,
+        "keys": true,
+        "replayRejected": true
+      },
+      "cleanup": "PASSED",
+      "details": {
+        "acks": 0,
+        "attempts": 1,
+        "commitCalls": 1,
+        "commits": 1,
+        "constraintCalls": 8,
+        "ddl": "unchanged",
+        "hit": "lost-ack",
+        "reported": "UNKNOWN",
+        "retry": "rejected",
+        "rows": 4
+      },
+      "ended": "2026-12-22T03:36:49.293603+00:00",
+      "sha256": "e07f5de1dda22adeaf6b3fd2307517bdd81f0cfa02c55eb7b372f1cc45f8dbc2",
+      "started": "2026-12-22T03:36:40.378362+00:00"
+    },
+    {
+      "caseId": "postgresql-partition-check-3.5-17",
+      "checks": {
+        "dependencies": true,
+        "keys": true,
+        "replayRejected": true
+      },
+      "cleanup": "PASSED",
+      "details": {
+        "acks": 0,
+        "attempts": 1,
+        "commitCalls": 0,
+        "commits": 0,
+        "constraintCalls": 3,
+        "ddl": "unchanged",
+        "hit": "partition-check",
+        "reported": "UNKNOWN",
+        "retry": "rejected",
+        "rows": 10000
+      },
+      "ended": "2026-12-22T03:37:06.417042+00:00",
+      "sha256": "b79b8e8dd761f5c79cf4f949b9d9e31b63feab80324a5b1d519bf80bafe061a0",
+      "started": "2026-12-22T03:36:59.396796+00:00"
+    },
+    {
+      "caseId": "postgresql-before-commit-3.5-17",
+      "checks": {
+        "dependencies": true,
+        "keys": true,
+        "replayRejected": true
+      },
+      "cleanup": "PASSED",
+      "details": {
+        "acks": 0,
+        "attempts": 1,
+        "commitCalls": 1,
+        "commits": 0,
+        "constraintCalls": 8,
+        "ddl": "unchanged",
+        "hit": "before-commit",
+        "reported": "UNKNOWN",
+        "retry": "rejected",
+        "rows": 10000
+      },
+      "ended": "2026-12-22T03:37:06.417527+00:00",
+      "sha256": "c0d8fb7098871bdac5a023beefd6c2bf01c0c57c7f20eb17ef1f588d12106907",
+      "started": "2026-12-22T03:36:59.396796+00:00"
+    },
+    {
+      "caseId": "postgresql-lost-ack-3.5-17",
+      "checks": {
+        "dependencies": true,
+        "keys": true,
+        "replayRejected": true
+      },
+      "cleanup": "PASSED",
+      "details": {
+        "acks": 0,
+        "attempts": 1,
+        "commitCalls": 1,
+        "commits": 1,
+        "constraintCalls": 8,
+        "ddl": "unchanged",
+        "hit": "lost-ack",
+        "reported": "UNKNOWN",
+        "retry": "rejected",
+        "rows": 4
+      },
+      "ended": "2026-12-22T03:37:06.417700+00:00",
+      "sha256": "c17bf74a8e15894b80b2213198dfe6c1500b3fa68c1e699b81e97fb3b8bdaf33",
+      "started": "2026-12-22T03:36:59.396796+00:00"
+    },
+    {
+      "caseId": "postgresql-partition-check-4.1-17",
+      "checks": {
+        "dependencies": true,
+        "keys": true,
+        "replayRejected": true
+      },
+      "cleanup": "PASSED",
+      "details": {
+        "acks": 0,
+        "attempts": 1,
+        "commitCalls": 0,
+        "commits": 0,
+        "constraintCalls": 3,
+        "ddl": "unchanged",
+        "hit": "partition-check",
+        "reported": "UNKNOWN",
+        "retry": "rejected",
+        "rows": 10000
+      },
+      "ended": "2026-12-22T03:37:14.723832+00:00",
+      "sha256": "110f77e2f3e079c4e90749e076ee36843cb6180e40b23bfd29f86c681b00bfd1",
+      "started": "2026-12-22T03:37:07.147517+00:00"
+    },
+    {
+      "caseId": "postgresql-before-commit-4.1-17",
+      "checks": {
+        "dependencies": true,
+        "keys": true,
+        "replayRejected": true
+      },
+      "cleanup": "PASSED",
+      "details": {
+        "acks": 0,
+        "attempts": 1,
+        "commitCalls": 1,
+        "commits": 0,
+        "constraintCalls": 8,
+        "ddl": "unchanged",
+        "hit": "before-commit",
+        "reported": "UNKNOWN",
+        "retry": "rejected",
+        "rows": 10000
+      },
+      "ended": "2026-12-22T03:37:14.724399+00:00",
+      "sha256": "3a20edd6c0aec420ca90e1e2ad47fc7329c237dc05a6073c654622cb132ee9b1",
+      "started": "2026-12-22T03:37:07.147517+00:00"
+    },
+    {
+      "caseId": "postgresql-lost-ack-4.1-17",
+      "checks": {
+        "dependencies": true,
+        "keys": true,
+        "replayRejected": true
+      },
+      "cleanup": "PASSED",
+      "details": {
+        "acks": 0,
+        "attempts": 1,
+        "commitCalls": 1,
+        "commits": 1,
+        "constraintCalls": 8,
+        "ddl": "unchanged",
+        "hit": "lost-ack",
+        "reported": "UNKNOWN",
+        "retry": "rejected",
+        "rows": 4
+      },
+      "ended": "2026-12-22T03:37:14.724660+00:00",
+      "sha256": "1ff387bdd3421c12e6bf7e9a2c75b01c419bf05947af3b03705e83f4d9135526",
+      "started": "2026-12-22T03:37:07.147517+00:00"
+    },
+    {
+      "caseId": "postgresql-partition-check-4.1-21",
+      "checks": {
+        "dependencies": true,
+        "keys": true,
+        "replayRejected": true
+      },
+      "cleanup": "PASSED",
+      "details": {
+        "acks": 0,
+        "attempts": 1,
+        "commitCalls": 0,
+        "commits": 0,
+        "constraintCalls": 3,
+        "ddl": "unchanged",
+        "hit": "partition-check",
+        "reported": "UNKNOWN",
+        "retry": "rejected",
+        "rows": 10000
+      },
+      "ended": "2026-12-22T03:36:58.785810+00:00",
+      "sha256": "a2812abc9eb117a4e34672480d5e91799cca40ee1ab059cf67cc759530cb5d3a",
+      "started": "2026-12-22T03:36:50.348443+00:00"
+    },
+    {
+      "caseId": "postgresql-before-commit-4.1-21",
+      "checks": {
+        "dependencies": true,
+        "keys": true,
+        "replayRejected": true
+      },
+      "cleanup": "PASSED",
+      "details": {
+        "acks": 0,
+        "attempts": 1,
+        "commitCalls": 1,
+        "commits": 0,
+        "constraintCalls": 8,
+        "ddl": "unchanged",
+        "hit": "before-commit",
+        "reported": "UNKNOWN",
+        "retry": "rejected",
+        "rows": 10000
+      },
+      "ended": "2026-12-22T03:36:58.786189+00:00",
+      "sha256": "7b50eede90833f168ca8c872760d2d0ff0241dbcfa010180a90d60f8ba5f6d9f",
+      "started": "2026-12-22T03:36:50.348443+00:00"
+    },
+    {
+      "caseId": "postgresql-lost-ack-4.1-21",
+      "checks": {
+        "dependencies": true,
+        "keys": true,
+        "replayRejected": true
+      },
+      "cleanup": "PASSED",
+      "details": {
+        "acks": 0,
+        "attempts": 1,
+        "commitCalls": 1,
+        "commits": 1,
+        "constraintCalls": 8,
+        "ddl": "unchanged",
+        "hit": "lost-ack",
+        "reported": "UNKNOWN",
+        "retry": "rejected",
+        "rows": 4
+      },
+      "ended": "2026-12-22T03:36:58.786314+00:00",
+      "sha256": "6ada6ddfa2eefc9b89fd618064853892b57d445957e71647343f6931f173bb1a",
+      "started": "2026-12-22T03:36:50.348443+00:00"
+    }
+  ],
+  "status": "REVIEW_REQUIRED"
+}

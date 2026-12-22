@@ -6,7 +6,7 @@ title: 提交故障与失败保护
 domain: TEST
 revision: 1
 targetVersion: 1.0.0-dev
-status: IN_REVIEW
+status: DONE
 size: M
 requirements:
 - TR-TEST-006
@@ -24,6 +24,11 @@ components:
 - .github/workflows
 verification:
 - fault-injection
+completion:
+  commit: c626f19cb87211d972d2bbfd1f12c910af3eef39
+  report: specs/reports/1.0.0-dev/Q2/TASK-TEST-009.md
+  expected: 三处故障均命中，覆盖保护和未知提交拒绝重放
+  actual: 四组合 12 次故障均已验证，独立观察连接核对完整键集和依赖
 ---
 
 # TASK-TEST-009 · 提交故障与失败保护
